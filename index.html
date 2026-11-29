@@ -3378,6 +3378,16 @@ button.fendj b { color:var(--accent); }
 .cfnone { margin:0; padding:0 14px 14px; }
 .cfrd { font-style:normal; color:#2f9e6e; font-weight:700; }
 
+/* ---------- V11.5: one join screen; the first-log line ---------- */
+.jform { display:flex; flex-direction:column; gap:6px; margin-top:8px; }
+.jlab { font-size:13.5px; font-weight:700; color:var(--ink-2); margin-top:8px; }
+.jlab small { font-weight:500; color:var(--muted); }
+.jgoals { display:flex; gap:8px; }
+.jgoal { flex:1; min-height:44px; display:flex; align-items:center; justify-content:center; padding:0; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); font:inherit; font-weight:700; font-variant-numeric:tabular-nums; }
+.jgoal.on { border-color:var(--accent, #2f7d5b); background:color-mix(in oklab, var(--accent, #2f7d5b) 12%, var(--surface)); }
+.jpledge { margin:10px 0 0; font-size:13.5px; font-style:italic; color:var(--ink-2); text-align:center; }
+.jgo { width:100%; margin-top:4px; }
+.dmsg.dfirst { color:var(--ink); font-weight:700; }
 /* ---------- V11.4b: tribes drop down ---------- */
 .tdbg { position:fixed; inset:0; z-index:60; background:transparent; }
 .tdrop { position:fixed; z-index:61; top:52px; left:12px; width:min(300px, calc(100vw - 24px)); background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:0 10px 30px rgba(0,0,0,.4); padding:6px; }
@@ -3388,12 +3398,6 @@ button.fendj b { color:var(--accent); }
 .tdrop .tsjoin { padding:8px 4px 4px; }
 /* ---------- V11.4 ---------------------------------------------------- */
 .wkchart .wkd i[data-wkday] { cursor:pointer; }
-.qtoday { border:1px solid color-mix(in oklab, var(--gold, #c9a45c) 45%, var(--line)); border-radius:16px; padding:14px 16px; margin:0 0 14px; background:color-mix(in oklab, var(--gold, #c9a45c) 7%, var(--surface)); }
-.qtodh { margin:0 0 6px; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; font-weight:800; color:var(--gold, #c9a45c); }
-.qtodt { margin:0 0 6px; font-family:var(--display); font-size:20px; line-height:1.35; color:var(--ink); }
-.qtoda { margin:0 0 10px; font-size:13.5px; color:var(--ink-2); } .qtoda a { color:inherit; }
-.qtoday .qsave { position:static; display:inline-block; width:auto; height:auto; padding:6px 14px; border:1px solid var(--line); border-radius:999px; font-size:14px; }
-.qtoday .qsave.on { border-color:#e0b04a; }
 .pftry { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:8px; }
 .pftbtn { border:1.5px solid var(--tc); background:none; color:var(--tc); border-radius:99px; padding:5px 14px; font:inherit; font-size:13.5px; font-weight:700; cursor:pointer; }
 .pftbtn.on { background:var(--tc); color:#fff; } .pftry small { color:var(--ink-2); font-size:12.5px; }
@@ -3901,7 +3905,7 @@ button.jtile { cursor:pointer; }
 
   // Bump this when the file changes, so you can tell at a glance which
   // version a phone is actually running after a deploy.
-  const APP_VERSION = "11.4";
+  const APP_VERSION = "11.5";
 
   /* ---------- tiny helpers ---------------------------------------- */
   const app = document.getElementById("app");
@@ -8223,6 +8227,55 @@ button.jtile { cursor:pointer; }
   // From a challenge link (?rival=...), the challenger is named up top and
   // the new tribe faces it this week.
   const rivalParam = () => { const r = new URLSearchParams(location.search).get("rival"); return r && /^[0-9a-f-]{36}$/i.test(r) ? r : null; };
+  // V11.5. One join screen: your name, your step goal and today's steps.
+  // Press I'm in and you land on Check in, already logged.
+  const JOIN_GOALS = [5000, 7500, 10000];
+  function joinForm() {
+    const J = state.join || (state.join = { name: "", goal: "", steps: "", err: null, busy: false });
+    return `<form class="jform" id="joinForm" novalidate>
+            <label class="jlab" for="joinName">Your name</label>
+            <input class="field" id="joinName" maxlength="40" autocomplete="given-name" placeholder="Your name" value="${esc(J.name)}">
+            <label class="jlab" for="joinGoal">Your daily step goal</label>
+            <div class="jgoals">${JOIN_GOALS.map((g) => `<button type="button" class="jgoal${Number(J.goal) === g ? " on" : ""}" data-jgoal="${g}">${num(g)}</button>`).join("")}</div>
+            <input class="field" id="joinGoal" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="Or type any goal (4,000 or more)" value="${esc(J.goal ? num(Number(J.goal)) : "")}">
+            <label class="jlab" for="joinSteps">Today's steps so far <small>(optional)</small></label>
+            <input class="field" id="joinSteps" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="From your phone's Health app" value="${esc(J.steps ? num(Number(J.steps)) : "")}">
+            <p class="jpledge">\u201cI\u2019ll try my best to reach my goal every day.\u201d</p>
+            <p class="hint${J.err ? " bad" : ""}" id="joinHint" role="status">${esc(J.err || "")}</p>
+            <button type="submit" class="btn jgo" id="joinGo" ${J.busy ? "disabled" : ""}>${J.busy ? "Joining\u2026" : "I'm in"}</button>
+          </form>`;
+  }
+  function wireJoin() {
+    const J = state.join; if (!J || !document.getElementById("joinForm")) return;
+    const digits = (x) => String(x || "").replace(/[^0-9]/g, "");
+    const fld = (id, key, fmt) => on(id, "input", (e) => { J[key] = fmt ? digits(e.target.value) : e.target.value;
+      if (key === "goal") document.querySelectorAll(".jgoal").forEach((b) => b.classList.toggle("on", Number(b.dataset.jgoal) === Number(J.goal))); });
+    fld("joinName", "name"); fld("joinGoal", "goal", 1); fld("joinSteps", "steps", 1);
+    document.querySelectorAll("[data-jgoal]").forEach((b) => b.addEventListener("click", () => { J.goal = b.dataset.jgoal;
+      const f = document.getElementById("joinGoal"); if (f) f.value = num(Number(J.goal));
+      document.querySelectorAll(".jgoal").forEach((x) => x.classList.toggle("on", x === b)); }));
+    const say = (t) => { J.err = t; const h = document.getElementById("joinHint"); if (h) { h.textContent = t; h.className = "hint bad"; } };
+    on("joinForm", "submit", async (e) => {
+      e.preventDefault();
+      const name = J.name.trim(), goal = Number(J.goal), steps = J.steps === "" ? null : Number(J.steps);
+      if (!name) return say("Type your name first.");
+      if (!goal) return say("Pick a step goal, or type your own.");
+      if (goal < 4000 || goal > 60000) return say("Pick a goal from 4,000 to 60,000 steps.");
+      if (steps !== null && steps > 100000) return say("That's more than 100,000 steps. Check the number.");
+      J.busy = true; const btn = document.getElementById("joinGo"); if (btn) { btn.disabled = true; btn.textContent = "Joining\u2026"; }
+      const res = await call("app_add_person", { p_code: state.code, p_name: name });
+      if (res.error) { J.busy = false; if (btn) { btn.disabled = false; btn.textContent = "I'm in"; } return say(res.offline ? "No signal. Try again in a moment." : res.error); }
+      saveMe(res.id);
+      // Once you are in, a failed goal or log never undoes the join: both
+      // are one tap away on Check in.
+      await call("app_game_goal", { p_code: state.code, p_person: res.id, p_target: goal });
+      if (steps) await call("app_log", { p_code: state.code, p_person: res.id, p_value: steps, p_metric: "steps", p_date: null, p_tz: deviceTZ() });
+      state.join = null; state.homeTab = "today";
+      await refresh();
+      if ((state.people || []).length <= 1) welcomeTribe();
+    });
+  }
+
   function landing() {
     const L = state.land || (state.land = {});
     const R = state.rivalCard;
@@ -8648,13 +8701,7 @@ button.jtile { cursor:pointer; }
           <h2>${state.group.crest ? esc(state.group.crest) + " " : ""}Join ${esc(state.group.name)}</h2>
           ${(() => { const M = mainCached(); return M && M.code !== state.code && M.id ? `<button type="button" class="btn joinlink" id="joinLinked">Join as ${esc(M.name || "me")} \u00b7 linked to ${esc(M.tribe || "my tribe")}</button>
             <p class="hint">Your steps and habits show here automatically. You keep logging in ${esc(M.tribe || "your tribe")}.</p><p class="hint" style="margin-top:14px">Or join as someone new:</p>` : ""; })()}
-          <p class="hint">Type your name and you're in.</p>
-          <div class="addrow" id="addRow">
-            <input class="field" id="addName" placeholder="Your name" maxlength="40"
-                   autocomplete="given-name" aria-label="Your name">
-            <button class="btn" id="addSave">I'm in</button>
-            <p class="hint" id="addHint" style="flex-basis:100%;margin-top:0"></p>
-          </div>
+          ${joinForm()}
           ${state.people.length ? `<p class="hint" style="margin-top:14px">Already in? Pick your name:</p>
           <div class="whoami"><select id="who" aria-label="Who are you">${whoOptions}</select></div>` : ""}
         </section>`;
@@ -8746,6 +8793,8 @@ ${famTable(ordered)}</div>` : ""}` : roster}
   // Yesterday first: if yesterday is empty, it is the first thing on Me.
   function ydayCard() {
     const T = state.today, mine = gardenMe(); if (!T || !T.yday || T.yday.logged || !mine || !mine.pledged) return "";
+    // V11.5. Joined today: there is no yesterday to make up.
+    if (mine.pledged_on && T.yday.date < mine.pledged_on) return "";
     const Y = state.ydayIn || (state.ydayIn = { v: "", err: null });
     return `<section class="ydcard" aria-label="Yesterday">
       <p><b>Yesterday isn't logged.</b> Up to 10 points are waiting until midnight.</p>
@@ -9050,7 +9099,7 @@ ${famTable(ordered)}</div>` : ""}` : roster}
   function sparksView() {
     if (state.qSeg === undefined) { try { state.qSeg = localStorage.getItem("fhd.qseg") || "quotes"; } catch { state.qSeg = "quotes"; } }
     return `<section class="htab hcamp hquotes" aria-label="Insights"><div class="htabh"><h2>Insights</h2></div><p class="qtag">Replace doomscrolling with micro-learning</p>
-      <div class="cfseg" role="tablist" aria-label="Quotes or family">${[["quotes", "Quotes"], ["family", "Family"]].map(([v, t]) => `<button type="button" role="tab" class="${(state.qSeg || "quotes") === v ? "on" : ""}" data-qseg="${v}" aria-selected="${(state.qSeg || "quotes") === v}">${t}</button>`).join("")}</div>
+      <div class="cfseg" role="tablist" aria-label="Quotes or notes">${[["quotes", "Quotes"], ["family", "Notes"]].map(([v, t]) => `<button type="button" role="tab" class="${(state.qSeg || "quotes") === v ? "on" : ""}" data-qseg="${v}" aria-selected="${(state.qSeg || "quotes") === v}">${t}</button>`).join("")}</div>
       ${state.qSeg === "family" ? familyView() : quotesView()}</section>`;
   }
   // V11.1. Inner life, then people, then body and mind, then money and the future, then play.
@@ -9140,15 +9189,9 @@ ${famTable(ordered)}</div>` : ""}` : roster}
       : f === "saved" ? `<div class="qend"><p>That's all you've saved.</p></div>`
       : `<div class="qend"><button type="button" class="qround" id="qRound"><b>One more round of insights</b><small>(tap to load)</small></button>
           <button type="button" class="linkbtn qadd3" id="qAdd2">+ Add an insight</button></div>`;
-    // V11.4. Today's quote: one, picked fresh each day, pinned on top.
-    let top = "";
-    if (!f && !ff && pool.length) { const tq = pool[dayIndex(pool.length)], sv = saved.has(tq.k);
-      top = `<article class="qtoday"><p class="qtodh">Today's quote</p><p class="qtodt">${esc(tq.t.replace(/^[\u201c"]+|[\u201d"]+$/g, ""))}</p>
-        <p class="qtoda">\u2014 ${esc(tq.a || "")}${tq.s ? `, <span>${safeUrl(tq.u) ? `<a href="${esc(tq.u)}" target="_blank" rel="noopener noreferrer">${esc(tq.s)}</a>` : esc(tq.s)}</span>` : ""}</p>
-        <button type="button" class="qsave${sv ? " on" : ""}" data-qsave="${tq.k}" aria-pressed="${sv}">${sv ? "\u2605 Saved" : "\u2606 Save"}</button></article>`; }
-    return `${fchips}${chips}${add}${top}<div class="qlist">${shown.map(card).join("")}</div>${end}`;
+    // V11.5. Today's quote removed: the list itself is the feed.
+    return `${fchips}${chips}${add}<div class="qlist">${shown.map(card).join("")}</div>${end}`;
   }
-  const dayIndex = (n) => { let h = 7; for (const c of todayISO()) h = (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0; return h % n; };
   function roundShuffle(xs, r) {
     let h = 2166136261 ^ r; for (const c of todayISO()) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
     const a = xs.slice(); for (let i = a.length - 1; i > 0; i--) { h = (Math.imul(h, 1103515245) + 12345) >>> 0; const j = h % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a;
@@ -10632,7 +10675,9 @@ ${famTable(ordered)}</div>` : ""}` : roster}
       else if (!tick) centre = `<button type="button" class="dval dgo${v === null ? " dnone" : ""}" ${go(page)} ${clone ? 'tabindex="-1"' : ""} aria-label="${esc(S.label)} on ${esc(fullDate(state.boardDay))}. Open">${v === null ? "\u2013" : stdWords(k, v)}</button>`;
       extra = "";
     }
-    const msg = !clone && state.homeMsg && state.homeMsg.k === k ? esc(state.homeMsg.t) : "&nbsp;";
+    // V11.5. Until your first ever log, one line says what to do. No tour.
+    const firstHint = !clone && k === "steps" && !past && v === null && (() => { const V = votesOf("steps"); return !!V && !V.total; })();
+    const msg = !clone && state.homeMsg && state.homeMsg.k === k ? esc(state.homeMsg.t) : firstHint ? "Tap to type today\u2019s steps" : "&nbsp;";
     return `
       <section class="slide${clone ? " clone" : ""}" ${clone ? 'aria-hidden="true" inert' : `aria-label="${esc(S.label)}"`}>
         <button type="button" class="slab" ${go(page)} ${clone ? 'tabindex="-1"' : ""}>${esc(S.label)}<i aria-hidden="true">&rsaquo;</i></button>
@@ -10645,7 +10690,7 @@ ${famTable(ordered)}</div>` : ""}` : roster}
             ${extra}
           </div>
         </div>`}
-        <p class="dmsg" ${clone ? "" : `id="dmsg-${k}"`} role="status">${msg}</p>
+        <p class="dmsg${firstHint ? " dfirst" : ""}" ${clone ? "" : `id="dmsg-${k}"`} role="status">${msg}</p>
       </section>`;
   }
   function dialSay(k, t) {
@@ -17519,6 +17564,7 @@ ${famTable(ordered)}</div>` : ""}` : roster}
       await refresh();
       if (first && (state.people || []).length <= 1) welcomeTribe();
     });
+    wireJoin();
     on("addName", "keydown", (e) => {
       if (e.key === "Enter") document.getElementById("addSave").click();
       if (e.key === "Escape") { state.adding = false; render(); }
