@@ -3378,6 +3378,60 @@ button.fendj b { color:var(--accent); }
 .cfnone { margin:0; padding:0 14px 14px; }
 .cfrd { font-style:normal; color:#2f9e6e; font-weight:700; }
 
+/* ---------- V11.6: chat list, tribes, biomarkers, trends ---------- */
+.chhead .chplus { margin-left:auto; width:36px; height:36px; border-radius:50%; border:none; background:#3fb96b; color:#fff; font-size:24px; line-height:1; display:grid; place-items:center; cursor:pointer; }
+.chtools { padding:8px 14px 4px; }
+.chsearch { width:100%; box-sizing:border-box; height:38px; border:none; border-radius:12px; padding:0 14px; font:inherit; font-size:16px; background:color-mix(in oklab, var(--ink) 9%, transparent); color:var(--ink); }
+.chsearch::placeholder { color:var(--muted); }
+.chfilt { display:flex; gap:8px; margin-top:10px; overflow-x:auto; }
+.chfilt button { border:1px solid var(--line); background:none; color:var(--ink-2); border-radius:99px; padding:6px 14px; font:inherit; font-size:14px; font-weight:600; cursor:pointer; white-space:nowrap; }
+.chfilt button[aria-pressed="true"] { background:color-mix(in oklab, #3fb96b 22%, transparent); border-color:transparent; color:#7fe0a0; }
+.chfilt button b { font-size:12px; margin-left:2px; }
+.chlist .chrow { padding:9px 16px; gap:12px; }
+.chlist .chrow .fav { width:48px; height:48px; box-shadow:none; opacity:1; }
+.chlist .chrow .fav.chic { background:color-mix(in oklab, #3fb96b 20%, transparent); font-size:20px; }
+.chlist .chmid { gap:3px; border-bottom:1px solid var(--line); padding-bottom:10px; }
+.chlist li:last-child .chmid { border-bottom:none; }
+.chtop, .chbot { display:flex; align-items:center; gap:8px; min-width:0; }
+.chtop b { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:16px; }
+.chtime { flex:none; color:var(--muted); font-size:12.5px; }
+.chrow.new .chtime { color:#3fb96b; font-weight:700; }
+.chbot small { flex:1; min-width:0; }
+.chbot i { flex:none; min-width:20px; height:20px; padding:0 6px; border-radius:10px; background:#3fb96b; color:#fff; font-style:normal; font-size:11.5px; font-weight:800; display:grid; place-items:center; }
+.chsec { padding:14px 16px 4px; font-size:13px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
+.chnone { padding:28px 16px; text-align:center; color:var(--muted); font-size:14px; }
+.chhit .chmid { padding-left:2px; } .chhit mark { background:none; color:#3fb96b; font-weight:700; }
+.tdrop .tsun { display:flex; align-items:center; gap:8px; padding:4px 4px 4px 0; }
+.tdrop .tsun .tsgo { flex:1; min-width:0; display:flex; align-items:center; gap:12px; border:none; background:none; color:var(--ink); font:inherit; text-align:left; padding:6px 8px; cursor:pointer; }
+.tdrop .tsun .tsmid { flex:1; min-width:0; display:flex; flex-direction:column; } .tdrop .tsun small { color:var(--muted); font-size:12px; }
+.tdrop .tslink { flex:none; border:1px solid var(--gold, #c9a45c); color:var(--gold, #c9a45c); border-radius:99px; padding:5px 12px; font-weight:700; }
+.biopick { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 2px 10px; font-size:13.5px; color:var(--muted); }
+.biopb { border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:99px; padding:6px 12px; font:inherit; font-size:14px; font-weight:700; cursor:pointer; }
+.biopb i { font-style:normal; color:var(--muted); font-size:11px; }
+.biochips { margin:-2px 0 12px; } .biochips .hint { flex-basis:100%; margin:6px 0 0; }
+.biocol { display:flex; align-items:center; gap:10px; width:100%; margin:0 0 12px; padding:14px 16px; border:1px solid var(--line); border-radius:16px; background:var(--surface); color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
+.biocol span { flex:1; font-weight:700; } .biocol b { font-variant-numeric:tabular-nums; } .biocol small { color:var(--muted); font-size:12.5px; } .biocol i { font-style:normal; color:var(--muted); font-size:18px; }
+.biofold { border:none; background:none; padding:0; font:inherit; color:inherit; cursor:pointer; }
+.biochart { display:block; width:100%; height:auto; margin-top:10px; }
+.gin { width:120px; height:34px; padding:0 10px; font-size:15px; }
+.xgoal { display:block; margin-top:3px; border:none; background:none; padding:0; font:inherit; font-size:12px; color:var(--muted); cursor:pointer; text-align:left; }
+.xgoal b { color:var(--ink-2); font-weight:600; }
+.xrow2 .xl .gin { display:block; margin-top:4px; height:30px; width:110px; }
+.tline { fill:none; stroke:var(--accent, #c9a45c); stroke-width:2; stroke-linejoin:round; stroke-linecap:round; }
+.tgoal { stroke:var(--muted); stroke-width:1.2; stroke-dasharray:4 4; opacity:.8; }
+.tdot { fill:var(--accent, #c9a45c); } .tdot.tend { stroke:var(--surface); stroke-width:1.5; }
+.tgl, .tlast, .tax { font-size:11px; fill:var(--muted); font-family:inherit; } .tlast { fill:var(--ink); font-weight:700; }
+.jtools { display:flex; align-items:center; gap:8px; margin:0 0 10px; }
+.jtools .jrange { flex:1; margin:0; grid-auto-flow:column; grid-template-columns:none; grid-auto-columns:1fr; }
+.jmode { display:flex; gap:2px; padding:3px; border-radius:999px; background:color-mix(in oklab, var(--ink) 7%, transparent); }
+.jmode button { width:38px; height:32px; border:none; border-radius:999px; background:none; color:var(--muted); display:grid; place-items:center; cursor:pointer; }
+.jmode button svg { width:18px; height:18px; fill:currentColor; stroke:currentColor; stroke-width:0; }
+.jmode button[data-jmode="trend"] svg { fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+.jmode button[aria-pressed="true"] { background:var(--surface); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.15); }
+.jtr { display:block; margin-top:6px; } .jspark { display:block; width:100%; height:auto; }
+.jtnone { display:block; font-size:12.5px; color:var(--muted); padding:8px 0; }
+.jtkey i.tl { width:14px; height:3px; border-radius:2px; background:var(--accent, #c9a45c); }
+.jtkey i.tg { width:14px; height:0; border-top:1.5px dashed var(--muted); border-radius:0; background:none; }
 /* ---------- V11.5: one join screen; the first-log line ---------- */
 .jform { display:flex; flex-direction:column; gap:6px; margin-top:8px; }
 .jlab { font-size:13.5px; font-weight:700; color:var(--ink-2); margin-top:8px; }
@@ -3905,7 +3959,7 @@ button.jtile { cursor:pointer; }
 
   // Bump this when the file changes, so you can tell at a glance which
   // version a phone is actually running after a deploy.
-  const APP_VERSION = "11.5";
+  const APP_VERSION = "11.6";
 
   /* ---------- tiny helpers ---------------------------------------- */
   const app = document.getElementById("app");
@@ -3975,13 +4029,14 @@ button.jtile { cursor:pointer; }
 
   // V6.7. Calls that only read. Any other call changes something, so the
   // next refresh must really go to the server.
-  const READS = new Set(["app_state", "app_history", "app_votes", "app_habits", "app_steps_game", "app_league", "app_today", "app_campfire", "app_lesson", "app_tasks",
+  const READS = new Set(["app_chat_search", "app_my_tribes", "app_state", "app_history", "app_votes", "app_habits", "app_steps_game", "app_league", "app_today", "app_campfire", "app_lesson", "app_tasks",
     "app_cycle", "app_med", "app_year", "app_work_day", "app_family", "app_ex_progress", "app_custom", "app_board", "app_lift_detail",
     "app_template", "app_lift_open", "app_lift_home",
     // V10.1. Reads, so opening them never marks the page as changed.
     "app_feed", "app_my_tribes", "app_quotes", "app_win_img", "app_wins", "app_person_week", "app_spotlight", "app_challenge", "app_clans", "app_week_steps", "app_social", "app_journey", "app_recap", "app_chats"]);
   async function call(fn, args) {
     if (!READS.has(fn)) state.dirty = true;
+    try { args = viaMain(fn, args); } catch {}
     try {
       const { data, error } = await sb.rpc(fn, args);
       if (error) {
@@ -4644,8 +4699,15 @@ button.jtile { cursor:pointer; }
   }
   const chatAgo = (iso) => { const m = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
     return m < 1 ? "now" : m < 60 ? `${m}m` : m < 1440 ? `${Math.round(m / 60)}h` : `${Math.round(m / 1440)}d`; };
+  // V11.6. WhatsApp time: today 8:17 PM, then Yesterday, a weekday, a date.
+  const chatWhen = (iso) => { const d = new Date(iso), now = new Date(), day = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+    const n = Math.round((day(now) - day(d)) / 864e5);
+    return n <= 0 ? d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : n === 1 ? "Yesterday" : n < 7 ? d.toLocaleDateString([], { weekday: "long" }) : d.toLocaleDateString([], { month: "numeric", day: "numeric", year: "2-digit" }); };
+  const hiQ = (body, q) => { const b = String(body || ""), i = b.toLowerCase().indexOf(String(q || "").trim().toLowerCase()), n = String(q || "").trim().length;
+    if (i < 0 || !n) return esc(b); const a0 = Math.max(0, i - 24);
+    return `${a0 ? "\u2026" : ""}${esc(b.slice(a0, i))}<mark>${esc(b.slice(i, i + n))}</mark>${esc(b.slice(i + n))}`; };
   async function openThread(th) {
-    const C = state.chat = Object.assign(state.chat || {}, { thread: th, msgs: (state.chat && state.chat.thread === th && state.chat.msgs) || null, draft: "" });
+    const C = state.chat = Object.assign(state.chat || {}, { thread: th, newChat: false, q: "", hits: [], msgs: (state.chat && state.chat.thread === th && state.chat.msgs) || null, draft: "" });
     render();
     await loadThread();
   }
@@ -4675,14 +4737,36 @@ button.jtile { cursor:pointer; }
             return `<li><button type="button" class="chpk${on ? " on" : ""}" data-chpick="${q.id}" aria-pressed="${on}"><span class="fav" style="--hc:hsl(${q.hue || 200} 62% 48%)">${esc(initials(q.name))}</span><b>${esc(q.name)}</b><i aria-hidden="true">${on ? "\u2713" : ""}</i></button></li>`; }).join("")}</ul>
           ${G.err ? `<p class="hint bad">${esc(G.err)}</p>` : ""}
           <button type="button" class="btn" id="chgGo" ${G.sel.length < 2 || G.busy ? "disabled" : ""}>${G.busy ? "Starting\u2026" : G.sel.length < 2 ? "Pick two or more" : `Start a group of ${G.sel.length + 1}`}</button></div></div>`; }
+    // V11.6. New chat, like WhatsApp: a group, or anyone in the tribe.
+    if (C.newChat) { const T = (state.chats || []).filter((t) => t.with_id).sort((a, b) => a.name.localeCompare(b.name));
+      return `<div class="chat" role="dialog" aria-label="New chat"><header class="chhead"><button type="button" class="chback" id="chatBack" aria-label="All chats">\u2039</button><b>New chat</b><button type="button" class="stx" id="chatX" aria-label="Close">\u2715</button></header>
+        <ul class="chlist chnew"><li><button type="button" class="chrow" id="chNewGrp"><span class="fav chic" aria-hidden="true">\u{1F465}</span><span class="chmid"><b>New group</b></span></button></li>
+          <li class="chsec">${esc((state.group || {}).name || "Tribe")}</li>
+          ${T.map((t) => { const x = (state.people || []).find((q) => q.id === t.with_id) || {};
+            return `<li><button type="button" class="chrow" data-thread="${esc(t.thread)}"><span class="fav" style="--hc:hsl(${x.hue || 200} 62% 48%)">${esc(initials(t.name))}</span><span class="chmid"><b>${esc(t.name)}</b></span></button></li>`; }).join("")}</ul></div>`; }
     if (!C.thread) {
-      const T = state.chats || [];
-      return `<div class="chat" role="dialog" aria-label="Chats"><header class="chhead"><b>Chats</b><button type="button" class="chnewg" id="chNewGrp">+ Group</button><button type="button" class="stx" id="chatX" aria-label="Close">\u2715</button></header>
-        <ul class="chlist">${T.map((t) => { const x = t.with_id ? (state.people || []).find((q) => q.id === t.with_id) || {} : null, grp = /^grp:/.test(t.thread);
+      const T = state.chats || [], f = C.f || "all", qq = (C.q || "").trim().toLowerCase();
+      // Only real chats: the tribe's own, groups, and anyone you have written with.
+      let rows = T.filter((t) => t.thread === "family" || /^grp:/.test(t.thread) || t.last);
+      if (f === "unread") rows = rows.filter((t) => t.unread);
+      if (f === "groups") rows = rows.filter((t) => !t.with_id);
+      if (qq) rows = T.filter((t) => t.name.toLowerCase().includes(qq));
+      rows = rows.slice().sort((a, b) => (b.last ? new Date(b.last.at).getTime() : 0) - (a.last ? new Date(a.last.at).getTime() : 0));
+      const row = (t) => { const x = t.with_id ? (state.people || []).find((q) => q.id === t.with_id) || {} : null, grp = /^grp:/.test(t.thread);
           return `<li><button type="button" class="chrow${t.unread ? " new" : ""}" data-thread="${esc(t.thread)}">
             <span class="fav" style="--hc:hsl(${x ? x.hue || 200 : grp ? 260 : 40} 62% 48%)">${t.with_id ? esc(initials(t.name)) : grp ? "\u{1F465}" : (state.group.crest ? esc(state.group.crest) : "\u{1F46A}")}</span>
-            <span class="chmid"><b>${t.with_id ? esc(t.name) : `${esc(t.name)} <small>${grp ? (t.members || []).length + " people" : "family"}</small>`}</b><small>${t.last ? `${t.last.mine ? "You" : esc(firstName(t.last))}: ${esc(t.last.body)}` : "Say hello"}</small></span>
-            <span class="chend">${t.last ? `<small>${chatAgo(t.last.at)}</small>` : ""}${t.unread ? `<i>${t.unread}</i>` : ""}</span></button></li>`; }).join("")}</ul></div>`;
+            <span class="chmid"><span class="chtop"><b>${esc(t.name)}</b>${t.last ? `<small class="chtime">${chatWhen(t.last.at)}</small>` : ""}</span>
+              <span class="chbot"><small>${t.last ? `${t.last.mine ? "You" : grp || !t.with_id ? esc(firstName(t.last)) : ""}${t.last.mine || grp || !t.with_id ? ": " : ""}${esc(t.last.body)}` : grp ? `${(t.members || []).length} people` : "Your tribe's chat"}</small>${t.unread ? `<i>${t.unread}</i>` : ""}</span></span></button></li>`; };
+      const H = C.hits || [];
+      return `<div class="chat" role="dialog" aria-label="Chats"><header class="chhead"><b>Chats</b><button type="button" class="chplus" id="chNew" aria-label="New chat">+</button><button type="button" class="stx" id="chatX" aria-label="Close">\u2715</button></header>
+        <div class="chtools"><input class="chsearch" id="chQ" type="search" autocomplete="off" placeholder="Search" aria-label="Search chats" value="${esc(C.q || "")}">
+          ${qq ? "" : `<div class="chfilt" role="group" aria-label="Show">${[["all", "All"], ["unread", "Unread"], ["groups", "Groups"]].map(([v, l]) => `<button type="button" data-chf="${v}" aria-pressed="${f === v}">${l}${v === "unread" && chatUnread() ? ` <b>${chatUnread()}</b>` : ""}</button>`).join("")}</div>`}</div>
+        <ul class="chlist">${rows.map(row).join("")}
+          ${!rows.length && !qq ? `<li class="chnone">${f === "unread" ? "No unread chats." : f === "groups" ? "No groups yet. Tap + to start one." : "No chats yet. Tap + to start one."}</li>` : ""}
+          ${qq && H.length ? `<li class="chsec">Messages</li>${H.map((h) => { const t = T.find((x) => x.thread === h.thread) || { name: "Chat" };
+              return `<li><button type="button" class="chrow chhit" data-thread="${esc(h.thread)}"><span class="chmid"><span class="chtop"><b>${esc(t.name)}</b><small class="chtime">${chatWhen(h.at)}</small></span>
+                <span class="chbot"><small>${h.mine ? "You" : esc(String(h.name || "").split(" ")[0])}: ${hiQ(h.body, C.q)}</small></span></span></button></li>`; }).join("")}` : ""}
+          ${qq && !rows.length && !H.length && !C.searching ? `<li class="chnone">Nothing found.</li>` : ""}</ul></div>`;
     }
     const t = (state.chats || []).find((x) => x.thread === C.thread) || { name: "Chat" }, grp = /^grp:/.test(C.thread), fam = C.thread === "family" || grp;
     const msgs = C.msgs || [];
@@ -4759,9 +4843,18 @@ button.jtile { cursor:pointer; }
     if (sheet) { let x0 = null, y0 = 0;
       sheet.addEventListener("touchstart", (e) => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; }, { passive: true });
       sheet.addEventListener("touchend", (e) => { if (x0 === null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = Math.abs(t.clientY - y0); x0 = null;
-        if (dx > 70 && dy < 60) { if (state.chat && (state.chat.thread || state.chat.newGroup)) back(); else close(); } }, { passive: true }); }
+        if (dx > 70 && dy < 60) { if (state.chat && (state.chat.thread || state.chat.newGroup || state.chat.newChat)) back(); else close(); } }, { passive: true }); }
     document.querySelectorAll("[data-thread]").forEach((el) => el.addEventListener("click", () => openThread(el.dataset.thread)));
     on("chNewGrp", "click", () => { state.chat = { thread: null, newGroup: { sel: [], name: "" } }; render(); });
+    on("chNew", "click", () => { state.chat = { thread: null, newChat: true }; render(); });
+    document.querySelectorAll("[data-chf]").forEach((el) => el.addEventListener("click", () => { state.chat.f = el.dataset.chf; render(); }));
+    on("chQ", "input", (e) => { const C = state.chat; C.q = e.target.value; C.hits = []; clearTimeout(C.qt);
+      const q = C.q.trim(); C.searching = q.length >= 2;
+      const pos = e.target.selectionStart; render(); const f = document.getElementById("chQ"); if (f) { f.focus(); try { f.setSelectionRange(pos, pos); } catch {} }
+      if (q.length < 2) return;
+      C.qt = setTimeout(async () => { const r = await call("app_chat_search", { p_code: state.code, p_person: state.meId, p_q: q });
+        if (state.chat !== C || (C.q || "").trim() !== q) return; C.searching = false; C.hits = r && !r.error ? r.hits || [] : [];
+        render(); const f2 = document.getElementById("chQ"); if (f2) { f2.focus(); const L = f2.value.length; try { f2.setSelectionRange(L, L); } catch {} } }, 300); });
     const G = state.chat.newGroup;
     if (G) {
       on("chgName", "input", (e) => { G.name = e.target.value; });
@@ -4850,10 +4943,51 @@ button.jtile { cursor:pointer; }
     const main = (r.tribes || []).find((t) => t.main);
     if (main) try { localStorage.setItem(MAIN_KEY, JSON.stringify({ code: main.code, id: main.me, tribe: main.name, name: (me() || {}).name || "" })); } catch {}
     (r.tribes || []).forEach((t) => { try { if (!localStorage.getItem("fhd.me." + t.code)) localStorage.setItem("fhd.me." + t.code, t.me); } catch {} });
+    // V11.6. In a linked tribe, remember where your real profile lives, so
+    // the very first call after a reload already goes there.
+    const ref = r.copy && main ? { code: main.code, me: main.me } : null;
+    state.link = ref; state.linkFor = state.meId;
+    try { localStorage.setItem("fhd.link." + state.code + "." + state.meId, JSON.stringify(ref)); } catch {}
   }
-  const isCopy = () => !!(state.tribes && state.tribes.copy);
+  // V11.6. Tribes this phone has opened as someone, not linked to you yet.
+  async function loadPhoneTribes() {
+    const T = state.tribes; if (!T || !state.meId) return;
+    const mine = new Set((T.tribes || []).map((t) => t.code)), out = [];
+    let keys = []; try { keys = Object.keys(localStorage).filter((k) => k.startsWith("fhd.me.")); } catch {}
+    await Promise.all(keys.map(async (k) => {
+      const code = k.slice(7); let id = null; try { id = localStorage.getItem(k); } catch {}
+      if (!code || !id || mine.has(code) || !/^[0-9a-f-]{36}$/i.test(id)) return;
+      const r = await call("app_my_tribes", { p_code: code, p_person: id });
+      if (!r || r.error || String(r.main) === String(T.main)) return;
+      // Only a profile with your first name: a shared phone may hold others.
+      const first = (x) => String(x || "").trim().split(/\s+/)[0].toLowerCase();
+      if (first(r.name) !== first(T.name)) return;
+      const h = (r.tribes || []).find((x) => x.here); if (h) out.push({ code, me: id, name: h.name, crest: h.crest });
+    }));
+    state.phoneTribes = out.sort((a, b) => a.name.localeCompare(b.name));
+  }
+  // V11.6. One profile in every tribe. In a linked tribe your personal
+  // reads and writes (numbers, habits, goals, tasks, Recovery, points,
+  // stories) go to your real profile; the copies mirror it. The tribe's own
+  // things (chat, comments, board, league, tribe chest) stay with the tribe.
+  const PERSONAL = new Set(["app_custom", "app_custom_log", "app_cycle", "app_cycle_extras", "app_cycle_save", "app_ex_progress", "app_freeze_buy",
+    "app_game_goal", "app_habit_delete", "app_habit_log", "app_habit_save", "app_habits", "app_history", "app_labs", "app_labs_delete", "app_labs_save",
+    "app_lift_delete", "app_lift_detail", "app_lift_home", "app_lift_label", "app_lift_open", "app_lift_save", "app_log", "app_med", "app_med_note",
+    "app_med_save", "app_med_schedule", "app_med_session", "app_progress", "app_set_atoms", "app_set_attn_order", "app_set_custom", "app_set_ex_targets",
+    "app_set_goal", "app_set_habits", "app_set_refl_heads", "app_set_refl_rows", "app_set_supps", "app_set_year", "app_stamp", "app_task_delete",
+    "app_task_save", "app_tasks", "app_template", "app_template_save", "app_today", "app_train_add", "app_unlog", "app_votes", "app_work_day",
+    "app_work_delete", "app_work_log", "app_workout_post", "app_year", "app_win_share"]);
+  const linkKnown = () => { try { return (state.link !== undefined && state.linkFor === state.meId) || localStorage.getItem("fhd.link." + state.code + "." + state.meId) !== null; } catch { return true; } };
+  const linkRef = () => { if (state.link !== undefined && state.linkFor === state.meId) return state.link; state.link = undefined; state.linkFor = state.meId;
+    try { const v = localStorage.getItem("fhd.link." + state.code + "." + state.meId); if (v === null) return null; state.link = JSON.parse(v); } catch { state.link = null; } return state.link; };
+  const viaMain = (fn, args) => {
+    if (!PERSONAL.has(fn) || !args || !state.meId || args.p_person !== state.meId || args.p_code !== state.code) return args;
+    const L = linkRef(); return L && L.code && L.me ? Object.assign({}, args, { p_code: L.code, p_person: L.me }) : args;
+  };
+  const isCopy = () => !!linkRef();
   const mainTribeName = () => (state.tribes && state.tribes.main_tribe) || "your main tribe";
   function copyBanner() {
+    return "";   // V11.6: log anywhere; nothing to explain.
     if (!isCopy()) return "";
     return `<div class="copyban" role="status"><span>\u{1F517} Your numbers come from <b>${esc(mainTribeName())}</b>. Log there; it shows here within a second.</span>
       <button type="button" class="btn-quiet" id="goMain">Go to ${esc(mainTribeName())}</button></div>`;
@@ -4865,13 +4999,15 @@ button.jtile { cursor:pointer; }
     return `<div class="tdbg" id="tdBg"></div>
       <div class="tdrop" role="menu" aria-label="Your tribes">
         ${!T ? `<p class="hint">Loading\u2026</p>` : (T.tribes || []).map((t) => `<button type="button" role="menuitem" class="tsrow${t.here ? " here" : ""}" data-tgo="${esc(t.code)}">
-            <span class="tscrest" aria-hidden="true">${t.crest ? esc(t.crest) : "\u{1F3D5}\ufe0f"}</span><span class="tsmid"><b>${esc(t.name)}</b><small>${t.main ? "main \u00b7 you log here" : "linked"}</small></span>${t.here ? `<i aria-label="You are here">\u2713</i>` : ""}</button>`).join("")}
+            <span class="tscrest" aria-hidden="true">${t.crest ? esc(t.crest) : "\u{1F3D5}\ufe0f"}</span><span class="tsmid"><b>${esc(t.name)}</b><small>${t.people} ${t.people === 1 ? "person" : "people"}</small></span>${t.here ? `<i aria-label="You are here">\u2713</i>` : ""}</button>`).join("")}
+        ${(state.phoneTribes || []).map((t) => `<div class="tsrow tsun"><button type="button" class="tsgo" data-tpgo="${esc(t.code)}"><span class="tscrest" aria-hidden="true">${t.crest ? esc(t.crest) : "\u{1F3D5}\ufe0f"}</span><span class="tsmid"><b>${esc(t.name)}</b><small>Not linked \u00b7 your numbers are separate</small></span></button>
+            <button type="button" class="btn-quiet tslink" data-tlink="${esc(t.code)}">Link</button></div>`).join("")}
         ${J.open ? `<form class="tsjoin" id="tsJoin"><input class="field" id="tsJoinIn" autocomplete="off" placeholder="Paste their link or code" aria-label="Their link or code" value="${esc(J.v || "")}"><button type="submit" class="btn-quiet">Open</button></form>${J.err ? `<p class="hint bad">${esc(J.err)}</p>` : ""}`
           : `<div class="tdacts"><button type="button" class="linkbtn" id="tsStart">+ Start a tribe</button><button type="button" class="linkbtn" id="tsJoinOpen">Join one</button></div>`}
       </div>`;
   }
   function wireTribes() {
-    on("tribesOpen", "click", () => { state.chat = null; state.person = null; state.tribesOpen = true; state.tribeJoin = null; render(); loadTribes().then(render); });
+    on("tribesOpen", "click", () => { state.chat = null; state.person = null; state.tribesOpen = true; state.tribeJoin = null; render(); loadTribes().then(loadPhoneTribes).then(render); });
     on("goMain", "click", () => { const t = ((state.tribes || {}).tribes || []).find((x) => x.main); if (t) goTribe(t); });
     if (!state.tribesOpen) return;
     const shut = () => { state.tribesOpen = false; render(); };
@@ -4880,6 +5016,20 @@ button.jtile { cursor:pointer; }
     on("tdBg", "click", shut);
     document.querySelectorAll("[data-tgo]").forEach((el) => el.addEventListener("click", () => {
       const t = ((state.tribes || {}).tribes || []).find((x) => x.code === el.dataset.tgo); if (!t) return; if (t.here) { shut(); return; } goTribe(t); }));
+    document.querySelectorAll("[data-tpgo]").forEach((el) => el.addEventListener("click", () => { const t = (state.phoneTribes || []).find((x) => x.code === el.dataset.tpgo); if (t) goTribe(t); }));
+    document.querySelectorAll("[data-tlink]").forEach((el) => el.addEventListener("click", () => {
+      const t = (state.phoneTribes || []).find((x) => x.code === el.dataset.tlink); if (!t) return;
+      const here = (state.group || {}).name || "this tribe";
+      state.tribesOpen = false;
+      openModal({ title: `Link ${t.name}?`, body: `You become one profile in ${here} and ${t.name}: log in either and it shows in both, with one streak and one points bank. Days only one of them has are kept; where both have a number for the same day, the one with more days logged wins. This can't be undone.`,
+        buttons: [{ label: "Link", kind: "go", run: async () => {
+            const r = await call("app_link_profiles", { p_code: state.code, p_person: state.meId, p_code2: t.code, p_person2: t.me });
+            if (r.error) { toast(r.offline ? "No signal. Not linked yet." : r.error, "bad"); return; }
+            state.link = undefined; try { localStorage.removeItem("fhd.link." + state.code + "." + state.meId); } catch {}
+            state.phoneTribes = null; await loadTribes(); state.dirty = true; await refresh();
+            toast(r.added ? `Linked. ${num(r.added)} day${r.added === 1 ? "" : "s"} of numbers joined your profile.` : "Linked."); } },
+          { label: "Not now", kind: "quiet" }] });
+    }));
     on("tsStart", "click", () => { location.href = location.pathname + "?start=1"; });
     on("tsJoinOpen", "click", () => { state.tribeJoin = { open: true }; render(); document.getElementById("tsJoinIn")?.focus(); });
     on("tsJoin", "submit", (e) => { e.preventDefault(); const v = (document.getElementById("tsJoinIn") || {}).value || "";
@@ -5114,6 +5264,7 @@ button.jtile { cursor:pointer; }
     document.querySelectorAll("[data-jw]").forEach((el) => el.addEventListener("click", () => { state.jwSel = Number(el.dataset.jw); render(); }));
     document.querySelectorAll("[data-jm]").forEach((el) => el.addEventListener("click", () => toast(el.dataset.jm)));
     document.querySelectorAll("[data-js]").forEach((el) => el.addEventListener("click", () => { state.jSpan = el.dataset.js; render(); }));
+    document.querySelectorAll("[data-jmode]").forEach((el) => el.addEventListener("click", () => { state.jMode = el.dataset.jmode; try { localStorage.setItem("fhd.jmode", state.jMode); } catch {} render(); }));
     document.querySelectorAll("[data-jr]").forEach((el) => el.addEventListener("click", () => { state.jRange = Number(el.dataset.jr); render(); }));
     on("jHow", "click", () => { state.jHow = !state.jHow; render(); });
   }
@@ -5830,7 +5981,10 @@ button.jtile { cursor:pointer; }
     // p_me + p_tz teach the server where this phone is, on every load. A
     // family member who only ever reads the board would otherwise keep the
     // group's zone for ever and see somebody else's day.
-    const side = state.meId ? Promise.all([loadHistory(), loadVotes(true), loadHabits(), loadGarden(), loadToday(), loadCampfire(true), loadSocial(), loadChats(), loadTribes()]) : Promise.resolve();
+    // V11.6. First visit to a tribe on this phone: learn whether it is a
+    // linked copy before asking for your numbers, so they come from you.
+    if (state.meId && !linkKnown()) await loadTribes();
+    const side = state.meId ? Promise.all([loadHistory(), loadVotes(true), loadHabits(), loadGarden(), loadToday(), loadCampfire(true), loadSocial(), loadChats(), loadTribes(), loadBio()]) : Promise.resolve();
     if (state.meId && !state.league) loadLeague();   // V7.2. The League tab opens with its answer ready.
     const res = await callRetry("app_state", { p_code: state.code,
       p_me: state.meId || null, p_tz: deviceTZ() });
@@ -9672,14 +9826,44 @@ ${famTable(ordered)}</div>` : ""}` : roster}
     return days.map((iso) => { const v = D[iso] === undefined ? null : val(D[iso]);
       return { iso, v, fut: iso > today, hit: v !== null && (stdPct(k, v, std) || 0) >= 100 }; });
   }
+  // V11.6. A slim trend line: one point per day (or week, or month), gaps
+  // where nothing was logged, and your goal as a dashed line.
+  function trendGoal(k) {
+    const S = STD[k]; if (!S || k === "dd" || k === "sleep") return null;
+    const m = me() || {}, g = k === "rise" || k === "rest" ? (hasTarget(m, k) ? target(m, k) : S.def) : stdOf(m, k);
+    return g > 0 || S.kind === "time" ? Number(g) : null;
+  }
+  function trendLine(k, vals, goal) {
+    const W = 300, H = 46, T = 5, B = 5, n = vals.length, got = vals.filter((v) => v !== null && v !== undefined);
+    if (!got.length) return `<span class="jtnone">Nothing logged in this span</span>`;
+    const all = got.concat(goal != null ? [goal] : []), lo = Math.min(...all), hi = Math.max(...all, lo + 1e-6), pd = (hi - lo) * 0.12 || 1;
+    const x = (i) => n === 1 ? W / 2 : (i / (n - 1)) * (W - 8) + 4, y = (v) => T + (1 - (v - lo + pd) / (hi - lo + 2 * pd)) * (H - T - B);
+    let d = "", pen = false; const dots = [];
+    vals.forEach((v, i) => { if (v === null || v === undefined) { pen = false; return; }
+      d += `${pen ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`; pen = true;
+      const lone = (vals[i - 1] === null || vals[i - 1] === undefined) && (vals[i + 1] === null || vals[i + 1] === undefined); if (lone) dots.push(i); });
+    const li = vals.reduce((a, v, i) => v === null || v === undefined ? a : i, -1);
+    return `<svg viewBox="0 0 ${W} ${H}" class="jspark" role="img" aria-label="${esc((STD[k].short || STD[k].label))} trend">
+      ${goal != null ? `<line x1="0" x2="${W}" y1="${y(goal).toFixed(1)}" y2="${y(goal).toFixed(1)}" class="tgoal" vector-effect="non-scaling-stroke"/>` : ""}
+      <path d="${d}" class="tline" vector-effect="non-scaling-stroke"/>
+      ${dots.map((i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(vals[i]).toFixed(1)}" r="2.2" class="tdot"/>`).join("")}
+      ${li >= 0 ? `<circle cx="${x(li).toFixed(1)}" cy="${y(vals[li]).toFixed(1)}" r="3" class="tdot tend"/>` : ""}</svg>`;
+  }
   function journeyMe() {
     const mine = gardenMe(), S = (state.today || {}).streak || {};
     if (mine && !mine.pledged) return tribeCard();
-    const span = ["w", "m", "y"].includes(state.jSpan) ? state.jSpan : "w";
+    // V11.6. Dots or Trend; Trend adds 3 months.
+    if (state.jMode === undefined) { try { state.jMode = localStorage.getItem("fhd.jmode") || "dots"; } catch { state.jMode = "dots"; } }
+    const trend = state.jMode === "trend";
+    let span = ["w", "m", "q", "y"].includes(state.jSpan) ? state.jSpan : "w";
+    if (span === "q" && !trend) span = "m";
     const ks = myDials().filter((k) => STD[k] && votesOf(k) && k !== "weight" && k !== "tasks");
     const today = (state.votes && state.votes.today) || todayISO();
     let rows;
-    if (span === "y") {
+    if (span === "q") {
+      const back = (n, o) => Array.from({ length: n }, (_, i) => shiftISO(today, i - n + 1 - o));
+      rows = ks.map((k) => ({ k, pts: habitSpan(k, back(91, 0)), prev: habitSpan(k, back(91, 91)) }));
+    } else if (span === "y") {
       const months = Array.from({ length: 12 }, (_, i) => spanDays("m", i - 11));
       rows = ks.map((k) => { const ms = months.map((ds) => { const P = habitSpan(k, ds).filter((p) => !p.fut), L = P.filter((p) => p.v !== null);
           return { m: ds[0].slice(0, 7), n: L.length, hit: P.filter((p) => p.hit).length, of: P.length, avg: L.length ? L.reduce((s, p) => s + p.v, 0) / L.length : null }; });
@@ -9689,8 +9873,9 @@ ${famTable(ordered)}</div>` : ""}` : roster}
       rows = ks.map((k) => ({ k, pts: habitSpan(k, spanDays(span, 0)), prev: habitSpan(k, spanDays(span, -1)) }));
     }
     const MS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-    const tabs = `<div class="jrange" role="group" aria-label="Span">${[["w", "Week"], ["m", "Month"], ["y", "Year"]].map(([v, t]) => `<button type="button" data-js="${v}" aria-pressed="${v === span}">${t}</button>`).join("")}</div>`;
-    const label = span === "w" ? `This week vs last week` : span === "m" ? `${MONTH_NAMES[Number(today.slice(5, 7)) - 1]} vs ${MONTH_NAMES[(Number(today.slice(5, 7)) + 10) % 12]}` : "The last 12 months";
+    const tabs = `<div class="jtools"><div class="jrange" role="group" aria-label="Span">${[["w", "Week"], ["m", "Month"]].concat(trend ? [["q", "3 mo"]] : [], [["y", "Year"]]).map(([v, t]) => `<button type="button" data-js="${v}" aria-pressed="${v === span}">${t}</button>`).join("")}</div>
+      <div class="jmode" role="group" aria-label="View"><button type="button" data-jmode="dots" aria-pressed="${!trend}" aria-label="Dots"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="18" cy="12" r="2.2"/></svg></button><button type="button" data-jmode="trend" aria-pressed="${trend}" aria-label="Trend"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/></svg></button></div></div>`;
+    const label = span === "q" ? "The last 3 months vs the 3 before" : span === "w" ? `This week vs last week` : span === "m" ? `${MONTH_NAMES[Number(today.slice(5, 7)) - 1]} vs ${MONTH_NAMES[(Number(today.slice(5, 7)) + 10) % 12]}` : "The last 12 months";
     const cell = (p, k) => `<i class="${p.fut ? "fut" : p.hit ? "hit" : p.v !== null ? "log" : ""}" ${p.fut ? "" : `data-jdot="${k}|${p.iso}"`}></i>`;
     const list = !rows.length ? `<p class="hint">Turn habits on under Me and log them: they show up here.</p>`
       : `<ul class="jhab jcmp s${span}">${rows.map((r) => {
@@ -9704,12 +9889,19 @@ ${famTable(ordered)}</div>` : ""}` : roster}
         } else {
           const seen = (xs) => xs.filter((p) => p.v !== null), avg = (xs) => xs.length ? xs.reduce((s, p) => s + p.v, 0) / xs.length : null;
           const a = seen(r.prev), b = seen(r.pts);
-          tn = bin ? `<span class="jtn">${a.length} \u2192 <b>${b.length}</b> days</span>` : cmpWords(r.k, avg(a), avg(b), span === "w" ? "last wk" : "last mo", span === "w" ? "this wk" : "this mo");
+          tn = bin ? `<span class="jtn">${a.length} \u2192 <b>${b.length}</b> days</span>` : cmpWords(r.k, avg(a), avg(b), span === "w" ? "last wk" : span === "q" ? "3 mo before" : "last mo", span === "w" ? "this wk" : span === "q" ? "last 3 mo" : "this mo");
           cells = r.pts.map((p) => cell(p, r.k)).join("");
         }
+        if (trend) {
+          const avgOf = (xs) => { const L = xs.filter((p) => p.v !== null); return L.length ? L.reduce((s2, p) => s2 + p.v, 0) / L.length : null; };
+          const vals = span === "y" ? r.ms.map((x) => x.avg) : span === "q" ? Array.from({ length: 13 }, (_, i) => avgOf(r.pts.slice(i * 7, i * 7 + 7)))
+            : r.pts.map((p) => p.fut ? undefined : p.v);
+          cells = trendLine(r.k, vals, bin ? null : trendGoal(r.k));
+        }
         return `<li><div class="jrow1"><button type="button" class="jhn" data-go="${r.k}">${esc(S2.short || S2.label)}</button>${tn}</div>
-          ${span === "w" ? `<span class="jwk">${WD.map((d) => `<small>${d}</small>`).join("")}</span>` : ""}<span class="jhd">${cells}</span></li>`; }).join("")}</ul>
-        <p class="jkey"><span><i class="hit"></i>goal hit</span><span><i class="log"></i>logged, short</span><span><i></i>not logged</span></p>`;
+          ${trend ? `<span class="jtr">${cells}</span>` : `${span === "w" ? `<span class="jwk">${WD.map((d) => `<small>${d}</small>`).join("")}</span>` : ""}<span class="jhd">${cells}</span>`}</li>`; }).join("")}</ul>
+        ${trend ? `<p class="jkey jtkey"><span><i class="tl"></i>${span === "y" ? "monthly average" : span === "q" ? "weekly average" : "each day"}</span><span><i class="tg"></i>goal</span></p>`
+          : `<p class="jkey"><span><i class="hit"></i>goal hit</span><span><i class="log"></i>logged, short</span><span><i></i>not logged</span></p>`}`;
     const next = [30, 100, 365].find((t) => (S.n || 0) < t), PTS = { 30: 100, 100: 300, 365: 1000 };
     const how = state.jHow ? `<div class="jhow"><p>\u{1F525} Streak <b>${S.n || 0}</b> \u00b7 best <b>${S.best || 0}</b> \u00b7 Freezes <b>${"\u2744".repeat(S.freezes || 0) || "0"}</b> (a freeze saves a missed day; one free each Monday, hold two).${(S.freezes || 0) < 2 ? ` <button type="button" class="linkbtn" data-buyfreeze="1">Buy one \u00b7 50 pts</button>` : ""}</p>
         ${next ? `<p><b>${next - (S.n || 0)}</b> more day${next - (S.n || 0) === 1 ? "" : "s"} to <b>+${num(PTS[next])}</b> points (${next}-day streak).</p>` : ""}
@@ -10583,6 +10775,15 @@ ${famTable(ordered)}</div>` : ""}` : roster}
     // V4.2. Weight shows its four-week trend. V4.4: Macros is protein
     // alone on the dial; calories live on the Macros page.
     if (k === "weight") { const tr = weightTrend(m); if (tr) extra = `<span class="dsub">${tr}</span>`; }
+    // V11.6. The Biomarkers dial follows your main marker.
+    let bioOf = null;
+    if (k === "weight" && !past && state.bio && state.bio.k !== "weight") {
+      const B = state.bio, g = bioGoal(B.k), val = bioVal(B), M = bioMeta(B.k);
+      ring = dialRing(bioPct(B.k, B.v, g) || 0);
+      centre = `<button type="button" class="dval dgo${val ? "" : " dnone"}" ${go("weight")} ${clone ? 'tabindex="-1"' : ""} aria-label="${esc(M.label)}: ${val || "none yet"}. Open">${val || "\u2013"}</button>`;
+      extra = `<span class="dsub">${esc(M.label)}${M.unit ? " \u00b7 " + esc(M.unit) : ""}</span>`;
+      bioOf = bioGoalWords(B.k, g).replace(/<\/?b>/g, "");
+    }
     // V4.5. Goals on home: the week's score, then one small ring per goal.
     let gbody = "";
     if (k === "goals") {
@@ -10686,7 +10887,7 @@ ${famTable(ordered)}</div>` : ""}` : roster}
           <div class="dcore">
             ${centre}
             ${k === "tasks" ? `<span class="dof">done ${past ? "that day" : "today"}</span>` : `<span class="dof">${
-              k === "work" ? `${hm(v || 0)} of ${hm(std)}${past ? "" : " today"}` : ofWords(k, std)}</span>`}
+              bioOf !== null ? bioOf : k === "work" ? `${hm(v || 0)} of ${hm(std)}${past ? "" : " today"}` : ofWords(k, std)}</span>`}
             ${extra}
           </div>
         </div>`}
@@ -10755,7 +10956,7 @@ ${famTable(ordered)}</div>` : ""}` : roster}
   function wireHome() {
     // V7.7. The ⓘ opens one small sheet: the tour, feedback, and (for the
     // owner) the Inbox.
-    if (isCopy()) document.querySelectorAll("[data-dial]").forEach((x) => { x.readOnly = true;
+    if (false) document.querySelectorAll("[data-dial]").forEach((x) => { x.readOnly = true;
       x.addEventListener("click", () => toast(`You log in ${mainTribeName()}. It shows here too.`), { once: true }); });
     on("tourBtn", "click", (e) => {
       try { localStorage.setItem("fhd.tour", "1"); } catch {}
@@ -12376,9 +12577,13 @@ ${famTable(ordered)}</div>` : ""}` : roster}
            value="${v === null ? "" : f === "weight" ? w1(v) : v}" placeholder="0" aria-label="${label}"><span class="dunit">${unit}</span></div>`
       : `<button type="button" class="dbig dbigb" data-dedit="${f}" aria-label="${label}: ${v === null ? "none yet" : f === "weight" ? w1(v) : v}. Tap to weigh in">
            <b style="color:${v === null ? "var(--muted)" : "var(--ink)"}">${v === null ? "–" : f === "weight" ? w1(v) : lb1(v)}</b><span class="dunit">${unit}</span></button>`;
-    return `
+    const bm = state.bio && state.bio.k !== "weight" ? state.bio.k : "weight";
+    const fold = bm !== "weight" && !D.wopen;
+    return `${bioPicker(D)}
+      ${bm !== "weight" ? bioHero(D) : ""}
+      ${fold ? `<button type="button" class="biocol" id="wFold" aria-expanded="false"><span>Weight</span><b>${w === null ? "\u2013" : `${w1(w)} ${units.w}`}</b><small>${goal > 0 ? `goal ${w1(goal)}` : ""}</small><i aria-hidden="true">\u203a</i></button>` : `
       <section class="card dsec" id="diet-weight" style="--dc:var(--diet)">
-        <div class="dsh"><h2>Weight</h2>
+        <div class="dsh"><h2>${bm !== "weight" ? `<button type="button" class="biofold" id="wFold" aria-expanded="true">Weight \u2039</button>` : "Weight"}</h2>
           <div class="range wunits" role="group" aria-label="Weight unit">${["lb", "kg"].map((u) =>
             `<button type="button" data-wu="${u}" aria-pressed="${units.w === u}">${u}</button>`).join("")}</div>
           <button type="button" class="of dofx" data-edit="goal" data-metric="weight">${goal > 0 ? `goal <b>${w1(goal)} ${units.w}</b>` : "set a goal"}</button></div>
@@ -12386,8 +12591,8 @@ ${famTable(ordered)}</div>` : ""}` : roster}
         <p class="wsub">${w === null ? "Tap to log your first weigh-in." : today ? "Weighed in today." : `Last weigh-in ${esc(shortDay(m.weight_date))}. Tap to log today's.`}${tr ? ` <b style="white-space:nowrap">${tr}</b>` : ""}</p>
         ${dietMsg(D, "weight")}
         ${weightChart(D.wh || [], goal)}
-      </section>
-      ${!extraOn("bodyfat_pct") ? "" : `<section class="card dsec dmini" id="diet-bodyfat" style="--dc:var(--diet)">
+      </section>`}
+      ${!extraOn("bodyfat_pct") || bm === "bodyfat_pct" ? "" : `<section class="card dsec dmini" id="diet-bodyfat" style="--dc:var(--diet)">
         <div class="dsh"><h2>Body fat</h2><span class="dss">from a scale or scan</span></div>
         ${input("bodyfat", bf, "%", "Body fat percent")}
         <button type="button" class="linkbtn bfi" id="bfInfo" aria-expanded="${!!D.bfi}"><i aria-hidden="true">i</i>${D.bfi ? "Hide the ranges" : "What the ranges look like"}</button>
@@ -12410,7 +12615,93 @@ ${famTable(ordered)}</div>` : ""}` : roster}
              ["tg_mgdl", "Triglycerides", "mg/dL", "last"], ["apob_mgdl", "ApoB", "mg/dL", "last"],
              ["a1c_pct", "HbA1c", "%", "last"], ["glucose_mgdl", "Fasting glucose", "mg/dL", "last"]],
   };
-  const extraKey = () => "fhd.extras." + (state.meId || "anon");
+  const extraKey = () => "fhd.extras." + profileId();
+  /* ---------- V11.6: any biomarker can be your main one ----------------
+     You pick the marker that leads Biomarkers and the Check in dial; any
+     marker can carry a goal. You type one number; which way is good is set
+     per marker: lower for LDL, triglycerides, ApoB, A1c, glucose, blood
+     pressure (systolic) and waist; higher for HDL; toward it for weight,
+     body fat and your own measures.
+     ------------------------------------------------------------------ */
+  const BIO_DIR = { ldl_mgdl: -1, tg_mgdl: -1, apob_mgdl: -1, a1c_pct: -1, glucose_mgdl: -1, bp: -1, waist_in: -1, hdl_mgdl: 1 };
+  const profileId = () => { let L = null; try { L = linkRef(); } catch {} return (L && L.me) || state.meId || "anon"; };
+  const bioMainKey = () => "fhd.biomain." + profileId();
+  function bioMain() { try { return localStorage.getItem(bioMainKey()) || "weight"; } catch { return "weight"; } }
+  const bioGoalMetric = (k) => k === "bp" ? "bp_sys" : k;
+  function bioMeta(k) {
+    if (k === "weight") return { label: "Weight", unit: units.w };
+    if (k.startsWith("c:")) { const c = ((state.bio && state.bio.custom) || []).find((x) => "c:" + x.id === k) || {}; return { label: c.n || "Your measure", unit: c.u || "", custom: c }; }
+    const e = (EXTRAS.weight || []).find(([x]) => x === k) || [k, k, ""];
+    return { label: e[1], unit: k === "waist_in" && units.w === "kg" ? "cm" : e[2] };
+  }
+  function bioGoal(k) {
+    if (k.startsWith("c:")) { const c = bioMeta(k).custom; return c && c.g ? Number(c.g) : null; }
+    const g = ((state.bio || {}).goals || {})[bioGoalMetric(k)]; return g ? Number(g) : null;
+  }
+  const bioShow = (k, v) => v == null ? "\u2013" : k === "waist_in" && units.w === "kg" ? fmtNum(Math.round(v * 2.54 * 10) / 10) : fmtNum(Number(v));
+  function bioGoalWords(k, g) {
+    if (!g) return "set a goal";
+    const d = BIO_DIR[k] || 0, u = bioMeta(k).unit;
+    return `goal ${d < 0 ? "\u2264 " : d > 0 ? "\u2265 " : ""}<b>${esc(bioShow(k, g))}${u ? " " + esc(u) : ""}</b>`;
+  }
+  function bioPct(k, v, g) {
+    if (v == null || !g) return null; const d = BIO_DIR[k] || 0, x = Number(v);
+    if (d < 0) return x <= g ? 100 : Math.max(0, Math.round(100 - (x - g) / g * 250));
+    if (d > 0) return x >= g ? 100 : Math.max(0, Math.round(100 - (g - x) / g * 250));
+    return Math.max(0, Math.round(100 - Math.abs(x - g) / g * 500));
+  }
+  // Goals, your own measures, and the main marker's readings (a year).
+  async function loadBio() {
+    if (!state.meId) return;
+    const k = bioMain();
+    const [G, C] = await Promise.all([call("app_goals", { p_code: state.code, p_person: state.meId }),
+      call("app_custom", { p_code: state.code, p_person: state.meId, p_date: null })]);
+    const B = { k, goals: G && !G.error ? G.goals || {} : ((state.bio || {}).goals || {}), custom: C && !C.error ? (C.list || []).filter((c) => c.page === "weight") : ((state.bio || {}).custom || []) };
+    const ser = (r) => (r && !r.error ? r.days || [] : []).filter((x) => x.logged).slice(-365).map((x) => [x.date, Number(x.value)]);
+    if (k.startsWith("c:")) { const c = B.custom.find((x) => "c:" + x.id === k); if (c) { B.hist = (c.hist || []).map((p) => [p[0], Number(p[1])]); } else B.k = "weight"; }
+    else if (k !== "weight") {
+      const h = (m) => call("app_history", { p_code: state.code, p_person: state.meId, p_days: 730, p_metric: m, p_today: todayISO() });
+      const [a, b2] = await Promise.all(k === "bp" ? [h("bp_sys"), h("bp_dia")] : [h(k), Promise.resolve(null)]);
+      B.hist = ser(a); if (k === "bp") B.hist2 = ser(b2);
+    }
+    if (B.hist && B.hist.length) { const L = B.hist[B.hist.length - 1]; B.v = L[1]; B.date = L[0]; if (B.hist2 && B.hist2.length) B.v2 = B.hist2[B.hist2.length - 1][1]; }
+    state.bio = B;
+  }
+  const bioVal = (B) => B.v == null ? null : B.k === "bp" && B.v2 != null ? `${fmtNum(B.v)}/${fmtNum(B.v2)}` : bioShow(B.k, B.v);
+  // A year of readings, drawn to time, with the goal as a dashed line.
+  function bioChart(series, goal, fmt) {
+    if (!series || series.length < 2) return "";
+    const W = 320, H = 120, L = 6, R = 52, T = 10, Bm = 20;
+    const t = (d) => new Date(d + "T00:00:00Z").getTime(), t0 = t(series[0][0]), t1 = Math.max(t(series.at(-1)[0]), t0 + 864e5);
+    const vs = series.map((p) => p[1]).concat(goal ? [goal] : []), lo = Math.min(...vs), hi = Math.max(...vs, lo + 1e-6), pd = (hi - lo) * 0.12 || 1;
+    const x = (d) => L + (t(d) - t0) / (t1 - t0) * (W - L - R), y = (v) => T + (1 - (v - lo + pd) / (hi - lo + 2 * pd)) * (H - T - Bm);
+    return `<svg class="biochart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${series.length} readings since ${esc(shortDay(series[0][0]))}">
+      ${goal ? `<line x1="${L}" x2="${W - R}" y1="${y(goal).toFixed(1)}" y2="${y(goal).toFixed(1)}" class="tgoal"/><text x="${W - R + 6}" y="${(y(goal) + 4).toFixed(1)}" class="tgl">goal</text>` : ""}
+      <path d="${series.map((p, i) => `${i ? "L" : "M"}${x(p[0]).toFixed(1)} ${y(p[1]).toFixed(1)}`).join(" ")}" class="tline"/>
+      <circle cx="${x(series.at(-1)[0]).toFixed(1)}" cy="${y(series.at(-1)[1]).toFixed(1)}" r="3.5" class="tdot"/>
+      <text x="${W - R + 6}" y="${(y(series.at(-1)[1]) + 4).toFixed(1)}" class="tlast">${esc(fmt(series.at(-1)[1]))}</text>
+      <text x="${L}" y="${H - 4}" class="tax">${esc(shortDay(series[0][0]))}</text><text x="${W - R}" y="${H - 4}" class="tax" text-anchor="end">${esc(shortDay(series.at(-1)[0]))}</text></svg>`;
+  }
+  function bioHero(D) {
+    const B = state.bio, k = B.k, M = bioMeta(k), g = bioGoal(k), val = bioVal(B);
+    const ed = D.xedit === k, ged = D.gedit === k;
+    return `<section class="card dsec biohero" style="--dc:var(--diet)">
+        <div class="dsh"><h2>${esc(M.label)}</h2>${ged ? `<input class="field gin" id="gIn" data-g="${esc(k)}" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="Goal" value="${g ? esc(bioShow(k, g)) : ""}" aria-label="Goal for ${esc(M.label)}">`
+          : `<button type="button" class="of dofx" data-gedit="${esc(k)}">${bioGoalWords(k, g)}</button>`}</div>
+        ${ed ? `<div class="dbig"><input class="dbigx xin" id="xIn" data-x="${esc(k)}" inputmode="${k === "bp" ? "text" : "decimal"}" enterkeyhint="done" autocomplete="off" placeholder="${k === "bp" ? "120/80" : "0"}" aria-label="${esc(M.label)}"><span class="dunit">${esc(M.unit)}</span></div>`
+          : `<button type="button" class="dbig dbigb" data-xedit="${esc(k)}" aria-label="${esc(M.label)}: ${val || "none yet"}. Tap to log"><b style="color:${val ? "var(--ink)" : "var(--muted)"}">${val || "\u2013"}</b><span class="dunit">${esc(M.unit)}</span></button>`}
+        <p class="wsub">${B.date ? `Last reading ${B.date === todayISO() ? "today" : esc(shortDay(B.date))}. Tap the number to log a new one.` : "Tap to log your first reading."}</p>
+        ${D.msg && D.msgFor === "extra" ? `<p class="hint bad">${esc(D.msg)}</p>` : ""}
+        ${bioChart(B.hist, k === "bp" ? g : g, (v) => bioShow(k, v))}
+      </section>`;
+  }
+  function bioPicker(D) {
+    const cur = bioMain(), tracked = ["weight"].concat((EXTRAS.weight || []).map(([k]) => k).filter((k) => extraOn(k) || k === cur),
+      (((state.bio || {}).custom) || []).map((c) => "c:" + c.id));
+    return `<div class="biopick"><span>Main marker</span><button type="button" class="biopb" id="bioPick" aria-expanded="${!!D.bpick}">${esc(bioMeta(cur).label)} <i aria-hidden="true">\u25be</i></button></div>
+      ${D.bpick ? `<div class="xpick biochips">${[...new Set(tracked)].map((k) => `<button type="button" class="achip${k === cur ? " on" : ""}" data-biomain="${esc(k)}" aria-pressed="${k === cur}">${esc(bioMeta(k).label)}</button>`).join("")}
+        <p class="hint">Track more markers under + Track more to choose them here.</p></div>` : ""}`;
+  }
   function extraList() { try { return JSON.parse(localStorage.getItem(extraKey()) || "[]") || []; } catch { return []; } }
   function extraOn(k) {
     if (extraList().includes(k)) return true;
@@ -12438,24 +12729,28 @@ ${famTable(ordered)}</div>` : ""}` : roster}
       <span class="xsx"><span>${esc(shortDay(all.reduce((a, p) => p[0] < a ? p[0] : a, all[0][0])))}</span><span>latest</span></span></li>`;
   }
   function extrasCard(D, page) {
-    const list = EXTRAS[page], on = list.filter(([k]) => k !== "kcal" && k !== "bodyfat_pct" && !MACRO_X.some(([f]) => f === k) && extraOn(k));
+    const bm = page === "weight" && state.bio ? state.bio.k : null;
+    const list = EXTRAS[page], on = list.filter(([k]) => k !== "kcal" && k !== "bodyfat_pct" && k !== bm && !MACRO_X.some(([f]) => f === k) && extraOn(k));
+    // V11.6. A goal under each body number: tap to set it.
+    const gl = (k) => page !== "weight" ? "" : D.gedit === k ? `<input class="field gin" id="gIn" data-g="${esc(k)}" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="Goal" value="${bioGoal(k) ? esc(bioShow(k, bioGoal(k))) : ""}" aria-label="Goal">`
+      : `<button type="button" class="xgoal" data-gedit="${esc(k)}">${bioGoal(k) ? bioGoalWords(k, bioGoal(k)) : "+ goal"}</button>`;
     const row = ([k, label, unit, mode]) => {
       const x = (D.xv || {})[k] || {}, ed = D.xedit === k;
       const val = k === "bp" ? (x.v != null && x.v2 != null ? `${fmtNum(x.v)}/${fmtNum(x.v2)}` : null)
         : x.v != null ? fmtNum(k === "waist_in" && units.w === "kg" ? Math.round(x.v * 2.54 * 10) / 10 : x.v) : null;
       const u = k === "waist_in" && units.w === "kg" ? "cm" : unit;
       return `<li class="xrow2">
-          <span class="xl">${esc(label)}${mode === "last" && x.date && val ? `<small>${x.date === todayISO() ? "today" : esc(shortDay(x.date))}</small>` : ""}</span>
+          <span class="xl">${esc(label)}${mode === "last" && x.date && val ? `<small>${x.date === todayISO() ? "today" : esc(shortDay(x.date))}</small>` : ""}${gl(k)}</span>
           ${ed ? `<input class="field xin" id="xIn" data-x="${k}" inputmode="${k === "bp" ? "text" : "decimal"}" enterkeyhint="done" autocomplete="off" placeholder="${k === "bp" ? "120/80" : "0"}" value="${esc(val || "")}" aria-label="${esc(label)}">`
             : `<button type="button" class="xv${val ? "" : " nil"}" data-xedit="${k}">${val ? esc(val) : "+ log"}</button>`}
           <em>${esc(u)}</em></li>${mode === "last" ? miniPlot(((D.xh || {})[k] || []), (v) => fmtNum(k === "waist_in" && units.w === "kg" ? Math.round(v * 2.54 * 10) / 10 : v), k === "bp" ? (D.xh || {}).bp2 : null) : ""}`;
     };
     const pick = D.xpick === page;
     // V5.4. Your own measures sit with the built-in ones.
-    const mine = (D.custom || []).filter((c) => c.page === page);
+    const mine = (D.custom || []).filter((c) => c.page === page && "c:" + c.id !== bm);
     const crow = (c) => { const ed = D.xedit === "c:" + c.id, val = c.v != null ? fmtNum(Number(c.v)) : null;
       return `<li class="xrow2">
-          <span class="xl">${esc(c.n)}${page === "weight" && c.date && val ? `<small>${c.date === todayISO() ? "today" : esc(shortDay(c.date))}</small>` : ""}</span>
+          <span class="xl">${esc(c.n)}${page === "weight" && c.date && val ? `<small>${c.date === todayISO() ? "today" : esc(shortDay(c.date))}</small>` : ""}${gl("c:" + c.id)}</span>
           ${ed ? `<input class="field xin" id="xIn" data-x="c:${esc(c.id)}" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="0" value="${esc(val || "")}" aria-label="${esc(c.n)}">`
             : `<button type="button" class="xv${val ? "" : " nil"}" data-xedit="c:${esc(c.id)}">${val ? esc(val) : "+ log"}</button>`}
           <em>${esc(c.u || "")}</em></li>${page === "weight" ? miniPlot(c.hist || [], (v) => fmtNum(Number(v))) : ""}`; };
@@ -12474,6 +12769,7 @@ ${famTable(ordered)}</div>` : ""}` : roster}
   async function loadExtras() {
     const D = state.diet;
     if (!D || !EXTRAS[D.page]) return;
+    if (D.page === "weight") await loadBio();
     { const c = await call("app_custom", { p_code: state.code, p_person: state.meId, p_date: D.page === "macros" ? D.day || null : null });
       if (c && !c.error && state.diet === D) D.custom = c.list || []; }
     const ks = EXTRAS[D.page].filter(([k]) => k !== "kcal" && k !== "bodyfat_pct");
@@ -12634,6 +12930,33 @@ ${famTable(ordered)}</div>` : ""}` : roster}
       }));
     document.querySelectorAll("[data-xedit]").forEach((el) =>
       el.addEventListener("click", () => { D.xedit = el.dataset.xedit; render(); const f = document.getElementById("xIn"); if (f) { f.focus(); f.select(); } }));
+    // V11.6. Main marker, the folded Weight card, and goals on any marker.
+    on("bioPick", "click", () => { D.bpick = !D.bpick; render(); });
+    document.querySelectorAll("[data-biomain]").forEach((el) => el.addEventListener("click", async () => {
+      try { localStorage.setItem(bioMainKey(), el.dataset.biomain); } catch {}
+      D.bpick = false; D.wopen = false; await loadBio(); render(); }));
+    on("wFold", "click", () => { D.wopen = !D.wopen; render(); });
+    document.querySelectorAll("[data-gedit]").forEach((el) => el.addEventListener("click", () => { D.gedit = el.dataset.gedit; render();
+      const f = document.getElementById("gIn"); if (f) { f.focus(); f.select(); } }));
+    const gin = document.getElementById("gIn");
+    if (gin) { let done = false;
+      const commit = async () => { if (done) return; done = true;
+        const k = gin.dataset.g, raw = (gin.value || "").trim(); D.gedit = null;
+        let v = raw ? parseFloat(raw.replace(",", ".")) : null;
+        if (raw && !(v > 0)) { D.msg = "Type a number above zero."; D.msgFor = "extra"; render(); return; }
+        if (v != null && k === "waist_in" && units.w === "kg") v = Math.round(v / 2.54 * 100) / 100;
+        let res;
+        if (k.startsWith("c:")) {
+          // The whole list goes back (a measure left out would lose its numbers).
+          if (!D.custom) { render(); return; }
+          const list = D.custom.map((c) => { const o = { id: c.id, n: c.n, u: c.u, page: c.page }; const gg = "c:" + c.id === k ? v : c.g; if (gg) o.g = Number(gg); return o; });
+          res = await call("app_set_custom", { p_code: state.code, p_person: state.meId, p_list: list });
+        } else if (v == null) { render(); return; }
+        else res = await call("app_set_goal", { p_code: state.code, p_person: state.meId, p_target: v, p_metric: bioGoalMetric(k) });
+        if (res && res.error) { D.msg = res.offline ? "No signal. Not saved yet." : res.error; D.msgFor = "extra"; }
+        await loadExtras(); render(); };
+      gin.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); gin.blur(); } });
+      gin.addEventListener("blur", commit); }
     const xin = document.getElementById("xIn");
     if (xin) {
       let done = false;
