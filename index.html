@@ -3378,6 +3378,29 @@ button.fendj b { color:var(--accent); }
 .cfnone { margin:0; padding:0 14px 14px; }
 .cfrd { font-style:normal; color:#2f9e6e; font-weight:700; }
 
+/* ---------- V11.7: hide or star any metric; tap-a-dot graphs ---------- */
+.mtop { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 2px 10px; font-size:12.5px; color:var(--muted); }
+.mtop .medb { font-weight:700; }
+.medit { display:inline-flex; align-items:center; gap:4px; margin-left:auto; flex:none; }
+.medit button { width:32px; height:32px; border-radius:50%; border:1px solid var(--line); background:var(--surface); color:var(--ink-2); display:grid; place-items:center; font-size:16px; line-height:1; cursor:pointer; padding:0; }
+.medit .mstar.on { color:var(--gold, #c9a45c); border-color:var(--gold, #c9a45c); }
+.medit .meye svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
+.medit .mdel { color:var(--warn, #d4506a); font-size:18px; }
+.dsh .medit { margin-left:8px; }
+.xrow2 .medit { margin-left:6px; }
+.biocol { padding:0; } .biocolb { display:flex; align-items:center; gap:10px; flex:1; min-width:0; padding:14px 16px; border:none; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; }
+.biocolb span { flex:1; font-weight:700; } .biocolb small { color:var(--muted); font-size:12.5px; } .biocolb i { font-style:normal; color:var(--muted); font-size:18px; }
+.biocol .medit { margin-right:10px; }
+.mhid { margin:6px 0 14px; text-align:center; }
+.mhbtn { border:1px solid var(--line); background:none; color:var(--ink-2); border-radius:99px; padding:7px 14px; font:inherit; font-size:13.5px; font-weight:700; cursor:pointer; }
+.mhbtn i { font-style:normal; font-size:10px; color:var(--muted); }
+.mhh { margin-top:8px; }
+.dnavtop { margin:0 0 10px; }
+.jtr, .tipwrap { position:relative; }
+.thit { fill:transparent; cursor:pointer; }
+.tipb { position:absolute; z-index:3; padding:4px 9px; border-radius:8px; background:var(--ink); color:var(--ground, #141414); font-size:12px; font-weight:700; white-space:nowrap; pointer-events:none; box-shadow:0 2px 8px rgba(0,0,0,.3); }
+.qmorel { color:var(--gold, #c9a45c); font-weight:700; }
+.qt { white-space:pre-wrap; }
 /* ---------- V11.6: chat list, tribes, biomarkers, trends ---------- */
 .chhead .chplus { margin-left:auto; width:36px; height:36px; border-radius:50%; border:none; background:#3fb96b; color:#fff; font-size:24px; line-height:1; display:grid; place-items:center; cursor:pointer; }
 .chtools { padding:8px 14px 4px; }
@@ -3959,7 +3982,7 @@ button.jtile { cursor:pointer; }
 
   // Bump this when the file changes, so you can tell at a glance which
   // version a phone is actually running after a deploy.
-  const APP_VERSION = "11.6";
+  const APP_VERSION = "11.7";
 
   /* ---------- tiny helpers ---------------------------------------- */
   const app = document.getElementById("app");
@@ -5984,7 +6007,7 @@ button.jtile { cursor:pointer; }
     // V11.6. First visit to a tribe on this phone: learn whether it is a
     // linked copy before asking for your numbers, so they come from you.
     if (state.meId && !linkKnown()) await loadTribes();
-    const side = state.meId ? Promise.all([loadHistory(), loadVotes(true), loadHabits(), loadGarden(), loadToday(), loadCampfire(true), loadSocial(), loadChats(), loadTribes(), loadBio()]) : Promise.resolve();
+    const side = state.meId ? Promise.all([loadHistory(), loadVotes(true), loadHabits(), loadGarden(), loadToday(), loadCampfire(true), loadSocial(), loadChats(), loadTribes(), loadBio(), loadMac()]) : Promise.resolve();
     if (state.meId && !state.league) loadLeague();   // V7.2. The League tab opens with its answer ready.
     const res = await callRetry("app_state", { p_code: state.code,
       p_me: state.meId || null, p_tz: deviceTZ() });
@@ -9261,7 +9284,7 @@ ${famTable(ordered)}</div>` : ""}` : roster}
   const lastTag = () => { try { return localStorage.getItem("fhd.ftag") || ""; } catch { return ""; } };
   // The note box: type, optionally tag (it remembers your last) and add a source, send.
   function noteFields(px, D) {
-    return `<div class="ntbox${px === "ns" || D.open || String(D.t || "").trim() ? " open" : ""}" id="${px}Box"><textarea class="field nttext" id="${px}Text" rows="${px === "ns" ? 3 : 2}" maxlength="280" placeholder="Jot what you learned…" aria-label="What you learned">${esc(D.t || "")}</textarea>
+    return `<div class="ntbox${px === "ns" || D.open || String(D.t || "").trim() ? " open" : ""}" id="${px}Box"><textarea class="field nttext" id="${px}Text" rows="${px === "ns" ? 3 : 2}" maxlength="2000" placeholder="Jot what you learned…" aria-label="What you learned">${esc(D.t || "")}</textarea>
       <div class="ntrest"><div class="nttags" role="radiogroup" aria-label="Tag (optional)">${FAM_TAGS.map((t) => `<button type="button" class="qc" data-ntag="${px}|${t}" role="radio" aria-checked="${D.tag === t}" aria-pressed="${D.tag === t}">${t}</button>`).join("")}</div>
         <input class="field ntsrc" id="${px}Src" maxlength="160" autocomplete="off" placeholder="Source (optional)" value="${esc(D.src || "")}" aria-label="Source, optional">
         <div class="ntbar"><span></span><span>${px === "qn" || px === "qe" ? `<button type="button" class="linkbtn" data-ntx="${px}">Cancel</button>` : ""}<button type="button" class="btn ntgo" data-ntgo="${px}" ${D.busy ? "disabled" : ""}>${D.busy ? "Saving\u2026" : px === "qe" ? "Save" : "Share"}</button></span></div>
@@ -9284,7 +9307,7 @@ ${famTable(ordered)}</div>` : ""}` : roster}
     const card = (q) => { const op = state.qOpen === q.k, sv = saved.has(q.k), x = (state.people || []).find((y) => y.id === q.pid) || {};
       return `<article class="qcard sp qfam${op ? " open" : ""}"><button type="button" class="qbody" data-qopen="${q.k}" aria-expanded="${op}">
           <span class="qa"><span class="fav fsm" style="--hc:hsl(${x.hue || 200} 62% 48%)">${esc(initials(q.a || "?"))}</span> ${esc(q.own ? "You" : firstName({ name: q.a }))} <small>${q.p ? `\u00b7 ${esc(q.p)} ` : ""}\u00b7 ${chatAgo(q.at)}</small>${sv ? ` <i class="qsv" aria-label="Saved">\u2605</i>` : ""}</span>
-          <span class="qt">${esc(q.t)}</span>${q.s && op ? `<span class="qsrc">\u2014 ${esc(q.s)}</span>` : ""}</button>
+          <span class="qt">${op || q.t.length <= 280 ? esc(q.t) : `${esc(q.t.slice(0, 240).trimEnd())}\u2026 <b class="qmorel">More</b>`}</span>${q.s && op ? `<span class="qsrc">\u2014 ${esc(q.s)}</span>` : ""}</button>
         ${op ? `<div class="qfbar"><button type="button" class="qsave${sv ? " on" : ""}" data-qsave="${q.k}" aria-pressed="${sv}">${sv ? "\u2605 Saved" : "\u2606 Save"}</button>${q.own ? `<button type="button" class="linkbtn" data-qedit="${q.id}">Edit</button>` : ""}${q.own || (Q && Q.owner) ? `<button type="button" class="linkbtn gdel" data-qdel="${q.id}">Remove</button>` : ""}</div>` : ""}</article>`; };
     const card2 = (q) => state.qEdit && state.qEdit.id === q.id ? `<article class="qcard sp qfam qedit"><div class="qnote">${noteFields("qe", state.qEdit)}</div></article>` : card(q);
     return `${D.open || String(D.t || "").trim() ? `<section class="qnote">${noteFields("qn", D)}</section>` : ""}
@@ -9299,7 +9322,7 @@ ${famTable(ordered)}</div>` : ""}` : roster}
     const saved = new Set((Q && Q.saved) || []), f = state.qFilter && state.qFilter !== "all" ? state.qFilter : "", D = state.qMine || (state.qMine = { t: "", p: "" });
     let xs = familyInsights(); xs = f === "saved" ? xs.filter((q) => saved.has(q.k)) : f ? xs.filter((q) => q.p === f) : xs;
     const chip = (v, label, on) => `<button type="button" class="qc" data-qf="${esc(v)}" aria-pressed="${on}">${esc(label)}</button>`;
-    const compose = !D.open ? `<button type="button" class="qmopen" id="qmOpen">+ Share what you learned</button>` : `<section class="qmine"><textarea class="field" id="qmText" rows="2" maxlength="280" placeholder="What did you learn? Your words.">${esc(D.t)}</textarea>
+    const compose = !D.open ? `<button type="button" class="qmopen" id="qmOpen">+ Share what you learned</button>` : `<section class="qmine"><textarea class="field" id="qmText" rows="2" maxlength="2000" placeholder="What did you learn? Your words.">${esc(D.t)}</textarea>
       <div class="qmrow"><div class="qmtop" role="radiogroup" aria-label="Topic">${Q_PILLARS.map((p) => `<button type="button" class="qc" data-qmp="${esc(p)}" role="radio" aria-checked="${D.p === p}" aria-pressed="${D.p === p}">${esc(p)}</button>`).join("")}</div>
         <button type="button" class="btn qmgo" id="qmGo" ${D.busy ? "disabled" : ""}>Share</button></div>${D.err ? `<p class="hint bad">${esc(D.err)}</p>` : ""}
         <button type="button" class="linkbtn" id="qmX">Cancel</button></section>`;
@@ -9833,21 +9856,31 @@ ${famTable(ordered)}</div>` : ""}` : roster}
     const m = me() || {}, g = k === "rise" || k === "rest" ? (hasTarget(m, k) ? target(m, k) : S.def) : stdOf(m, k);
     return g > 0 || S.kind === "time" ? Number(g) : null;
   }
-  function trendLine(k, vals, goal) {
-    const W = 300, H = 46, T = 5, B = 5, n = vals.length, got = vals.filter((v) => v !== null && v !== undefined);
+  // One listener for every graph: tap a dot, a bubble shows above it.
+  document.addEventListener("click", (e) => {
+    const t = e.target && e.target.closest ? e.target.closest("[data-tip]") : null;
+    document.querySelectorAll(".tipb").forEach((x) => x.remove());
+    if (!t) return;
+    const host = t.closest(".jtr, .tipwrap"); if (!host) return;
+    const hr = host.getBoundingClientRect(), r = t.getBoundingClientRect();
+    const b = document.createElement("span"); b.className = "tipb"; b.textContent = t.dataset.tip; host.appendChild(b);
+    const left = Math.min(Math.max(4, r.left + r.width / 2 - hr.left - b.offsetWidth / 2), hr.width - b.offsetWidth - 4);
+    const above = r.top - hr.top - b.offsetHeight - 2;
+    b.style.left = left + "px"; b.style.top = (above >= 0 ? above : r.bottom - hr.top + 2) + "px";   // no room above: below the dot
+  });
+  // V11.7. Dots joined by a line; tap a dot for its day and number.
+  function trendLine(k, vals, goal, labs) {
+    const W = 300, H = 56, T = 10, B = 8, n = vals.length, got = vals.filter((v) => v !== null && v !== undefined);
     if (!got.length) return `<span class="jtnone">Nothing logged in this span</span>`;
     const all = got.concat(goal != null ? [goal] : []), lo = Math.min(...all), hi = Math.max(...all, lo + 1e-6), pd = (hi - lo) * 0.12 || 1;
-    const x = (i) => n === 1 ? W / 2 : (i / (n - 1)) * (W - 8) + 4, y = (v) => T + (1 - (v - lo + pd) / (hi - lo + 2 * pd)) * (H - T - B);
-    let d = "", pen = false; const dots = [];
-    vals.forEach((v, i) => { if (v === null || v === undefined) { pen = false; return; }
-      d += `${pen ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`; pen = true;
-      const lone = (vals[i - 1] === null || vals[i - 1] === undefined) && (vals[i + 1] === null || vals[i + 1] === undefined); if (lone) dots.push(i); });
-    const li = vals.reduce((a, v, i) => v === null || v === undefined ? a : i, -1);
+    const x = (i) => n === 1 ? W / 2 : (i / (n - 1)) * (W - 16) + 8, y = (v) => T + (1 - (v - lo + pd) / (hi - lo + 2 * pd)) * (H - T - B);
+    const idx = vals.map((v, i) => v === null || v === undefined ? -1 : i).filter((i) => i >= 0);
+    const d = idx.map((i, j) => `${j ? "L" : "M"}${x(i).toFixed(1)} ${y(vals[i]).toFixed(1)}`).join(" ");
+    const word = (v) => { try { return stdWords(k, v); } catch { return fmtNum(Math.round(v)); } };
     return `<svg viewBox="0 0 ${W} ${H}" class="jspark" role="img" aria-label="${esc((STD[k].short || STD[k].label))} trend">
-      ${goal != null ? `<line x1="0" x2="${W}" y1="${y(goal).toFixed(1)}" y2="${y(goal).toFixed(1)}" class="tgoal" vector-effect="non-scaling-stroke"/>` : ""}
-      <path d="${d}" class="tline" vector-effect="non-scaling-stroke"/>
-      ${dots.map((i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(vals[i]).toFixed(1)}" r="2.2" class="tdot"/>`).join("")}
-      ${li >= 0 ? `<circle cx="${x(li).toFixed(1)}" cy="${y(vals[li]).toFixed(1)}" r="3" class="tdot tend"/>` : ""}</svg>`;
+      ${goal != null ? `<line x1="0" x2="${W}" y1="${y(goal).toFixed(1)}" y2="${y(goal).toFixed(1)}" class="tgoal"/>` : ""}
+      ${idx.length > 1 ? `<path d="${d}" class="tline"/>` : ""}
+      ${idx.map((i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(vals[i]).toFixed(1)}" r="3" class="tdot"/><circle cx="${x(i).toFixed(1)}" cy="${y(vals[i]).toFixed(1)}" r="11" class="thit" data-tip="${esc(`${(labs || [])[i] || ""} \u00b7 ${word(vals[i])}`)}"/>`).join("")}</svg>`;
   }
   function journeyMe() {
     const mine = gardenMe(), S = (state.today || {}).streak || {};
@@ -9855,15 +9888,12 @@ ${famTable(ordered)}</div>` : ""}` : roster}
     // V11.6. Dots or Trend; Trend adds 3 months.
     if (state.jMode === undefined) { try { state.jMode = localStorage.getItem("fhd.jmode") || "dots"; } catch { state.jMode = "dots"; } }
     const trend = state.jMode === "trend";
-    let span = ["w", "m", "q", "y"].includes(state.jSpan) ? state.jSpan : "w";
-    if (span === "q" && !trend) span = "m";
+    // V11.7: no 3 months.
+    let span = ["w", "m", "y"].includes(state.jSpan) ? state.jSpan : "w";
     const ks = myDials().filter((k) => STD[k] && votesOf(k) && k !== "weight" && k !== "tasks");
     const today = (state.votes && state.votes.today) || todayISO();
     let rows;
-    if (span === "q") {
-      const back = (n, o) => Array.from({ length: n }, (_, i) => shiftISO(today, i - n + 1 - o));
-      rows = ks.map((k) => ({ k, pts: habitSpan(k, back(91, 0)), prev: habitSpan(k, back(91, 91)) }));
-    } else if (span === "y") {
+    if (span === "y") {
       const months = Array.from({ length: 12 }, (_, i) => spanDays("m", i - 11));
       rows = ks.map((k) => { const ms = months.map((ds) => { const P = habitSpan(k, ds).filter((p) => !p.fut), L = P.filter((p) => p.v !== null);
           return { m: ds[0].slice(0, 7), n: L.length, hit: P.filter((p) => p.hit).length, of: P.length, avg: L.length ? L.reduce((s, p) => s + p.v, 0) / L.length : null }; });
@@ -9873,9 +9903,9 @@ ${famTable(ordered)}</div>` : ""}` : roster}
       rows = ks.map((k) => ({ k, pts: habitSpan(k, spanDays(span, 0)), prev: habitSpan(k, spanDays(span, -1)) }));
     }
     const MS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-    const tabs = `<div class="jtools"><div class="jrange" role="group" aria-label="Span">${[["w", "Week"], ["m", "Month"]].concat(trend ? [["q", "3 mo"]] : [], [["y", "Year"]]).map(([v, t]) => `<button type="button" data-js="${v}" aria-pressed="${v === span}">${t}</button>`).join("")}</div>
+    const tabs = `<div class="jtools"><div class="jrange" role="group" aria-label="Span">${[["w", "Week"], ["m", "Month"], ["y", "Year"]].map(([v, t]) => `<button type="button" data-js="${v}" aria-pressed="${v === span}">${t}</button>`).join("")}</div>
       <div class="jmode" role="group" aria-label="View"><button type="button" data-jmode="dots" aria-pressed="${!trend}" aria-label="Dots"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="18" cy="12" r="2.2"/></svg></button><button type="button" data-jmode="trend" aria-pressed="${trend}" aria-label="Trend"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/></svg></button></div></div>`;
-    const label = span === "q" ? "The last 3 months vs the 3 before" : span === "w" ? `This week vs last week` : span === "m" ? `${MONTH_NAMES[Number(today.slice(5, 7)) - 1]} vs ${MONTH_NAMES[(Number(today.slice(5, 7)) + 10) % 12]}` : "The last 12 months";
+    const label = span === "w" ? `This week vs last week` : span === "m" ? `${MONTH_NAMES[Number(today.slice(5, 7)) - 1]} vs ${MONTH_NAMES[(Number(today.slice(5, 7)) + 10) % 12]}` : "The last 12 months";
     const cell = (p, k) => `<i class="${p.fut ? "fut" : p.hit ? "hit" : p.v !== null ? "log" : ""}" ${p.fut ? "" : `data-jdot="${k}|${p.iso}"`}></i>`;
     const list = !rows.length ? `<p class="hint">Turn habits on under Me and log them: they show up here.</p>`
       : `<ul class="jhab jcmp s${span}">${rows.map((r) => {
@@ -9889,18 +9919,18 @@ ${famTable(ordered)}</div>` : ""}` : roster}
         } else {
           const seen = (xs) => xs.filter((p) => p.v !== null), avg = (xs) => xs.length ? xs.reduce((s, p) => s + p.v, 0) / xs.length : null;
           const a = seen(r.prev), b = seen(r.pts);
-          tn = bin ? `<span class="jtn">${a.length} \u2192 <b>${b.length}</b> days</span>` : cmpWords(r.k, avg(a), avg(b), span === "w" ? "last wk" : span === "q" ? "3 mo before" : "last mo", span === "w" ? "this wk" : span === "q" ? "last 3 mo" : "this mo");
+          tn = bin ? `<span class="jtn">${a.length} \u2192 <b>${b.length}</b> days</span>` : cmpWords(r.k, avg(a), avg(b), span === "w" ? "last wk" : "last mo", span === "w" ? "this wk" : "this mo");
           cells = r.pts.map((p) => cell(p, r.k)).join("");
         }
         if (trend) {
-          const avgOf = (xs) => { const L = xs.filter((p) => p.v !== null); return L.length ? L.reduce((s2, p) => s2 + p.v, 0) / L.length : null; };
-          const vals = span === "y" ? r.ms.map((x) => x.avg) : span === "q" ? Array.from({ length: 13 }, (_, i) => avgOf(r.pts.slice(i * 7, i * 7 + 7)))
-            : r.pts.map((p) => p.fut ? undefined : p.v);
-          cells = trendLine(r.k, vals, bin ? null : trendGoal(r.k));
+          const MS3 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+          const vals = span === "y" ? r.ms.map((x) => x.avg) : r.pts.map((p) => p.fut ? undefined : p.v);
+          const labs = span === "y" ? r.ms.map((x) => `${MS3[Number(x.m.slice(5, 7)) - 1]} average`) : r.pts.map((p) => shortDay(p.iso));
+          cells = trendLine(r.k, vals, bin ? null : trendGoal(r.k), labs);
         }
         return `<li><div class="jrow1"><button type="button" class="jhn" data-go="${r.k}">${esc(S2.short || S2.label)}</button>${tn}</div>
           ${trend ? `<span class="jtr">${cells}</span>` : `${span === "w" ? `<span class="jwk">${WD.map((d) => `<small>${d}</small>`).join("")}</span>` : ""}<span class="jhd">${cells}</span>`}</li>`; }).join("")}</ul>
-        ${trend ? `<p class="jkey jtkey"><span><i class="tl"></i>${span === "y" ? "monthly average" : span === "q" ? "weekly average" : "each day"}</span><span><i class="tg"></i>goal</span></p>`
+        ${trend ? `<p class="jkey jtkey"><span><i class="tl"></i>${span === "y" ? "monthly average" : "each day"} \u00b7 tap a dot</span><span><i class="tg"></i>goal</span></p>`
           : `<p class="jkey"><span><i class="hit"></i>goal hit</span><span><i class="log"></i>logged, short</span><span><i></i>not logged</span></p>`}`;
     const next = [30, 100, 365].find((t) => (S.n || 0) < t), PTS = { 30: 100, 100: 300, 365: 1000 };
     const how = state.jHow ? `<div class="jhow"><p>\u{1F525} Streak <b>${S.n || 0}</b> \u00b7 best <b>${S.best || 0}</b> \u00b7 Freezes <b>${"\u2744".repeat(S.freezes || 0) || "0"}</b> (a freeze saves a missed day; one free each Monday, hold two).${(S.freezes || 0) < 2 ? ` <button type="button" class="linkbtn" data-buyfreeze="1">Buy one \u00b7 50 pts</button>` : ""}</p>
@@ -10777,12 +10807,23 @@ ${famTable(ordered)}</div>` : ""}` : roster}
     if (k === "weight") { const tr = weightTrend(m); if (tr) extra = `<span class="dsub">${tr}</span>`; }
     // V11.6. The Biomarkers dial follows your main marker.
     let bioOf = null;
+    // V11.7. Typed straight into the dial, blood pressure as 120/80.
+    const xin = (mk, page, val, raw, label) => `<input class="dnum" ${clone ? 'tabindex="-1" readonly' : `data-dialx="${esc(mk)}" data-xpage="${page}" data-dk="${k}"`}
+        type="text" inputmode="${mk === "bp" ? "text" : "decimal"}" autocomplete="off" enterkeyhint="done" placeholder="${mk === "bp" ? "120/80" : "Tap to enter"}"
+        value="${esc(val || "")}" data-raw="${esc(raw || "")}" data-show="${esc(val || "")}" aria-label="${esc(label)} today, tap to type">`;
     if (k === "weight" && !past && state.bio && state.bio.k !== "weight") {
       const B = state.bio, g = bioGoal(B.k), val = bioVal(B), M = bioMeta(B.k);
-      ring = dialRing(bioPct(B.k, B.v, g) || 0);
-      centre = `<button type="button" class="dval dgo${val ? "" : " dnone"}" ${go("weight")} ${clone ? 'tabindex="-1"' : ""} aria-label="${esc(M.label)}: ${val || "none yet"}. Open">${val || "\u2013"}</button>`;
+      ring = dialRing(bioPct(B.k, B.v, g, B.v2, bioGoal2(B.k)) || 0);
+      centre = xin(B.k, "weight", val, B.k === "bp" ? (B.v != null ? `${B.v}/${B.v2 ?? ""}` : "") : B.v != null ? bioShow(B.k, B.v) : "", M.label);
       extra = `<span class="dsub">${esc(M.label)}${M.unit ? " \u00b7 " + esc(M.unit) : ""}</span>`;
       bioOf = bioGoalWords(B.k, g).replace(/<\/?b>/g, "");
+    }
+    if (k === "macros" && !past && state.mac && state.mac.k !== "protein") {
+      const A = state.mac, G = macMeta(A.k), val = A.v == null ? "" : fmtNum(A.v);
+      ring = dialRing(macPct(A.k, A.v));
+      centre = xin(A.k, "macros", val, val, G.label);
+      extra = `<span class="dsub">${esc(G.label)}</span>`;
+      bioOf = G.goal > 0 ? `of ${esc(fmtNum(G.goal))}${G.unit ? " " + esc(G.unit) : ""}` : "set a goal";
     }
     // V4.5. Goals on home: the week's score, then one small ring per goal.
     let gbody = "";
@@ -11027,6 +11068,32 @@ ${famTable(ordered)}</div>` : ""}` : roster}
         dialSay(k, res.error ? (res.offline ? "No signal. Not saved yet." : res.error) : day ? `Saved for ${shortDay(day)}.` : "Saved.");
         if (day) { await refresh(true); await loadBoardDay(); if (S.custom) await loadHabits(); render(); }
         else await refresh();
+      });
+    });
+    // V11.7. A main metric typed into its dial (Biomarkers or Macros).
+    document.querySelectorAll("[data-dialx]").forEach((f) => {
+      const mk = f.dataset.dialx, page = f.dataset.xpage, dk = f.dataset.dk;
+      f.addEventListener("focus", () => { f.value = f.dataset.raw || ""; requestAnimationFrame(() => f.select()); });
+      f.addEventListener("keydown", (e) => { if (e.key === "Enter") f.blur(); });
+      f.addEventListener("blur", async () => {
+        const raw = (f.value || "").trim();
+        if (!raw || raw === (f.dataset.raw || "")) { f.value = f.dataset.show || ""; return; }
+        const log = (metric, v) => call("app_log", { p_code: state.code, p_person: state.meId, p_value: v, p_metric: metric, p_date: null, p_tz: deviceTZ() });
+        let res;
+        if (mk === "bp") {
+          const mm = raw.match(/^(\d{2,3})\s*[\/\\ ]\s*(\d{2,3})$/);
+          if (!mm) { f.value = f.dataset.show || ""; dialSay(dk, "Type it as 120/80."); return; }
+          const a = await log("bp_sys", Number(mm[1])); res = a.error ? a : await log("bp_dia", Number(mm[2]));
+        } else {
+          let v = parseFloat(raw.replace(/,/g, page === "macros" ? "" : ".").replace(/[^0-9.\-]/g, ""));
+          if (!Number.isFinite(v)) { f.value = f.dataset.show || ""; dialSay(dk, "Type a number."); return; }
+          if (mk === "waist_in" && units.w === "kg") v = Math.round(v / 2.54 * 100) / 100;
+          res = mk.startsWith("c:") ? await call("app_custom_log", { p_code: state.code, p_person: state.meId, p_cid: mk.slice(2), p_date: null, p_value: v })
+            : await log(mk, v);
+        }
+        dialSay(dk, res.error ? (res.offline ? "No signal. Not saved yet." : res.error) : "Saved.");
+        if (page === "weight") await loadBio(); else await loadMac();
+        await refresh(); render();
       });
     });
     // V6.1. Your own done-habit: one tap marks today, another undoes it.
@@ -12275,38 +12342,52 @@ ${famTable(ordered)}</div>` : ""}` : roster}
         : `<button type="button" class="dbig dbigb" data-dedit="${f}" aria-label="${v === null ? "Nothing yet" : num(Math.round(v)) + " " + unit}. Tap to type the day's total">
              <b style="color:${col}">${v === null ? "0" : num(Math.round(v))}</b><span class="dunit">${unit}</span></button>`;
     };
-    return `
+    // V11.7. Your main macro leads; hidden ones wait at the bottom.
+    const mm = mainOf("macros"), cards = {};
+    cards.protein = `
       <section class="card dsec" id="diet-protein" style="--dc:var(--diet)">
-        ${dietDayNav(D)}
         <div class="dsh"><h2>Protein</h2>
-          <button type="button" class="of dofx" data-edit="goal" data-metric="macros">of <b>${num(sP)} g</b></button></div>
+          <button type="button" class="of dofx" data-edit="goal" data-metric="macros">of <b>${num(sP)} g</b></button>${editBar(D, "macros", "protein")}</div>
         ${big("protein", V.protein, "g", sP, "macros")}
         ${dietMsg(D, "protein")}
         <button type="button" class="linkbtn dcalc" data-dcalc="protein" aria-expanded="${D.calc === "protein"}">${D.calc === "protein" ? "Close the calculator" : "Calculate my target"}</button>
         ${D.calc === "protein" ? calcPanel("protein") : ""}
-      </section>
-      ${!extraOn("kcal") ? "" : `<section class="card dsec dmini" id="diet-kcal" style="--dc:var(--diet)">
+      </section>`;
+    cards.kcal = `<section class="card dsec${mm === "kcal" ? "" : " dmini"}" id="diet-kcal" style="--dc:var(--diet)">
         <div class="dsh"><h2>Calories</h2>
-          <button type="button" class="of dofx" data-edit="goal" data-metric="kcal">of <b>${num(sK)}</b></button>
-          <button type="button" class="mrm" data-mrm="kcal" aria-label="Stop tracking Calories">&times;</button></div>
+          <button type="button" class="of dofx" data-edit="goal" data-metric="kcal">of <b>${num(sK)}</b></button>${editBar(D, "macros", "kcal")}</div>
         ${big("kcal", V.kcal, "kcal", sK, "kcal")}
         ${dietMsg(D, "kcal")}
         <button type="button" class="linkbtn dcalc" data-dcalc="kcal" aria-expanded="${D.calc === "kcal"}">${D.calc === "kcal" ? "Close the calculator" : "Calculate my target"}</button>
         ${D.calc === "kcal" ? calcPanel("kcal") : ""}
-      </section>`}
-      ${MACRO_X.filter(([f]) => extraOn(f)).map((x) => macroCard(D, x)).join("")}
+      </section>`;
+    MACRO_X.forEach((x) => { cards[x[0]] = macroCard(D, x); });
+    const mc = mm.startsWith("c:") ? (D.custom || []).find((c) => "c:" + c.id === mm) : null;
+    if (mc) cards[mm] = customMainCard(D, mc);
+    const order = [mm].concat(["protein", "kcal"], MACRO_X.map(([f]) => f)).filter((k, i, a) => a.indexOf(k) === i && cards[k] && shownX("macros", k));
+    return `${metaTop(D)}<div class="dnavtop">${dietDayNav(D)}</div>
+      ${order.map((k) => cards[k]).join("")}
       ${extrasCard(D, "macros")}`;
   }
   // V10.1. Carbs, fat and fiber: a card each, like Calories, with a
   // standard and a calculator. Remove any with the \u00d7.
   const MACRO_X = [["carbs_g", "Carbs", "carbs"], ["fat_g", "Fat", "fat"], ["fiber_g", "Fiber", "fiber"]];
+  // V11.7. One of your own as the main macro: a card like the rest.
+  function customMainCard(D, c) {
+    const k = "c:" + c.id, v = c.v == null ? null : Number(c.v), g = c.g ? Number(c.g) : 0;
+    return `<section class="card dsec" id="diet-${esc(c.id)}" style="--dc:var(--diet)">
+        <div class="dsh"><h2>${esc(c.n)}</h2>${D.gedit === k ? gInput(k, c.n) : `<button type="button" class="of dofx" data-gedit="${esc(k)}">${g ? `of <b>${fmtNum(g)}${c.u ? " " + esc(c.u) : ""}</b>` : "set a goal"}</button>`}${editBar(D, "macros", k)}</div>
+        ${D.xedit === k ? `<div class="dbig"><input class="dbigx xin" id="xIn" data-x="${esc(k)}" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="0" value="${v === null ? "" : fmtNum(v)}" aria-label="${esc(c.n)}"><span class="dunit">${esc(c.u || "")}</span></div>`
+          : `<button type="button" class="dbig dbigb" data-xedit="${esc(k)}"><b style="color:${v === null ? "var(--muted)" : "var(--ink)"}">${v === null ? "0" : fmtNum(v)}</b><span class="dunit">${esc(c.u || "")}</span></button>`}
+        ${D.msg && D.msgFor === "extra" ? `<p class="hint bad">${esc(D.msg)}</p>` : ""}
+      </section>`;
+  }
   function macroCard(D, [f, label, sk]) {
     const x = (D.xv || {})[f] || {}, v = x.v == null ? null : Number(x.v), t = stdOf(me(), sk);
     const col = v === null ? "var(--muted)" : t > 0 ? dialColor(stdPct(sk, v, t)) : "var(--ink)";
     return `<section class="card dsec dmini" id="diet-${f}" style="--dc:var(--diet)">
         <div class="dsh"><h2>${label}</h2>
-          <button type="button" class="of dofx" data-edit="goal" data-metric="${sk}">${t > 0 ? `of <b>${num(t)} g</b>` : "set a standard"}</button>
-          <button type="button" class="mrm" data-mrm="${f}" aria-label="Stop tracking ${label}">&times;</button></div>
+          <button type="button" class="of dofx" data-edit="goal" data-metric="${sk}">${t > 0 ? `of <b>${num(t)} g</b>` : "set a standard"}</button>${editBar(D, "macros", f)}</div>
         ${D.xedit === f ? `<div class="dbig"><input class="dbigx xin" id="xIn" data-x="${f}" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="0" value="${v === null ? "" : fmtNum(v)}" aria-label="${label}, grams"><span class="dunit">g</span></div>`
           : `<button type="button" class="dbig dbigb" data-xedit="${f}" aria-label="${label}: ${v === null ? "nothing yet" : fmtNum(v) + " g"}. Tap to type the day's total"><b style="color:${col}">${v === null ? "0" : fmtNum(v)}</b><span class="dunit">g</span></button>`}
         ${dietMsg(D, sk)}
@@ -12578,12 +12659,12 @@ ${famTable(ordered)}</div>` : ""}` : roster}
       : `<button type="button" class="dbig dbigb" data-dedit="${f}" aria-label="${label}: ${v === null ? "none yet" : f === "weight" ? w1(v) : v}. Tap to weigh in">
            <b style="color:${v === null ? "var(--muted)" : "var(--ink)"}">${v === null ? "–" : f === "weight" ? w1(v) : lb1(v)}</b><span class="dunit">${unit}</span></button>`;
     const bm = state.bio && state.bio.k !== "weight" ? state.bio.k : "weight";
-    const fold = bm !== "weight" && !D.wopen;
-    return `${bioPicker(D)}
+    const fold = bm !== "weight" && !D.wopen, wOn = shownX("weight", "weight");
+    return `${metaTop(D)}
       ${bm !== "weight" ? bioHero(D) : ""}
-      ${fold ? `<button type="button" class="biocol" id="wFold" aria-expanded="false"><span>Weight</span><b>${w === null ? "\u2013" : `${w1(w)} ${units.w}`}</b><small>${goal > 0 ? `goal ${w1(goal)}` : ""}</small><i aria-hidden="true">\u203a</i></button>` : `
+      ${!wOn ? "" : fold ? `<div class="biocol"><button type="button" class="biocolb" id="wFold" aria-expanded="false"><span>Weight</span><b>${w === null ? "\u2013" : `${w1(w)} ${units.w}`}</b><small>${goal > 0 ? `goal ${w1(goal)}` : ""}</small><i aria-hidden="true">\u203a</i></button>${editBar(D, "weight", "weight")}</div>` : `
       <section class="card dsec" id="diet-weight" style="--dc:var(--diet)">
-        <div class="dsh"><h2>${bm !== "weight" ? `<button type="button" class="biofold" id="wFold" aria-expanded="true">Weight \u2039</button>` : "Weight"}</h2>
+        <div class="dsh"><h2>${bm !== "weight" ? `<button type="button" class="biofold" id="wFold" aria-expanded="true">Weight \u2039</button>` : "Weight"}</h2>${editBar(D, "weight", "weight")}
           <div class="range wunits" role="group" aria-label="Weight unit">${["lb", "kg"].map((u) =>
             `<button type="button" data-wu="${u}" aria-pressed="${units.w === u}">${u}</button>`).join("")}</div>
           <button type="button" class="of dofx" data-edit="goal" data-metric="weight">${goal > 0 ? `goal <b>${w1(goal)} ${units.w}</b>` : "set a goal"}</button></div>
@@ -12592,8 +12673,8 @@ ${famTable(ordered)}</div>` : ""}` : roster}
         ${dietMsg(D, "weight")}
         ${weightChart(D.wh || [], goal)}
       </section>`}
-      ${!extraOn("bodyfat_pct") || bm === "bodyfat_pct" ? "" : `<section class="card dsec dmini" id="diet-bodyfat" style="--dc:var(--diet)">
-        <div class="dsh"><h2>Body fat</h2><span class="dss">from a scale or scan</span></div>
+      ${!shownX("weight", "bodyfat_pct") || bm === "bodyfat_pct" ? "" : `<section class="card dsec dmini" id="diet-bodyfat" style="--dc:var(--diet)">
+        <div class="dsh"><h2>Body fat</h2><span class="dss">from a scale or scan</span>${editBar(D, "weight", "bodyfat_pct")}</div>
         ${input("bodyfat", bf, "%", "Body fat percent")}
         <button type="button" class="linkbtn bfi" id="bfInfo" aria-expanded="${!!D.bfi}"><i aria-hidden="true">i</i>${D.bfi ? "Hide the ranges" : "What the ranges look like"}</button>
         ${D.bfi ? bodyFatGuide(bf) : ""}
@@ -12630,7 +12711,7 @@ ${famTable(ordered)}</div>` : ""}` : roster}
   const bioGoalMetric = (k) => k === "bp" ? "bp_sys" : k;
   function bioMeta(k) {
     if (k === "weight") return { label: "Weight", unit: units.w };
-    if (k.startsWith("c:")) { const c = ((state.bio && state.bio.custom) || []).find((x) => "c:" + x.id === k) || {}; return { label: c.n || "Your measure", unit: c.u || "", custom: c }; }
+    if (k.startsWith("c:")) { const c = ((state.diet && state.diet.custom) || []).concat((state.bio && state.bio.custom) || [], (state.mac && state.mac.custom) || []).find((x) => "c:" + x.id === k) || {}; return { label: c.n || "Your measure", unit: c.u || "", custom: c }; }
     const e = (EXTRAS.weight || []).find(([x]) => x === k) || [k, k, ""];
     return { label: e[1], unit: k === "waist_in" && units.w === "kg" ? "cm" : e[2] };
   }
@@ -12638,18 +12719,89 @@ ${famTable(ordered)}</div>` : ""}` : roster}
     if (k.startsWith("c:")) { const c = bioMeta(k).custom; return c && c.g ? Number(c.g) : null; }
     const g = ((state.bio || {}).goals || {})[bioGoalMetric(k)]; return g ? Number(g) : null;
   }
+  const bioGoal2 = (k) => { if (k !== "bp") return null; const g = ((state.bio || {}).goals || {}).bp_dia; return g ? Number(g) : null; };
   const bioShow = (k, v) => v == null ? "\u2013" : k === "waist_in" && units.w === "kg" ? fmtNum(Math.round(v * 2.54 * 10) / 10) : fmtNum(Number(v));
   function bioGoalWords(k, g) {
     if (!g) return "set a goal";
     const d = BIO_DIR[k] || 0, u = bioMeta(k).unit;
+    if (k === "bp") return `goal \u2264 <b>${fmtNum(g)}${bioGoal2("bp") ? "/" + fmtNum(bioGoal2("bp")) : ""} ${esc(u)}</b>`;
     return `goal ${d < 0 ? "\u2264 " : d > 0 ? "\u2265 " : ""}<b>${esc(bioShow(k, g))}${u ? " " + esc(u) : ""}</b>`;
   }
-  function bioPct(k, v, g) {
+  function bioPct(k, v, g, v2, g2) {
     if (v == null || !g) return null; const d = BIO_DIR[k] || 0, x = Number(v);
+    // V11.7. Blood pressure: both numbers count; the worse one fills the ring.
+    if (k === "bp" && v2 != null && g2) return Math.min(bioPct("ldl_mgdl", v, g), bioPct("ldl_mgdl", v2, g2));
     if (d < 0) return x <= g ? 100 : Math.max(0, Math.round(100 - (x - g) / g * 250));
     if (d > 0) return x >= g ? 100 : Math.max(0, Math.round(100 - (g - x) / g * 250));
     return Math.max(0, Math.round(100 - Math.abs(x - g) / g * 500));
   }
+  /* ---------- V11.7: hide any metric; pick the main one ----------------
+     On Macros and Biomarkers, Edit shows a star (make it the main one: it
+     leads the page and the Check in dial) and an eye (hide it). Hidden ones
+     wait in "Hidden" at the bottom; their numbers are kept. Remembered on
+     this phone, like the list of what you track.
+     ------------------------------------------------------------------ */
+  const CORE_M = { weight: "weight", macros: "protein" };
+  const hidKey = () => "fhd.hidden." + profileId();
+  function hidList() { try { return JSON.parse(localStorage.getItem(hidKey()) || "[]") || []; } catch { return []; } }
+  const macMainKey = () => "fhd.macmain." + profileId();
+  function macMain() { try { return localStorage.getItem(macMainKey()) || "protein"; } catch { return "protein"; } }
+  const mainOf = (page) => page === "weight" ? (state.bio && state.bio.k) || bioMain() : (state.mac && state.mac.k) || macMain();
+  function shownX(page, k) {
+    if (mainOf(page) === k) return true;
+    if (hidList().includes(k)) return false;
+    if (k === CORE_M[page] || k.startsWith("c:")) return true;
+    return extraOn(k);
+  }
+  function setShown(k, on) {
+    try { const h = hidList().filter((x) => x !== k), e = extraList().filter((x) => x !== k);
+      if (on) e.push(k); else h.push(k);
+      localStorage.setItem(hidKey(), JSON.stringify(h)); localStorage.setItem(extraKey(), JSON.stringify(e)); } catch {}
+  }
+  function pageMetrics(page, D) {
+    const cs = ((D && D.custom) || []).filter((c) => c.page === page).map((c) => ["c:" + c.id, c.n]);
+    return page === "weight" ? [["weight", "Weight"]].concat(EXTRAS.weight.map(([k, l]) => [k, l]), cs)
+      : [["protein", "Protein"], ["kcal", "Calories"]].concat(MACRO_X.map(([k, l]) => [k, l]), cs);
+  }
+  function editBar(D, page, k) {
+    if (!D || !D.medit) return "";
+    const main = mainOf(page) === k;
+    return `<span class="medit"><button type="button" class="mstar${main ? " on" : ""}" data-mmain="${page}|${esc(k)}" aria-pressed="${main}" aria-label="${main ? "Your main one" : "Make it the main one"}">${main ? "\u2605" : "\u2606"}</button>${main ? ""
+      : `<button type="button" class="meye" data-mhide="${esc(k)}" aria-label="Hide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.5-6 9-6c2 0 3.7.8 5 1.8M21 12s-3.5 6-9 6c-2 0-3.7-.8-5-1.8"/><path d="M4 4l16 16"/></svg></button>`}${k.startsWith("c:") && !main ? `<button type="button" class="mdel" data-xcdel="${esc(k.slice(2))}" aria-label="Delete">\u00d7</button>` : ""}</span>`;
+  }
+  const metaTop = (D) => `<div class="mtop">${D.medit ? `<span>\u2605 your main one \u00b7 eye hides it</span>` : "<span></span>"}<button type="button" class="linkbtn medb" id="mEdit" aria-pressed="${!!D.medit}">${D.medit ? "Done" : "Edit"}</button></div>`;
+  function hiddenSection(D, page) {
+    const hid = pageMetrics(page, D).filter(([k]) => !shownX(page, k));
+    return `<div class="mhid"><button type="button" class="mhbtn" id="mhOpen" aria-expanded="${!!D.hopen}">Hidden${hid.length ? ` \u00b7 ${hid.length}` : ""} <i aria-hidden="true">${D.hopen ? "\u25b4" : "\u25be"}</i></button>
+      ${D.hopen ? `<div class="xpick">${hid.map(([k, l]) => `<button type="button" class="achip" data-mshow="${esc(k)}">+ ${esc(l)}</button>`).join("")}
+          ${D.xother ? "" : `<button type="button" class="achip" id="xOther">+ Your own\u2026</button>`}</div>
+        ${D.xother ? `<form class="xother" id="xOtherF">
+            <input class="field" id="xoName" maxlength="40" autocomplete="off" placeholder="What, e.g. Ketones" aria-label="What to measure">
+            <input class="field" id="xoUnit" maxlength="16" autocomplete="off" placeholder="Unit, e.g. mmol/L" aria-label="Unit">
+            <button type="submit" class="btn">Add</button></form>` : ""}
+        <p class="hint mhh">${hid.length ? "Tap one to show it again. Hidden numbers are kept." : "Nothing hidden. Tap Edit, then the eye, to hide one."}</p>` : ""}</div>`;
+  }
+  // Macros: today's number for your main one, when it isn't protein.
+  async function loadMac() {
+    if (!state.meId) return;
+    const k = macMain(), M = { k };
+    if (k !== "protein") {
+      if (k.startsWith("c:")) { const c = await call("app_custom", { p_code: state.code, p_person: state.meId, p_date: null });
+        M.custom = c && !c.error ? (c.list || []).filter((x) => x.page === "macros") : [];
+        const x = M.custom.find((y) => "c:" + y.id === k); if (!x) M.k = "protein"; else M.v = x.v != null ? Number(x.v) : null; }
+      else { const r = await call("app_history", { p_code: state.code, p_person: state.meId, p_days: 1, p_metric: k, p_today: todayISO() });
+        const d = (r && !r.error ? r.days || [] : []).find((x) => x.date === todayISO() && x.logged); M.v = d ? Number(d.value) : null; }
+    }
+    state.mac = M;
+  }
+  const MAC_STD = { kcal: "kcal", carbs_g: "carbs", fat_g: "fat", fiber_g: "fiber" };
+  function macMeta(k) {
+    if (k.startsWith("c:")) { const c = bioMeta(k).custom || {}; return { label: c.n || "Your own", unit: c.u || "", goal: c.g ? Number(c.g) : 0 }; }
+    const lab = { protein: "Protein", kcal: "Calories", carbs_g: "Carbs", fat_g: "Fat", fiber_g: "Fiber" }[k] || k;
+    return { label: lab, unit: k === "kcal" ? "kcal" : "g", goal: stdOf(me() || {}, k === "protein" ? "macros" : MAC_STD[k]) };
+  }
+  function macPct(k, v) { const G = macMeta(k); if (v == null || !(G.goal > 0)) return 0;
+    return k.startsWith("c:") ? Math.min(100, Math.round(v / G.goal * 100)) : stdPct(MAC_STD[k], v, G.goal) || 0; }
   // Goals, your own measures, and the main marker's readings (a year).
   async function loadBio() {
     if (!state.meId) return;
@@ -12678,7 +12830,7 @@ ${famTable(ordered)}</div>` : ""}` : roster}
     return `<svg class="biochart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${series.length} readings since ${esc(shortDay(series[0][0]))}">
       ${goal ? `<line x1="${L}" x2="${W - R}" y1="${y(goal).toFixed(1)}" y2="${y(goal).toFixed(1)}" class="tgoal"/><text x="${W - R + 6}" y="${(y(goal) + 4).toFixed(1)}" class="tgl">goal</text>` : ""}
       <path d="${series.map((p, i) => `${i ? "L" : "M"}${x(p[0]).toFixed(1)} ${y(p[1]).toFixed(1)}`).join(" ")}" class="tline"/>
-      <circle cx="${x(series.at(-1)[0]).toFixed(1)}" cy="${y(series.at(-1)[1]).toFixed(1)}" r="3.5" class="tdot"/>
+      ${series.map((p) => `<circle cx="${x(p[0]).toFixed(1)}" cy="${y(p[1]).toFixed(1)}" r="3" class="tdot"/><circle cx="${x(p[0]).toFixed(1)}" cy="${y(p[1]).toFixed(1)}" r="11" class="thit" data-tip="${esc(`${shortDay(p[0])} \u00b7 ${fmt(p[1], p[0])}`)}"/>`).join("")}
       <text x="${W - R + 6}" y="${(y(series.at(-1)[1]) + 4).toFixed(1)}" class="tlast">${esc(fmt(series.at(-1)[1]))}</text>
       <text x="${L}" y="${H - 4}" class="tax">${esc(shortDay(series[0][0]))}</text><text x="${W - R}" y="${H - 4}" class="tax" text-anchor="end">${esc(shortDay(series.at(-1)[0]))}</text></svg>`;
   }
@@ -12686,14 +12838,19 @@ ${famTable(ordered)}</div>` : ""}` : roster}
     const B = state.bio, k = B.k, M = bioMeta(k), g = bioGoal(k), val = bioVal(B);
     const ed = D.xedit === k, ged = D.gedit === k;
     return `<section class="card dsec biohero" style="--dc:var(--diet)">
-        <div class="dsh"><h2>${esc(M.label)}</h2>${ged ? `<input class="field gin" id="gIn" data-g="${esc(k)}" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="Goal" value="${g ? esc(bioShow(k, g)) : ""}" aria-label="Goal for ${esc(M.label)}">`
-          : `<button type="button" class="of dofx" data-gedit="${esc(k)}">${bioGoalWords(k, g)}</button>`}</div>
+        <div class="dsh"><h2>${esc(M.label)}</h2>${ged ? gInput(k, M.label)
+          : `<button type="button" class="of dofx" data-gedit="${esc(k)}">${bioGoalWords(k, g)}</button>`}${editBar(D, "weight", k)}</div>
         ${ed ? `<div class="dbig"><input class="dbigx xin" id="xIn" data-x="${esc(k)}" inputmode="${k === "bp" ? "text" : "decimal"}" enterkeyhint="done" autocomplete="off" placeholder="${k === "bp" ? "120/80" : "0"}" aria-label="${esc(M.label)}"><span class="dunit">${esc(M.unit)}</span></div>`
           : `<button type="button" class="dbig dbigb" data-xedit="${esc(k)}" aria-label="${esc(M.label)}: ${val || "none yet"}. Tap to log"><b style="color:${val ? "var(--ink)" : "var(--muted)"}">${val || "\u2013"}</b><span class="dunit">${esc(M.unit)}</span></button>`}
         <p class="wsub">${B.date ? `Last reading ${B.date === todayISO() ? "today" : esc(shortDay(B.date))}. Tap the number to log a new one.` : "Tap to log your first reading."}</p>
         ${D.msg && D.msgFor === "extra" ? `<p class="hint bad">${esc(D.msg)}</p>` : ""}
-        ${bioChart(B.hist, k === "bp" ? g : g, (v) => bioShow(k, v))}
+        <div class="tipwrap">${bioChart(B.hist, g, (v, d) => { const d2 = k === "bp" && d ? (B.hist2 || []).find((x) => x[0] === d) : null; return bioShow(k, v) + (d2 ? "/" + fmtNum(d2[1]) : ""); })}</div>
       </section>`;
+  }
+  // V11.7. A goal box: blood pressure is two numbers, 120/80.
+  function gInput(k, label) {
+    const g = k.startsWith("c:") ? (bioMeta(k).custom || {}).g : bioGoal(k), g2 = bioGoal2(k);
+    return `<input class="field gin" id="gIn" data-g="${esc(k)}" inputmode="${k === "bp" ? "text" : "decimal"}" enterkeyhint="done" autocomplete="off" placeholder="${k === "bp" ? "120/80" : "Goal"}" value="${g ? esc(k === "bp" ? `${fmtNum(g)}${g2 ? "/" + fmtNum(g2) : ""}` : bioShow(k, Number(g))) : ""}" aria-label="Goal for ${esc(label || "")}">`;
   }
   function bioPicker(D) {
     const cur = bioMain(), tracked = ["weight"].concat((EXTRAS.weight || []).map(([k]) => k).filter((k) => extraOn(k) || k === cur),
@@ -12704,6 +12861,7 @@ ${famTable(ordered)}</div>` : ""}` : roster}
   }
   function extraList() { try { return JSON.parse(localStorage.getItem(extraKey()) || "[]") || []; } catch { return []; } }
   function extraOn(k) {
+    if (hidList().includes(k)) return false;   // V11.7
     if (extraList().includes(k)) return true;
     const D = state.diet || {};
     if (D.xoff && D.xoff[k]) return false;
@@ -12729,11 +12887,11 @@ ${famTable(ordered)}</div>` : ""}` : roster}
       <span class="xsx"><span>${esc(shortDay(all.reduce((a, p) => p[0] < a ? p[0] : a, all[0][0])))}</span><span>latest</span></span></li>`;
   }
   function extrasCard(D, page) {
-    const bm = page === "weight" && state.bio ? state.bio.k : null;
-    const list = EXTRAS[page], on = list.filter(([k]) => k !== "kcal" && k !== "bodyfat_pct" && k !== bm && !MACRO_X.some(([f]) => f === k) && extraOn(k));
+    const bm = mainOf(page);
+    const list = EXTRAS[page], on = list.filter(([k]) => k !== "kcal" && k !== "bodyfat_pct" && k !== bm && !MACRO_X.some(([f]) => f === k) && shownX(page, k));
     // V11.6. A goal under each body number: tap to set it.
-    const gl = (k) => page !== "weight" ? "" : D.gedit === k ? `<input class="field gin" id="gIn" data-g="${esc(k)}" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="Goal" value="${bioGoal(k) ? esc(bioShow(k, bioGoal(k))) : ""}" aria-label="Goal">`
-      : `<button type="button" class="xgoal" data-gedit="${esc(k)}">${bioGoal(k) ? bioGoalWords(k, bioGoal(k)) : "+ goal"}</button>`;
+    const gl = (k) => page !== "weight" && !k.startsWith("c:") ? "" : D.gedit === k ? gInput(k)
+      : `<button type="button" class="xgoal" data-gedit="${esc(k)}">${page !== "weight" ? ((bioMeta(k).custom || {}).g ? `goal <b>${fmtNum(Number(bioMeta(k).custom.g))}</b>` : "+ goal") : bioGoal(k) ? bioGoalWords(k, bioGoal(k)) : "+ goal"}</button>`;
     const row = ([k, label, unit, mode]) => {
       const x = (D.xv || {})[k] || {}, ed = D.xedit === k;
       const val = k === "bp" ? (x.v != null && x.v2 != null ? `${fmtNum(x.v)}/${fmtNum(x.v2)}` : null)
@@ -12743,33 +12901,25 @@ ${famTable(ordered)}</div>` : ""}` : roster}
           <span class="xl">${esc(label)}${mode === "last" && x.date && val ? `<small>${x.date === todayISO() ? "today" : esc(shortDay(x.date))}</small>` : ""}${gl(k)}</span>
           ${ed ? `<input class="field xin" id="xIn" data-x="${k}" inputmode="${k === "bp" ? "text" : "decimal"}" enterkeyhint="done" autocomplete="off" placeholder="${k === "bp" ? "120/80" : "0"}" value="${esc(val || "")}" aria-label="${esc(label)}">`
             : `<button type="button" class="xv${val ? "" : " nil"}" data-xedit="${k}">${val ? esc(val) : "+ log"}</button>`}
-          <em>${esc(u)}</em></li>${mode === "last" ? miniPlot(((D.xh || {})[k] || []), (v) => fmtNum(k === "waist_in" && units.w === "kg" ? Math.round(v * 2.54 * 10) / 10 : v), k === "bp" ? (D.xh || {}).bp2 : null) : ""}`;
+          <em>${esc(u)}</em>${editBar(D, page, k)}</li>${mode === "last" ? miniPlot(((D.xh || {})[k] || []), (v) => fmtNum(k === "waist_in" && units.w === "kg" ? Math.round(v * 2.54 * 10) / 10 : v), k === "bp" ? (D.xh || {}).bp2 : null) : ""}`;
     };
     const pick = D.xpick === page;
     // V5.4. Your own measures sit with the built-in ones.
-    const mine = (D.custom || []).filter((c) => c.page === page && "c:" + c.id !== bm);
+    const mine = (D.custom || []).filter((c) => c.page === page && "c:" + c.id !== bm && shownX(page, "c:" + c.id));
     const crow = (c) => { const ed = D.xedit === "c:" + c.id, val = c.v != null ? fmtNum(Number(c.v)) : null;
       return `<li class="xrow2">
           <span class="xl">${esc(c.n)}${page === "weight" && c.date && val ? `<small>${c.date === todayISO() ? "today" : esc(shortDay(c.date))}</small>` : ""}${gl("c:" + c.id)}</span>
           ${ed ? `<input class="field xin" id="xIn" data-x="c:${esc(c.id)}" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="0" value="${esc(val || "")}" aria-label="${esc(c.n)}">`
             : `<button type="button" class="xv${val ? "" : " nil"}" data-xedit="c:${esc(c.id)}">${val ? esc(val) : "+ log"}</button>`}
-          <em>${esc(c.u || "")}</em></li>${page === "weight" ? miniPlot(c.hist || [], (v) => fmtNum(Number(v))) : ""}`; };
+          <em>${esc(c.u || "")}</em>${editBar(D, page, "c:" + c.id)}</li>${page === "weight" ? miniPlot(c.hist || [], (v) => fmtNum(Number(v))) : ""}`; };
     return `${on.length || mine.length ? `<section class="card dsec dmini xcard2" style="--dc:var(--diet)"><ul class="xlist">${on.map(row).join("")}${mine.map(crow).join("")}</ul>
         ${D.msg && D.msgFor === "extra" ? `<p class="hint bad">${esc(D.msg)}</p>` : ""}</section>` : ""}
-      <button type="button" class="linkbtn xmore" id="xMore" aria-expanded="${pick}">${pick ? "Done" : page === "macros" ? "+ Add a macro" : "+ Track more"}</button>
-      ${pick ? `<div class="xpick">${list.map(([k, label]) => `<button type="button" class="achip${extraOn(k) ? " on" : ""}" data-xpick="${k}" aria-pressed="${extraOn(k)}">${esc(label)}</button>`).join("")}
-          ${mine.map((c) => `<span class="achip on xmine">${esc(c.n)}<button type="button" data-xcdel="${esc(c.id)}" aria-label="Stop tracking ${esc(c.n)}">&times;</button></span>`).join("")}
-          ${D.xother ? "" : `<button type="button" class="achip" id="xOther">Other\u2026</button>`}</div>
-        ${D.xother ? `<form class="xother" id="xOtherF">
-            <input class="field" id="xoName" maxlength="40" autocomplete="off" placeholder="What, e.g. Ketones" aria-label="What to measure">
-            <input class="field" id="xoUnit" maxlength="16" autocomplete="off" placeholder="Unit, e.g. mmol/L" aria-label="Unit">
-            <button type="submit" class="btn">Add</button></form>
-          <p class="hint">${page === "weight" ? "Shows your latest reading, like body fat." : "One number a day, like protein."} Private to you.</p>` : ""}` : ""}`;
+      ${hiddenSection(D, page)}`;
   }
   async function loadExtras() {
     const D = state.diet;
     if (!D || !EXTRAS[D.page]) return;
-    if (D.page === "weight") await loadBio();
+    if (D.page === "weight") await loadBio(); else if (D.page === "macros") await loadMac();
     { const c = await call("app_custom", { p_code: state.code, p_person: state.meId, p_date: D.page === "macros" ? D.day || null : null });
       if (c && !c.error && state.diet === D) D.custom = c.list || []; }
     const ks = EXTRAS[D.page].filter(([k]) => k !== "kcal" && k !== "bodyfat_pct");
@@ -12904,7 +13054,7 @@ ${famTable(ordered)}</div>` : ""}` : roster}
       e.preventDefault();
       const n = (document.getElementById("xoName")?.value || "").trim(), u = (document.getElementById("xoUnit")?.value || "").trim();
       if (!n) { document.getElementById("xoName")?.focus(); return; }
-      const list = (D.custom || []).map(({ id, n, u, page }) => ({ id, n, u, page }));
+      const list = (D.custom || []).map(({ id, n, u, page, g }) => (g ? { id, n, u, page, g: Number(g) } : { id, n, u, page }));
       if (list.some((c) => c.n.toLowerCase() === n.toLowerCase() && c.page === D.page)) { D.xother = false; render(); return; }
       D.xother = false;
       saveCustom(list.concat([{ id: "c" + uuid().slice(0, 8), n, u, page: D.page }]));
@@ -12912,7 +13062,7 @@ ${famTable(ordered)}</div>` : ""}` : roster}
     document.querySelectorAll("[data-xcdel]").forEach((el) => el.addEventListener("click", () => {
       const c = (D.custom || []).find((x) => x.id === el.dataset.xcdel); if (!c) return;
       openModal({ title: `Stop tracking ${c.n}?`, body: "Its numbers are deleted too.", buttons: [
-        { label: "Delete", kind: "bad", run: () => saveCustom((D.custom || []).filter((x) => x.id !== c.id).map(({ id, n, u, page }) => ({ id, n, u, page }))) },
+        { label: "Delete", kind: "bad", run: () => saveCustom((D.custom || []).filter((x) => x.id !== c.id).map(({ id, n, u, page, g }) => (g ? { id, n, u, page, g: Number(g) } : { id, n, u, page }))) },
         { label: "Keep", kind: "quiet" }] });
     }));
     document.querySelectorAll("[data-mrm]").forEach((el) => el.addEventListener("click", () => {
@@ -12932,6 +13082,19 @@ ${famTable(ordered)}</div>` : ""}` : roster}
       el.addEventListener("click", () => { D.xedit = el.dataset.xedit; render(); const f = document.getElementById("xIn"); if (f) { f.focus(); f.select(); } }));
     // V11.6. Main marker, the folded Weight card, and goals on any marker.
     on("bioPick", "click", () => { D.bpick = !D.bpick; render(); });
+    // V11.7. Edit: star makes it the main one, the eye hides it.
+    on("mEdit", "click", () => { D.medit = !D.medit; render(); });
+    on("mhOpen", "click", () => { D.hopen = !D.hopen; D.xother = false; render(); });
+    document.querySelectorAll("[data-mmain]").forEach((el) => el.addEventListener("click", async () => {
+      const [pg, k] = el.dataset.mmain.split("|");
+      setShown(k, true);
+      try { localStorage.setItem(pg === "weight" ? bioMainKey() : macMainKey(), k); } catch {}
+      D.wopen = false; if (pg === "weight") await loadBio(); else await loadMac(); render(); }));
+    document.querySelectorAll("[data-mhide]").forEach((el) => el.addEventListener("click", () => {
+      const k = el.dataset.mhide; if (mainOf(D.page) === k) return;
+      setShown(k, false); D.xoff = Object.assign({}, D.xoff, { [k]: true }); if (D.calc && STD[D.calc] && STD[D.calc].key === k) D.calc = null; render(); }));
+    document.querySelectorAll("[data-mshow]").forEach((el) => el.addEventListener("click", () => {
+      const k = el.dataset.mshow; setShown(k, true); if (D.xoff) delete D.xoff[k]; render(); }));
     document.querySelectorAll("[data-biomain]").forEach((el) => el.addEventListener("click", async () => {
       try { localStorage.setItem(bioMainKey(), el.dataset.biomain); } catch {}
       D.bpick = false; D.wopen = false; await loadBio(); render(); }));
@@ -12942,6 +13105,16 @@ ${famTable(ordered)}</div>` : ""}` : roster}
     if (gin) { let done = false;
       const commit = async () => { if (done) return; done = true;
         const k = gin.dataset.g, raw = (gin.value || "").trim(); D.gedit = null;
+        // V11.7. Blood pressure: 120/80 (or 120\80), both numbers kept.
+        if (k === "bp") {
+          if (!raw) { render(); return; }
+          const mm = raw.match(/^(\d{2,3})\s*[\/\\ ]\s*(\d{2,3})$/);
+          if (!mm) { D.msg = "Type it as 120/80."; D.msgFor = "extra"; render(); return; }
+          const a = await call("app_set_goal", { p_code: state.code, p_person: state.meId, p_target: Number(mm[1]), p_metric: "bp_sys" });
+          const r2 = a.error ? a : await call("app_set_goal", { p_code: state.code, p_person: state.meId, p_target: Number(mm[2]), p_metric: "bp_dia" });
+          if (r2.error) { D.msg = r2.offline ? "No signal. Not saved yet." : r2.error; D.msgFor = "extra"; }
+          await loadExtras(); render(); return;
+        }
         let v = raw ? parseFloat(raw.replace(",", ".")) : null;
         if (raw && !(v > 0)) { D.msg = "Type a number above zero."; D.msgFor = "extra"; render(); return; }
         if (v != null && k === "waist_in" && units.w === "kg") v = Math.round(v / 2.54 * 100) / 100;
@@ -12973,7 +13146,7 @@ ${famTable(ordered)}</div>` : ""}` : roster}
           if (!Number.isFinite(v)) { D.msg = "Type a number."; D.msgFor = "extra"; render(); return; }
           res = await call("app_custom_log", { p_code: state.code, p_person: state.meId, p_cid: k.slice(2), p_date: day, p_value: v });
         } else if (k === "bp") {
-          const mm = raw.match(/^(\d{2,3})\s*[\/ ]\s*(\d{2,3})$/);
+          const mm = raw.match(/^(\d{2,3})\s*[\/\\ ]\s*(\d{2,3})$/);
           if (!mm) { D.msg = "Type it as 120/80."; D.msgFor = "extra"; render(); return; }
           const a = await send("bp_sys", Number(mm[1])); res = a.error ? a : await send("bp_dia", Number(mm[2]));
         } else {
