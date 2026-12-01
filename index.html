@@ -3378,6 +3378,22 @@ button.fendj b { color:var(--accent); }
 .cfnone { margin:0; padding:0 14px 14px; }
 .cfrd { font-style:normal; color:#2f9e6e; font-weight:700; }
 
+/* ---------- V12.1: a person's steps; message alerts; Notes only ---------- */
+.pfsheet { padding-bottom:calc(18px + env(safe-area-inset-bottom)); }
+.pfhead { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+.pfhead .fav { width:44px; height:44px; box-shadow:none; opacity:1; flex:none; }
+.pfname { flex:1; min-width:0; display:flex; flex-direction:column; } .pfname b { font-size:18px; } .pfname small { color:var(--muted); font-size:12.5px; }
+.pfhead .stx { position:static; }
+.pfeye { margin:0 0 8px; }
+.pfchart { margin:10px 0 6px; min-height:56px; }
+.pfsum { margin:2px 0 14px; font-size:13.5px; color:var(--ink-2); text-align:center; }
+.pfacts { display:flex; align-items:center; gap:10px; } .pfacts .btn { flex:1; }
+.hmsg { display:flex; align-items:center; gap:10px; }
+.hmsgb { flex:1; min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:1px; border:none; background:none; color:var(--ink); font:inherit; text-align:left; padding:0; cursor:pointer; }
+.hmsgb span { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--ink-2); font-size:13.5px; }
+.hmsgx { flex:none; width:30px; height:30px; border-radius:50%; border:none; background:color-mix(in oklab, var(--ink) 10%, transparent); color:var(--ink-2); cursor:pointer; }
+.esadd { display:block; margin:10px auto 6px; font-weight:700; }
+.trjour { margin-top:16px; } .trjbody { padding:4px 0 8px; }
 /* ---------- V11.7: hide or star any metric; tap-a-dot graphs ---------- */
 .mtop { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 2px 10px; font-size:12.5px; color:var(--muted); }
 .mtop .medb { font-weight:700; }
@@ -3982,7 +3998,7 @@ button.jtile { cursor:pointer; }
 
   // Bump this when the file changes, so you can tell at a glance which
   // version a phone is actually running after a deploy.
-  const APP_VERSION = "11.7";
+  const APP_VERSION = "12.1";
 
   /* ---------- tiny helpers ---------------------------------------- */
   const app = document.getElementById("app");
@@ -4521,6 +4537,20 @@ button.jtile { cursor:pointer; }
     return `<div class="hcheer hcmt" role="status"><span class="hcheerh" aria-hidden="true">\u{1F4AC}</span><span><b>${esc(names)}</b> commented on your day</span>
       <button type="button" class="hcheerok" id="cmSee">See</button></div>`;
   }
+  // V12.1. A message to you (or a group you're in) pops up in the app until
+  // you open it or close the banner. The whole-tribe chat only counts.
+  const msgSeenKey = () => "fhd.msgseen." + state.code + "." + state.meId;
+  function msgBanner() {
+    if (state.chat) return "";
+    let seen = ""; try { seen = localStorage.getItem(msgSeenKey()) || ""; } catch {}
+    const t = (state.chats || []).filter((x) => x.thread !== "family" && x.unread && x.last && !x.last.mine && String(x.last.at) > seen)
+      .sort((a, b) => String(b.last.at).localeCompare(String(a.last.at)))[0];
+    if (!t) return "";
+    const grp = /^grp:/.test(t.thread);
+    return `<div class="hcheer hmsg" role="status"><span class="hcheerh" aria-hidden="true">\u{1F4AC}</span>
+      <button type="button" class="hmsgb" data-msgban="${esc(t.thread)}" data-at="${esc(t.last.at)}"><b>${esc(grp ? `${firstName(t.last)} in ${t.name}` : t.name)}</b><span>${esc(String(t.last.body || "Photo").slice(0, 80))}</span></button>
+      <button type="button" class="hmsgx" id="msgBanX" data-at="${esc(t.last.at)}" aria-label="Dismiss">\u2715</button></div>`;
+  }
   async function seenComments() { if (!(state.cmNew || []).length) return; state.cmNew = [];
     await call("app_comments_new", { p_code: state.code, p_person: state.meId, p_seen: true }); }
   const soc = (id) => (state.social && state.social.by && state.social.by[id]) || {};
@@ -4822,7 +4852,7 @@ button.jtile { cursor:pointer; }
   }
   // V10.7. Notes: the same box in the ✎ sheet and at the top of Family.
   function wireNotes() {
-    on("noteOpen", "click", () => { state.chat = null; state.person = null; state.noteSheet = { t: "", tag: lastTag() }; render(); document.getElementById("nsText")?.focus(); });
+    on("noteOpen", "click", () => { state.chat = null; state.person = null; state.noteSheet = { t: "", tag: "" }; render(); document.getElementById("nsText")?.focus(); });
     const box = (px) => px === "ns" ? state.noteSheet : px === "qe" ? state.qEdit : state.qMine;
     const keep = (px) => { const D = box(px); if (!D) return; const t = document.getElementById(px + "Text"), s = document.getElementById(px + "Src"); if (t) D.t = t.value; if (s) D.src = s.value; };
     ["ns", "qn", "qe"].forEach((px) => {
@@ -4831,22 +4861,23 @@ button.jtile { cursor:pointer; }
     });
     document.querySelectorAll("[data-ntag]").forEach((el) => {
       el.addEventListener("pointerdown", (e) => e.preventDefault());   // keep the keyboard and the box where they are
-      el.addEventListener("click", (e) => { e.preventDefault(); const [px, tag] = el.dataset.ntag.split("|"), D = box(px); if (!D) return; keep(px); D.tag = D.tag === tag ? "" : tag;
-        document.querySelectorAll(`[data-ntag^="${px}|"]`).forEach((b) => { const on = b.dataset.ntag === px + "|" + D.tag; b.setAttribute("aria-pressed", String(on)); b.setAttribute("aria-checked", String(on)); }); }); });
+      el.addEventListener("click", (e) => { e.preventDefault(); const [px, tag] = el.dataset.ntag.split("|"), D = box(px); if (!D) return; keep(px); D.tag = tagToggle(D.tag, tag);
+        document.querySelectorAll(`[data-ntag^="${px}|"]`).forEach((b) => { b.setAttribute("aria-pressed", String(tagHas(D.tag, b.dataset.ntag.split("|")[1]))); }); }); });
     document.querySelectorAll("[data-ntsrc]").forEach((el) => el.addEventListener("click", () => { const px = el.dataset.ntsrc, D = box(px); if (!D) return; keep(px); D.src = ""; render(); document.getElementById(px + "Src")?.focus(); }));
-    document.querySelectorAll("[data-ntx]").forEach((el) => el.addEventListener("click", () => { if (el.dataset.ntx === "qe") state.qEdit = null; else state.qMine = { t: "", tag: lastTag() }; render(); }));
-    on("qnOpen", "click", () => { const D = state.qMine || (state.qMine = { t: "", tag: lastTag() }); D.open = !D.open; render(); if (D.open) document.getElementById("qnText")?.focus(); });
+    document.querySelectorAll("[data-ntx]").forEach((el) => el.addEventListener("click", () => { if (el.dataset.ntx === "qe") state.qEdit = null; else state.qMine = { t: "", tag: "" }; render(); }));
+    on("qnOpen", "click", () => { const D = state.qMine || (state.qMine = { t: "", tag: "" }); D.open = !D.open; render(); if (D.open) document.getElementById("qnText")?.focus(); });
     on("nsX", "click", () => { state.noteSheet = null; render(); }); on("nsBg", "click", () => { state.noteSheet = null; render(); });
     document.querySelectorAll("[data-ntgo]").forEach((el) => el.addEventListener("click", async () => { const px = el.dataset.ntgo, D = box(px); if (!D || D.busy) return; keep(px);
       if (!String(D.t || "").trim()) { D.err = "Write what you learned."; render(); return; }
+      if (!tagList(D.tag).length) { D.err = "Pick a tag (one or more)."; render(); return; }   // V12.1: a tag is a must; the source isn't
       D.busy = true; D.err = null; render();
       const r = px === "qe" ? await call("app_insight_edit", { p_code: state.code, p_person: state.meId, p_id: D.id, p_text: D.t, p_topic: D.tag || null, p_source: D.src || null })
         : await call("app_insight_add", { p_code: state.code, p_person: state.meId, p_text: D.t, p_topic: D.tag || null, p_source: D.src || null });
       if (r.error) { D.busy = false; D.err = r.offline ? "No signal. Not saved yet." : r.error; render(); return; }
       if (px !== "qe") try { localStorage.setItem("fhd.ftag", D.tag || ""); } catch {}
       if (px === "qe") { state.qEdit = null; toast("Saved.", "ok"); await loadQuotes(); render(); return; }
-      if (px === "ns") state.noteSheet = null; else state.qMine = { t: "", tag: D.tag || "", open: false };
-      toast("Shared in Insights \u203a Family.", "ok"); await loadQuotes(); render(); }));
+      if (px === "ns") state.noteSheet = null; else state.qMine = { t: "", tag: "", open: false };
+      toast("Shared in Notes.", "ok"); await loadQuotes(); render(); }));
   }
   function wireChat() {
     wireNotes(); wireTribes();
@@ -4855,6 +4886,10 @@ button.jtile { cursor:pointer; }
         if (r.error) { toast(r.offline ? "No signal." : r.error, "bad"); return; }
         toast(`\u2744 Freeze added. You hold ${r.freezes}.`, "ok"); await Promise.all([loadToday(), loadGarden()]); render(); } }, { label: "Not now", kind: "quiet" }] })));
     clearInterval(chatTick); chatTick = null;
+    document.querySelectorAll("[data-msgban]").forEach((el) => el.addEventListener("click", () => {
+      try { localStorage.setItem(msgSeenKey(), el.dataset.at); } catch {}
+      state.person = null; state.prof = null; state.chat = { thread: null }; openThread(el.dataset.msgban); }));
+    on("msgBanX", "click", (e) => { try { localStorage.setItem(msgSeenKey(), e.currentTarget.dataset.at); } catch {} render(); });
     on("chatOpen", "click", () => { state.chat = { thread: null }; state.person = null; render(); loadChats().then(() => { if (state.chat && !state.chat.thread) render(); }); });
     if (!state.chat) return;
     const close = () => { state.chat = null; render(); };
@@ -5094,6 +5129,7 @@ button.jtile { cursor:pointer; }
     if (state.tribesOpen) return tribesSheet();
     if (state.snapDraft) return snapSheet();
     if (state.shareMenu) return shareMenu();
+    if (state.prof) return profSheet();
     const id = state.person; if (!id) return "";
     if (id === "__end") return storyEnd();
     if (id === state.meId) return myStory();
@@ -5122,6 +5158,53 @@ button.jtile { cursor:pointer; }
         ${open ? `<div class="stacts">${cheerBtn(x, "cheerbtn")}</div>${cheeredBy(S) ? `<p class="stfrom">${cheeredBy(S)}</p>` : ""}` : ""}
         <button type="button" class="btn stnext" id="${last ? (open ? "stEnd" : "psDone2") : "stNext"}">${last ? (open ? "Finish ›" : "Done") : `Next: ${esc(firstName(L[i + 1]))} ›`}</button>
       </footer></div>`;
+  }
+  // V12.1. Tap a name in Tribe: their steps, Week | Month | Year, dots joined
+  // by a line (tap one for the day), their goal dashed; Message, and Nudge
+  // on a day they haven't logged.
+  async function loadProf(id) {
+    const r = await call("app_person_steps", { p_code: state.code, p_person: state.meId, p_of: id });
+    if (state.prof && state.prof.id === id) { state.prof.data = r && !r.error ? r : null; state.prof.err = r && r.error; render(); }
+  }
+  function openProf(id) { state.person = null; state.storyQ = null; state.prof = { id, span: "w" }; render(); loadProf(id); }
+  const dmThread = (a, b) => "dm:" + [String(a), String(b)].sort().join(":");
+  function profSheet() {
+    const P = state.prof, D = P.data, x = gpx(P.id) || (state.people || []).find((q) => q.id === P.id) || {}, mine = P.id === state.meId;
+    const hue = ((state.people || []).find((q) => q.id === P.id) || {}).hue || 200, name = (D && D.name) || x.name || "";
+    const MS3 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    let chart = `<p class="hint">Loading\u2026</p>`, sum = "";
+    if (P.err) chart = `<p class="hint bad">${esc(P.err)}</p>`;
+    else if (D) {
+      const S = D.days || {}, today = D.today || todayISO(), v = (iso) => S[iso] == null ? null : Number(S[iso]);
+      let vals, labs, got;
+      if (P.span === "y") {
+        const y0 = Number(today.slice(0, 4)), m0 = Number(today.slice(5, 7)) - 1;
+        const months = Array.from({ length: 12 }, (_, i) => { const d = new Date(Date.UTC(y0, m0 - 11 + i, 1)), y = d.getUTCFullYear(), mo = d.getUTCMonth() + 1, n = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+          return { lab: MS3[mo - 1], ds: Array.from({ length: n }, (_, j) => `${y}-${pad(mo)}-${pad(j + 1)}`) }; });
+        vals = months.map((M) => { const L = M.ds.map(v).filter((z) => z !== null); return L.length ? L.reduce((a, b) => a + b, 0) / L.length : null; });
+        labs = months.map((M) => `${M.lab} average`); got = Object.keys(S).filter((d) => d > shiftISO(today, -365)).map(v);
+      } else {
+        const ds = P.span === "w" ? Array.from({ length: 7 }, (_, i) => shiftISO(mondayOf(today), i))
+          : (() => { const y = Number(today.slice(0, 4)), mo = Number(today.slice(5, 7)), n = new Date(Date.UTC(y, mo, 0)).getUTCDate(); return Array.from({ length: n }, (_, j) => `${y}-${pad(mo)}-${pad(j + 1)}`); })();
+        vals = ds.map((d) => d > today ? undefined : v(d)); labs = ds.map((d) => shortDay(d)); got = ds.map(v);
+      }
+      got = got.filter((z) => z !== null);
+      const avg = got.length ? Math.round(got.reduce((a, b) => a + b, 0) / got.length) : null, hit = got.filter((z) => z >= Number(D.goal || 0)).length;
+      sum = got.length ? `<p class="pfsum">Average <b>${num(avg)}</b> \u00b7 at goal <b>${hit}</b> of ${got.length} day${got.length === 1 ? "" : "s"} logged</p>` : "";
+      chart = `<div class="jtr pfchart">${trendLine("steps", vals, D.goal ? Number(D.goal) : null, labs)}</div>`;
+    }
+    const tabs = `<div class="jrange" role="group" aria-label="Span">${[["w", "Week"], ["m", "Month"], ["y", "Year"]].map(([v0, t]) => `<button type="button" data-pfspan="${v0}" aria-pressed="${P.span === v0}">${t}</button>`).join("")}</div>`;
+    const S0 = soc(P.id);
+    return `<div class="sheetbg" id="pfBg"></div>
+      <div class="stdsheet pfsheet" role="dialog" aria-label="${esc(name)}'s steps">
+        <header class="pfhead"><span class="fav" style="--hc:hsl(${hue} 62% 48%)">${esc(initials(name || "?"))}</span>
+          <span class="pfname"><b>${mine ? "You" : esc(name)}</b><small>${D ? `\u{1F525} ${D.streak || 0}-day streak \u00b7 goal ${num(Number(D.goal || 0))}` : ""}</small></span>
+          <button type="button" class="stx" id="pfX" aria-label="Close">\u2715</button></header>
+        <p class="eyebrow pfeye">\u{1F45F} Steps</p>
+        ${tabs}${chart}${sum}
+        ${mine ? "" : `<div class="pfacts"><button type="button" class="btn" id="pfMsg">Message ${esc(firstName({ name }))}</button>
+          ${x.logged === false ? (S0.nudged ? `<span class="nudged">\u2713 Nudged</span>` : `<button type="button" class="btn-quiet" id="pfNudge">Nudge</button>`) : ""}</div>`}
+      </div>`;
   }
   function storyEnd() {
     const T = (state.camp || {}).today;
@@ -5179,6 +5262,16 @@ button.jtile { cursor:pointer; }
       state.storyQ = null; state.storyDay = null; state.person = id; render(); }));
     const shut = () => { state.person = null; state.storyQ = null; state.storyDay = null; render(); };
     on("psDone", "click", shut); on("psDone2", "click", shut); on("psBg", "click", shut);
+    // V12.1. The person's steps sheet.
+    document.querySelectorAll("[data-prof]").forEach((el) => el.addEventListener("click", (e) => { e.stopPropagation(); openProf(el.dataset.prof); }));
+    const pshut = () => { state.prof = null; render(); };
+    on("pfX", "click", pshut); on("pfBg", "click", pshut);
+    document.querySelectorAll("[data-pfspan]").forEach((el) => el.addEventListener("click", () => { if (state.prof) { state.prof.span = el.dataset.pfspan; render(); } }));
+    on("pfMsg", "click", async () => { const id = state.prof && state.prof.id; if (!id) return;
+      state.prof = null; state.chat = { thread: null }; render();
+      if (!(state.chats || []).some((t) => t.with_id === id)) await loadChats();
+      const t = (state.chats || []).find((y) => y.with_id === id); openThread(t ? t.thread : dmThread(state.meId, id)); });
+    on("pfNudge", "click", () => { const id = state.prof && state.prof.id; if (!id) return; state.prof = null; state.person = id; render(); });
     on("stNext", "click", () => { const L = storyList(), i = L.findIndex((y) => y.id === state.person); state.storyDay = null; state.person = (L[i + 1] || {}).id || "__end"; render(); });
     on("stEnd", "click", () => { state.storyDay = null; state.person = "__end"; render(); });
     document.querySelectorAll("[data-sday]").forEach((el) => el.addEventListener("click", () => {
@@ -5344,7 +5437,7 @@ button.jtile { cursor:pointer; }
       const end = x.logged ? `<span class="wkend">${fire}</span>`
         : `<span class="wkend">${fire}${mine ? `<button type="button" class="wkact" data-go="steps">Log</button>`
         : `<button type="button" class="wkact${soc(x.id).nudged ? " done" : ""}" data-pnudge="${x.id}">${soc(x.id).nudged ? "Nudged" : "Nudge"}</button>`}</span>`;
-      return `<li><button type="button" class="wkn" data-pnudge="${x.id}" aria-label="${mine ? "You" : esc(x.name)}: ${ds.size} of ${dow} days logged this week">${mine ? "You" : esc(firstName(x))}</button><span class="wkd">${cells}</span>${end}</li>`; };
+      return `<li><button type="button" class="wkn" data-prof="${x.id}" aria-label="${mine ? "You" : esc(x.name)}: ${ds.size} of ${dow} days logged this week">${mine ? "You" : esc(firstName(x))}</button><span class="wkd">${cells}</span>${end}</li>`; };
     const lg = (G.people || []).filter((x) => (x.id === state.meId || x.recent) && x.logged).length, all = (G.people || []).filter((x) => x.id === state.meId || x.recent).length;
     return `<section class="wkchart" aria-label="Steps this week: who logged and who hit their goal">
       <p class="feedh"><span>\u{1F45F} Steps this week</span><span class="wktoday">today <b>${lg}/${all}</b></span></p>
@@ -8567,6 +8660,7 @@ button.jtile { cursor:pointer; }
     `<button type="button" class="crestb${c === cur ? " on" : ""}" data-${key}="${c}" role="radio" aria-checked="${c === cur}" aria-label="Crest ${c}">${c}</button>`).join("")}</div>`;
   function wireTribeSheet() {
     on("tribeGoal", "click", () => { state.tribeSheet = {}; seedTribe(); render(); });
+    on("trJour", "click", () => { state.trJour = !state.trJour; render(); if (state.trJour) loadJourney(); });
     on("tribeGoal2", "click", () => { state.tribeSheet = {}; seedTribe(); render(); });
     if (!state.tribeSheet) return;
     const close = () => { state.tribeSheet = null; render(); };
@@ -8836,7 +8930,7 @@ button.jtile { cursor:pointer; }
           const c = famCells(p), mine = p.id === state.meId, x = gp(p.id) || {};
           const d = (x.days || []).length;
           return `<tr${mine ? ` class="me"` : ""}><th class="fn" scope="row" style="--hc:hsl(${p.hue} 58% 42%)">
-              <button type="button" class="ftn" ${mine ? `id="streakOpen2"` : `data-pnudge="${p.id}"`} data-person="${p.id}">${G && x.level ? badgeSVG(x.level, 16) : `<i aria-hidden="true"></i>`}${esc(p.name)}</button></th>
+              <button type="button" class="ftn" ${mine ? `id="streakOpen2"` : `data-prof="${p.id}"`} data-person="${p.id}">${G && x.level ? badgeSVG(x.level, 16) : `<i aria-hidden="true"></i>`}${esc(p.name)}</button></th>
             ${G ? `<td class="fpt${x.streak ? "" : " nil"}">${x.streak || "–"}</td><td class="fdy${d >= 4 ? " up" : ""}${x.recent || mine ? "" : " nil"}">${x.recent || mine ? d + "/7" : "–"}</td>` : ""}
             ${ks.map((k, i) => {
               const v = c[k], nil = v === null || v === undefined, g = cols[i].first ? " g0" : "";
@@ -8868,7 +8962,7 @@ button.jtile { cursor:pointer; }
           ${m ? `<button type="button" class="hpen" id="noteOpen" aria-label="Quick note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>` : ""}
           ${m ? `<button type="button" class="hinfo${tourSeen() && !ownerNews() ? "" : " new"}" id="tourBtn" aria-label="Help and feedback">i</button>` : ""}</span>
       </div>
-      ${m ? cheerBanner() + commentsBanner() : ""}
+      ${m ? msgBanner() + cheerBanner() + commentsBanner() : ""}
       ${m && homePast() && (tab === "today" || tab === "me") ? `<div class="hpast" role="status"><span>Showing <b>${esc(fullDate(state.boardDay))}</b></span><button type="button" class="hpastgo" id="hToday">Back to today</button></div>` : ""}`;
     let body;
     // V7.3. Arriving by your family's link: type your name and you are in;
@@ -8885,15 +8979,15 @@ button.jtile { cursor:pointer; }
     else if (tab === "tribe") body = `
       <section class="htab htribe" aria-label="Your tribe">
         <div class="htabh"><button type="button" class="htabt" id="tribeGoal" aria-label="Tribe name, crest, goal and people"><h2>Tribe</h2></button></div>
-        ${segTabs("trSeg", state.trSeg)}
-        ${state.trSeg === "progress" ? journeyTribeBody() : `
         ${spotlight()}
         ${weekChart()}
-        ${recapCard()}`}
-        ${state.trSeg === "progress" ? "" : state.people.length ? `<button type="button" class="allnums" id="allNums" aria-expanded="${!!state.allNums}">${state.allNums ? "Hide the numbers" : "All numbers \u203a"}</button>
+        ${recapCard()}
+        ${state.people.length ? `<button type="button" class="allnums" id="allNums" aria-expanded="${!!state.allNums}">${state.allNums ? "Hide the numbers" : "All numbers \u203a"}</button>
           ${state.allNums ? `<div class="roster"><div class="tdayrow">${nav()}<button type="button" class="hshare" id="waShare" aria-label="Share ${state.boardDay ? esc(shortDay(famDayISO())) : "today"} on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M6 11v9h12v-9"/></svg></button></div>
 ${famTable(ordered)}</div>` : ""}` : roster}
-        ${leaguePaused() || state.trSeg === "progress" ? "" : leagueLine()}
+        ${leaguePaused() ? "" : leagueLine()}
+        <div class="evrows trjour"><div class="evsec${state.trJour ? " on" : ""}"><button type="button" class="evrow" id="trJour" aria-expanded="${!!state.trJour}"><b>The tribe's journey</b><small>months and milestones</small><i aria-hidden="true">${state.trJour ? "\u2212" : "+"}</i></button>
+          ${state.trJour ? `<div class="trjbody">${journeyTribeBody()}</div>` : ""}</div></div>
       </section>`;
     else if (tab === "evidence") body = campfireView();
     else if (tab === "sparks") body = sparksView();
@@ -9273,40 +9367,43 @@ ${famTable(ordered)}</div>` : ""}` : roster}
     let h = 0; for (const c of todayISO()) h = (h * 31 + c.charCodeAt(0)) >>> 0;
     const a = xs.slice(); for (let i = a.length - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; const j = h % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a;
   }
+  // V12.1. Quotes are gone: this tab is your family's Notes, nothing else.
   function sparksView() {
-    if (state.qSeg === undefined) { try { state.qSeg = localStorage.getItem("fhd.qseg") || "quotes"; } catch { state.qSeg = "quotes"; } }
-    return `<section class="htab hcamp hquotes" aria-label="Insights"><div class="htabh"><h2>Insights</h2></div><p class="qtag">Replace doomscrolling with micro-learning</p>
-      <div class="cfseg" role="tablist" aria-label="Quotes or notes">${[["quotes", "Quotes"], ["family", "Notes"]].map(([v, t]) => `<button type="button" role="tab" class="${(state.qSeg || "quotes") === v ? "on" : ""}" data-qseg="${v}" aria-selected="${(state.qSeg || "quotes") === v}">${t}</button>`).join("")}</div>
-      ${state.qSeg === "family" ? familyView() : quotesView()}</section>`;
+    return `<section class="htab hcamp hquotes" aria-label="Notes"><div class="htabh"><h2>Notes</h2></div><p class="qtag">What your family is learning</p>
+      ${familyView()}</section>`;
   }
   // V11.1. Inner life, then people, then body and mind, then money and the future, then play.
   const FAM_TAGS = ["Faith", "Family", "Friends", "Fitness", "Focus", "Finance", "Foresight", "Fun"];
+  // V12.1. A note has one or more tags, kept as "Faith,Fitness" in the Fs' order.
+  const tagList = (s0) => String(s0 || "").split(",").map((x) => x.trim()).filter(Boolean);
+  const tagHas = (s0, t) => tagList(s0).includes(t);
+  const tagToggle = (s0, t) => { const L = tagList(s0), on = L.includes(t); return FAM_TAGS.filter((x) => x === t ? !on : L.includes(x)).join(","); };
   const lastTag = () => { try { return localStorage.getItem("fhd.ftag") || ""; } catch { return ""; } };
   // The note box: type, optionally tag (it remembers your last) and add a source, send.
   function noteFields(px, D) {
     return `<div class="ntbox${px === "ns" || D.open || String(D.t || "").trim() ? " open" : ""}" id="${px}Box"><textarea class="field nttext" id="${px}Text" rows="${px === "ns" ? 3 : 2}" maxlength="2000" placeholder="Jot what you learned…" aria-label="What you learned">${esc(D.t || "")}</textarea>
-      <div class="ntrest"><div class="nttags" role="radiogroup" aria-label="Tag (optional)">${FAM_TAGS.map((t) => `<button type="button" class="qc" data-ntag="${px}|${t}" role="radio" aria-checked="${D.tag === t}" aria-pressed="${D.tag === t}">${t}</button>`).join("")}</div>
+      <div class="ntrest"><div class="nttags" role="group" aria-label="Tags: pick one or more">${FAM_TAGS.map((t) => `<button type="button" class="qc" data-ntag="${px}|${t}" aria-pressed="${tagHas(D.tag, t)}">${t}</button>`).join("")}</div>
         <input class="field ntsrc" id="${px}Src" maxlength="160" autocomplete="off" placeholder="Source (optional)" value="${esc(D.src || "")}" aria-label="Source, optional">
         <div class="ntbar"><span></span><span>${px === "qn" || px === "qe" ? `<button type="button" class="linkbtn" data-ntx="${px}">Cancel</button>` : ""}<button type="button" class="btn ntgo" data-ntgo="${px}" ${D.busy ? "disabled" : ""}>${D.busy ? "Saving\u2026" : px === "qe" ? "Save" : "Share"}</button></span></div>
         ${D.err ? `<p class="hint bad">${esc(D.err)}</p>` : ""}</div></div>`;
   }
   function noteSheet() {
     const D = state.noteSheet;
-    return `<div class="sheetbg" id="nsBg"></div><div class="stdsheet nssheet" role="dialog" aria-label="Quick note"><p class="eyebrow">Quick note \u00b7 Insights \u203a Family</p>
+    return `<div class="sheetbg" id="nsBg"></div><div class="stdsheet nssheet" role="dialog" aria-label="Quick note"><p class="eyebrow">New note</p>
       ${noteFields("ns", D)}<div class="stdbtns"><button type="button" class="btn-quiet" id="nsX">Cancel</button></div></div>`;
   }
   function familyView() {
     const Q = state.quotes; if (!Q || (!Q.list && !Q.err)) { if (!(Q && Q.busy)) setTimeout(() => loadQuotes(), 0); }
     const saved = new Set((Q && Q.saved) || []), f = state.qFilter && state.qFilter !== "all" && (FAM_TAGS.includes(state.qFilter) || state.qFilter === "saved") ? state.qFilter : "", who = state.qWho || "";
-    const D = state.qMine || (state.qMine = { t: "", tag: lastTag() });
+    const D = state.qMine || (state.qMine = { t: "", tag: "" });
     const all = familyInsights();
-    let xs = f === "saved" ? all.filter((q) => saved.has(q.k)) : f ? all.filter((q) => q.p === f) : all;
+    let xs = f === "saved" ? all.filter((q) => saved.has(q.k)) : f ? all.filter((q) => tagHas(q.p, f)) : all;
     if (who) xs = xs.filter((q) => q.pid === who);
     const writers = [...new Map(all.filter((q) => q.pid).map((q) => [q.pid, q])).values()];
     const chip = (v, label, on) => `<button type="button" class="qc" data-qf="${esc(v)}" aria-pressed="${on}">${esc(label)}</button>`;
     const card = (q) => { const op = state.qOpen === q.k, sv = saved.has(q.k), x = (state.people || []).find((y) => y.id === q.pid) || {};
       return `<article class="qcard sp qfam${op ? " open" : ""}"><button type="button" class="qbody" data-qopen="${q.k}" aria-expanded="${op}">
-          <span class="qa"><span class="fav fsm" style="--hc:hsl(${x.hue || 200} 62% 48%)">${esc(initials(q.a || "?"))}</span> ${esc(q.own ? "You" : firstName({ name: q.a }))} <small>${q.p ? `\u00b7 ${esc(q.p)} ` : ""}\u00b7 ${chatAgo(q.at)}</small>${sv ? ` <i class="qsv" aria-label="Saved">\u2605</i>` : ""}</span>
+          <span class="qa"><span class="fav fsm" style="--hc:hsl(${x.hue || 200} 62% 48%)">${esc(initials(q.a || "?"))}</span> ${esc(q.own ? "You" : firstName({ name: q.a }))} <small>${q.p ? `\u00b7 ${esc(tagList(q.p).join(" \u00b7 "))} ` : ""}\u00b7 ${chatAgo(q.at)}</small>${sv ? ` <i class="qsv" aria-label="Saved">\u2605</i>` : ""}</span>
           <span class="qt">${op || q.t.length <= 280 ? esc(q.t) : `${esc(q.t.slice(0, 240).trimEnd())}\u2026 <b class="qmorel">More</b>`}</span>${q.s && op ? `<span class="qsrc">\u2014 ${esc(q.s)}</span>` : ""}</button>
         ${op ? `<div class="qfbar"><button type="button" class="qsave${sv ? " on" : ""}" data-qsave="${q.k}" aria-pressed="${sv}">${sv ? "\u2605 Saved" : "\u2606 Save"}</button>${q.own ? `<button type="button" class="linkbtn" data-qedit="${q.id}">Edit</button>` : ""}${q.own || (Q && Q.owner) ? `<button type="button" class="linkbtn gdel" data-qdel="${q.id}">Remove</button>` : ""}</div>` : ""}</article>`; };
     const card2 = (q) => state.qEdit && state.qEdit.id === q.id ? `<article class="qcard sp qfam qedit"><div class="qnote">${noteFields("qe", state.qEdit)}</div></article>` : card(q);
@@ -9419,7 +9516,7 @@ ${famTable(ordered)}</div>` : ""}` : roster}
       if (r && r.error) { toast(r.offline ? "No signal. Not saved yet." : r.error, "bad"); await loadQuotes(); }
     }));
     document.querySelectorAll("[data-qdel]").forEach((el) => el.addEventListener("click", () => {
-      openModal({ title: "Remove this insight?", body: "It leaves everyone's Insights and Saved.", buttons: [{ label: "Remove", kind: "bad", run: async () => {
+      openModal({ title: "Remove this note?", body: "It leaves everyone's Notes and Saved.", buttons: [{ label: "Remove", kind: "bad", run: async () => {
         await call("app_quote_delete", { p_code: state.code, p_person: state.meId, p_id: Number(el.dataset.qdel) }); state.qOpen = null; await loadQuotes(); render(); } }, { label: "Keep", kind: "quiet" }] }); }));
     on("qAdd", "click", () => { state.qAdd = { text: "", p: "", err: null }; render(); document.getElementById("qaText")?.focus(); });
     on("qaX", "click", () => { state.qAdd = null; render(); });
@@ -9520,21 +9617,18 @@ ${famTable(ordered)}</div>` : ""}` : roster}
   // V10.6. Evidence: Studies (one a day, as one screen) | Essays (the owner's,
   // read in full with their sources). Saved items come off with \u00d7.
   function evidenceView(C) {
-    const T = C.today, L = C.library || [], O = state.cfOpen || {}, seg = state.evSeg === "essays" ? "essays" : "studies";
-    const head = `<div class="htabh"><h2>Evidence</h2>${seg === "essays" && C.owner ? `<button type="button" class="qplus" id="esNew" aria-label="Add an essay">+</button>` : ""}</div>
-      <div class="cfseg" role="tablist" aria-label="Studies or essays">${[["studies", "Studies"], ["essays", "Essays"]].map(([v, t]) => `<button type="button" role="tab" class="${seg === v ? "on" : ""}" data-evseg="${v}" aria-selected="${seg === v}">${t}</button>`).join("")}</div>`;
+    // V12.1. No sub-tabs: essays are a closed section under All studies.
+    const T = C.today, L = C.library || [], O = state.cfOpen || {}, seg = "studies";
+    const head = `<div class="htabh"><h2>Evidence</h2></div>`;
     const ST = L.filter((x) => (x.kind || "study") === "study"), ES = L.filter((x) => x.kind === "essay");
     const row = (key, label, meta, body) => `<div class="evsec${O[key] ? " on" : ""}"><button type="button" class="evrow" data-cfsec="${key}" aria-expanded="${!!O[key]}"><b>${label}</b><small>${meta}</small><i aria-hidden="true">${O[key] ? "\u2212" : "+"}</i></button>${O[key] ? body : ""}</div>`;
     const savedRow = (xs, key) => row(key, "Saved", String(xs.length), xs.length ? `<ul class="evsvlist">${xs.map((x) => `<li>${cfCard(x)}<button type="button" class="evunsave" data-unsave="${x.id}" aria-label="Remove ${esc(x.title)} from Saved">\u00d7</button></li>`).join("")}</ul>`
       : `<p class="hint cfnone">Tap \u2606 Save on one to keep it here.</p>`);
-    if (seg === "essays") {
-      const card = (x) => { const [, icon, hue] = cfTopic(x.topic);
+    const esCard = (x) => { const [, icon, hue] = cfTopic(x.topic);
         return `<button type="button" class="escard" data-lesson="${x.id}" style="--tc:${hue}"><span class="esmeta"><span aria-hidden="true">${icon}</span> ${esc(x.topic).toUpperCase()} \u00b7 ${x.minutes || 1} min${x.ncites ? ` \u00b7 ${x.ncites} source${x.ncites === 1 ? "" : "s"}` : ""}${x.new ? ` <i class="cfnew">New</i>` : ""}${x.read ? ` <i class="cfrd">\u2713</i>` : ""}</span>
           <b>${esc(x.title)}</b>${x.idea ? `<span class="esidea">${esc(x.idea)}</span>` : ""}</button>`; };
-      return `<section class="htab hcamp hev" aria-label="Evidence">${head}${state.essayNew ? essayForm() : ""}
-        ${ES.length ? `<div class="eslist">${ES.map(card).join("")}</div>` : `<div class="cfempty"><p>${C.owner ? "No essays yet. Tap + to paste your first." : "No essays yet."}</p></div>`}
-        <div class="evrows">${savedRow(ES.filter((x) => x.saved), "__esaved")}</div></section>`;
-    }
+    const essays = `${C.owner ? `<button type="button" class="linkbtn esadd" id="esNew">+ Paste an essay</button>` : ""}${state.essayNew ? essayForm() : ""}
+      ${ES.length ? `<div class="eslist">${ES.map(esCard).join("")}</div>` : `<p class="hint cfnone">No essays yet.</p>`}`;
     let today = "";
     if (T) { const [, , th] = cfTopic(T.topic);
       const E = state.evToday && String(state.evToday.id) === String(T.id) ? state.evToday : null;
@@ -9546,7 +9640,8 @@ ${famTable(ordered)}</div>` : ""}` : roster}
         return `<div class="evgrp"><p class="evgh"><span aria-hidden="true">${icon}</span> ${esc(t)} <small>${xs.length}</small></p><div class="cfrow">${xs.map(cfCard).join("")}</div></div>`; }).join("") : "";
     return `<section class="htab hcamp hev" aria-label="Evidence">${head}${today}
       <div class="evrows">${row("__arch", "All studies", String(ST.length), arch)}
-        ${savedRow(ST.filter((x) => x.saved), "__saved")}</div></section>`;
+        ${row("__essays", "Essays", String(ES.length), essays)}
+        ${savedRow(L.filter((x) => x.saved), "__saved")}</div></section>`;
   }
   function essayForm() {
     const N = state.essayNew;
@@ -9710,7 +9805,7 @@ ${famTable(ordered)}</div>` : ""}` : roster}
       render();
       const r = await call("app_lesson_keep", { p_code: state.code, p_person: state.meId, p_id: Number(id), p_on: false });
       if (r.error) { if (x) x.saved = true; toast(r.offline ? "No signal. Not removed yet." : r.error, "bad"); render(); } }));
-    on("esNew", "click", () => { state.essayNew = { topic: "", title: "", idea: "", body: "", cites: "", link: "" }; render(); window.scrollTo(0, 0); });
+    on("esNew", "click", () => { state.essayNew = { topic: "", title: "", idea: "", body: "", cites: "", link: "" }; render(); document.getElementById("esTitle")?.scrollIntoView({ block: "center" }); });
     const EN = state.essayNew;
     if (EN) {
       const keepE = () => { const g = (id) => (document.getElementById(id) || {}).value; EN.title = g("esTitle") ?? EN.title; EN.idea = g("esIdea") ?? EN.idea;
@@ -9728,7 +9823,7 @@ ${famTable(ordered)}</div>` : ""}` : roster}
     }
     on("esEdit", "click", () => { const D = state.lesson && state.lesson.data; if (!D) return;
       state.essayNew = { id: D.id, topic: D.topic, title: D.title, idea: D.idea || "", body: D.body, cites: (D.cites || []).join("\n"), link: D.link || "" };
-      state.lesson = null; state.evSeg = "essays"; render(); window.scrollTo(0, 0); });
+      state.lesson = null; state.cfOpen = Object.assign({}, state.cfOpen, { __essays: true }); render(); document.getElementById("esTitle")?.scrollIntoView({ block: "center" }); });
     on("esDel", "click", () => { const D = state.lesson && state.lesson.data; if (!D) return;
       openModal({ title: "Delete this essay?", body: "It leaves everyone's Evidence and Saved.", buttons: [{ label: "Delete", kind: "bad", run: async () => {
         const r = await call("app_essay_delete", { p_code: state.code, p_person: state.meId, p_id: Number(D.id) });
@@ -10045,7 +10140,7 @@ ${famTable(ordered)}</div>` : ""}` : roster}
     ["today", "Check in", ""],
     // V10.2. A scroll of short learning your tribe adds to, and the essays built on studies.
     // V10.5. Named Insights and Proof.
-    ["sparks", "Insights", `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>`],
+    ["sparks", "Notes", `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>`],
     ["evidence", "Evidence", `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.3 5 7.6 4.5 3.5 4.8v13.4c4.1-.3 6.8.2 8.5 1.8 1.7-1.6 4.4-2.1 8.5-1.8V4.8C16.4 4.5 13.7 5 12 6.5z"/><path d="M12 6.5V20"/></svg>`],
   ];
   function homeTab() {
@@ -10957,7 +11052,7 @@ ${famTable(ordered)}</div>` : ""}` : roster}
     { at: ".hgrid", tab: "me", t: "Your habits",
       d: "A small dial for each habit you have on. Tap one to log it or see its history; + adds or removes habits." },
     { at: ".tabbar", tab: "today", t: "Five tabs",
-      d: "Check in (the middle) is where you log and share a win. Me is your habits and your progress. Tribe is the family's week and its story. Insights is quick learning, from great writers and from your family. Evidence is a study a day, and essays." },
+      d: "Check in (the middle) is where you log and share a win. Me is your habits and your progress. Tribe is the family's week and its story. Notes is what your family learns, in their own words. Evidence is a study a day, and essays." },
     { at: ".lgline", tab: "tribe", t: "The League",
       d: "Your tribe's place among tribes, by members' average days at goal. Tap it for the list. Top 3 win points every week." },
   ];
