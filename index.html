@@ -3378,6 +3378,33 @@ button.fendj b { color:var(--accent); }
 .cfnone { margin:0; padding:0 14px 14px; }
 .cfrd { font-style:normal; color:#2f9e6e; font-weight:700; }
 
+/* ---------- V12.3: calm Me rows; back/forward; journeys; sharing ---------- */
+.hgrid.mrows { display:block; list-style:none; margin:10px 0 0; padding:0; }
+.mrow { display:grid; grid-template-columns:76px 1fr 28px; align-items:center; gap:6px; padding:12px 0; border-bottom:1px solid var(--line); }
+.mrow:last-child { border-bottom:none; }
+.mcat { font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+.mhabs { display:grid; grid-template-columns:1fr 1fr; gap:6px; min-width:0; }
+.mhab { display:grid; grid-template-columns:12px 1fr; grid-template-rows:auto auto; column-gap:8px; align-items:center; min-width:0; padding:4px 2px; border:none; background:none; color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
+.mdot { grid-row:1 / span 2; width:10px; height:10px; border-radius:50%; border:2px solid color-mix(in oklab, var(--pc) 60%, var(--line)); box-sizing:border-box; }
+.mdot.goal { background:var(--pc); border-color:var(--pc); }
+.mdot.log { background:linear-gradient(90deg, var(--pc) 50%, transparent 50%); border-color:var(--pc); }
+.mhn { font-size:12.5px; color:var(--ink-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mhv { font-size:17px; font-weight:700; font-variant-numeric:tabular-nums; } .mhv.nil { color:var(--muted); font-weight:500; }
+.mtick { font-style:normal; color:#3fb96b; font-weight:900; }
+.mchev { width:28px; height:36px; border:none; background:none; color:var(--muted); font-size:22px; cursor:pointer; padding:0; }
+.jall .jct { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+.jnav { width:30px; height:30px; border-radius:50%; border:1px solid var(--line); background:none; color:var(--ink); font-size:17px; line-height:1; cursor:pointer; padding:0; flex:none; }
+.jnav:disabled { opacity:.3; cursor:default; }
+.wknav { display:inline-flex; align-items:center; gap:8px; } .wknav .jnav { width:26px; height:26px; font-size:15px; }
+.wkn7 { font-size:12.5px; color:var(--muted); font-variant-numeric:tabular-nums; }
+.pfsheet { max-height:88vh; overflow-y:auto; }
+.pfpriv { margin:4px 0 12px; }
+.shrow { display:flex; align-items:center; gap:12px; margin:18px 2px 8px; padding:14px 16px; border:1px solid var(--line); border-radius:14px; cursor:pointer; }
+.shrow span { flex:1; display:flex; flex-direction:column; gap:3px; } .shrow small { color:var(--muted); font-size:12.5px; }
+.shsw { appearance:none; -webkit-appearance:none; width:46px; height:28px; border-radius:99px; background:color-mix(in oklab, var(--ink) 18%, transparent); position:relative; cursor:pointer; flex:none; transition:background .2s; }
+.shsw::after { content:""; position:absolute; top:3px; left:3px; width:22px; height:22px; border-radius:50%; background:#fff; transition:transform .2s; }
+.shsw:checked { background:#3fb96b; } .shsw:checked::after { transform:translateX(18px); }
+.tmpltitle { margin:0 0 10px; font-family:var(--display); font-size:16px; }
 /* ---------- V12.2: two habits per category; merged pages ---------- */
 .hgrid.hcats { display:grid; grid-template-columns:1fr 1fr; gap:14px 12px; }
 .hcat { min-width:0; }
@@ -4023,7 +4050,7 @@ button.jtile { cursor:pointer; }
 
   // Bump this when the file changes, so you can tell at a glance which
   // version a phone is actually running after a deploy.
-  const APP_VERSION = "12.2";
+  const APP_VERSION = "12.3";
 
   /* ---------- tiny helpers ---------------------------------------- */
   const app = document.getElementById("app");
@@ -4093,7 +4120,7 @@ button.jtile { cursor:pointer; }
 
   // V6.7. Calls that only read. Any other call changes something, so the
   // next refresh must really go to the server.
-  const READS = new Set(["app_chat_search", "app_my_tribes", "app_state", "app_history", "app_votes", "app_habits", "app_steps_game", "app_league", "app_today", "app_campfire", "app_lesson", "app_tasks",
+  const READS = new Set(["app_week_steps_at", "app_person_votes", "app_chat_search", "app_my_tribes", "app_state", "app_history", "app_votes", "app_habits", "app_steps_game", "app_league", "app_today", "app_campfire", "app_lesson", "app_tasks",
     "app_cycle", "app_med", "app_year", "app_work_day", "app_family", "app_ex_progress", "app_custom", "app_board", "app_lift_detail",
     "app_template", "app_lift_open", "app_lift_home",
     // V10.1. Reads, so opening them never marks the page as changed.
@@ -5067,7 +5094,7 @@ button.jtile { cursor:pointer; }
     "app_med_save", "app_med_schedule", "app_med_session", "app_progress", "app_set_atoms", "app_set_attn_order", "app_set_custom", "app_set_ex_targets",
     "app_set_goal", "app_set_habits", "app_set_refl_heads", "app_set_refl_rows", "app_set_supps", "app_set_year", "app_stamp", "app_task_delete",
     "app_task_save", "app_tasks", "app_template", "app_template_save", "app_today", "app_train_add", "app_unlog", "app_votes", "app_work_day",
-    "app_work_delete", "app_work_log", "app_workout_post", "app_year", "app_win_share"]);
+    "app_work_delete", "app_work_log", "app_workout_post", "app_year", "app_win_share", "app_share"]);
   const linkKnown = () => { try { return (state.link !== undefined && state.linkFor === state.meId) || localStorage.getItem("fhd.link." + state.code + "." + state.meId) !== null; } catch { return true; } };
   const linkRef = () => { if (state.link !== undefined && state.linkFor === state.meId) return state.link; state.link = undefined; state.linkFor = state.meId;
     try { const v = localStorage.getItem("fhd.link." + state.code + "." + state.meId); if (v === null) return null; state.link = JSON.parse(v); } catch { state.link = null; } return state.link; };
@@ -5195,46 +5222,33 @@ button.jtile { cursor:pointer; }
   // V12.1. Tap a name in Tribe: their steps, Week | Month | Year, dots joined
   // by a line (tap one for the day), their goal dashed; Message, and Nudge
   // on a day they haven't logged.
+  // V12.3. Their journey: every habit they track on Check in, as charts.
   async function loadProf(id) {
-    const r = await call("app_person_steps", { p_code: state.code, p_person: state.meId, p_of: id });
-    if (state.prof && state.prof.id === id) { state.prof.data = r && !r.error ? r : null; state.prof.err = r && r.error; render(); }
+    const r = id === state.meId ? { votes: (state.votes && state.votes.votes) || {}, today: (state.votes && state.votes.today) || todayISO(), share: true }
+      : await call("app_person_votes", { p_code: state.code, p_person: state.meId, p_of: id });
+    if (state.prof && state.prof.id === id) { state.prof.data = r && !r.error ? Object.assign({}, r, { votes: synthVotes(Object.assign({}, r.votes || {})) }) : null; state.prof.err = r && r.error; render(); }
   }
-  function openProf(id) { state.person = null; state.storyQ = null; state.prof = { id, span: "w" }; render(); loadProf(id); }
+  function openProf(id) { state.person = null; state.storyQ = null; state.prof = { id }; state.jOff = 0; render(); loadProf(id); }
   const dmThread = (a, b) => "dm:" + [String(a), String(b)].sort().join(":");
   function profSheet() {
-    const P = state.prof, D = P.data, x = gpx(P.id) || (state.people || []).find((q) => q.id === P.id) || {}, mine = P.id === state.meId;
-    const hue = ((state.people || []).find((q) => q.id === P.id) || {}).hue || 200, name = (D && D.name) || x.name || "";
-    const MS3 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-    let chart = `<p class="hint">Loading\u2026</p>`, sum = "";
-    if (P.err) chart = `<p class="hint bad">${esc(P.err)}</p>`;
+    const P = state.prof, D = P.data, x = gpx(P.id) || {}, mine = P.id === state.meId;
+    const pp = (state.people || []).find((q) => q.id === P.id) || {}, name = (D && D.name) || pp.name || x.name || "";
+    let body = `<p class="hint">Loading\u2026</p>`;
+    if (P.err) body = `<p class="hint bad">${esc(P.err)}</p>`;
     else if (D) {
-      const S = D.days || {}, today = D.today || todayISO(), v = (iso) => S[iso] == null ? null : Number(S[iso]);
-      let vals, labs, got;
-      if (P.span === "y") {
-        const y0 = Number(today.slice(0, 4)), m0 = Number(today.slice(5, 7)) - 1;
-        const months = Array.from({ length: 12 }, (_, i) => { const d = new Date(Date.UTC(y0, m0 - 11 + i, 1)), y = d.getUTCFullYear(), mo = d.getUTCMonth() + 1, n = new Date(Date.UTC(y, mo, 0)).getUTCDate();
-          return { lab: MS3[mo - 1], ds: Array.from({ length: n }, (_, j) => `${y}-${pad(mo)}-${pad(j + 1)}`) }; });
-        vals = months.map((M) => { const L = M.ds.map(v).filter((z) => z !== null); return L.length ? L.reduce((a, b) => a + b, 0) / L.length : null; });
-        labs = months.map((M) => `${M.lab} average`); got = Object.keys(S).filter((d) => d > shiftISO(today, -365)).map(v);
-      } else {
-        const ds = P.span === "w" ? Array.from({ length: 7 }, (_, i) => shiftISO(mondayOf(today), i))
-          : (() => { const y = Number(today.slice(0, 4)), mo = Number(today.slice(5, 7)), n = new Date(Date.UTC(y, mo, 0)).getUTCDate(); return Array.from({ length: n }, (_, j) => `${y}-${pad(mo)}-${pad(j + 1)}`); })();
-        vals = ds.map((d) => d > today ? undefined : v(d)); labs = ds.map((d) => shortDay(d)); got = ds.map(v);
-      }
-      got = got.filter((z) => z !== null);
-      const avg = got.length ? Math.round(got.reduce((a, b) => a + b, 0) / got.length) : null, hit = got.filter((z) => z >= Number(D.goal || 0)).length;
-      sum = got.length ? `<p class="pfsum">Average <b>${num(avg)}</b> \u00b7 at goal <b>${hit}</b> of ${got.length} day${got.length === 1 ? "" : "s"} logged</p>` : "";
-      chart = `<div class="jtr pfchart">${trendLine("steps", vals, D.goal ? Number(D.goal) : null, labs)}</div>`;
+      // Their Check in dials, Steps first; their own habits stay theirs.
+      let ks = fixDials(Array.isArray(pp.pins) && pp.pins.length ? pp.pins : Array.isArray(pp.dials) ? pp.dials : ["steps"]) || ["steps"];
+      ks = ["steps"].concat(ks.filter((k) => k !== "steps" && STD[k] && !isCustom(k)));
+      body = journeyMe(ks, { votes: D.votes || {}, person: pp, today: D.today });
+      if (!mine && !D.share && ks.some((k) => k === "macros" || k === "weight")) body += `<p class="hint pfpriv">Macros and Biomarkers show the days ${esc(firstName({ name }))} logged; the numbers stay private unless they share them.</p>`;
     }
-    const tabs = `<div class="jrange" role="group" aria-label="Span">${[["w", "Week"], ["m", "Month"], ["y", "Year"]].map(([v0, t]) => `<button type="button" data-pfspan="${v0}" aria-pressed="${P.span === v0}">${t}</button>`).join("")}</div>`;
     const S0 = soc(P.id);
     return `<div class="sheetbg" id="pfBg"></div>
-      <div class="stdsheet pfsheet" role="dialog" aria-label="${esc(name)}'s steps">
-        <header class="pfhead"><span class="fav" style="--hc:hsl(${hue} 62% 48%)">${esc(initials(name || "?"))}</span>
-          <span class="pfname"><b>${mine ? "You" : esc(name)}</b><small>${D ? `\u{1F525} ${D.streak || 0}-day streak \u00b7 goal ${num(Number(D.goal || 0))}` : ""}</small></span>
+      <div class="stdsheet pfsheet" role="dialog" aria-label="${esc(name)}'s journey">
+        <header class="pfhead"><span class="fav" style="--hc:hsl(${pp.hue || 200} 62% 48%)">${esc(initials(name || "?"))}</span>
+          <span class="pfname"><b>${mine ? "You" : esc(name)}</b><small>${x.streak ? `\u{1F525} ${x.streak}-day streak` : "Their journey"}</small></span>
           <button type="button" class="stx" id="pfX" aria-label="Close">\u2715</button></header>
-        <p class="eyebrow pfeye">\u{1F45F} Steps</p>
-        ${tabs}${chart}${sum}
+        ${body}
         ${mine ? "" : `<div class="pfacts"><button type="button" class="btn" id="pfMsg">Message ${esc(firstName({ name }))}</button>
           ${x.logged === false ? (S0.nudged ? `<span class="nudged">\u2713 Nudged</span>` : `<button type="button" class="btn-quiet" id="pfNudge">Nudge</button>`) : ""}</div>`}
       </div>`;
@@ -5413,8 +5427,8 @@ button.jtile { cursor:pointer; }
       toast(`${STD[k].short || STD[k].label}, ${shortDay(iso)}: ${v === null ? "not logged" : stdWords(k, v)}${el.classList.contains("hit") ? " \u00b7 goal hit" : ""}`); }));
     document.querySelectorAll("[data-jw]").forEach((el) => el.addEventListener("click", () => { state.jwSel = Number(el.dataset.jw); render(); }));
     document.querySelectorAll("[data-jm]").forEach((el) => el.addEventListener("click", () => toast(el.dataset.jm)));
-    document.querySelectorAll("[data-js]").forEach((el) => el.addEventListener("click", () => { state.jSpan = el.dataset.js; render(); }));
-    document.querySelectorAll("[data-jmode]").forEach((el) => el.addEventListener("click", () => { state.jMode = el.dataset.jmode; try { localStorage.setItem("fhd.jmode", state.jMode); } catch {} render(); }));
+
+
     document.querySelectorAll("[data-jr]").forEach((el) => el.addEventListener("click", () => { state.jRange = Number(el.dataset.jr); render(); }));
     on("jHow", "click", () => { state.jHow = !state.jHow; render(); });
   }
@@ -5454,6 +5468,10 @@ button.jtile { cursor:pointer; }
   // and on Sunday evening and Monday, the week in one card.
   const WD = ["M", "T", "W", "T", "F", "S", "S"];
   const shortWd = (iso) => new Date(iso + "T00:00:00Z").toLocaleDateString(undefined, { weekday: "short", timeZone: "UTC" });
+  async function loadWeekAt(off) {
+    const r = await call("app_week_steps_at", { p_code: state.code, p_person: state.meId, p_off: -off });
+    if (r && !r.error) { state.wkPast = Object.assign({}, state.wkPast, { [off]: r }); render(); }
+  }
   function weekChart() {
     const G = state.garden; if (!G) return "";
     const dow = garDow();
@@ -5463,7 +5481,10 @@ button.jtile { cursor:pointer; }
     const met = (T && T.met) || {};
     const WS = (state.wsteps && state.wsteps.steps) || {};
     if (!state.wsteps || Date.now() - (state.wsteps.at || 0) > 45000) setTimeout(() => loadWeekSteps(), 0);
-    const row = (x) => { const mine = x.id === state.meId, ds = new Set(x.days || []), ms = new Set(met[x.id] || []);
+    // V12.3. ‹ › walks back through earlier weeks of the family's steps.
+    const off = Math.min(0, state.wkOff || 0), PW = off ? (state.wkPast || {})[off] : null;
+    if (off && !PW) setTimeout(() => loadWeekAt(off), 0);
+    const row = (x) => { if (off) return pastRow(x); const mine = x.id === state.meId, ds = new Set(x.days || []), ms = new Set(met[x.id] || []);
       // V10.2. ✓ = at their step goal, ● = logged, ○ = missed. V11.4: tap one for that day's steps.
       const cells = WD.map((d, i) => `<i class="${i + 1 > dow ? "fut" : ms.has(i + 1) ? "met" : ds.has(i + 1) ? "on" : "off"}${i + 1 === dow ? " now" : ""}"${i + 1 > dow ? "" : ` data-wkday="${x.id}|${i + 1}"`}>${ms.has(i + 1) && i + 1 <= dow ? "\u2713" : ""}</i>`).join("");
       // V10.1. Everyone's flame beside their row; grey until they log today.
@@ -5472,11 +5493,17 @@ button.jtile { cursor:pointer; }
         : `<span class="wkend">${fire}${mine ? `<button type="button" class="wkact" data-go="steps">Log</button>`
         : `<button type="button" class="wkact${soc(x.id).nudged ? " done" : ""}" data-pnudge="${x.id}">${soc(x.id).nudged ? "Nudged" : "Nudge"}</button>`}</span>`;
       return `<li><button type="button" class="wkn" data-prof="${x.id}" aria-label="${mine ? "You" : esc(x.name)}: ${ds.size} of ${dow} days logged this week">${mine ? "You" : esc(firstName(x))}</button><span class="wkd">${cells}</span>${end}</li>`; };
+    const pastRow = (x) => { const mine = x.id === state.meId, St = ((PW || {}).steps || {})[x.id] || {}, goal = Number(((PW || {}).goals || {})[x.id] || 0);
+      const cells = WD.map((d, i) => { const v = St[i + 1], hit = v != null && goal > 0 && Number(v) >= goal;
+        return `<i class="${hit ? "met" : v != null ? "on" : "off"}" data-wkday="${x.id}|${i + 1}">${hit ? "\u2713" : ""}</i>`; }).join("");
+      const n = Object.keys(St).length;
+      return `<li><button type="button" class="wkn" data-prof="${x.id}" aria-label="${mine ? "You" : esc(x.name)}: ${n} of 7 days logged">${mine ? "You" : esc(firstName(x))}</button><span class="wkd">${cells}</span><span class="wkend"><span class="wkn7">${n}/7</span></span></li>`; };
     const lg = (G.people || []).filter((x) => (x.id === state.meId || x.recent) && x.logged).length, all = (G.people || []).filter((x) => x.id === state.meId || x.recent).length;
-    return `<section class="wkchart" aria-label="Steps this week: who logged and who hit their goal">
-      <p class="feedh"><span>\u{1F45F} Steps this week</span><span class="wktoday">today <b>${lg}/${all}</b></span></p>
+    const wkTitle = off === 0 ? "Steps this week" : off === -1 ? "Steps last week" : `Steps, week of ${PW && PW.mon ? esc(shortDay(PW.mon)) : "\u2026"}`;
+    return `<section class="wkchart" aria-label="${wkTitle}: who logged and who hit their goal">
+      <p class="feedh"><span class="wknav"><button type="button" class="jnav" data-wkoff="-1" aria-label="Earlier week">\u2039</button>\u{1F45F} ${wkTitle}<button type="button" class="jnav" data-wkoff="1" aria-label="Later week" ${off === 0 ? "disabled" : ""}>\u203a</button></span>${off ? "" : `<span class="wktoday">today <b>${lg}/${all}</b></span>`}</p>
       <p class="wklegend"><span><i class="met">\u2713</i>hit goal</span><span><i class="on"></i>logged</span><span><i class="off"></i>missed</span></p>
-      <div class="wkhead" aria-hidden="true"><span></span><span class="wkd">${WD.map((d, i) => `<b class="${i + 1 === dow ? "now" : ""}">${d}</b>`).join("")}</span><span></span></div>
+      <div class="wkhead" aria-hidden="true"><span></span><span class="wkd">${WD.map((d, i) => `<b class="${i + 1 === dow && !off ? "now" : ""}">${d}</b>`).join("")}</span><span></span></div>
       <ul class="wklist">${rows.map(row).join("")}</ul></section>`;
   }
   /* ---------- V10.1: Tribe is the feed --------------------------------
@@ -5784,9 +5811,11 @@ button.jtile { cursor:pointer; }
       loadSocial().then(render);
     }));
     document.querySelectorAll("[data-wkday]").forEach((el) => el.addEventListener("click", () => {
-      const [id, d] = el.dataset.wkday.split("|"), v = (((state.wsteps || {}).steps || {})[id] || {})[d], x = gpx(id) || {};
+      const W0 = state.wkOff ? (state.wkPast || {})[state.wkOff] : state.wsteps;
+      const [id, d] = el.dataset.wkday.split("|"), v = (((W0 || {}).steps || {})[id] || {})[d], x = gpx(id) || {};
       const who = id === state.meId ? "You" : firstName(x), day = ["", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"][Number(d)];
       toast(`${who} \u00b7 ${day}: ${v === undefined || v === null ? "not logged" : num(Math.round(Number(v))) + " steps"}${el.classList.contains("met") ? " \u00b7 goal hit \u2713" : ""}`); }));
+    document.querySelectorAll("[data-wkoff]").forEach((el) => el.addEventListener("click", () => { state.wkOff = Math.min(0, (state.wkOff || 0) + Number(el.dataset.wkoff)); render(); }));
     document.querySelectorAll("[data-hreact]").forEach((el) => el.addEventListener("click", () => { state.hreact = state.hreact === el.dataset.hreact ? null : el.dataset.hreact; render(); }));
     document.querySelectorAll("[data-hre]").forEach((el) => el.addEventListener("click", async () => {
       const [id, e] = el.dataset.hre.split("|"), S = soc(id), was = S.mine;
@@ -7533,7 +7562,7 @@ button.jtile { cursor:pointer; }
     if (!t) return "";
     return `
       <div class="tmpl" id="tmplBox">
-        <h3>${esc(t.label)}</h3>
+        <input class="field tmpltitle" id="tmplTitle" maxlength="24" autocomplete="off" value="${esc(t.title !== undefined ? t.title : t.label)}" aria-label="Workout name">
         ${t.items.length
           ? t.items.map((it, i) => `
             <div class="tmplrow">
@@ -7604,7 +7633,17 @@ button.jtile { cursor:pointer; }
     on("tmplName", "keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); add(); } });
 
     on("tmplCancel", "click", () => { state.tmpl = null; render(); });
+    // V12.3. The title is editable: Save renames the workout (its tile and
+    // template; sessions you logged keep the name they had).
+    on("tmplTitle", "input", (e) => { t.title = e.target.value; });
     on("tmplSave", "click", async () => {
+      const nt = String(t.title !== undefined ? t.title : t.label).replace(/\s+/g, " ").trim();
+      if (!nt) { say("Give it a name."); return; }
+      if (nt !== t.label) {
+        const rn = await call("app_lift_label", { p_code: state.code, p_person: state.meId, p_old: t.label, p_new: nt, p_mode: t.mode });
+        if (rn.error) { say(rn.error); return; }
+        t.label = nt;
+      }
       const res = await call("app_template_save", {
         p_code: state.code, p_person: state.meId,
         p_label: t.label, p_mode: t.mode, p_items: t.items });
@@ -8967,18 +9006,21 @@ button.jtile { cursor:pointer; }
     const PILLAR_C = ["var(--med)", "var(--train)", "var(--diet)", "var(--sleep)", "var(--work)", "var(--swim)"];
     // V12.2. Two categories to a row, each pair of rings under its name, with
     // a small link to that category's progress. No sub-tabs.
+    // V12.3. Me, calm: one row per category, its two habits as a status dot,
+    // the name and today's number; › opens the category's progress.
     const habitGrid = (p) => {
-      const c = famCells(p), C = 2 * Math.PI * 31, refl = !!todayOf(p, "refl");
-      const ring = (k, gi) => { const v = c[k], nil = v === null || v === undefined;
+      const c = famCells(p), refl = !!todayOf(p, "refl");
+      const item = (k, gi) => { const v = c[k], nil = v === null || v === undefined;
         const std = k === "rise" || k === "rest" ? (hasTarget(p, k) ? target(p, k) : STD[k].def) : stdOf(p, k);
         const f = nil ? 0 : v === true ? 1 : Math.max(0, Math.min(100, stdPct(k, v, std) || 0)) / 100;
-        const txt = nil ? "\u2013" : v === true ? "\u2713" : esc(stdWords(k, v)), lab = esc(STD[k].short || STD[k].label);
-        return `<button type="button" class="hring${nil ? " nil" : ""}${f >= 1 ? " full" : ""}" data-go="${k}" style="--pc:${PILLAR_C[gi] || PILLAR_C[5]}" aria-label="${lab}${nil ? ", not logged" : ": " + (v === true ? "done" : esc(stdWords(k, v)))}. Open">
-            <span class="hrbox"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="31" class="hrt"/><circle cx="36" cy="36" r="31" class="hrf" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${(C * (1 - f)).toFixed(2)}"/></svg><b class="${txt.length > 5 ? "sm" : ""}">${txt}</b>${k === "silence" && refl ? `<i class="hrtick" aria-label="Reflection written">\u2713</i>` : ""}</span>
-            <small>${lab}</small></button>`; };
-      const cats = groups.map(([g, ks, gi]) => `<div class="hcat"><p class="hcath"><span>${esc(g)}</span><button type="button" class="hcatp" data-catprog="${esc(g)}" aria-label="${esc(g)} progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 3 7-7"/></svg></button></p>
-          <div class="hcatr">${ks.map((k) => ring(k, gi)).join("")}</div></div>`);
-      return `<div class="hgrid hcats" aria-label="Your habits today">${cats.join("")}</div>
+        const st = nil ? "none" : f >= 1 ? "goal" : "log", lab = esc(STD[k].short || STD[k].label);
+        const txt = nil ? "\u2013" : v === true ? "\u2713" : esc(stdWords(k, v));
+        return `<button type="button" class="mhab" data-go="${k}" aria-label="${lab}${nil ? ", not logged" : ": " + txt}. Open">
+            <i class="mdot ${st}" style="--pc:${PILLAR_C[gi] || PILLAR_C[5]}" aria-hidden="true"></i><span class="mhn">${lab}${k === "silence" && refl ? ` <em class="mtick" aria-label="Reflection written">\u2713</em>` : ""}</span><b class="mhv${nil ? " nil" : ""}">${txt}</b></button>`; };
+      const rows = groups.map(([g, ks, gi]) => `<li class="mrow"><span class="mcat">${esc(g)}</span>
+          <span class="mhabs">${ks.map((k) => item(k, gi)).join("")}</span>
+          <button type="button" class="mchev" data-catprog="${esc(g)}" aria-label="${esc(g)} progress">\u203a</button></li>`);
+      return `<ul class="hgrid mrows" aria-label="Your habits today">${rows.join("")}</ul>
         <button type="button" class="linkbtn hadd" id="dialEdit2">+ Add or remove habits</button>`;
     };
     // V7.7. The tribe's full table is back: badge and name, streak, days
@@ -10019,16 +10061,19 @@ ${famTable(ordered)}</div>` : ""}` : roster}
   // V10.4. Me › Progress: this week (Monday to Sunday), this month, or the
   // last 12 months. Green = goal hit, yellow = logged but short. Each habit
   // shows its average then and now (last week, last month, or 12 months ago).
+  let JSRC = null;
+  const jToday = () => (JSRC && JSRC.today) || (state.votes && state.votes.today) || todayISO();
+  const jPerson = () => (JSRC && JSRC.person) || me() || {};
   function spanDays(span, off) {
-    const today = (state.votes && state.votes.today) || todayISO();
+    const today = jToday();
     if (span === "w") { const a = shiftISO(mondayOf(today), 7 * off); return Array.from({ length: 7 }, (_, i) => shiftISO(a, i)); }
     const y0 = Number(today.slice(0, 4)), m0 = Number(today.slice(5, 7)) - 1 + off, d = new Date(Date.UTC(y0, m0, 1));
     const y = d.getUTCFullYear(), mo = d.getUTCMonth() + 1, n = new Date(Date.UTC(y, mo, 0)).getUTCDate();
     return Array.from({ length: n }, (_, i) => `${y}-${pad(mo)}-${pad(i + 1)}`);
   }
   function habitSpan(k, days) {
-    const V = votesOf(k), D = V && V.days && !Array.isArray(V.days) ? V.days : {}, today = (state.votes && state.votes.today) || todayISO();
-    const m = me() || {}, std = k === "rise" || k === "rest" ? (hasTarget(m, k) ? target(m, k) : STD[k].def) : stdOf(m, k);
+    const V = votesOf(k), D = V && V.days && !Array.isArray(V.days) ? V.days : {}, today = jToday();
+    const m = jPerson(), std = k === "rise" || k === "rest" ? (hasTarget(m, k) ? target(m, k) : STD[k].def) : stdOf(m, k);
     const val = (raw) => k === "dd" ? ddCount(raw) : k === "sleep" ? scorePct(raw) : Number(raw);
     return days.map((iso) => { const v = D[iso] === undefined ? null : val(D[iso]);
       return { iso, v, fut: iso > today, hit: v !== null && (stdPct(k, v, std) || 0) >= 100 }; });
@@ -10037,9 +10082,18 @@ ${famTable(ordered)}</div>` : ""}` : roster}
   // where nothing was logged, and your goal as a dashed line.
   function trendGoal(k) {
     const S = STD[k]; if (!S || k === "dd" || k === "sleep") return null;
-    const m = me() || {}, g = k === "rise" || k === "rest" ? (hasTarget(m, k) ? target(m, k) : S.def) : stdOf(m, k);
+    const m = jPerson(), g = k === "rise" || k === "rest" ? (hasTarget(m, k) ? target(m, k) : S.def) : stdOf(m, k);
     return g > 0 || S.kind === "time" ? Number(g) : null;
   }
+  // V12.3. Span, view and ‹ › work wherever a progress chart is open (Me,
+  // a category, someone's journey), on any tab.
+  document.addEventListener("click", (e) => {
+    const t = e.target && e.target.closest ? e.target.closest("[data-js], [data-jmode], [data-joff]") : null; if (!t || t.disabled) return;
+    if (t.dataset.js) { state.jSpan = t.dataset.js; state.jOff = 0; }
+    else if (t.dataset.jmode) { state.jMode = t.dataset.jmode; try { localStorage.setItem("fhd.jmode", state.jMode); } catch {} }
+    else state.jOff = Math.min(0, (state.jOff || 0) + Number(t.dataset.joff));
+    render();
+  });
   // One listener for every graph: tap a dot, a bubble shows above it.
   document.addEventListener("click", (e) => {
     const t = e.target && e.target.closest ? e.target.closest("[data-tip]") : null;
@@ -10075,7 +10129,9 @@ ${famTable(ordered)}</div>` : ""}` : roster}
         <header class="pfhead"><span class="pfname"><b>${esc(g)}</b><small>Progress</small></span><button type="button" class="stx" id="cpX" aria-label="Close">\u2715</button></header>
         ${journeyMe(ks)}${bio}</div>`;
   }
-  function journeyMe(only) {
+  // V12.3. src: someone else's journey (their votes, profile, today).
+  function journeyMe(only, src) { JSRC = src || null; try { return journeyBody(only, !!src); } finally { JSRC = null; } }
+  function journeyBody(only, other) {
     const mine = gardenMe(), S = (state.today || {}).streak || {};
     if (mine && !mine.pledged && !only) return tribeCard();
     // V11.6. Dots or Trend; Trend adds 3 months.
@@ -10083,22 +10139,27 @@ ${famTable(ordered)}</div>` : ""}` : roster}
     const trend = state.jMode === "trend";
     // V11.7: no 3 months.
     let span = ["w", "m", "y"].includes(state.jSpan) ? state.jSpan : "w";
-    const ks = (only || myDials()).filter((k) => STD[k] && votesOf(k) && k !== "weight" && (k !== "tasks" || only));
-    const today = (state.votes && state.votes.today) || todayISO();
+    const ks = (only || myDials()).filter((k) => STD[k] && (votesOf(k) || other) && (k !== "weight" || other) && (k !== "tasks" || only));
+    const today = jToday(), off = Math.min(0, state.jOff || 0);
     let rows;
     if (span === "y") {
-      const months = Array.from({ length: 12 }, (_, i) => spanDays("m", i - 11));
+      const months = Array.from({ length: 12 }, (_, i) => spanDays("m", i - 11 + 12 * off));
       rows = ks.map((k) => { const ms = months.map((ds) => { const P = habitSpan(k, ds).filter((p) => !p.fut), L = P.filter((p) => p.v !== null);
           return { m: ds[0].slice(0, 7), n: L.length, hit: P.filter((p) => p.hit).length, of: P.length, avg: L.length ? L.reduce((s, p) => s + p.v, 0) / L.length : null }; });
         const first = ms.find((x) => x.avg !== null), last = ms[11];
         return { k, ms, before: first && first !== last ? [{ v: first.avg, m: first.m }] : [], now: last.avg !== null ? [{ v: last.avg }] : [], firstM: first && first.m }; });
     } else {
-      rows = ks.map((k) => ({ k, pts: habitSpan(k, spanDays(span, 0)), prev: habitSpan(k, spanDays(span, -1)) }));
+      rows = ks.map((k) => ({ k, pts: habitSpan(k, spanDays(span, off)), prev: habitSpan(k, spanDays(span, off - 1)) }));
     }
     const MS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const tabs = `<div class="jtools"><div class="jrange" role="group" aria-label="Span">${[["w", "Week"], ["m", "Month"], ["y", "Year"]].map(([v, t]) => `<button type="button" data-js="${v}" aria-pressed="${v === span}">${t}</button>`).join("")}</div>
       <div class="jmode" role="group" aria-label="View"><button type="button" data-jmode="dots" aria-pressed="${!trend}" aria-label="Dots"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="18" cy="12" r="2.2"/></svg></button><button type="button" data-jmode="trend" aria-pressed="${trend}" aria-label="Trend"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/></svg></button></div></div>`;
-    const label = span === "w" ? `This week vs last week` : span === "m" ? `${MONTH_NAMES[Number(today.slice(5, 7)) - 1]} vs ${MONTH_NAMES[(Number(today.slice(5, 7)) + 10) % 12]}` : "The last 12 months";
+    // V12.3. ‹ › walk back a week, a month or a year at a time.
+    const mIdx = (o) => ((Number(today.slice(5, 7)) - 1 + o) % 12 + 12) % 12;
+    const label0 = span === "w" ? (off === 0 ? "This week vs last week" : off === -1 ? "Last week vs the week before" : `Week of ${shortDay(spanDays("w", off)[0])} vs the week before`)
+      : span === "m" ? `${MONTH_NAMES[mIdx(off)]} vs ${MONTH_NAMES[mIdx(off - 1)]}`
+      : off === 0 ? "The last 12 months" : `12 months to ${MONTH_NAMES[mIdx(12 * off)]} ${Number(today.slice(0, 4)) + Math.floor((Number(today.slice(5, 7)) - 1 + 12 * off) / 12)}`;
+    const label = `<button type="button" class="jnav" data-joff="-1" aria-label="Earlier">\u2039</button><span>${label0}</span><button type="button" class="jnav" data-joff="1" aria-label="Later" ${off === 0 ? "disabled" : ""}>\u203a</button>`;
     const cell = (p, k) => `<i class="${p.fut ? "fut" : p.hit ? "hit" : p.v !== null ? "log" : ""}" ${p.fut ? "" : `data-jdot="${k}|${p.iso}"`}></i>`;
     const list = !rows.length ? `<p class="hint">Turn habits on under Me and log them: they show up here.</p>`
       : `<ul class="jhab jcmp s${span}">${rows.map((r) => {
@@ -10121,7 +10182,7 @@ ${famTable(ordered)}</div>` : ""}` : roster}
           const labs = span === "y" ? r.ms.map((x) => `${MS3[Number(x.m.slice(5, 7)) - 1]} average`) : r.pts.map((p) => shortDay(p.iso));
           cells = trendLine(r.k, vals, bin ? null : trendGoal(r.k), labs);
         }
-        return `<li><div class="jrow1"><button type="button" class="jhn" data-go="${r.k}">${esc(S2.short || S2.label)}</button>${tn}</div>
+        return `<li><div class="jrow1">${other ? `<span class="jhn">${esc(S2.short || S2.label)}</span>` : `<button type="button" class="jhn" data-go="${r.k}">${esc(S2.short || S2.label)}</button>`}${tn}</div>
           ${trend ? `<span class="jtr">${cells}</span>` : `${span === "w" ? `<span class="jwk">${WD.map((d) => `<small>${d}</small>`).join("")}</span>` : ""}<span class="jhd">${cells}</span>`}</li>`; }).join("")}</ul>
         ${trend ? `<p class="jkey jtkey"><span><i class="tl"></i>${span === "y" ? "monthly average" : "each day"} \u00b7 tap a dot</span><span><i class="tg"></i>goal</span></p>`
           : `<p class="jkey"><span><i class="hit"></i>goal hit</span><span><i class="log"></i>logged, short</span><span><i></i>not logged</span></p>`}`;
@@ -10417,7 +10478,9 @@ ${famTable(ordered)}</div>` : ""}` : roster}
   const I_BOLT = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 2 4.5 13.6h6.3L9.9 22l8.6-11.7h-6.4z"/></svg>`;
   const I_FLAME = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.3 2c.6 3.4 5.7 5.6 5.7 11.3A6 6 0 0 1 6 13.6c0-2.6 1.4-4.5 2.7-5.6.1 2 1 3.3 2.6 3.8-.5-3.4-.2-6.6 1-9.8z"/></svg>`;
   const myAtoms = () => { const a = (me() || {}).atoms; return a && typeof a === "object" ? a : {}; };
-  const votesOf = (k) => state.votes && state.votes.votes ? state.votes.votes[k] || { total: 0, streak: 0, best: 0, days: [] } : null;
+  // V12.3. While someone else's journey draws, JSRC holds their votes, their
+  // profile and their today; otherwise everything reads yours.
+  const votesOf = (k) => JSRC ? JSRC.votes[k] || null : state.votes && state.votes.votes ? state.votes.votes[k] || { total: 0, streak: 0, best: 0, days: [] } : null;
   const nextMile = (n) => MILES.find((x) => x > n) || null;
   const atomWho = (k) => (myAtoms()[k] || {}).who || "";
   function hexBadge(n, on, big) {
@@ -10441,6 +10504,15 @@ ${famTable(ordered)}</div>` : ""}` : roster}
     // The run still alive today: the same walk ends with it.
     return { now: run, best };
   }
+  function synthVotes(V) {
+    const dd = (k) => (V[k] && V[k].days && !Array.isArray(V[k].days)) ? V[k].days : {};
+    const tr = Object.assign({}, dd("train")); for (const [d, x] of Object.entries(dd("cardio"))) tr[d] = (Number(tr[d]) || 0) + (Number(x) || 0);
+    V.train = Object.assign({}, V.train || {}, { days: tr, total: Object.keys(tr).length });
+    const R = dd("rest"), W = dd("rise"), du = {};
+    for (const d of Object.keys(W)) { const prev = shiftISO(d, -1), bed = R[prev] !== undefined ? R[prev] : R[d]; const x = durOf(bed, W[d]); if (x) du[d] = x; }
+    V.dur = { days: du, total: Object.keys(du).length };
+    return V;
+  }
   async function loadVotes(celebrate) {
     if (!state.meId) return;
     const res = await call("app_votes", { p_code: state.code, p_person: state.meId });
@@ -10448,7 +10520,8 @@ ${famTable(ordered)}</div>` : ""}` : roster}
     const before = state.votes && state.votes.votes, who = state.meId;
     // V12.2. Train counts lifting and cardio; Duration is a night with both
     // bedtime and wake time (in minutes slept).
-    { const V = res.votes, dd = (k) => (V[k] && V[k].days && !Array.isArray(V[k].days)) ? V[k].days : {};
+    synthVotes(res.votes);
+    if (false) { const V = res.votes, dd = (k) => (V[k] && V[k].days && !Array.isArray(V[k].days)) ? V[k].days : {};
       const tr = Object.assign({}, dd("train")); for (const [d, x] of Object.entries(dd("cardio"))) tr[d] = (Number(tr[d]) || 0) + (Number(x) || 0);
       V.train = Object.assign({}, V.train || {}, { days: tr, total: Object.keys(tr).length });
       const R = dd("rest"), W = dd("rise"), du = {};
@@ -12589,12 +12662,21 @@ ${famTable(ordered)}</div>` : ""}` : roster}
     const order = [mm].concat(["protein", "kcal"], MACRO_X.map(([f]) => f)).filter((k, i, a) => a.indexOf(k) === i && cards[k] && shownX("macros", k));
     return `${metaTop(D)}<div class="dnavtop">${dietDayNav(D)}</div>
       ${order.map((k) => cards[k]).join("")}
-      ${extrasCard(D, "macros")}`;
+      ${extrasCard(D, "macros")}
+      ${shareRow()}`;
   }
   // V10.1. Carbs, fat and fiber: a card each, like Calories, with a
   // standard and a calculator. Remove any with the \u00d7.
   const MACRO_X = [["carbs_g", "Carbs", "carbs"], ["fat_g", "Fat", "fat"], ["fiber_g", "Fiber", "fiber"]];
   // V11.7. One of your own as the main macro: a card like the rest.
+  // V12.3. Your choice: show your Macros and Biomarkers numbers to your
+  // tribe (in your journey), or just a tick on the days you log. Off until
+  // you turn it on.
+  function shareRow() {
+    const on = !!state.shareBody;
+    return `<label class="shrow"><span><b>Share my numbers with my tribe</b><small>${on ? "Your tribe sees your Macros and Biomarkers numbers when they open your journey." : "Off: your tribe sees a \u2713 on the days you log, never the numbers."}</small></span>
+      <input type="checkbox" class="shsw" id="shareBody" ${on ? "checked" : ""} aria-label="Share my numbers with my tribe"></label>`;
+  }
   function customMainCard(D, c) {
     const k = "c:" + c.id, v = c.v == null ? null : Number(c.v), g = c.g ? Number(c.g) : 0;
     return `<section class="card dsec" id="diet-${esc(c.id)}" style="--dc:var(--diet)">
@@ -12904,7 +12986,7 @@ ${famTable(ordered)}</div>` : ""}` : roster}
       </section>`}
       ${extrasCard(D, "weight")}
       ${labsCard(D)}
-      <p class="cnote" style="text-align:center">These numbers show only on your own phone. Your tribe sees a tick on days you weigh in.</p>`;
+      ${shareRow()}`;
   }
   /* V4.7. Protein and Weight open on their one number. Everything else is
      an extra you choose under "+ Track more": the other macros beside
@@ -13142,6 +13224,7 @@ ${famTable(ordered)}</div>` : ""}` : roster}
     const D = state.diet;
     if (!D || !EXTRAS[D.page]) return;
     if (D.page === "weight") await loadBio(); else if (D.page === "macros") await loadMac();
+    if (state.shareBody === undefined) { const sh = await call("app_share", { p_code: state.code, p_person: state.meId }); if (sh && !sh.error) state.shareBody = !!sh.share; }
     { const c = await call("app_custom", { p_code: state.code, p_person: state.meId, p_date: D.page === "macros" ? D.day || null : null });
       if (c && !c.error && state.diet === D) D.custom = c.list || []; }
     const ks = EXTRAS[D.page].filter(([k]) => k !== "kcal" && k !== "bodyfat_pct");
@@ -13306,6 +13389,10 @@ ${famTable(ordered)}</div>` : ""}` : roster}
     on("bioPick", "click", () => { D.bpick = !D.bpick; render(); });
     // V11.7. Edit: star makes it the main one, the eye hides it.
     on("mEdit", "click", () => { D.medit = !D.medit; render(); });
+    on("shareBody", "change", async (e) => { const want = e.target.checked; state.shareBody = want; render();
+      const r = await call("app_share", { p_code: state.code, p_person: state.meId, p_on: want });
+      if (r.error) { state.shareBody = !want; toast(r.offline ? "No signal. Not saved yet." : r.error, "bad"); render(); }
+      else toast(want ? "Shared: your tribe can see these numbers." : "Private: your tribe sees a \u2713 only.", "ok"); });
     on("mhOpen", "click", () => { D.hopen = !D.hopen; D.xother = false; render(); });
     document.querySelectorAll("[data-mmain]").forEach((el) => el.addEventListener("click", async () => {
       const [pg, k] = el.dataset.mmain.split("|");
@@ -18158,7 +18245,7 @@ ${famTable(ordered)}</div>` : ""}` : roster}
 
     on("dialEdit", "click", () => { state.dialPick = true; state.dialMsg = null; render(); });
     on("dialEdit2", "click", () => { state.dialPick = true; state.dialMsg = null; render(); });
-    document.querySelectorAll("[data-catprog]").forEach((el) => el.addEventListener("click", () => { state.catProg = el.dataset.catprog; render(); }));
+    document.querySelectorAll("[data-catprog]").forEach((el) => el.addEventListener("click", () => { state.catProg = el.dataset.catprog; state.jOff = 0; render(); }));
     on("cpX", "click", () => { state.catProg = null; render(); }); on("cpBg", "click", () => { state.catProg = null; render(); });
     const close = () => { state.dialPick = null; state.dialMsg = null; render(); };
     on("dialDone", "click", close);
