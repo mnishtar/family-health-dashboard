@@ -3378,6 +3378,121 @@ button.fendj b { color:var(--accent); }
 .cfnone { margin:0; padding:0 14px 14px; }
 .cfrd { font-style:normal; color:#2f9e6e; font-weight:700; }
 
+/* ---------- V12.5: ring tiles; one Tribe board; full-screen stories; notes ---------- */
+.hgrid.mtiles { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:10px 0 0; }
+.mtile { padding:12px 10px 10px; border-radius:20px; background:color-mix(in oklab, var(--mc) 9%, var(--surface)); border:1px solid color-mix(in oklab, var(--mc) 22%, var(--line)); }
+.mth { margin:0 0 8px; padding:0 4px; font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--mc); }
+.mth .mprog { padding:0; font-size:inherit; font-weight:inherit; letter-spacing:inherit; text-transform:inherit; color:inherit; }
+.mrings { display:flex; flex-wrap:wrap; justify-content:space-around; gap:6px; }
+.mring { display:flex; flex-direction:column; align-items:center; gap:4px; padding:0; background:none; border:none; font:inherit; color:var(--ink); cursor:pointer; }
+.mrg { position:relative; width:62px; height:62px; }
+.mrg svg { width:100%; height:100%; transform:rotate(-90deg); }
+.mrg .mtr { fill:none; stroke:color-mix(in oklab, var(--mc) 18%, transparent); stroke-width:6; }
+.mrg .mfl { fill:none; stroke-width:6; stroke-linecap:round; transition:stroke-dashoffset .5s ease; }
+.mrg i { position:absolute; inset:0; display:grid; place-items:center; font-style:normal; font-size:22px; line-height:1; }
+.mring b { font-family:var(--mono); font-size:13.5px; font-weight:600; }
+.mring b.nil { color:var(--muted); font-weight:400; }
+.mring .mrn { font-size:11.5px; color:var(--muted); max-width:72px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.mring.met .mrg::after { content:"\2713"; position:absolute; right:-2px; top:-2px; width:18px; height:18px; border-radius:50%; background:var(--mc); color:#111; font-size:11px; font-weight:800; display:grid; place-items:center; }
+.tboard { margin:6px 0 16px; }
+.tbsw { margin-bottom:12px; }
+.tbchips { display:flex; gap:6px; overflow-x:auto; padding:4px 0 10px; scrollbar-width:none; } .tbchips::-webkit-scrollbar { display:none; }
+.tbchips .tbchip { flex:none; border:1px solid var(--line); background:none; color:var(--ink-2); border-radius:99px; padding:6px 13px; font:inherit; font-size:13.5px; cursor:pointer; }
+.tbchips .tbchip[aria-pressed="true"] { background:var(--ink); border-color:var(--ink); color:var(--ground); font-weight:600; }
+.tblist { list-style:none; margin:0; padding:0; }
+.tblist li { display:grid; grid-template-columns:72px 1fr auto; align-items:center; gap:10px; min-height:46px; border-bottom:1px solid var(--line); }
+.tbbar { height:10px; border-radius:999px; background:color-mix(in oklab, var(--ink) 9%, transparent); overflow:hidden; }
+.tbbar i { display:block; height:100%; border-radius:inherit; background:#e0b04f; }
+.tbbar i.met { background:#3fb96b; }
+.tblist b { font-family:var(--mono); font-size:14px; font-weight:600; min-width:52px; text-align:right; } .tblist b.nil { color:var(--muted); font-weight:400; }
+.tsheet .trjour { margin:4px 0 10px; }
+.stfull { background:#000; }
+.stfull .stbars, .stfull .sthead { position:relative; z-index:3; }
+.stmedia { position:absolute; inset:0; z-index:1; overflow-y:auto; scroll-snap-type:y mandatory; display:flex; flex-direction:column; }
+.stfig { position:relative; flex:none; margin:0; height:100%; min-height:100%; scroll-snap-align:start; display:grid; place-items:center; }
+.stfig img { width:100%; height:100%; object-fit:contain; }
+.stfig figcaption { position:absolute; left:16px; right:16px; top:96px; font-size:17px; text-shadow:0 1px 6px rgba(0,0,0,.7); }
+.stfig.sttext { padding:96px 16px 160px; } .stfig.sttext .wtext { width:100%; }
+.stsave { position:absolute; right:14px; top:96px; width:40px; height:40px; border:none; border-radius:50%; background:rgba(0,0,0,.45); color:#fff; font-size:18px; cursor:pointer; }
+.stmedia > .stnums.stbig, .stmedia > .stwait { margin:auto 16px; }
+.stfull .sthead { background:linear-gradient(rgba(0,0,0,.55), transparent); }
+.sttap { position:absolute; z-index:2; top:110px; bottom:180px; width:28%; border:none; background:transparent; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.sttprev { left:0; } .sttnext { right:0; }
+.stover { position:absolute; z-index:3; left:0; right:0; bottom:0; padding:28px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background:linear-gradient(transparent, rgba(0,0,0,.78) 34%); }
+.stcms { max-height:30vh; overflow-y:auto; display:flex; flex-direction:column; gap:4px; padding:0 4px 8px; }
+.stcms .cmt { margin:0; font-size:15px; line-height:1.35; text-shadow:0 1px 4px rgba(0,0,0,.6); }
+.stbar { display:flex; align-items:center; gap:8px; margin:0; }
+.stbar .chin { flex:1; min-width:0; background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.22); }
+.stbar .chin::placeholder { color:rgba(255,255,255,.65); }
+.stheart { flex:none; width:44px; height:44px; border:none; border-radius:50%; background:rgba(255,255,255,.14); color:#fff; font-size:22px; display:grid; place-items:center; cursor:pointer; }
+.stheart.on { color:#ff6b8a; }
+.smpaste { margin:10px 0 4px; min-height:64px; padding:18px 14px; border:1.5px dashed var(--line-strong); border-radius:14px; color:var(--muted); text-align:center; font-size:15px; -webkit-user-select:text; user-select:text; caret-color:transparent; }
+.smpaste:empty::before { content:attr(data-ph); }
+.qnalways { margin-bottom:12px; }
+.qline { border:none; border-top:1px solid var(--line); margin:12px 0 10px; }
+.qx { display:block; } .qxr { display:block; margin:0 0 8px; font-family:var(--body, inherit); font-size:15px; line-height:1.45; }
+.qxr small { display:block; font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:2px; }
+.qxm { white-space:pre-wrap; }
+.ntmore { margin-bottom:8px; }
+
+.tquick { margin:0 0 14px; padding:12px; border-radius:16px; background:var(--surface); border:1px solid var(--line); }
+.tqrow { display:flex; gap:8px; align-items:center; } .tqrow .field { flex:1; min-width:0; }
+.tqchips { display:flex; gap:6px; margin-top:10px; }
+.tqc { display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border:1px solid var(--line); border-radius:99px; background:none; font:inherit; font-size:13.5px; color:var(--ink-2); cursor:pointer; }
+.tqc[aria-checked="true"] { background:var(--ink); border-color:var(--ink); color:var(--ground); font-weight:600; }
+.tquick .tqhint { margin:8px 2px 0; }
+
+.qdue { display:flex; align-items:center; justify-content:space-between; width:100%; margin:0 0 12px; padding:14px 16px; border:none; border-radius:16px; background:color-mix(in oklab, var(--accent) 16%, var(--surface)); color:var(--ink); font:inherit; font-size:16px; cursor:pointer; text-align:left; }
+.qdue b { font-family:var(--mono); } .qdue i { font-style:normal; font-size:20px; color:var(--accent); }
+.qcaught { margin:0 2px 12px; font-size:14px; color:var(--muted); }
+.qcap { margin:14px 2px 0; font-size:13px; color:var(--muted); text-align:center; } .qcapin { width:64px; display:inline-block; margin:0 6px; padding:6px 8px; }
+.qsub { margin-top:-4px; } .qtp b { margin-left:4px; padding:0 6px; border-radius:99px; background:var(--accent); color:#111; font-size:11.5px; }
+.qtpown, .qtpedit { margin:4px 2px 10px; font-size:13px; display:flex; gap:10px; align-items:center; } .qtpedit .field { flex:1; min-width:0; }
+.qrecall { padding:16px; border-radius:18px; border:1.5px solid color-mix(in oklab, var(--accent) 45%, var(--line)); background:color-mix(in oklab, var(--accent) 7%, var(--surface)); }
+.qrh { display:flex; justify-content:space-between; gap:10px; margin:0 0 8px; font-size:12.5px; font-weight:700; letter-spacing:.04em; color:var(--accent); } .qrh small { font-weight:500; color:var(--muted); letter-spacing:0; }
+.qrecall .qt { margin:0; }
+.qshow { width:100%; margin-top:14px; padding:12px; border:1px dashed var(--line-strong); border-radius:12px; background:none; color:var(--ink); font:inherit; font-size:15px; cursor:pointer; }
+.qgrade { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+.qgrade button { display:flex; flex-direction:column; align-items:center; gap:2px; padding:12px; border:none; border-radius:14px; font:inherit; font-size:16px; font-weight:700; color:#fff; cursor:pointer; }
+.qgrade small { font-size:12px; font-weight:500; opacity:.85; }
+.qagain { background:#c0504a; } .qgot { background:#3a9a5b; }
+.qarchh { margin:18px 2px 8px; font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+.qend .btn-quiet { margin-top:8px; }
+.nttp { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; } .nttp .qc { font-size:13px; } .nttp .qc[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#111; }
+.nttpnew { display:flex; gap:8px; align-items:center; flex:1 1 100%; } .nttpnew .field { flex:1; min-width:0; }
+.revsheet, .scview { position:fixed; inset:0; z-index:70; display:flex; flex-direction:column; background:var(--ground); padding:env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px); }
+.revh, .schead { display:flex; align-items:center; gap:10px; padding:10px 14px; } .revh .stx, .schead .stx { background:color-mix(in oklab, var(--ink) 10%, transparent); color:var(--ink); }
+.revn { font-family:var(--mono); color:var(--muted); font-size:14px; }
+.revcard { flex:1; overflow:auto; padding:20px 20px 0; } .revcard .qt { font-size:22px; }
+.revf { padding:12px 16px calc(14px + env(safe-area-inset-bottom, 0px)); } .revf .qgrade { margin:0; } .revshow { width:100%; }
+.revdone { flex:1; display:grid; place-content:center; justify-items:center; gap:10px; text-align:center; padding:20px; } .revdone > span { font-size:44px; color:#3fb96b; } .revdone h3 { margin:0; }
+.scht { flex:1; min-width:0; display:flex; flex-direction:column; } .scht small { color:var(--muted); font-size:12.5px; }
+.scstar { flex:none; width:40px; height:40px; border:none; border-radius:50%; background:none; color:var(--accent); font-size:24px; cursor:pointer; }
+.scsw { margin:0 14px 10px; }
+.scbody { flex:1; overflow:auto; padding:0 14px 16px; display:flex; flex-direction:column; gap:12px; }
+.scimg { position:relative; width:100%; border-radius:14px; overflow:hidden; background:#000; touch-action:manipulation; }
+.scimg img { display:block; width:100%; height:auto; user-select:none; -webkit-user-drag:none; }
+.scpin { position:absolute; transform:translate(-50%, -50%); width:30px; height:30px; padding:0; border:2px solid #fff; border-radius:50%; background:#e0604a; color:#fff; font:700 14px/1 var(--mono, monospace); box-shadow:0 2px 8px rgba(0,0,0,.45); cursor:pointer; }
+.scpin.sel { background:var(--accent); color:#111; transform:translate(-50%, -50%) scale(1.15); }
+.scpin.dim { opacity:.35; }
+.scpin.glow { background:var(--accent); color:#111; animation:scglow 1.2s ease-in-out infinite; }
+@keyframes scglow { 0%, 100% { box-shadow:0 0 0 0 color-mix(in oklab, var(--accent) 70%, transparent); } 50% { box-shadow:0 0 0 12px transparent; } }
+.scq { margin:4px 2px 0; font-size:17px; } .scans { margin:0; padding:14px; border-radius:14px; background:var(--surface); font-size:18px; line-height:1.4; }
+.scread, .scfacts { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; }
+.scread li, .scfacts li { display:flex; gap:10px; align-items:flex-start; padding:8px 10px; border-radius:12px; background:var(--surface); font-size:15px; line-height:1.4; }
+.scread li.sel, .scfacts li.sel { outline:2px solid var(--accent); }
+.scfacts textarea { flex:1; min-width:0; min-height:40px; } .scfacts .mdel { flex:none; background:none; border:none; color:var(--warn, #d4506a); font-size:22px; cursor:pointer; }
+.scn { flex:none; width:24px; height:24px; border-radius:50%; background:#e0604a; color:#fff; font:700 12.5px/24px var(--mono, monospace); text-align:center; }
+.scpick { display:flex; flex-direction:column; gap:10px; padding:16px; border:1.5px dashed var(--line-strong); border-radius:16px; }
+.scfoot { display:flex; justify-content:space-between; align-items:center; padding:10px 14px calc(12px + env(safe-area-inset-bottom, 0px)); border-top:1px solid var(--line); }
+.sclist { display:flex; flex-direction:column; gap:8px; margin:4px 0 10px; }
+.sccard { display:flex; align-items:center; gap:6px; border-radius:14px; background:var(--surface); border:1px solid var(--line); }
+.scopen { flex:1; min-width:0; display:flex; align-items:center; gap:12px; padding:8px; border:none; background:none; font:inherit; color:var(--ink); text-align:left; cursor:pointer; }
+.scopen img, .scph { flex:none; width:56px; height:56px; border-radius:10px; object-fit:cover; display:grid; place-items:center; background:var(--ground); font-size:26px; }
+.scopen span { display:flex; flex-direction:column; min-width:0; } .scopen small { color:var(--muted); font-size:12.5px; }
+.scnew { width:100%; } .sclesson { align-self:flex-start; }
+.lsscenes { display:flex; flex-direction:column; gap:6px; margin:12px 0 4px; }
+
 /* ---------- V12.4: Me as a grouped list; Choose metrics; Lift tiles in the card ---------- */
 .hgrid.mlist { display:block; margin:8px 0 0; }
 .mgrp { margin:0 0 14px; }
@@ -4073,7 +4188,7 @@ button.jtile { cursor:pointer; }
 
   // Bump this when the file changes, so you can tell at a glance which
   // version a phone is actually running after a deploy.
-  const APP_VERSION = "12.4";
+  const APP_VERSION = "12.5";
 
   /* ---------- tiny helpers ---------------------------------------- */
   const app = document.getElementById("app");
@@ -4147,7 +4262,7 @@ button.jtile { cursor:pointer; }
     "app_cycle", "app_med", "app_year", "app_work_day", "app_family", "app_ex_progress", "app_custom", "app_board", "app_lift_detail",
     "app_template", "app_lift_open", "app_lift_home",
     // V10.1. Reads, so opening them never marks the page as changed.
-    "app_feed", "app_my_tribes", "app_quotes", "app_win_img", "app_wins", "app_person_week", "app_spotlight", "app_challenge", "app_clans", "app_week_steps", "app_social", "app_journey", "app_recap", "app_chats"]);
+    "app_feed", "app_my_tribes", "app_quotes", "app_reviews", "app_scenes", "app_scene", "app_win_img", "app_wins", "app_person_week", "app_spotlight", "app_challenge", "app_clans", "app_week_steps", "app_social", "app_journey", "app_recap", "app_chats"]);
   async function call(fn, args) {
     if (!READS.has(fn)) state.dirty = true;
     try { args = viaMain(fn, args); } catch {}
@@ -4407,6 +4522,10 @@ button.jtile { cursor:pointer; }
     ["Great Work", ["goals", "work"]],
   ];
   const MERGED = { cardio: "train", rise: "dur", rest: "dur" };
+  // V12.5. An icon per habit for the Me rings, and a colour per category.
+  const HAB_ICON = { weight: "\u2696\ufe0f", attn: "\u{1F9E0}", refl: "\u270d\ufe0f", silence: "\u{1F54A}\ufe0f", steps: "\u{1F45F}", train: "\u{1F3CB}\ufe0f",
+    dd: "\u{1F957}", macros: "\u{1F969}", sleep: "\u{1F319}", dur: "\u{1F6CF}\ufe0f", goals: "\u{1F3AF}", work: "\u26a1" };
+  const CAT_COL = { Measure: "var(--swim)", Meditation: "var(--med)", Exercise: "var(--train)", Diet: "var(--diet)", Sleep: "var(--sleep)", "Great Work": "var(--work)" };
   const DIAL_DEFAULT = ["steps"];   // V5.5. One dial to start; add more any time.
   const STD_FIELD = { steps:"steps_target", train:"train_target", cardio:"cardio_target",
     sleep:"sleep_target", rise:"rise_target", rest:"rest_target", work:"work_target",
@@ -4936,17 +5055,33 @@ button.jtile { cursor:pointer; }
   // V10.7. Notes: the same box in the ✎ sheet and at the top of Family.
   function wireNotes() {
     // V12.4. The pencil opens your Tasks (notes are added from the Notes tab).
-    on("noteOpen", "click", () => { state.chat = null; state.person = null; state.prof = null; openExercise("tasks"); });
+    on("noteOpen", "click", () => { state.chat = null; state.person = null; state.prof = null; state.taskQuickFocus = true; openExercise("tasks"); });
     const box = (px) => px === "ns" ? state.noteSheet : px === "qe" ? state.qEdit : state.qMine;
-    const keep = (px) => { const D = box(px); if (!D) return; const t = document.getElementById(px + "Text"), s = document.getElementById(px + "Src"); if (t) D.t = t.value; if (s) D.src = s.value; };
+    const keep = (px) => { const D = box(px); if (!D) return; const t = document.getElementById(px + "Text"), s = document.getElementById(px + "Src"), mo = document.getElementById(px + "More"); if (t) D.t = t.value; if (s) D.src = s.value; if (mo) D.more = mo.value; };
     ["ns", "qn", "qe"].forEach((px) => {
       const t = document.getElementById(px + "Text"); if (!t) return;
-      t.addEventListener("input", () => { const D = box(px); if (D) D.t = t.value; if (px === "qn") document.getElementById("qnBox")?.classList.toggle("open", !!t.value.trim()); });
+      t.addEventListener("input", () => { const D = box(px); if (D) D.t = t.value; if (px === "qn") document.getElementById("qnBox")?.classList.toggle("open", !!t.value.trim() || !!D.open); });
+      // V12.5. The box is always there; tapping it shows the extras.
+      if (px === "qn") t.addEventListener("focus", () => { const D = box(px); if (D) D.open = true; document.getElementById("qnBox")?.classList.add("open"); });
     });
     document.querySelectorAll("[data-ntag]").forEach((el) => {
       el.addEventListener("pointerdown", (e) => e.preventDefault());   // keep the keyboard and the box where they are
       el.addEventListener("click", (e) => { e.preventDefault(); const [px, tag] = el.dataset.ntag.split("|"), D = box(px); if (!D) return; keep(px); D.tag = tagToggle(D.tag, tag);
-        document.querySelectorAll(`[data-ntag^="${px}|"]`).forEach((b) => { b.setAttribute("aria-pressed", String(tagHas(D.tag, b.dataset.ntag.split("|")[1]))); }); }); });
+        document.querySelectorAll(`[data-ntag^="${px}|"]`).forEach((b) => { b.setAttribute("aria-pressed", String(tagHas(D.tag, b.dataset.ntag.split("|")[1]))); });
+        const T = topicOf(D.tp); if (T && !tagHas(D.tag, T.f)) D.tp = null;
+        const tr = document.getElementById(px + "Tp"); if (tr) tr.innerHTML = topicRowInner(px, D); }); });
+    if (!wireNotes.tpOnce) { wireNotes.tpOnce = true;
+      document.addEventListener("pointerdown", (e) => { if (e.target.closest("[data-ntp], [data-ntpnew]")) e.preventDefault(); });
+      document.addEventListener("click", async (e) => {
+        const b = e.target.closest("[data-ntp], [data-ntpnew], [data-ntpadd]"); if (!b) return;
+        const px = (b.dataset.ntp || b.dataset.ntpnew || b.dataset.ntpadd).split("|")[0], D = box(px); if (!D) return; keep(px);
+        const redraw = () => { const tr = document.getElementById(px + "Tp"); if (tr) tr.innerHTML = topicRowInner(px, D); };
+        if (b.dataset.ntp) { const id = b.dataset.ntp.split("|")[1]; D.tp = String(D.tp) === id ? null : id; redraw(); return; }
+        if (b.dataset.ntpnew) { if (!tagList(D.tag).length) { D.err = "Pick an F first; the topic goes under it."; render(); return; } D.tpNew = true; redraw(); document.getElementById(px + "TpIn")?.focus(); return; }
+        const nm = ((document.getElementById(px + "TpIn") || {}).value || "").trim(); if (!nm) return;
+        const r = await call("app_topic_add", { p_code: state.code, p_person: state.meId, p_f: tagList(D.tag)[0], p_name: nm });
+        if (r.error) { toast(r.offline ? "No signal." : r.error, "bad"); return; }
+        D.tpNew = false; D.tp = String(r.id); await loadQuotes(); redraw(); }); }
     document.querySelectorAll("[data-ntsrc]").forEach((el) => el.addEventListener("click", () => { const px = el.dataset.ntsrc, D = box(px); if (!D) return; keep(px); D.src = ""; render(); document.getElementById(px + "Src")?.focus(); }));
     document.querySelectorAll("[data-ntx]").forEach((el) => el.addEventListener("click", () => { if (el.dataset.ntx === "qe") state.qEdit = null; else state.qMine = { t: "", tag: "" }; render(); }));
     on("qnOpen", "click", () => { const D = state.qMine || (state.qMine = { t: "", tag: "" }); D.open = !D.open; render(); if (D.open) document.getElementById("qnText")?.focus(); });
@@ -4955,8 +5090,8 @@ button.jtile { cursor:pointer; }
       if (!String(D.t || "").trim()) { D.err = "Write what you learned."; render(); return; }
       if (!tagList(D.tag).length) { D.err = "Pick a tag (one or more)."; render(); return; }   // V12.1: a tag is a must; the source isn't
       D.busy = true; D.err = null; render();
-      const r = px === "qe" ? await call("app_insight_edit", { p_code: state.code, p_person: state.meId, p_id: D.id, p_text: D.t, p_topic: D.tag || null, p_source: D.src || null })
-        : await call("app_insight_add", { p_code: state.code, p_person: state.meId, p_text: D.t, p_topic: D.tag || null, p_source: D.src || null });
+      const r = px === "qe" ? await call("app_insight_edit", { p_code: state.code, p_person: state.meId, p_id: D.id, p_text: D.t, p_topic: D.tag || null, p_source: D.src || null, p_more: D.more || null, p_topic_id: D.tp ? Number(D.tp) : null })
+        : await call("app_insight_add", { p_code: state.code, p_person: state.meId, p_text: D.t, p_topic: D.tag || null, p_source: D.src || null, p_more: D.more || null, p_topic_id: D.tp ? Number(D.tp) : null });
       if (r.error) { D.busy = false; D.err = r.offline ? "No signal. Not saved yet." : r.error; render(); return; }
       if (px !== "qe") try { localStorage.setItem("fhd.ftag", D.tag || ""); } catch {}
       if (px === "qe") { state.qEdit = null; toast("Saved.", "ok"); await loadQuotes(); render(); return; }
@@ -5072,9 +5207,15 @@ button.jtile { cursor:pointer; }
     chatTick = setInterval(() => { if (!state.chat || !state.chat.thread || document.hidden) return; loadThread(); }, 4000);
   }
   document.addEventListener("paste", (e) => {
+    try { if (state.sceneEd) { const cd0 = e.clipboardData; let f0 = [...((cd0 && cd0.files) || [])].find((x) => /^image\//.test(x.type));
+      if (!f0) { const it = [...((cd0 && cd0.items) || [])].find((x) => x.kind === "file" && /^image\//.test(x.type)); f0 = it ? it.getAsFile() : null; }
+      if (f0) { e.preventDefault(); setSceneImg(f0); } return; } } catch { return; }
     try { if (!state.shareMenu) return; } catch { return; }
-    const f = [...((e.clipboardData && e.clipboardData.files) || [])].find((x) => /^image\//.test(x.type));
-    if (f) { e.preventDefault(); postPhoto(f); }
+    const cd = e.clipboardData;
+    let f = [...((cd && cd.files) || [])].find((x) => /^image\//.test(x.type));
+    if (!f) { const it = [...((cd && cd.items) || [])].find((x) => x.kind === "file" && /^image\//.test(x.type)); f = it ? it.getAsFile() : null; }
+    if (f) { e.preventDefault(); state.pasteBox = null; postPhoto(f); }
+    else if (state.pasteBox) { e.preventDefault(); toast("That wasn't an image. Copy the photo again, then paste.", "bad"); }
   });
   const recQ = { mask: null, t: null };   // V11.1. Recovery taps waiting to save.
   const MAIN_KEY = "fhd.tribes.main";
@@ -5188,6 +5329,7 @@ button.jtile { cursor:pointer; }
         <div class="smrow"><button type="button" class="smbtn" id="smPhoto"><span aria-hidden="true">\u{1F4F7}</span><b>Photo</b></button>
           <button type="button" class="smbtn" id="smText" style="--wb:${WIN_BG[0]}"><span aria-hidden="true">Aa</span><b>Write it</b></button></div>
         <p class="smhint"><button type="button" class="linkbtn" id="smPaste">or paste a copied image</button></p>
+        ${state.pasteBox ? `<div class="smpaste" id="smPasteBox" contenteditable="true" role="textbox" aria-label="Paste your image here" inputmode="none" data-ph="${esc(state.pasteBox)}"></div>` : ""}
         <div class="stdbtns"><button type="button" class="btn-quiet" id="smX">Cancel</button></div>
       </div>`;
   }
@@ -5230,20 +5372,33 @@ button.jtile { cursor:pointer; }
              <p class="hint nudgehint">Opens WhatsApp or Messages with a short note and a link straight to their steps.</p>`}
         <div class="stdbtns"><button type="button" class="btn-quiet" id="psDone">Close</button></div>
       </div>`;
-    const L = storyList(), i = Math.max(0, L.findIndex((y) => y.id === id)), open = true, last = i >= L.length - 1;
+    // V12.5. Full screen: what they shared fills the screen; comments sit over
+    // the bottom of it with the box pinned; swipe or tap a side for the next
+    // or the last person. No Nudge here.
+    const L = storyList(), i = Math.max(0, L.findIndex((y) => y.id === id)), last = i >= L.length - 1;
     markSeen(id);
-    const nolog = x.logged ? "" : `<div class="stnolog"><p>${esc(first)} hasn't logged steps yet today.</p>${S.nudged ? `<span class="nudged">✓ Nudged</span>` : `<button type="button" class="cheerbtn" id="psNudge">Nudge ${esc(first)}</button>`}</div>`;
-    return `<div class="story" role="dialog" aria-label="${esc(x.name)}'s day">
+    const day = storyDayOf(id), W = (state.winFull || {})[winKey(id, day)];
+    if (!W) setTimeout(() => loadWins(id, day), 0);
+    const wins = W && W.list ? W.list : [];
+    const media = !W || W.busy ? (S.photo ? `<p class="stwait">Loading\u2026</p>` : "")
+      : wins.map((w, j) => w.img ? `<figure class="stfig"><img src="${esc(w.img)}" alt="${esc(first)}'s photo">${w.caption ? `<figcaption>${esc(w.caption)}</figcaption>` : ""}
+          <button type="button" class="stsave" data-winsave="${id}|${day}|${j}" aria-label="Save this photo">\u2193</button></figure>`
+        : `<figure class="stfig sttext">${winText(w, "big")}</figure>`).join("");
+    const D = (state.dcm || {})[id]; if (!D) setTimeout(() => loadDayComments(id), 0);
+    const cms = ((D && D.list) || []).map((c) => `<p class="cmt"><b>${c.mine ? "You" : esc(firstName(c))}</b> ${esc(c.body)}${c.del ? ` <button type="button" class="cmx" data-dcdel="${c.id}|${id}" aria-label="Delete this comment">\u00d7</button>` : ""}</p>`).join("");
+    const winCms = wins.flatMap((w) => w.comments || []).map((c) => `<p class="cmt"><b>${c.mine ? "You" : esc(firstName(c))}</b> ${esc(c.body)}</p>`).join("");
+    return `<div class="story stfull" role="dialog" aria-label="${esc(x.name)}'s day">
       <div class="stbars" aria-hidden="true">${L.map((y, j) => `<i class="${j <= i ? "on" : ""}"></i>`).join("")}</div>
       ${storyHead(x, esc(x.name), x.streak ? `<span class="stk">\u{1F525}${x.streak}</span>` : "")}
-      <div class="stbody">${!open
-        ? `<div class="stlock"><span aria-hidden="true">\u{1F512}</span><p>Log today's steps to see ${esc(first)}'s day.</p>
-           <button type="button" class="btn" data-go="steps">Log my steps</button></div>`
-        : `${storyPhotos(id, false)}${x.logged ? `<ul class="stnums">${storyNums(p)}</ul>` : nolog}${weekStrip(id)}`}${dayComments(id)}</div>
-      <footer class="stfoot">
-        ${open ? `<div class="stacts">${cheerBtn(x, "cheerbtn")}</div>${cheeredBy(S) ? `<p class="stfrom">${cheeredBy(S)}</p>` : ""}` : ""}
-        <button type="button" class="btn stnext" id="${last ? (open ? "stEnd" : "psDone2") : "stNext"}">${last ? (open ? "Finish ›" : "Done") : `Next: ${esc(firstName(L[i + 1]))} ›`}</button>
-      </footer></div>`;
+      <div class="stmedia" id="stMedia">${media || `<ul class="stnums stbig">${storyNums(p)}</ul>`}</div>
+      ${i > 0 ? `<button type="button" class="sttap sttprev" id="stPrev" aria-label="Last person"></button>` : ""}
+      <button type="button" class="sttap sttnext" id="${last ? "stEnd" : "stNext"}" aria-label="${last ? "Finish" : `Next: ${esc(firstName(L[i + 1]))}`}"></button>
+      <div class="stover">
+        <div class="stcms" id="stCms">${winCms}${cms}</div>
+        <form class="dcform stbar" data-dcform="${id}"><input class="chin" id="dcIn" maxlength="140" autocomplete="off" enterkeyhint="send" placeholder="Comment to ${esc(first)}\u2026" aria-label="Add a comment">
+          ${S.mine ? `<span class="stheart on" aria-label="You cheered ${esc(x.name)}">\u2764</span>` : `<button type="button" class="stheart" data-cheer="${x.id}" aria-label="Cheer ${esc(x.name)}">\u2661</button>`}
+          <button type="submit" class="chsend" aria-label="Send">\u2191</button></form>
+      </div></div>`;
   }
   // V12.1. Tap a name in Tribe: their steps, Week | Month | Year, dots joined
   // by a line (tap one for the day), their goal dashed; Message, and Nudge
@@ -5276,7 +5431,7 @@ button.jtile { cursor:pointer; }
           <button type="button" class="stx" id="pfX" aria-label="Close">\u2715</button></header>
         ${body}
         ${mine ? "" : `<div class="pfacts"><button type="button" class="btn" id="pfMsg">Message ${esc(firstName({ name }))}</button>
-          ${x.logged === false ? (S0.nudged ? `<span class="nudged">\u2713 Nudged</span>` : `<button type="button" class="btn-quiet" id="pfNudge">Nudge</button>`) : ""}</div>`}
+</div>`}
       </div>`;
   }
   function storyEnd() {
@@ -5348,6 +5503,14 @@ button.jtile { cursor:pointer; }
     on("pfNudge", "click", () => { const id = state.prof && state.prof.id; if (!id) return; state.prof = null; state.person = id; render(); });
     on("stNext", "click", () => { const L = storyList(), i = L.findIndex((y) => y.id === state.person); state.storyDay = null; state.person = (L[i + 1] || {}).id || "__end"; render(); });
     on("stEnd", "click", () => { state.storyDay = null; state.person = "__end"; render(); });
+    on("stPrev", "click", () => { const L = storyList(), i = L.findIndex((y) => y.id === state.person); if (i > 0) { state.storyDay = null; state.person = L[i - 1].id; render(); } });
+    // V12.5. Swipe the photo sideways for the next or the last person.
+    const stM = document.querySelector(".stfull");
+    if (stM) { let sx = null, sy = 0;
+      stM.addEventListener("touchstart", (e) => { if (e.target.closest(".stover, .sthead")) { sx = null; return; } sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+      stM.addEventListener("touchend", (e) => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) document.getElementById(dx < 0 ? (document.getElementById("stNext") ? "stNext" : "stEnd") : "stPrev")?.click(); }); }
+    const cmBox = document.getElementById("stCms"); if (cmBox) cmBox.scrollTop = cmBox.scrollHeight;
     document.querySelectorAll("[data-sday]").forEach((el) => el.addEventListener("click", () => {
       const [id, d] = el.dataset.sday.split("|"); state.storyDay = { id, day: d }; loadWins(id, d); render(); }));
     document.querySelectorAll("[data-winsave]").forEach((el) => el.addEventListener("click", () => {
@@ -5381,25 +5544,30 @@ button.jtile { cursor:pointer; }
       const to = f.dataset.dcform, inp = f.querySelector("input"), body = (inp.value || "").trim(); if (!body) return;
       inp.value = ""; const r = await call("app_day_comment", { p_code: state.code, p_person: state.meId, p_of: to, p_body: body });
       if (r.error) { inp.value = body; toast(r.offline ? "No signal. Not sent yet." : r.error, "bad"); return; }
-      await loadDayComments(to, true); render(); }));
+      await loadDayComments(to, true); render(); if (document.querySelector(".stfull")) document.getElementById("dcIn")?.focus(); }));
     document.querySelectorAll("[data-dcdel]").forEach((el) => el.addEventListener("click", async () => { const [cid, id] = el.dataset.dcdel.split("|");
       const r = await call("app_day_comment_delete", { p_code: state.code, p_person: state.meId, p_id: Number(cid) });
       if (r.error && !r.offline) toast(r.error, "bad"); await loadDayComments(id, true); render(); }));
     // Share a win: the + on your circle, your own story, the end of the stories.
     const pick = () => { state.shareMenu = false; render(); const f = document.getElementById("photoFile"); if (f) f.click(); };
     const menu = () => { if (myWins() >= 3) { toast("Three wins a day. Delete one to share another.", "bad"); return; }
-      state.person = null; state.storyQ = null; state.shareMenu = true; render(); };
+      state.person = null; state.storyQ = null; state.shareMenu = true; state.pasteBox = null; render(); };
     ["faceAdd", "photoAdd2", "photoAdd4", "feedAdd"].forEach((idn) => on(idn, "click", menu));
     on("smPhoto", "click", pick); on("smText", "click", writeWin);
     // V10.5. Paste what you just copied: no saving to the phone first.
     on("smPaste", "click", async () => {
+      // V12.5. iPhone often won't hand a copied photo to a button (Photos
+      // copies it in a form Safari only gives to a real paste). If the
+      // button can't get it, a box opens: hold it and tap Paste.
+      const fallback = () => { state.pasteBox = "Hold here, then tap Paste"; render();
+        const bx = document.getElementById("smPasteBox"); if (bx) { bx.focus(); bx.addEventListener("input", () => { bx.textContent = ""; }); } };
       try {
-        if (!navigator.clipboard || !navigator.clipboard.read) throw new Error("none");
+        if (!navigator.clipboard || !navigator.clipboard.read) return fallback();
         const items = await navigator.clipboard.read();
         for (const it of items) { const ty = it.types.find((t) => t.startsWith("image/"));
           if (ty) { const b = await it.getType(ty); postPhoto(new File([b], "pasted." + (ty.split("/")[1] || "png"), { type: ty })); return; } }
-        toast("Nothing to paste. Copy a photo or screenshot first.", "bad");
-      } catch (e) { toast(e && e.message === "none" ? "This browser can't paste here. Use Photo instead." : "Nothing to paste. Copy a photo or screenshot first.", "bad"); }
+        fallback();
+      } catch (e) { fallback(); }
     });
     const noMenu = () => { state.shareMenu = false; render(); };
     on("smWork", "click", () => { state.shareMenu = false; state.workDraft = { kind: "cardio", min: "", cap: "", img: null }; render(); document.getElementById("wkMin")?.focus(); });
@@ -5440,6 +5608,8 @@ button.jtile { cursor:pointer; }
     on("teaserGo", "click", () => { const d = document.getElementById("dial-steps"); if (d) d.focus(); else openExercise("steps"); });
     on("dialAdd", "click", () => { state.dialPick = true; state.dialMsg = null; render(); });
     on("allNums", "click", () => { state.allNums = !state.allNums; render(); });
+    document.querySelectorAll("[data-tbmode]").forEach((el) => el.addEventListener("click", () => { state.tbMode = el.dataset.tbmode; render(); }));
+    document.querySelectorAll("[data-tbhab]").forEach((el) => el.addEventListener("click", () => { state.tbHab = el.dataset.tbhab; render(); }));
     on("recapShare", "click", shareRecap);
     on("myWeekShare", "click", shareMyWeek);
     document.querySelectorAll("[data-jseg]").forEach((el) => el.addEventListener("click", () => { state.jSeg = el.dataset.jseg; render(); }));
@@ -8813,6 +8983,10 @@ button.jtile { cursor:pointer; }
       <div class="sheetbg" id="tsBg"></div>
       <div class="stdsheet tsheet" role="dialog" aria-label="Your tribe">
         <p class="eyebrow">Your tribe</p>
+        <div class="evrows trjour"><div class="evsec${state.trJour ? " on" : ""}"><button type="button" class="evrow" id="trJour" aria-expanded="${!!state.trJour}"><b>The tribe's journey</b><small>months and milestones</small><i aria-hidden="true">\u203a</i></button>
+          ${state.trJour ? `<div class="trjbody">${journeyTribeBody()}</div>` : ""}</div></div>
+        ${recapCard()}
+        <p class="dpg">Settings</p>
         <label class="tlab" for="tsName">Tribe name</label>
         <input class="field" id="tsName" maxlength="60" value="${esc(T.name)}">
         <p class="tlab">Crest</p>
@@ -9013,8 +9187,7 @@ button.jtile { cursor:pointer; }
         // V4.1. Longevity is a count anyone can see. Protein and Calories
         // are yours: everyone else sees a tick when you are on target.
         dd: bd.dd_items === null || bd.dd_items === undefined ? null : ddCount(bd.dd_items),
-        macros: p.id === state.meId ? n(bd.protein_g)
-          : dietHit("macros", n(bd.protein_g), stdOf(p, "macros")) ? true : null,
+        macros: n(bd.protein_g),   // V12.5: everything is shared
         // Your latest weigh-in; for everyone else a tick on a weigh-in day.
         weight: p.id === state.meId ? n(p.weight) : bd.weighed ? true : null,
         // V5.1. Meditation: Attention and Silence as numbers; Reflection a tick.
@@ -9082,17 +9255,25 @@ button.jtile { cursor:pointer; }
     // V12.4. Me as a grouped list, like Settings: a small heading per
     // category (with Progress), one habit per line, today's value on the
     // right. Steps reads as a percent of your goal, Reflection as a percent.
+    // V12.5. Me as ring tiles: a tile per category, a ring per habit with its
+    // icon inside and today's percent of goal under it. The name is on the
+    // tile; › opens the category's progress. Tap a ring for its page.
     const habitGrid = (p) => {
       const c = famCells(p);
-      const val = (k) => { const v = c[k]; if (v === null || v === undefined) return null;
-        if (v === true) return "\u2713";
-        if (k === "steps" || k === "refl") { const pc = stdPct(k, Number(v), stdOf(p, k)); return pc === null ? null : Math.round(pc) + "%"; }
-        return stdWords(k, v); };
-      const line = (k) => { const v = val(k), lab = esc(STD[k].label);
-        return `<li><button type="button" class="mli" data-go="${k}" aria-label="${lab}${v ? ": " + esc(v) : ", not logged"}. Open"><span>${lab}</span><b class="${v ? "" : "nil"}">${v ? esc(v) : "\u2013"}</b></button></li>`; };
-      const grp = groups.map(([g, ks]) => `<section class="mgrp"><p class="mgh"><span>${esc(g)}</span>${STD_GROUPS.some(([x]) => x === g) ? `<button type="button" class="mprog" data-catprog="${esc(g)}">Progress \u203a</button>` : ""}</p>
-          <ul class="mul">${ks.map(line).join("")}</ul></section>`);
-      return `<div class="hgrid mlist" aria-label="Your habits today">${grp.join("")}</div>
+      const pctOf = (k) => { const v = c[k]; if (v === null || v === undefined) return null; if (v === true) return 100;
+        return stdPct(k, Number(v), stdOf(p, k)); };
+      const under = (k) => { const v = c[k]; if (v === null || v === undefined) return "\u2013"; if (v === true) return "\u2713";
+        const pc = pctOf(k); return pc === null ? stdWords(k, v) : Math.round(pc) + "%"; };
+      const ring = (k, col) => { const pc = pctOf(k), f = pc === null ? 0 : Math.max(0, Math.min(100, pc)) / 100, lab = STD[k].label, u = under(k);
+        const ic = HAB_ICON[k] || esc((lab || "?").slice(0, 1).toUpperCase());
+        return `<button type="button" class="mring${pc !== null && pc >= 100 ? " met" : ""}" data-go="${k}" aria-label="${esc(lab)}: ${u === "\u2013" ? "not logged" : esc(u)}. Open">
+          <span class="mrg"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25" class="mtr"></circle>
+            <circle cx="30" cy="30" r="25" class="mfl" style="stroke:${col}" stroke-dasharray="157.08" stroke-dashoffset="${(157.08 * (1 - f)).toFixed(2)}"></circle></svg>
+            <i aria-hidden="true">${ic}</i></span><b class="${u === "\u2013" ? "nil" : ""}">${esc(u)}</b>${isCustom(k) ? `<small class="mrn">${esc(lab)}</small>` : ""}</button>`; };
+      const tiles = groups.map(([g, ks]) => { const col = CAT_COL[g] || "var(--accent)", std = STD_GROUPS.some(([x]) => x === g);
+        return `<section class="mtile" style="--mc:${col}"><p class="mth">${std ? `<button type="button" class="mprog" data-catprog="${esc(g)}" aria-label="${esc(g)} progress"><span>${esc(g)}</span> \u203a</button>` : `<span>${esc(g)}</span>`}</p>
+          <div class="mrings">${ks.map((k) => ring(k, col)).join("")}</div></section>`; });
+      return `<div class="hgrid mtiles" aria-label="Your habits today">${tiles.join("")}</div>
         <p class="mfoot"><button type="button" class="linkbtn" id="meOwn">+ Your own habit</button><button type="button" class="linkbtn" id="dialEdit2">Edit</button></p>`;
     };
     // V7.7. The tribe's full table is back: badge and name, streak, days
@@ -9140,6 +9321,23 @@ button.jtile { cursor:pointer; }
                      label: state.boardBusy ? "…"
                        : famDayISO() === familyISO() ? "Today" : esc(fullDate(famDayISO())) });
     const meRow = ordered.find((p) => p.id === state.meId);
+    // V12.5. One board: Week (steps, who logged, Nudge) | Today (pick a habit,
+    // a bar per person, as a share of their own goal, with the number).
+    const todayBoard = () => {
+      const k = DIAL_KEYS.includes(state.tbHab) ? state.tbHab : "steps";
+      const chips = ["steps", "train"].concat(DIAL_KEYS.filter((x) => x !== "steps" && x !== "train")).map((x) => `<button type="button" class="qc tbchip" data-tbhab="${x}" aria-pressed="${x === k}">${esc(STD[x].short || STD[x].label)}</button>`).join("");
+      const rows = ordered.map((p) => { const v = famCells(p)[k], has = v !== null && v !== undefined;
+        const pc = v === true ? 100 : has ? stdPct(k, Number(v), stdOf(p, k)) : null, w = pc === null ? 0 : Math.max(4, Math.min(100, Math.round(pc)));
+        const words = v === true ? "\u2713" : has ? stdWords(k, v) : "\u2013", mine = p.id === state.meId;
+        return `<li><button type="button" class="wkn" data-prof="${p.id}">${mine ? "You" : esc(firstName(p))}</button>
+          <span class="tbbar"><i class="${pc !== null && pc >= 100 ? "met" : ""}" style="width:${w}%"></i></span><b class="${has ? "" : "nil"}">${esc(words)}</b></li>`; }).join("");
+      return `<div class="tdayrow">${nav()}<button type="button" class="hshare" id="waShare" aria-label="Share ${state.boardDay ? esc(shortDay(famDayISO())) : "today"} on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M6 11v9h12v-9"/></svg></button></div>
+        <div class="tbchips" role="group" aria-label="Habit">${chips}</div>
+        <ul class="tblist" aria-label="${esc(STD[k].label)}, everyone">${rows}</ul>`;
+    };
+    const tribeBoard = () => { const md = state.tbMode === "today" ? "today" : "week";
+      return `<section class="tboard"><div class="pgsw tbsw" role="tablist" aria-label="Week or today">${[["week", "Week"], ["today", "Today"]].map(([v, t]) => `<button type="button" role="tab" data-tbmode="${v}" aria-selected="${md === v}">${t}</button>`).join("")}</div>
+        ${md === "week" ? weekChart() : todayBoard()}</section>`; };
     const head = `
       <div class="hbar">
         <span class="hleft">${m ? `<button type="button" class="htname" id="tribesOpen" aria-label="${esc(state.group.name)}: your tribes">${state.group.crest ? `<span class="hcrest" aria-hidden="true">${esc(state.group.crest)}</span>` : ""}<b>${esc(state.group.name)}</b><i aria-hidden="true">\u25be</i></button>`
@@ -9167,14 +9365,7 @@ button.jtile { cursor:pointer; }
       <section class="htab htribe" aria-label="Your tribe">
         <div class="htabh"><button type="button" class="htabt" id="tribeGoal" aria-label="Tribe name, crest, goal and people"><h2>Tribe</h2></button></div>
         ${spotlight()}
-        ${weekChart()}
-        ${recapCard()}
-        ${state.people.length ? `<button type="button" class="allnums" id="allNums" aria-expanded="${!!state.allNums}">${state.allNums ? "Hide the numbers" : "All numbers \u203a"}</button>
-          ${state.allNums ? `<div class="roster"><div class="tdayrow">${nav()}<button type="button" class="hshare" id="waShare" aria-label="Share ${state.boardDay ? esc(shortDay(famDayISO())) : "today"} on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M6 11v9h12v-9"/></svg></button></div>
-${famTable(ordered)}</div>` : ""}` : roster}
-        ${leaguePaused() ? "" : leagueLine()}
-        <div class="evrows trjour"><div class="evsec${state.trJour ? " on" : ""}"><button type="button" class="evrow" id="trJour" aria-expanded="${!!state.trJour}"><b>The tribe's journey</b><small>months and milestones</small><i aria-hidden="true">${state.trJour ? "\u2212" : "+"}</i></button>
-          ${state.trJour ? `<div class="trjbody">${journeyTribeBody()}</div>` : ""}</div></div>
+        ${state.people.length ? tribeBoard() : roster}
       </section>`;
     else if (tab === "evidence") body = campfireView();
     else if (tab === "sparks") body = sparksView();
@@ -9549,14 +9740,14 @@ ${famTable(ordered)}</div>` : ""}` : roster}
   async function loadQuotes() {
     if (!state.meId || (state.quotes && state.quotes.busy)) return;
     state.quotes = Object.assign({}, state.quotes || {}, { busy: true });
-    const r = await call("app_quotes", { p_code: state.code, p_person: state.meId });
-    state.quotes = r && !r.error ? { owner: !!r.owner, list: r.list || [], saved: r.saved || [] } : Object.assign({}, state.quotes, { busy: false, err: true });
+    const [r] = await Promise.all([call("app_quotes", { p_code: state.code, p_person: state.meId }), loadReviews()]);
+    state.quotes = r && !r.error ? { owner: !!r.owner, list: r.list || [], saved: r.saved || [], topics: r.topics || [] } : Object.assign({}, state.quotes, { busy: false, err: true });
     if (state.view === "board" && homeTab() === "sparks") render();
   }
   // V10.4. Your tribe's newest first (the server sends them newest first), then the starter ones.
   const allQuotes = () => ((state.quotes || {}).list || []).filter((q) => !q.own).map((q) => ({ k: "q" + q.id, id: q.id, t: q.t, a: q.a, s: q.s, p: q.p, f: q.f, u: q.u, n: q.n, by: q.by, own: !!q.mine, mine: true, at: q.at })).concat(quotesMixed());
   // V10.6. Insights › Family: what your tribe learned, in their own words.
-  const familyInsights = () => ((state.quotes || {}).list || []).filter((q) => q.own).map((q) => ({ k: "q" + q.id, id: q.id, t: q.t, a: q.a, s: q.s, p: q.p, pid: q.pid, own: !!q.mine, at: q.at }));
+  const familyInsights = () => ((state.quotes || {}).list || []).filter((q) => q.own).map((q) => ({ k: "q" + q.id, id: q.id, t: q.t, a: q.a, s: q.s, m: q.m || "", tp: q.tp || null, p: q.p, pid: q.pid, own: !!q.mine, at: q.at }));
   // V10.5. The starters take turns by topic, so the feed mixes from the first card.
   const quotesMixed = () => { const by = Q_PILLARS.map((p) => QUOTES0.filter((q) => q.p === p)), out = [];
     for (let i = 0; by.some((g) => i < g.length); i++) by.forEach((g) => { if (g[i]) out.push(g[i]); }); return out; };
@@ -9568,7 +9759,7 @@ ${famTable(ordered)}</div>` : ""}` : roster}
   }
   // V12.1. Quotes are gone: this tab is your family's Notes, nothing else.
   function sparksView() {
-    return `<section class="htab hcamp hquotes" aria-label="Notes"><div class="htabh"><h2>Notes</h2></div><p class="qtag">What your family is learning</p>
+    return `<section class="htab hcamp hquotes" aria-label="Notes"><div class="htabh"><h2>Notes</h2></div><p class="qtag">Replace doom scrolling with micro-learning.</p>
       ${familyView()}</section>`;
   }
   // V11.1. Inner life, then people, then body and mind, then money and the future, then play.
@@ -9579,9 +9770,18 @@ ${famTable(ordered)}</div>` : ""}` : roster}
   const tagToggle = (s0, t) => { const L = tagList(s0), on = L.includes(t); return FAM_TAGS.filter((x) => x === t ? !on : L.includes(x)).join(","); };
   const lastTag = () => { try { return localStorage.getItem("fhd.ftag") || ""; } catch { return ""; } };
   // The note box: type, optionally tag (it remembers your last) and add a source, send.
+  // V12.5. A topic under one of the note's Fs (e.g. Marketing under Focus).
+  function topicRowInner(px, D) {
+    const fs = tagList(D.tag), T = (((state.quotes || {}).topics) || []).filter((t) => fs.includes(t.f));
+    return `${T.map((t) => `<button type="button" class="qc qtp" data-ntp="${px}|${t.id}" aria-pressed="${String(D.tp) === String(t.id)}">${esc(t.name)}</button>`).join("")}${D.tpNew
+      ? `<span class="nttpnew"><input class="field" id="${px}TpIn" maxlength="30" autocomplete="off" placeholder="New topic in ${esc(fs[0] || "an F")}" aria-label="New topic"><button type="button" class="linkbtn" data-ntpadd="${px}">Add</button></span>`
+      : `<button type="button" class="qc qtpadd" data-ntpnew="${px}">+ Topic</button>`}`;
+  }
   function noteFields(px, D) {
-    return `<div class="ntbox${px === "ns" || D.open || String(D.t || "").trim() ? " open" : ""}" id="${px}Box"><textarea class="field nttext" id="${px}Text" rows="${px === "ns" ? 3 : 2}" maxlength="2000" placeholder="Jot what you learned…" aria-label="What you learned">${esc(D.t || "")}</textarea>
-      <div class="ntrest"><div class="nttags" role="group" aria-label="Tags: pick one or more">${FAM_TAGS.map((t) => `<button type="button" class="qc" data-ntag="${px}|${t}" aria-pressed="${tagHas(D.tag, t)}">${t}</button>`).join("")}</div>
+    return `<div class="ntbox${px === "ns" || D.open || String(D.t || "").trim() ? " open" : ""}" id="${px}Box"><textarea class="field nttext" id="${px}Text" rows="${px === "ns" ? 3 : 2}" maxlength="2000" placeholder="${px === "qn" ? "What did you learn today?" : "Jot what you learned…"}" aria-label="What you learned">${esc(D.t || "")}</textarea>
+      <div class="ntrest"><textarea class="field ntmore" id="${px}More" rows="2" maxlength="4000" placeholder="More notes (optional)" aria-label="More notes, optional">${esc(D.more || "")}</textarea>
+        <div class="nttags" role="group" aria-label="Tags: pick one or more">${FAM_TAGS.map((t) => `<button type="button" class="qc" data-ntag="${px}|${t}" aria-pressed="${tagHas(D.tag, t)}">${t}</button>`).join("")}</div>
+        <div class="nttp" id="${px}Tp">${topicRowInner(px, D)}</div>
         <input class="field ntsrc" id="${px}Src" maxlength="160" autocomplete="off" placeholder="Source (optional)" value="${esc(D.src || "")}" aria-label="Source, optional">
         <div class="ntbar"><span></span><span>${px === "qn" || px === "qe" ? `<button type="button" class="linkbtn" data-ntx="${px}">Cancel</button>` : ""}<button type="button" class="btn ntgo" data-ntgo="${px}" ${D.busy ? "disabled" : ""}>${D.busy ? "Saving\u2026" : px === "qe" ? "Save" : "Share"}</button></span></div>
         ${D.err ? `<p class="hint bad">${esc(D.err)}</p>` : ""}</div></div>`;
@@ -9591,27 +9791,273 @@ ${famTable(ordered)}</div>` : ""}` : roster}
     return `<div class="sheetbg" id="nsBg"></div><div class="stdsheet nssheet" role="dialog" aria-label="Quick note"><p class="eyebrow">New note</p>
       ${noteFields("ns", D)}<div class="stdbtns"><button type="button" class="btn-quiet" id="nsX">Cancel</button></div></div>`;
   }
+  /* ---------- V12.5: Memory scenes --------------------------------
+     A picture with numbered pins; each pin stands for one fact (the
+     memory-palace idea behind Sketchy, with your own art). Study: tap a
+     pin for its fact. Recall: the facts hide; tap a pin, say it, flip it,
+     grade it. Saving a scene puts its pins in your review pile. */
+  async function loadScenes(force) {
+    const S = state.scenes; if (!state.meId || (!force && S && (S.busy || Date.now() - (S.at || 0) < 30000))) return;
+    state.scenes = Object.assign({}, S || {}, { busy: true });
+    const r = await call("app_scenes", { p_code: state.code, p_person: state.meId });
+    state.scenes = r && !r.error ? { list: r.list || [], at: Date.now() } : Object.assign({}, S || {}, { busy: false, at: Date.now(), err: true });
+    if (!state.rev) await loadReviews();
+    render();
+  }
+  async function sceneData(id) {
+    const C = state.sceneCache || (state.sceneCache = {});
+    if (C[id] && !C[id].busy) return C[id];
+    C[id] = { busy: true };
+    const r = await call("app_scene", { p_code: state.code, p_person: state.meId, p_id: Number(id) });
+    C[id] = r && !r.error ? r : { err: (r && r.error) || "Could not open it." };
+    return C[id];
+  }
+  const duePins = () => dueOf(((state.rev || {}).pins || []).map((x) => ({ k: x.k, scene: x.scene })));
+  function scenesBody() {
+    const S = state.scenes; if (!S) setTimeout(() => loadScenes(), 0);
+    const L = (S && S.list) || [], dp = duePins();
+    return `${dp.length ? `<button type="button" class="qdue" id="pinGo"><span>\u{1F9E0} <b>${dp.length}</b> pin${dp.length === 1 ? "" : "s"} to review</span><i aria-hidden="true">›</i></button>` : ""}
+      ${L.length ? `<div class="sclist">${L.map((x) => `<div class="sccard"><button type="button" class="scopen" data-scopen="${x.id}">${x.thumb ? `<img src="${esc(x.thumb)}" alt="">` : `<span class="scph" aria-hidden="true">\u{1F5BC}️</span>`}
+          <span><b>${esc(x.title)}</b><small>${x.pins} pin${x.pins === 1 ? "" : "s"} · ${x.mine ? "you" : esc(firstName({ name: x.by || "" }))}</small></span></button>
+          <button type="button" class="scstar${x.saved ? " on" : ""}" data-scsave="${x.id}" aria-pressed="${!!x.saved}" aria-label="${x.saved ? "In your review pile" : "Save to review"}">${x.saved ? "★" : "☆"}</button></div>`).join("")}</div>`
+        : S && !S.busy ? `<p class="hint cfnone">No scenes yet. Draw a picture where each object stands for a fact, then pin the facts on it.</p>` : `<p class="hint">Opening…</p>`}
+      <button type="button" class="btn-quiet scnew" id="scNew">+ New scene</button>`;
+  }
+  const pinDots = (pins, opts) => pins.map((p0) => { const glow = opts.glow && String(opts.glow) === String(p0.id), dim = opts.glow && !glow, sel = String(opts.sel) === String(p0.id);
+    return `<button type="button" class="scpin${glow ? " glow" : ""}${dim ? " dim" : ""}${sel ? " sel" : ""}" ${opts.attr ? `${opts.attr}="${p0.id}"` : "tabindex=\"-1\""} style="left:${(p0.x * 100).toFixed(2)}%;top:${(p0.y * 100).toFixed(2)}%" aria-label="Pin ${p0.n}">${p0.n}</button>`; }).join("");
+  function sceneSheet() {
+    const V = state.scene, E = state.sceneEd, PR = state.pinRev;
+    if (E) {
+      const pins = E.pins.map((p0, i) => Object.assign({ n: i + 1, id: "e" + i }, p0, { n: i + 1, id: "e" + i }));
+      const lessons = (((state.camp || {}).library) || []).filter((x) => (x.kind || "study") === "study");
+      return `<div class="scview scedit" role="dialog" aria-label="${E.id ? "Edit scene" : "New scene"}">
+        <header class="schead"><b>${E.id ? "Edit scene" : "New scene"}</b><button type="button" class="stx" id="scEdX" aria-label="Close">✕</button></header>
+        <div class="scbody">
+          <input class="field" id="scTitle" maxlength="80" placeholder="Title, e.g. Beta blockers" value="${esc(E.title || "")}" aria-label="Title">
+          ${E.img ? `<div class="scimg" id="scCanvas"><img src="${esc(E.img)}" alt="Your scene">${pinDots(pins, { sel: "e" + E.sel })}</div>
+              <p class="hint">Tap the picture to drop a pin. <button type="button" class="linkbtn" id="scRepick">Change picture</button></p>`
+            : `<div class="scpick"><button type="button" class="btn" id="scPick">\u{1F4F7} Choose a picture</button><button type="button" class="btn-quiet" id="scPaste">Paste a copied image</button>
+               ${E.pasteBox ? `<div class="smpaste" id="scPasteBox" contenteditable="true" role="textbox" aria-label="Paste your image here" inputmode="none" data-ph="Hold here, then tap Paste"></div>` : ""}
+               <p class="hint">Draw it on paper or in any app, or make it with an AI image tool. Each object stands for one fact.</p></div>`}
+          <input type="file" id="scFile" accept="image/*" hidden>
+          ${E.pins.length ? `<ol class="scfacts">${E.pins.map((p0, i) => `<li class="${E.sel === i ? "sel" : ""}"><span class="scn">${i + 1}</span><textarea class="field" data-pinfact="${i}" rows="1" maxlength="300" placeholder="What does pin ${i + 1} stand for?">${esc(p0.fact || "")}</textarea><button type="button" class="mdel" data-pindel="${i}" aria-label="Delete pin ${i + 1}">×</button></li>`).join("")}</ol>` : ""}
+          ${lessons.length ? `<label class="tlab" for="scLesson">From a study (optional)</label><select class="field" id="scLesson"><option value="">None</option>${lessons.map((x) => `<option value="${x.id}"${String(E.lesson || "") === String(x.id) ? " selected" : ""}>${esc(x.title)}</option>`).join("")}</select>` : ""}
+          ${E.err ? `<p class="hint bad">${esc(E.err)}</p>` : ""}
+        </div>
+        <footer class="scfoot">${E.id ? `<button type="button" class="linkbtn gdel" id="scDel">Delete</button>` : "<span></span>"}<button type="button" class="btn" id="scSave" ${E.busy ? "disabled" : ""}>${E.busy ? "Saving…" : "Save"}</button></footer></div>`;
+    }
+    if (PR) {
+      const k = PR.keys[PR.i];
+      if (!k) return `<div class="scview" role="dialog" aria-label="Review"><header class="schead"><span></span><button type="button" class="stx" id="prX" aria-label="Close">✕</button></header>
+        <div class="revdone"><span aria-hidden="true">✓</span><h3>All caught up</h3><p>${PR.n} pin${PR.n === 1 ? "" : "s"} reviewed.</p><button type="button" class="btn" id="prX2">Done</button></div></div>`;
+      const pin = ((state.rev || {}).pins || []).find((x) => x.k === k) || {}, D = (state.sceneCache || {})[pin.scene];
+      if (!D || D.busy) { if (!D) sceneData(pin.scene).then(() => render()); return `<div class="scview" role="dialog"><p class="hint" style="padding:80px 20px">Opening…</p></div>`; }
+      if (D.err) return `<div class="scview" role="dialog"><header class="schead"><span></span><button type="button" class="stx" id="prX" aria-label="Close">✕</button></header><p class="hint bad" style="padding:20px">${esc(D.err)}</p></div>`;
+      const P = (D.pins || []).find((x) => "p" + x.id === k) || {};
+      return `<div class="scview" role="dialog" aria-label="Review a pin"><header class="schead"><span class="revn">${PR.i + 1} / ${PR.keys.length} · ${esc(D.scene.title)}</span><button type="button" class="stx" id="prX" aria-label="Close">✕</button></header>
+        <div class="scbody"><div class="scimg"><img src="${esc(D.scene.img)}" alt="${esc(D.scene.title)}">${pinDots(D.pins || [], { glow: P.id })}</div>
+          <p class="scq">What does pin <b>${P.n}</b> stand for?</p>${PR.flip ? `<p class="scans">${esc(P.fact || "")}</p>` : ""}</div>
+        <footer class="revf">${PR.flip ? gradeBtns(k, "pins") : `<button type="button" class="btn revshow" id="prShow">Show answer</button>`}</footer></div>`;
+    }
+    if (V) {
+      const D = (state.sceneCache || {})[V.id];
+      if (!D || D.busy) return `<div class="scview" role="dialog"><header class="schead"><span></span><button type="button" class="stx" id="scX" aria-label="Close">✕</button></header><p class="hint" style="padding:20px">Opening…</p></div>`;
+      if (D.err) return `<div class="scview" role="dialog"><header class="schead"><span></span><button type="button" class="stx" id="scX" aria-label="Close">✕</button></header><p class="hint bad" style="padding:20px">${esc(D.err)}</p></div>`;
+      const sc = D.scene, pins = D.pins || [], rc = V.mode === "recall", sel = pins.find((x) => String(x.id) === String(V.sel));
+      const L = sc.lesson ? (((state.camp || {}).library) || []).find((x) => String(x.id) === String(sc.lesson)) : null;
+      return `<div class="scview" role="dialog" aria-label="${esc(sc.title)}">
+        <header class="schead"><span class="scht"><b>${esc(sc.title)}</b><small>${pins.length} pins · ${sc.mine ? "you" : esc(firstName({ name: sc.by || "" }))}</small></span>
+          <button type="button" class="scstar${sc.saved ? " on" : ""}" data-scsave="${sc.id}" aria-pressed="${!!sc.saved}" aria-label="${sc.saved ? "In your review pile" : "Save to review"}">${sc.saved ? "★" : "☆"}</button>
+          ${sc.edit ? `<button type="button" class="linkbtn" id="scEdit">Edit</button>` : ""}<button type="button" class="stx" id="scX" aria-label="Close">✕</button></header>
+        <div class="pgsw scsw" role="tablist" aria-label="Study or recall">${[["study", "Study"], ["recall", "Recall"]].map(([v, t]) => `<button type="button" role="tab" data-scmode="${v}" aria-selected="${(V.mode || "study") === v}">${t}</button>`).join("")}</div>
+        <div class="scbody"><div class="scimg">${`<img src="${esc(sc.img)}" alt="${esc(sc.title)}">`}${pinDots(pins, { attr: "data-scpin", sel: V.sel })}</div>
+          ${rc ? (sel ? `<p class="scq">Pin <b>${sel.n}</b>: what does it stand for?</p>${V.flip ? `<p class="scans">${esc(sel.fact)}</p>${gradeBtns("p" + sel.id, "scene")}` : `<button type="button" class="btn revshow" id="scShow">Show answer</button>`}` : `<p class="scq">Tap a pin and say what it stands for.</p>`)
+            : `<ol class="scread">${pins.map((x) => `<li class="${String(V.sel) === String(x.id) ? "sel" : ""}"><span class="scn">${x.n}</span><span>${esc(x.fact)}</span></li>`).join("")}</ol>`}
+          ${L ? `<button type="button" class="linkbtn sclesson" data-lesson="${L.id}">From the study: ${esc(L.title)} ›</button>` : ""}
+        </div></div>`;
+    }
+    return "";
+  }
+  function lessonScenes(id) {
+    const xs = (((state.scenes || {}).list) || []).filter((x) => String(x.lesson) === String(id));
+    if (!state.scenes) setTimeout(() => loadScenes(), 0);
+    return xs.length ? `<div class="lsscenes">${xs.map((x) => `<button type="button" class="linkbtn" data-scopen="${x.id}">\u{1F5BC}️ Memory scene: ${esc(x.title)} ›</button>`).join("")}</div>` : "";
+  }
+  async function setSceneImg(file) {
+    const E = state.sceneEd; if (!E || !file) return;
+    try { const d = await shrinkPhoto(file), t = await thumbOf(d); E.img = d; E.thumb = t; E.imgNew = true; E.pasteBox = false; E.err = null; render(); }
+    catch (e) { toast((e && e.message) || "Couldn't read that picture.", "bad"); }
+  }
+  function wireScenes() {
+    document.querySelectorAll("[data-scopen]").forEach((el) => el.addEventListener("click", async () => {
+      const id = el.dataset.scopen; state.lesson = null; state.scene = { id, mode: "study" }; render(); await sceneData(id); render(); }));
+    document.querySelectorAll("[data-scsave]").forEach((el) => el.addEventListener("click", async (e) => { e.stopPropagation();
+      const id = el.dataset.scsave, x = (((state.scenes || {}).list) || []).find((y) => String(y.id) === id), D = (state.sceneCache || {})[id];
+      const on = !(x ? x.saved : D && D.scene && D.scene.saved);
+      if (x) x.saved = on; if (D && D.scene) D.scene.saved = on; render();
+      const r = await call("app_quote_save", { p_code: state.code, p_person: state.meId, p_key: "m" + id, p_on: on });
+      if (r.error) { toast(r.offline ? "No signal. Not saved yet." : r.error, "bad"); await loadScenes(true); return; }
+      toast(on ? "Its pins are in your review pile." : "Out of your review pile.", "ok"); await loadReviews(); render(); }));
+    on("scX", "click", () => { state.scene = null; render(); });
+    document.querySelectorAll("[data-scmode]").forEach((el) => el.addEventListener("click", () => { if (state.scene) { state.scene.mode = el.dataset.scmode; state.scene.sel = null; state.scene.flip = false; render(); } }));
+    document.querySelectorAll("[data-scpin]").forEach((el) => el.addEventListener("click", () => { if (state.scene) { state.scene.sel = el.dataset.scpin; state.scene.flip = false; render(); } }));
+    on("scShow", "click", () => { if (state.scene) { state.scene.flip = true; render(); } });
+    on("scEdit", "click", () => { const V = state.scene, D = V && (state.sceneCache || {})[V.id]; if (!D || !D.scene) return;
+      state.sceneEd = { id: D.scene.id, title: D.scene.title, img: D.scene.img, imgNew: false, lesson: D.scene.lesson, pins: (D.pins || []).map((x) => ({ id: x.id, x: x.x, y: x.y, fact: x.fact })), sel: null };
+      state.scene = null; render(); });
+    on("scNew", "click", () => { state.sceneEd = { id: null, title: "", img: null, pins: [], sel: null }; render(); document.getElementById("scTitle")?.focus(); });
+    const E = state.sceneEd;
+    if (E) {
+      const keepEd = () => { const t = document.getElementById("scTitle"); if (t) E.title = t.value; const l = document.getElementById("scLesson"); if (l) E.lesson = l.value || null;
+        document.querySelectorAll("[data-pinfact]").forEach((x) => { const p0 = E.pins[Number(x.dataset.pinfact)]; if (p0) p0.fact = x.value; }); };
+      document.querySelectorAll("[data-pinfact]").forEach((x) => x.addEventListener("input", () => { const p0 = E.pins[Number(x.dataset.pinfact)]; if (p0) p0.fact = x.value; }));
+      document.getElementById("scTitle")?.addEventListener("input", (e) => { E.title = e.target.value; });
+      document.getElementById("scLesson")?.addEventListener("change", (e) => { E.lesson = e.target.value || null; });
+      on("scEdX", "click", () => { state.sceneEd = null; render(); });
+      const pick = () => { keepEd(); document.getElementById("scFile")?.click(); };
+      on("scPick", "click", pick); on("scRepick", "click", pick);
+      document.getElementById("scFile")?.addEventListener("change", (e) => { const f = e.target.files && e.target.files[0]; if (f) setSceneImg(f); });
+      on("scPaste", "click", async () => { keepEd();
+        try { if (!navigator.clipboard || !navigator.clipboard.read) throw 0; const items = await navigator.clipboard.read();
+          for (const it of items) { const ty = it.types.find((t) => t.startsWith("image/")); if (ty) { setSceneImg(new File([await it.getType(ty)], "pasted", { type: ty })); return; } } throw 0; }
+        catch { E.pasteBox = true; render(); document.getElementById("scPasteBox")?.focus(); } });
+      const cv = document.getElementById("scCanvas");
+      if (cv) cv.addEventListener("click", (e) => { if (e.target.closest(".scpin")) return; const r = cv.getBoundingClientRect(); keepEd();
+        if (E.pins.length >= 40) { toast("40 pins at most.", "bad"); return; }
+        E.pins.push({ x: Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), y: Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)), fact: "" });
+        E.sel = E.pins.length - 1; render(); document.querySelector(`[data-pinfact="${E.sel}"]`)?.focus(); });
+      document.querySelectorAll("#scCanvas .scpin").forEach((el) => el.addEventListener("click", () => { keepEd(); E.sel = Number(String(el.getAttribute("aria-label")).replace(/\D/g, "")) - 1; render(); document.querySelector(`[data-pinfact="${E.sel}"]`)?.focus(); }));
+      document.querySelectorAll("[data-pindel]").forEach((el) => el.addEventListener("click", () => { keepEd(); E.pins.splice(Number(el.dataset.pindel), 1); E.sel = null; render(); }));
+      on("scSave", "click", async () => { keepEd();
+        if (!E.title.trim()) { E.err = "Give the scene a title."; render(); return; }
+        if (!E.img) { E.err = "Add a picture."; render(); return; }
+        if (!E.pins.length) { E.err = "Tap the picture to drop at least one pin."; render(); return; }
+        if (E.pins.some((p0) => !String(p0.fact || "").trim())) { E.err = "Every pin needs its fact."; render(); return; }
+        E.busy = true; E.err = null; render();
+        const r = await call("app_scene_save", { p_code: state.code, p_person: state.meId, p_id: E.id || null, p_title: E.title.trim(), p_img: E.id && !E.imgNew ? null : E.img, p_thumb: E.id && !E.imgNew ? null : (E.thumb || ""),
+          p_lesson: E.lesson ? Number(E.lesson) : null, p_pins: E.pins.map((p0) => Object.assign({ x: p0.x, y: p0.y, fact: String(p0.fact).trim() }, p0.id ? { id: p0.id } : {})) });
+        if (r.error) { E.busy = false; E.err = r.offline ? "No signal. Not saved yet." : r.error; render(); return; }
+        if (state.sceneCache) delete state.sceneCache[r.id];
+        state.sceneEd = null; state.cfOpen = Object.assign({}, state.cfOpen, { __scenes: true }); toast("Scene saved.", "ok");
+        await loadScenes(true); await loadReviews(); state.scene = { id: String(r.id), mode: "study" }; render(); await sceneData(String(r.id)); render(); });
+      on("scDel", "click", () => openModal({ title: "Delete this scene?", body: "Its pins leave everyone's review pile.", buttons: [{ label: "Delete", kind: "bad", run: async () => {
+        const r = await call("app_scene_delete", { p_code: state.code, p_person: state.meId, p_id: E.id });
+        if (r.error) { toast(r.offline ? "No signal." : r.error, "bad"); return; }
+        if (state.sceneCache) delete state.sceneCache[E.id]; state.sceneEd = null; await loadScenes(true); await loadReviews(); render(); } }, { label: "Keep", kind: "quiet" }] }));
+    }
+    on("pinGo", "click", () => { const ks = duePins().map((x) => x.k); if (!ks.length) return; state.pinRev = { keys: ks, i: 0, n: 0, flip: false }; render(); });
+    on("prShow", "click", () => { if (state.pinRev) { state.pinRev.flip = true; render(); } });
+    const prShut = () => { state.pinRev = null; render(); }; on("prX", "click", prShut); on("prX2", "click", prShut);
+    document.querySelectorAll('[data-grade$="|pins"], [data-grade$="|scene"]').forEach((el) => el.addEventListener("click", async () => {
+      const [k, g, where] = el.dataset.grade.split("|"); el.disabled = true;
+      const res = await gradeCard(k, g === "1"); if (!res) { el.disabled = false; return; }
+      if (where === "pins") { const P = state.pinRev; if (P) { if (g !== "1") P.keys.push(k); P.i++; P.n++; P.flip = false; } }
+      else if (state.scene) { state.scene.flip = false; state.scene.sel = null; toast(g === "1" ? `Got it. Back in ${gapWords(Number(res.ivl))}.` : "Again in 10 minutes.", "ok"); }
+      render(); }));
+  }
+  // V12.5. Spaced repetition. Saving a card puts it in your review pile;
+  // Again brings it back in 10 minutes, Got it pushes it out (1d, 3d, 8d,
+  // 3w...). New cards come in at most N a day (20 unless you change it).
+  async function loadReviews() {
+    if (!state.meId) return;
+    const r = await call("app_reviews", { p_code: state.code, p_person: state.meId });
+    if (r && !r.error) state.rev = { cap: r.cap || 20, newToday: r.new_today || 0, rows: r.rows || {}, pins: r.pins || [], skew: r.now ? Date.parse(r.now) - Date.now() : 0 };
+  }
+  const revNow = () => Date.now() + (((state.rev || {}).skew) || 0);
+  const revRow = (k) => (((state.rev || {}).rows) || {})[k] || null;
+  // Of these cards (all in your pile): the ones due now, oldest first, then new ones up to today's room.
+  function dueOf(cards) {
+    const R = state.rev || {}, now = revNow(), due = [], fresh = [];
+    cards.forEach((c) => { const r = revRow(c.k); if (!r) fresh.push(c); else if (Date.parse(r.due) <= now) due.push(c); });
+    due.sort((x, y) => Date.parse(revRow(x.k).due) - Date.parse(revRow(y.k).due));
+    const room = Math.max(0, (R.cap || 20) - (R.newToday || 0));
+    return due.concat(fresh.slice(0, room));
+  }
+  const gapWords = (d) => d < 1 ? "10m" : d < 30 ? Math.round(d) + "d" : d < 365 ? (Math.round(d / 7) >= 8 ? Math.round(d / 30) + "mo" : Math.round(d / 7) + "w") : (Math.round(d / 36.5) / 10) + "y";
+  const nextGap = (k) => { const r = revRow(k); if (!r || Number(r.ivl) < 1) return 1; return Math.round(Number(r.ivl) * Number(r.ease || 2.5)); };
+  async function gradeCard(k, good) {
+    const R = state.rev || (state.rev = { cap: 20, newToday: 0, rows: {}, pins: [] }), was = revRow(k);
+    const res = await call("app_review", { p_code: state.code, p_person: state.meId, p_key: k, p_good: !!good });
+    if (res.error) { toast(res.offline ? "No signal. Not saved yet." : res.error, "bad"); return null; }
+    R.rows[k] = { due: res.due, ivl: res.ivl, ease: was ? was.ease : 2.5, reps: ((was && was.reps) || 0) + (good ? 1 : 0) };
+    if (good && was) R.rows[k].ease = was.ease; if (!good && was) R.rows[k].ease = Math.max(1.3, Number(was.ease || 2.5) - 0.2);
+    if (res.new) R.newToday = (R.newToday || 0) + 1;
+    return res;
+  }
+  // The back of a note: the line, then More notes, Source, Topic and Tag.
+  function noteBack(q) {
+    const T = topicOf(q.tp);
+    return `<span class="qx"><hr class="qline">${q.m ? `<span class="qxr"><small>More notes</small><span class="qxm">${esc(q.m)}</span></span>` : ""}${q.s ? `<span class="qxr"><small>Source</small><span>${esc(q.s)}</span></span>` : ""}${T ? `<span class="qxr"><small>Topic</small><span>${esc(T.name)}</span></span>` : ""}${q.p ? `<span class="qxr"><small>${tagList(q.p).length > 1 ? "Tags" : "Tag"}</small><span>${esc(tagList(q.p).join(" · "))}</span></span>` : ""}</span>`;
+  }
+  const topicOf = (id) => id ? (((state.quotes || {}).topics) || []).find((t) => String(t.id) === String(id)) || null : null;
+  const gradeBtns = (k, where) => `<div class="qgrade"><button type="button" class="qagain" data-grade="${k}|0|${where}">Again <small>10m</small></button><button type="button" class="qgot" data-grade="${k}|1|${where}">Got it <small>${gapWords(nextGap(k))}</small></button></div>`;
+  function recallCard(q) {
+    const fl = (state.qFlip || {})[q.k], T = topicOf(q.tp);
+    return `<article class="qcard qrecall${fl ? " open" : ""}" data-rk="${q.k}"><p class="qrh"><span>\u{1F9E0} Recall</span><small>${esc(tagList(q.p).join(" · "))}${T ? ` › ${esc(T.name)}` : ""}</small></p>
+      <p class="qt">${esc(q.t)}</p>${fl ? noteBack(q) + gradeBtns(q.k, "feed") : `<button type="button" class="qshow" data-flip="${q.k}">Show answer</button>`}</article>`;
+  }
+  // A review session: one card at a time, then All caught up.
+  function revSheet() {
+    const S = state.revS; if (!S) return "";
+    const all = familyInsights(), q = all.find((x) => x.k === S.keys[S.i]);
+    if (!q) return `<div class="revsheet" role="dialog" aria-label="Review"><header class="revh"><span></span><button type="button" class="stx" id="revX" aria-label="Close">✕</button></header>
+      <div class="revdone"><span aria-hidden="true">✓</span><h3>All caught up</h3><p>${S.n} card${S.n === 1 ? "" : "s"} reviewed. See you tomorrow.</p><button type="button" class="btn" id="revX2">Done</button></div></div>`;
+    return `<div class="revsheet" role="dialog" aria-label="Review"><header class="revh"><span class="revn">${S.i + 1} / ${S.keys.length}</span><button type="button" class="stx" id="revX" aria-label="Close">✕</button></header>
+      <div class="revcard"><p class="qrh"><small>${esc(tagList(q.p).join(" · "))}${topicOf(q.tp) ? ` › ${esc(topicOf(q.tp).name)}` : ""} · ${esc(q.own ? "You" : firstName({ name: q.a }))}</small></p>
+        <p class="qt">${esc(q.t)}</p>${S.flip ? noteBack(q) : ""}</div>
+      <footer class="revf">${S.flip ? gradeBtns(q.k, "sheet") : `<button type="button" class="btn revshow" id="revShow">Show answer</button>`}</footer></div>`;
+  }
   function familyView() {
     const Q = state.quotes; if (!Q || (!Q.list && !Q.err)) { if (!(Q && Q.busy)) setTimeout(() => loadQuotes(), 0); }
     const saved = new Set((Q && Q.saved) || []), f = state.qFilter && state.qFilter !== "all" && (FAM_TAGS.includes(state.qFilter) || state.qFilter === "saved") ? state.qFilter : "", who = state.qWho || "";
     const D = state.qMine || (state.qMine = { t: "", tag: "" });
-    const all = familyInsights();
+    const all = familyInsights(), topics = (Q && Q.topics) || [];
+    const tpSel = f && f !== "saved" && topics.some((t) => String(t.id) === String(state.qTopic) && t.f === f) ? String(state.qTopic) : "";
     let xs = f === "saved" ? all.filter((q) => saved.has(q.k)) : f ? all.filter((q) => tagHas(q.p, f)) : all;
+    if (tpSel) xs = xs.filter((q) => String(q.tp) === tpSel);
     if (who) xs = xs.filter((q) => q.pid === who);
+    const pile = (list) => list.filter((q) => saved.has(q.k));
+    const due = dueOf(pile(xs)), dueSet = new Set(due.map((q) => q.k));
     const writers = [...new Map(all.filter((q) => q.pid).map((q) => [q.pid, q])).values()];
     const chip = (v, label, on) => `<button type="button" class="qc" data-qf="${esc(v)}" aria-pressed="${on}">${esc(label)}</button>`;
-    const card = (q) => { const op = state.qOpen === q.k, sv = saved.has(q.k), x = (state.people || []).find((y) => y.id === q.pid) || {};
-      return `<article class="qcard sp qfam${op ? " open" : ""}"><button type="button" class="qbody" data-qopen="${q.k}" aria-expanded="${op}">
-          <span class="qa"><span class="fav fsm" style="--hc:hsl(${x.hue || 200} 62% 48%)">${esc(initials(q.a || "?"))}</span> ${esc(q.own ? "You" : firstName({ name: q.a }))} <small>${q.p ? `\u00b7 ${esc(tagList(q.p).join(" \u00b7 "))} ` : ""}\u00b7 ${chatAgo(q.at)}</small>${sv ? ` <i class="qsv" aria-label="Saved">\u2605</i>` : ""}</span>
-          <span class="qt">${op || q.t.length <= 280 ? esc(q.t) : `${esc(q.t.slice(0, 240).trimEnd())}\u2026 <b class="qmorel">More</b>`}</span>${q.s && op ? `<span class="qsrc">\u2014 ${esc(q.s)}</span>` : ""}</button>
-        ${op ? `<div class="qfbar"><button type="button" class="qsave${sv ? " on" : ""}" data-qsave="${q.k}" aria-pressed="${sv}">${sv ? "\u2605 Saved" : "\u2606 Save"}</button>${q.own ? `<button type="button" class="linkbtn" data-qedit="${q.id}">Edit</button>` : ""}${q.own || (Q && Q.owner) ? `<button type="button" class="linkbtn gdel" data-qdel="${q.id}">Remove</button>` : ""}</div>` : ""}</article>`; };
-    const card2 = (q) => state.qEdit && state.qEdit.id === q.id ? `<article class="qcard sp qfam qedit"><div class="qnote">${noteFields("qe", state.qEdit)}</div></article>` : card(q);
-    return `${D.open || String(D.t || "").trim() ? `<section class="qnote">${noteFields("qn", D)}</section>` : ""}
+    const card = (q, uid) => { const key = uid || q.k, op = state.qOpen === key, sv = saved.has(q.k), x = (state.people || []).find((y) => y.id === q.pid) || {}, T = topicOf(q.tp);
+      return `<article class="qcard sp qfam${op ? " open" : ""}${uid ? " qarch" : ""}"><button type="button" class="qbody" data-qopen="${key}" aria-expanded="${op}">
+          <span class="qa"><span class="fav fsm" style="--hc:hsl(${x.hue || 200} 62% 48%)">${esc(initials(q.a || "?"))}</span> ${esc(q.own ? "You" : firstName({ name: q.a }))} <small>${q.p ? `· ${esc(tagList(q.p).join(" · "))}${T ? ` › ${esc(T.name)}` : ""} ` : ""}· ${chatAgo(q.at)}</small>${sv ? ` <i class="qsv" aria-label="In your review pile">★</i>` : ""}</span>
+          <span class="qt">${op || q.t.length <= 280 ? esc(q.t) : `${esc(q.t.slice(0, 240).trimEnd())}… <b class="qmorel">More</b>`}</span>${op ? noteBack(q) : q.m && q.t.length <= 280 ? ` <b class="qmorel">More</b>` : ""}</button>
+        ${op ? `<div class="qfbar"><button type="button" class="qsave${sv ? " on" : ""}" data-qsave="${q.k}" aria-pressed="${sv}">${sv ? "★ In your review pile" : "☆ Save to review"}</button>${q.own ? `<button type="button" class="linkbtn" data-qedit="${q.id}">Edit</button>` : ""}${q.own || (Q && Q.owner) ? `<button type="button" class="linkbtn gdel" data-qdel="${q.id}">Remove</button>` : ""}</div>` : ""}</article>`; };
+    const card2 = (q, uid) => !uid && state.qEdit && state.qEdit.id === q.id ? `<article class="qcard sp qfam qedit"><div class="qnote">${noteFields("qe", state.qEdit)}</div></article>` : card(q, uid);
+    // The feed: notes, with a Recall card every 4th place while any are due.
+    const lim = state.qLim || 15, plain = xs.filter((q) => !dueSet.has(q.k));
+    let feed = plain.map((q) => card2(q));
+    for (let L = 1; L <= (state.qLoop || 0); L++) { const arch = dayShuffle(plain.filter((q) => !saved.has(q.k)).length ? plain.filter((q) => !saved.has(q.k)) : plain);
+      feed.push(`<p class="qarchh">From the archive</p>`); arch.forEach((q) => feed.push(card2(q, q.k + "~" + L))); }
+    const all2 = []; let di = 0;
+    for (let i = 0; i < feed.length; i++) { if (all2.length % 4 === 3 && di < due.length) all2.push(recallCard(due[di++])); all2.push(feed[i]); }
+    while (di < due.length) all2.push(recallCard(due[di++]));   // the rest, once the notes run out
+    const out = all2.slice(0, lim), more = all2.length > lim;
+    // Topics under the chosen F, with how many are due in each.
+    const fTopics = f && f !== "saved" ? topics.filter((t) => t.f === f) : [];
+    const tpDue = (t) => dueOf(pile(all.filter((q) => String(q.tp) === String(t.id)))).length;
+    const owner = !!(Q && Q.owner) || !!(me() && me().owner), TS = state.tpEdit;
+    const R = state.rev || {}, pileAll = pile(all).length;
+    const dueBar = due.length ? `<button type="button" class="qdue" id="revGo"><span>\u{1F9E0} <b>${due.length}</b> to review${tpSel ? ` in ${esc(topicOf(tpSel).name)}` : f && f !== "saved" ? ` in ${esc(f)}` : ""}</span><i aria-hidden="true">›</i></button>`
+      : pileAll ? `<p class="qcaught">\u2713 All caught up${(() => { const ns = Object.values(R.rows || {}).map((r) => Date.parse(r.due)).filter((t) => t > revNow()).sort((a, b) => a - b)[0];
+          if (!ns) return ""; const d = (ns - revNow()) / 864e5; return d < 1 ? " \u00b7 more later today" : ` \u00b7 next in ${gapWords(d)}`; })()}</p>` : "";
+    const capRow = pileAll ? `<p class="qcap">${state.capEdit ? `New cards a day <input class="field qcapin" id="capIn" inputmode="numeric" maxlength="3" value="${R.cap || 20}" aria-label="New cards a day"><button type="button" class="linkbtn" id="capOk">Save</button>`
+      : `<button type="button" class="linkbtn" id="capEd">New cards a day: ${R.cap || 20}</button>`}</p>` : "";
+    return `<section class="qnote qnalways">${noteFields("qn", D)}</section>
+      ${dueBar}
       ${writers.length ? `<div class="qwho" role="group" aria-label="Whose notes">${writers.map((q) => { const x = (state.people || []).find((y) => y.id === q.pid) || {};
         return `<button type="button" class="qwp${who === q.pid ? " on" : ""}" data-qwho="${q.pid}" aria-pressed="${who === q.pid}"><span class="fav fsm" style="--hc:hsl(${x.hue || 200} 62% 48%)">${esc(initials(q.a || "?"))}</span>${q.pid === state.meId ? "You" : esc(firstName({ name: q.a }))}</button>`; }).join("")}</div>` : ""}
-      <div class="qchips qtop" role="group" aria-label="Tag">${FAM_TAGS.map((p) => chip(p, p, f === p)).join("")}${chip("saved", "\u2605 Saved", f === "saved")}<button type="button" class="qc qicon qplus2" id="qnOpen" aria-label="Add a note" aria-expanded="${!!D.open}">+</button></div>
-      <div class="qlist">${xs.map(card2).join("")}</div>
-      ${xs.length ? `<div class="qend"><p>That's everything${f || who ? " here" : " your family has shared"}.</p></div>` : `<div class="cfempty"><p>${f === "saved" ? "Tap \u2606 Save on one to keep it here." : "Nothing yet. Jot the first thing you learned."}</p></div>`}`;
+      <div class="qchips qtop" role="group" aria-label="Tag">${FAM_TAGS.map((p) => chip(p, p, f === p)).join("")}${chip("saved", "★ Review pile", f === "saved")}</div>
+      ${fTopics.length ? `<div class="qchips qsub" role="group" aria-label="Topics in ${esc(f)}">${fTopics.map((t) => { const n = tpDue(t);
+          return `<button type="button" class="qc qtp" data-qtp="${t.id}" aria-pressed="${tpSel === String(t.id)}">${esc(t.name)}${n ? ` <b>${n}</b>` : ""}</button>`; }).join("")}</div>
+        ${tpSel && owner ? (TS && String(TS.id) === tpSel ? `<div class="qtpedit"><input class="field" id="tpName" maxlength="30" value="${esc(TS.name)}" aria-label="Topic name"><button type="button" class="linkbtn" id="tpSave">Save</button><button type="button" class="linkbtn gdel" id="tpDel">Delete</button><button type="button" class="linkbtn" id="tpX">Cancel</button></div>`
+          : `<p class="qtpown"><button type="button" class="linkbtn" id="tpEd">Rename or delete this topic</button></p>`) : ""}` : ""}
+      <div class="qlist">${out.join("")}</div>
+      ${more ? `<div class="qmoresent" id="qSent" aria-hidden="true"></div>` : xs.length ? `<div class="qend"><p>That's everything${f || who ? " here" : " your family has shared"}.</p><button type="button" class="btn-quiet" id="qKeep">Keep going ›</button></div>` : `<div class="cfempty"><p>${f === "saved" ? "Tap ☆ Save to review on a note to add it here." : "Nothing yet. Jot the first thing you learned."}</p></div>`}
+      ${capRow}
+      ${revSheet()}`;
   }
   function familyViewOld() {
     const Q = state.quotes; if (!Q || (!Q.list && !Q.err)) { if (!(Q && Q.busy)) setTimeout(() => loadQuotes(), 0); }
@@ -9701,13 +10147,49 @@ ${famTable(ordered)}</div>` : ""}` : roster}
       state.qOpen = null; state.qN = 15; state.qRounds = 1; state.qFilter = ""; state.qWho = ""; render(); }));
     document.querySelectorAll("[data-qedit]").forEach((el) => el.addEventListener("click", () => {
       const q = familyInsights().find((x) => String(x.id) === el.dataset.qedit); if (!q) return;
-      state.qEdit = { id: q.id, t: q.t, tag: q.p || "", src: q.s || "" }; render(); document.getElementById("qeText")?.focus(); }));
+      state.qEdit = { id: q.id, t: q.t, tag: q.p || "", src: q.s || "", more: q.m || "", tp: q.tp ? String(q.tp) : null }; render(); document.getElementById("qeText")?.focus(); }));
     document.querySelectorAll("[data-qwho]").forEach((el) => el.addEventListener("click", () => { state.qWho = state.qWho === el.dataset.qwho ? "" : el.dataset.qwho; state.qOpen = null; render(); }));
 
     on("qRound", "click", () => { state.qRounds = (state.qRounds || 1) + 1; state.qN = (state.qN || 15) + 15; render(); });
     on("qShuf", "click", () => { state.qShuffle = !state.qShuffle; state.qN = 15; render(); });
-    document.querySelectorAll("[data-qf]").forEach((el) => el.addEventListener("click", () => { state.qFilter = state.qFilter === el.dataset.qf ? "" : el.dataset.qf; state.qOpen = null; state.qN = 15; state.qRounds = 1; render(); }));
+    document.querySelectorAll("[data-qf]").forEach((el) => el.addEventListener("click", () => { state.qFilter = state.qFilter === el.dataset.qf ? "" : el.dataset.qf; state.qOpen = null; state.qN = 15; state.qRounds = 1; state.qTopic = ""; state.qLim = 15; state.qLoop = 0; state.tpEdit = null; render(); }));
     document.querySelectorAll("[data-qopen]").forEach((el) => el.addEventListener("click", () => { state.qOpen = state.qOpen === el.dataset.qopen ? null : el.dataset.qopen; render(); }));
+    // V12.5. Recall cards, the review sheet, topics, the endless feed.
+    document.querySelectorAll("[data-flip]").forEach((el) => el.addEventListener("click", () => { state.qFlip = Object.assign({}, state.qFlip, { [el.dataset.flip]: true }); render(); }));
+    document.querySelectorAll('[data-grade$="|feed"], [data-grade$="|sheet"]').forEach((el) => el.addEventListener("click", async () => {
+      const [k, g, where] = el.dataset.grade.split("|"); el.disabled = true;
+      const res = await gradeCard(k, g === "1"); if (!res) { el.disabled = false; return; }
+      if (where === "sheet") { const S = state.revS; if (S) { if (g !== "1") S.keys.push(k); S.i++; S.n++; S.flip = false; } render(); return; }
+      state.qFlip = Object.assign({}, state.qFlip, { [k]: false });
+      toast(g === "1" ? `Got it. Back in ${gapWords(Number(res.ivl))}.` : "Again in 10 minutes.", "ok"); render(); }));
+    on("revGo", "click", () => { const ks = [...document.querySelectorAll(".qrecall[data-rk]")].map((x) => x.dataset.rk);
+      const Q = state.quotes || {}, saved = new Set(Q.saved || []); let xs = familyInsights().filter((q) => saved.has(q.k));
+      const f = state.qFilter && FAM_TAGS.includes(state.qFilter) ? state.qFilter : "";
+      if (f) xs = xs.filter((q) => tagHas(q.p, f));
+      if (f && state.qTopic && (Q.topics || []).some((t) => String(t.id) === String(state.qTopic) && t.f === f)) xs = xs.filter((q) => String(q.tp) === String(state.qTopic));
+      if (state.qWho) xs = xs.filter((q) => q.pid === state.qWho);
+      const keys = dueOf(xs).map((q) => q.k); if (!keys.length && !ks.length) return;
+      state.revS = { keys: keys.length ? keys : ks, i: 0, n: 0, flip: false }; render(); });
+    on("revShow", "click", () => { if (state.revS) { state.revS.flip = true; render(); } });
+    const revShut = () => { state.revS = null; render(); }; on("revX", "click", revShut); on("revX2", "click", revShut);
+    on("qKeep", "click", () => { state.qLoop = (state.qLoop || 0) + 1; render(); });
+    const sent = document.getElementById("qSent");
+    if (sent && "IntersectionObserver" in window) { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); state.qLim = (state.qLim || 15) + 15; render(); } }, { rootMargin: "600px" }); io.observe(sent); }
+    on("capEd", "click", () => { state.capEdit = true; render(); document.getElementById("capIn")?.focus(); });
+    const capSave = async () => { const n = Math.round(Number((document.getElementById("capIn") || {}).value)); if (!(n >= 1 && n <= 200)) { toast("Pick 1 to 200.", "bad"); return; }
+      const r = await call("app_srs_cap", { p_code: state.code, p_person: state.meId, p_n: n }); if (r.error) { toast(r.offline ? "No signal." : r.error, "bad"); return; }
+      if (state.rev) state.rev.cap = n; state.capEdit = false; toast(`${n} new cards a day.`, "ok"); render(); };
+    on("capOk", "click", capSave); document.getElementById("capIn")?.addEventListener("keydown", (e) => { if (e.key === "Enter") capSave(); });
+    document.querySelectorAll("[data-qtp]").forEach((el) => el.addEventListener("click", () => { state.qTopic = String(state.qTopic) === el.dataset.qtp ? "" : el.dataset.qtp; state.qLim = 15; state.qLoop = 0; state.tpEdit = null; render(); }));
+    on("tpEd", "click", () => { const T = topicOf(state.qTopic); if (T) { state.tpEdit = { id: T.id, name: T.name }; render(); document.getElementById("tpName")?.focus(); } });
+    on("tpX", "click", () => { state.tpEdit = null; render(); });
+    on("tpSave", "click", async () => { const T = state.tpEdit; if (!T) return; const nm = (document.getElementById("tpName") || {}).value || "";
+      const r = await call("app_topic_edit", { p_code: state.code, p_person: state.meId, p_id: T.id, p_name: nm, p_delete: false });
+      if (r.error) { toast(r.offline ? "No signal." : r.error, "bad"); return; } state.tpEdit = null; await loadQuotes(); render(); });
+    on("tpDel", "click", () => { const T = state.tpEdit; if (!T) return;
+      openModal({ title: `Delete the topic ${T.name}?`, body: "Its notes stay, under their F.", buttons: [{ label: "Delete", kind: "bad", run: async () => {
+        const r = await call("app_topic_edit", { p_code: state.code, p_person: state.meId, p_id: T.id, p_name: "", p_delete: true });
+        if (r.error) { toast(r.offline ? "No signal." : r.error, "bad"); return; } state.tpEdit = null; state.qTopic = ""; await loadQuotes(); render(); } }, { label: "Keep", kind: "quiet" }] }); });
     document.querySelectorAll("[data-qsave]").forEach((el) => el.addEventListener("click", async () => {
       const Q = state.quotes || (state.quotes = { saved: [] }), k = el.dataset.qsave, on = !(Q.saved || []).includes(k);
       Q.saved = on ? [k].concat(Q.saved || []) : (Q.saved || []).filter((x) => x !== k); render();
@@ -9844,7 +10326,8 @@ ${famTable(ordered)}</div>` : ""}` : roster}
         return `<div class="evgrp"><p class="evgh"><span aria-hidden="true">${icon}</span> ${esc(t)} <small>${xs.length}</small></p><div class="cfrow">${xs.map(cfCard).join("")}</div></div>`; }).join(""));
     return `<section class="htab hcamp hev" aria-label="Evidence">${head}${today}
       <div class="evrows">${row("__arch", "All studies", String(ST.length), arch)}
-        ${row("__essays", "Essays", String(ES.length), essays)}</div></section>`;
+        ${row("__essays", "All essays", String(ES.length), essays)}
+        ${row("__scenes", "Memory scenes", (() => { const n = (((state.scenes || {}).list) || []).length, d = duePins().length; if (!state.scenes) setTimeout(() => loadScenes(), 0); return `${n}${d ? ` \u00b7 ${d} due` : ""}`; })(), O.__scenes ? scenesBody() : "")}</div></section>`;
   }
   function essayForm() {
     const N = state.essayNew;
@@ -9955,6 +10438,7 @@ ${famTable(ordered)}</div>` : ""}` : roster}
           : `<p class="lsmeta"><span aria-hidden="true">${ti}</span> ${esc(tn)} · ${D.minutes || 1} min read</p><h3 class="lstitle">${esc(D.title)}</h3>
              ${lessonParts(D)}
              <p class="lssrc">by ${esc(D.author || "Dr. Nishtar")}</p>`}
+        ${R.id ? lessonScenes(R.id) : ""}
         <div class="stdbtns">${D && !D.hook && D.kind !== "essay" ? `<button type="button" class="btn-quiet lssave${D.saved ? " on" : ""}" id="lsSave" aria-pressed="${!!D.saved}">${D.saved ? "★ Saved" : "☆ Save"}</button>` : ""}<button type="button" class="btn" id="lsDone">Done</button></div>
       </div>`; }
     if (A) { const T = C.today, arch = A === "past" || A === "saved";
@@ -13814,6 +14298,8 @@ ${famTable(ordered)}</div>` : ""}` : roster}
                     adding: null, draft: "", addMsg: null, edit: null, swiped: null, schFor: null, doneOpen: false,
                     day: todayISO(), arm: null, sel: null, added: new Set() };
     render();
+    // V12.5. From the pencil: the keyboard comes up in the quick box (still inside the tap).
+    if (state.taskQuickFocus) { state.taskQuickFocus = false; document.getElementById("tQuick")?.focus(); }
     const res = await call("app_tasks", { p_code: state.code, p_person: state.meId });
     const t = state.tasks;
     if (!t || state.view !== "tasks") return;
@@ -14142,7 +14628,14 @@ ${famTable(ordered)}</div>` : ""}` : roster}
         <p class="tinfog"><b>Tap</b> a task to edit it and add steps. <b>Hold</b> to drag it, into another list too. <b>Swipe right</b> to move it, <b>left</b> for Today, Tomorrow, Schedule or Delete. A tick in green is done.</p>
       </section>` : ""}`;
     if (!t.loaded) return head + `<p class="loading">Opening…</p>`;
-    return head + `
+    // V12.5. One box at the top: type, pick the list, done. No scrolling to
+    // find the right section.
+    const qq = [1, 2, 3].includes(t.qq) ? t.qq : 1;
+    const quick = `<section class="tquick"><div class="tqrow"><input class="field" id="tQuick" maxlength="200" enterkeyhint="done" autocomplete="off" placeholder="Add a task\u2026" aria-label="New task" value="${esc(t.qdraft || "")}">
+        <button type="button" class="tadd" id="tQuickOk" aria-label="Add this task"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>
+      <div class="tqchips" role="radiogroup" aria-label="Which list">${QUADS.map((Q) => `<button type="button" class="tqc q${Q.q}" data-tqq="${Q.q}" role="radio" aria-checked="${qq === Q.q}"><span class="tdot" style="--qc:var(--tq${Q.q})"></span>${Q.name}</button>`).join("")}</div>
+      ${t.quickMsg ? `<p class="tqhint ${t.quickBad ? "warn" : ""}" id="tQuickMsg">${esc(t.quickMsg)}</p>` : ""}</section>`;
+    return head + quick + `
       <div class="range tseg" role="group" aria-label="View">
         <button type="button" data-ttab="list" aria-pressed="${t.tab === "list"}">List</button>
         <button type="button" data-ttab="sched" aria-pressed="${t.tab === "sched"}">Schedule</button>
@@ -14224,6 +14717,25 @@ ${famTable(ordered)}</div>` : ""}` : roster}
         if (t.adding === q) { t.adding = null; t.draft = ""; t.addMsg = null; render(); return; }
         openAdder(q);
       }));
+    // V12.5. The quick box.
+    const qk = document.getElementById("tQuick");
+    if (qk) {
+      qk.addEventListener("input", () => { t.qdraft = qk.value; });
+      document.querySelectorAll("[data-tqq]").forEach((el) => {
+        el.addEventListener("pointerdown", (e) => e.preventDefault());   // keep the keyboard up
+        el.addEventListener("click", () => { t.qq = Number(el.dataset.tqq); t.quickMsg = null;
+          document.querySelectorAll("[data-tqq]").forEach((b) => b.setAttribute("aria-checked", String(b === el))); }); });
+      const qcommit = () => {
+        const title = (qk.value || "").trim(); if (!title) return;
+        const q = [1, 2, 3].includes(t.qq) ? t.qq : 1, Q = QUADS.find((x) => x.q === q);
+        if (q === 1 && doFull()) { t.quickMsg = doFullMsg(); t.quickBad = true; render(); document.getElementById("tQuick")?.focus(); return; }
+        addMain(q, title); qk.value = ""; t.qdraft = ""; t.quickBad = false;
+        t.quickMsg = `Added to ${Q.name}.`; render(); document.getElementById("tQuick")?.focus();
+      };
+      qk.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); qcommit(); } });
+      const qo = document.getElementById("tQuickOk");
+      if (qo) { qo.addEventListener("pointerdown", (e) => e.preventDefault()); qo.addEventListener("click", qcommit); }
+    }
     const line = document.getElementById("tAddIn");
     if (line) {
       const q = Number(line.dataset.tq);
@@ -17875,8 +18387,8 @@ ${famTable(ordered)}</div>` : ""}` : roster}
     if (state.workFull && state.work && state.work.run) { app.insertAdjacentHTML("beforeend", workFullView()); }
     wireWorkFull();
     if (v !== "session" && v !== "detail") {
-      app.insertAdjacentHTML("beforeend", stdSheet() + dialSheet() + homeSheet() + tribeSheet() + gameSheet() + pastSheet() + shopSheet() + inboxSheet() + streakSheet() + personSheet() + infoSheet() + campSheet() + leagueSheet());
-      wireGame(); wirePast(); wireShop(); wireInbox(); wireToday(); wireSocial(); wireCamp(); wireInfo(); wireLeague();
+      app.insertAdjacentHTML("beforeend", stdSheet() + dialSheet() + homeSheet() + tribeSheet() + gameSheet() + pastSheet() + shopSheet() + inboxSheet() + streakSheet() + personSheet() + infoSheet() + campSheet() + leagueSheet() + sceneSheet());
+      wireGame(); wirePast(); wireShop(); wireInbox(); wireToday(); wireSocial(); wireCamp(); wireInfo(); wireLeague(); wireScenes();
       wireTribeSheet();
       wireStd();
       wireHomeSheet();
@@ -18508,7 +19020,7 @@ ${famTable(ordered)}</div>` : ""}` : roster}
     // V7.2. The home tabs. A tap switches; the page goes back to the top.
     document.querySelectorAll("[data-htab], [data-gotab]").forEach((el) => el.addEventListener("click", () => {
       const k = el.dataset.htab || el.dataset.gotab; if (k === homeTab()) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
-      state.homeTab = k; state.adding = false; state.person = null; state.catProg = null; state.streakOpen = false; render(); window.scrollTo(0, 0);
+      state.homeTab = k; state.adding = false; state.person = null; state.catProg = null; state.streakOpen = false; state.tribeSheet = null; render(); window.scrollTo(0, 0);
       if (k === "evidence") loadCampfire();
       if (k === "sparks") loadQuotes();
       if (k === "me" || k === "tribe") loadJourney();
