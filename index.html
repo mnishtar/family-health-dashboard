@@ -3378,6 +3378,39 @@ button.fendj b { color:var(--accent); }
 .cfnone { margin:0; padding:0 14px 14px; }
 .cfrd { font-style:normal; color:#2f9e6e; font-weight:700; }
 
+/* ---------- V13.3: accelerate ---------- */
+/* Learn: review on top, the daily number quiet beside it; saved insights one line each */
+.evrev { margin:0 0 14px; } .evrev .qdue { margin:0; } .evrev .qcaught { margin:0 2px; }
+.evcapl { margin:6px 2px 0; text-align:right; } .evcap { font-size:12px; color:var(--muted); } .evcap .qcapin { width:56px; padding:4px 6px; font-size:14px; }
+.evhint { margin:0 2px 14px; font-size:13.5px; color:var(--muted); }
+.evlist { display:flex; flex-direction:column; margin:4px 0 8px; }
+.evline { display:flex; gap:8px; align-items:baseline; width:100%; padding:11px 4px; border:none; border-bottom:1px solid var(--line); background:none; color:var(--ink); font:inherit; font-size:14.5px; text-align:left; cursor:pointer; }
+.evline b { flex:none; max-width:42%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:600; }
+.evline span { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--ink-2, var(--muted)); }
+.evlist .qcard { margin:6px 0; }
+/* Insights: lean feed */
+.hquotes .qtrash { margin:18px 0 0; } .hquotes .qtrash .linkbtn { font-size:12px; color:var(--muted); opacity:.7; }
+/* Tribe: Week / Today as quiet text tabs in one header row */
+.tbhead { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:4px 0 10px; }
+.tbtabs { display:flex; gap:18px; }
+.tbtabs button { padding:6px 0; border:none; border-bottom:2px solid transparent; background:none; color:var(--muted); font:inherit; font-size:16px; font-weight:600; cursor:pointer; }
+.tbtabs button[aria-selected="true"] { color:var(--ink); border-bottom-color:var(--ink); }
+.tbtabs small { font-size:12.5px; font-weight:500; color:var(--muted); margin-left:2px; font-variant-numeric:tabular-nums; }
+.tbnav { display:flex; align-items:center; gap:2px; font-size:12.5px; color:var(--muted); }
+.tbnav .jnav { width:30px; height:30px; background:none; border:none; box-shadow:none; color:var(--muted); font-size:18px; }
+.tbnav .jnav:disabled { opacity:.3; }
+.wkchart.bare { padding-top:0; }
+.wkact.wkcheer { font-size:16px; padding-inline:10px; }
+.wkend .wkact.done { border:none; color:#e8737a; }
+.tsgoal { margin:2px 0 8px; font-size:15px; } .tsgoal em { font-style:normal; color:var(--green-ink, #5fb27f); font-weight:600; margin-left:6px; }
+.tsgoalset { display:block; margin:0 0 8px; }
+/* Me: graphite tiles, one emerald for every ring; category names in quiet gray */
+:root { --me-green:#3f9a64; }
+.mtiles section.mtile { background:color-mix(in oklab, var(--ink) 4%, var(--surface)); border-color:color-mix(in oklab, var(--ink) 8%, var(--line)); }
+.mtiles section.mtile .mth { color:var(--muted); letter-spacing:.08em; }
+.mtiles .mrg .mtr { stroke:color-mix(in oklab, var(--ink) 10%, transparent); }
+.mtiles .mring.met .mrg::after { background:var(--me-green); color:#fff; }
+/*V133CSS*/
 /* ---------- V13.2: fewer things, better placed ---------- */
 /* Me: a category with 3+ habits takes the whole row, up to 4 rings across. */
 .hgrid.mtiles { grid-auto-flow:row dense; }
@@ -4418,7 +4451,7 @@ button.jtile { cursor:pointer; }
 
   // Bump this when the file changes, so you can tell at a glance which
   // version a phone is actually running after a deploy.
-  const APP_VERSION = "13.2";
+  const APP_VERSION = "13.3";
 
   /* ---------- tiny helpers ---------------------------------------- */
   const app = document.getElementById("app");
@@ -4758,6 +4791,7 @@ button.jtile { cursor:pointer; }
   // V12.5. An icon per habit for the Me rings, and a colour per category.
   const HAB_ICON = { weight: "\u2696\ufe0f", attn: "\u{1F9E0}", refl: "\u270d\ufe0f", silence: "\u{1F54A}\ufe0f", steps: "\u{1F45F}", train: "\u{1F3CB}\ufe0f",
     dd: "\u{1F957}", macros: "\u{1F969}", sleep: "\u{1F319}", dur: "\u{1F6CF}\ufe0f", goals: "\u{1F3AF}", work: "\u26a1" };
+  const catName = (g) => g === "Meditation" ? "Meditate" : g;   // V13.3: shown as "Meditate"; stored as before
   const CAT_COL = { Measure: "var(--swim)", Meditation: "var(--med)", Exercise: "var(--train)", Diet: "var(--diet)", Sleep: "var(--sleep)", "Great Work": "var(--work)" };
   const DIAL_DEFAULT = ["steps"];   // V5.5. One dial to start; add more any time.
   const STD_FIELD = { steps:"steps_target", train:"train_target", cardio:"cardio_target",
@@ -4927,6 +4961,9 @@ button.jtile { cursor:pointer; }
       if (w) { const nw = Math.max(170, w + extra); d.querySelectorAll(".dial").forEach((x) => { x.style.width = nw + "px"; }); }
       extra = Math.floor(fold - (a.getBoundingClientRect().bottom + scrollY) - 12);
     }
+    // V13.3: a bit bigger where there's room, never pushing + Add a dial off the screen.
+    if (extra > 40) { const one = d.querySelector(".slide:not(.clone) .dial"), w = one ? one.offsetWidth : 0;
+      if (w) { const nw = Math.round(Math.min(w + (extra - 40) * 0.6, 336, innerWidth * 0.86)); if (nw > w) { d.querySelectorAll(".dial").forEach((x) => { x.style.width = nw + "px"; }); extra = Math.floor(fold - (a.getBoundingClientRect().bottom + scrollY) - 12); } } }
     if (extra > 0) d.style.marginTop = Math.round(extra * 0.35) + "px";
   }
   function questRow() {
@@ -6076,7 +6113,7 @@ button.jtile { cursor:pointer; }
     return `<svg class="pgbars" viewBox="0 0 120 28" aria-hidden="true">${ws.map((v, i) =>
       `<rect x="${i * 10 + 1}" y="${28 - Math.max(2, v / 7 * 28)}" width="8" height="${Math.max(2, v / 7 * 28)}" rx="1.5" class="${v ? (i === 11 ? "now" : "") : "nil"}"/>`).join("")}</svg>`;
   }
-  const PROG_PILLARS = [["meditation", "Meditation", "\u{1F9D8}"], ["exercise", "Exercise", "\u{1F45F}"], ["diet", "Diet", "\u{1F957}"], ["sleep", "Sleep", "\u{1F319}"], ["focus", "Great Work", "\u{1F3AF}"]];
+  const PROG_PILLARS = [["meditation", "Meditate", "\u{1F9D8}"], ["exercise", "Exercise", "\u{1F45F}"], ["diet", "Diet", "\u{1F957}"], ["sleep", "Sleep", "\u{1F319}"], ["focus", "Great Work", "\u{1F3AF}"]];
   // Days a week over the last 4 full weeks, against the 4 before.
   const rateOf = (w) => { const x = (w || []).map(Number); const a = (x[7] + x[8] + x[9] + x[10]) / 4, b = (x[3] + x[4] + x[5] + x[6]) / 4; return { a, d: a - b }; };
 
@@ -6089,7 +6126,7 @@ button.jtile { cursor:pointer; }
     const r = await call("app_week_steps_at", { p_code: state.code, p_person: state.meId, p_off: -off });
     if (r && !r.error) { state.wkPast = Object.assign({}, state.wkPast, { [off]: r }); render(); }
   }
-  function weekChart() {
+  function weekChart(bare) {
     const G = state.garden; if (!G) return "";
     const dow = garDow();
     const rows = (G.people || []).filter((x) => x.id === state.meId || x.recent || (x.days || []).length)
@@ -6106,7 +6143,9 @@ button.jtile { cursor:pointer; }
       const cells = WD.map((d, i) => `<i class="${i + 1 > dow ? "fut" : ms.has(i + 1) ? "met" : ds.has(i + 1) ? "on" : "off"}${i + 1 === dow ? " now" : ""}"${i + 1 > dow ? "" : ` data-wkday="${x.id}|${i + 1}"`}>${ms.has(i + 1) && i + 1 <= dow ? "\u2713" : ""}</i>`).join("");
       // V10.1. Everyone's flame beside their row; grey until they log today.
       const fire = `<span class="wkfire${x.logged ? "" : " cold"}" aria-label="${x.streak || 0}-day streak">\u{1F525}${x.streak || 0}</span>`;
-      const end = x.logged ? `<span class="wkend">${fire}</span>`
+      // V13.3. One tap from the row: \u{1F389} Cheer anyone who logged today, Nudge anyone who hasn't.
+      const S = soc(x.id);
+      const end = x.logged ? `<span class="wkend">${fire}${mine ? "" : S.mine ? `<span class="wkact done" aria-label="You cheered ${esc(x.name)}">\u2764</span>` : `<button type="button" class="wkact wkcheer" data-cheer="${x.id}" aria-label="Cheer ${esc(x.name)}">\u{1F389}</button>`}</span>`
         : `<span class="wkend">${fire}${mine ? `<button type="button" class="wkact" data-go="steps">Log</button>`
         : `<button type="button" class="wkact${soc(x.id).nudged ? " done" : ""}" data-pnudge="${x.id}">${soc(x.id).nudged ? "Nudged" : "Nudge"}</button>`}</span>`;
       return `<li><button type="button" class="wkn" data-prof="${x.id}" aria-label="${mine ? "You" : esc(x.name)}: ${ds.size} of ${dow} days logged this week">${mine ? "You" : esc(firstName(x))}</button><span class="wkd">${cells}</span>${end}</li>`; };
@@ -6117,9 +6156,11 @@ button.jtile { cursor:pointer; }
       return `<li><button type="button" class="wkn" data-prof="${x.id}" aria-label="${mine ? "You" : esc(x.name)}: ${n} of 7 days logged">${mine ? "You" : esc(firstName(x))}</button><span class="wkd">${cells}</span><span class="wkend"><span class="wkn7">${n}/7</span></span></li>`; };
     const lg = (G.people || []).filter((x) => (x.id === state.meId || x.recent) && x.logged).length, all = (G.people || []).filter((x) => x.id === state.meId || x.recent).length;
     const wkTitle = off === 0 ? "Steps this week" : off === -1 ? "Steps last week" : `Steps, week of ${PW && PW.mon ? esc(shortDay(PW.mon)) : "\u2026"}`;
-    return `<section class="wkchart" aria-label="${wkTitle}: who logged and who hit their goal">
-      <p class="feedh"><span class="wknav"><button type="button" class="jnav" data-wkoff="-1" aria-label="Earlier week">\u2039</button>\u{1F45F} ${wkTitle}<button type="button" class="jnav" data-wkoff="1" aria-label="Later week" ${off === 0 ? "disabled" : ""}>\u203a</button></span>${off ? "" : `<span class="wktoday">today <b>${lg}/${all}</b></span>`}</p>
-      <p class="wklegend"><span><i class="met">\u2713</i>hit goal</span><span><i class="on"></i>logged</span><span><i class="off"></i>missed</span></p>
+    // V13.3. The legend shows until you've seen it a few times, then gets out of the way.
+    let seenL = 0; try { seenL = Number(localStorage.getItem("fhd.wklegend") || 0); if (seenL < 3 && !weekChart.counted) { weekChart.counted = true; localStorage.setItem("fhd.wklegend", String(seenL + 1)); } } catch {}
+    return `<section class="wkchart${bare ? " bare" : ""}" aria-label="${wkTitle}: who logged and who hit their goal">
+      ${bare ? "" : `<p class="feedh"><span class="wknav"><button type="button" class="jnav" data-wkoff="-1" aria-label="Earlier week">\u2039</button>\u{1F45F} ${wkTitle}<button type="button" class="jnav" data-wkoff="1" aria-label="Later week" ${off === 0 ? "disabled" : ""}>\u203a</button></span>${off ? "" : `<span class="wktoday">today <b>${lg}/${all}</b></span>`}</p>`}
+      ${seenL < 3 ? `<p class="wklegend"><span><i class="met">\u2713</i>hit goal</span><span><i class="on"></i>logged</span><span><i class="off"></i>missed</span></p>` : ""}
       <div class="wkhead" aria-hidden="true"><span></span><span class="wkd">${WD.map((d, i) => `<b class="${i + 1 === dow && !off ? "now" : ""}">${d}</b>`).join("")}</span><span></span></div>
       <ul class="wklist">${rows.map(row).join("")}</ul></section>`;
   }
@@ -9435,6 +9476,8 @@ button.jtile { cursor:pointer; }
       <div class="sheetbg" id="tsBg"></div>
       <div class="stdsheet tsheet" role="dialog" aria-label="Your tribe">
         <p class="eyebrow">Your tribe</p>
+        ${(state.group || {}).goal ? `<p class="tsgoal"><b>${esc(state.group.goal)}</b>${goalDays() !== null ? ` <em>${daysWords(goalDays())}</em>` : ""}</p>` : `<button type="button" class="linkbtn tsgoalset" id="tsGoalSet">+ Set your tribe\u2019s goal</button>`}
+        ${rewardsRow()}
         ${healthBlock()}
         <div class="evrows trjour"><div class="evsec${state.trJour ? " on" : ""}"><button type="button" class="evrow" id="trJour" aria-expanded="${!!state.trJour}"><b>The tribe's journey</b><small>months and milestones</small><i aria-hidden="true">\u203a</i></button>
           ${state.trJour ? `<div class="trjbody">${journeyTribeBody()}</div>` : ""}</div></div>
@@ -9465,6 +9508,9 @@ button.jtile { cursor:pointer; }
     `<button type="button" class="crestb${c === cur ? " on" : ""}" data-${key}="${c}" role="radio" aria-checked="${c === cur}" aria-label="Crest ${c}">${c}</button>`).join("")}</div>`;
   function wireTribeSheet() {
     on("tribeGoal", "click", () => { state.tribeSheet = {}; state.health = null; seedTribe(); render(); });
+    on("rwOpen", "click", () => { state.rwOpen = true; render(); });   // V13.3: Rewards now lives in this sheet
+    on("rwX", "click", () => { state.rwOpen = false; render(); }); on("rwBg", "click", () => { state.rwOpen = false; render(); });
+    on("tsGoalSet", "click", () => { const f = document.getElementById("tsGoal"); if (f) { f.scrollIntoView({ block: "center", behavior: "smooth" }); f.focus({ preventScroll: true }); } });
     on("trJour", "click", () => { state.trJour = !state.trJour; render(); if (state.trJour) loadJourney(); });
     on("tribeGoal2", "click", () => { state.tribeSheet = {}; state.health = null; seedTribe(); render(); });
     if (!state.tribeSheet) return;
@@ -9694,7 +9740,7 @@ button.jtile { cursor:pointer; }
           <b>${nil ? "–" : v === true ? "✓" : stdWords(k, v)}</b><span>${esc(STD[k].short || STD[k].label)}</span></button>`;
       };
       return `<div class="pdash" aria-label="Your habits">
-        ${groups.map(([g, ks, i]) => `<div class="prw b${i}"><span class="pcat">${esc(g)}</span>
+        ${groups.map(([g, ks, i]) => `<div class="prw b${i}"><span class="pcat">${esc(catName(g))}</span>
             <div class="pcells">${ks.map(cell).join("")}</div></div>`).join("")}
       </div>`;
     };
@@ -9714,9 +9760,11 @@ button.jtile { cursor:pointer; }
     // tile; › opens the category's progress. Tap a ring for its page.
     const habitGrid = (p) => {
       const c = famCells(p);
-      const pctOf = (k) => { const v = c[k]; if (v === null || v === undefined) return null; if (v === true) return 100;
+      const pctOf = (k) => { if (k === "weight" && p.id === state.meId) return bioTodayPct();   // V13.3
+        const v = c[k]; if (v === null || v === undefined) return null; if (v === true) return 100;
         return stdPct(k, Number(v), stdOf(p, k)); };
-      const under = (k) => { const v = c[k]; if (v === null || v === undefined) return "\u2013"; if (v === true) return "\u2713";
+      const under = (k) => { if (k === "weight" && p.id === state.meId) { const b = bioTodayPct(); return b == null ? "\u2013" : b + "%"; }
+        const v = c[k]; if (v === null || v === undefined) return "\u2013"; if (v === true) return "\u2713";
         const pc = pctOf(k); return pc === null ? stdWords(k, v) : Math.round(pc) + "%"; };
       const ring = (k, col) => { const pc = pctOf(k), f = pc === null ? 0 : Math.max(0, Math.min(100, pc)) / 100, lab = STD[k].label, u = under(k);
         const inside = pc === null ? (u === "\u2013" ? "\u2013" : esc(u)) : Math.round(pc) + "%";   // V12.6: the % inside, the name under
@@ -9724,8 +9772,8 @@ button.jtile { cursor:pointer; }
           <span class="mrg"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25" class="mtr"></circle>
             <circle cx="30" cy="30" r="25" class="mfl" style="stroke:${col}" stroke-dasharray="157.08" stroke-dashoffset="${(157.08 * (1 - f)).toFixed(2)}"></circle></svg>
             <i class="${pc === null && u === "\u2013" ? "nil" : ""}" aria-hidden="true">${inside}</i></span><small class="mrn">${esc(STD[k].short || lab)}</small></button></span>`; };
-      const tiles = groups.map(([g, ks]) => { const col = CAT_COL[g] || "var(--accent)", std = STD_GROUPS.some(([x]) => x === g);
-        return `<section class="mtile${ks.length > 2 ? " mwide" : ""}${ks.length > 4 ? " mmany" : ""}" style="--mc:${col}"><p class="mth">${std ? `<button type="button" class="mprog" data-catprog="${esc(g)}" aria-label="${esc(g)} progress"><span>${esc(g)}</span> \u203a</button>` : `<span>${esc(g)}</span>`}</p>
+      const tiles = groups.map(([g, ks]) => { const col = "var(--me-green)", std = STD_GROUPS.some(([x]) => x === g);   // V13.3: graphite tiles, one emerald
+        return `<section class="mtile${ks.length > 2 ? " mwide" : ""}${ks.length > 4 ? " mmany" : ""}" style="--mc:${col}"><p class="mth">${std ? `<button type="button" class="mprog" data-catprog="${esc(g)}" aria-label="${esc(catName(g))} progress"><span>${esc(catName(g))}</span> \u203a</button>` : `<span>${esc(catName(g))}</span>`}</p>
           <div class="mrings">${ks.map((k) => ring(k, col)).join("")}</div></section>`; });
       return `<div class="hgrid mtiles" aria-label="Your habits today">${tiles.join("")}</div>
         <p class="mfoot mfoot1"><button type="button" class="linkbtn" id="meAdd">+ Add (or remove) a habit</button></p>`;
@@ -9789,9 +9837,14 @@ button.jtile { cursor:pointer; }
         <div class="tbchips" role="group" aria-label="Habit">${chips}</div>
         <ul class="tblist" aria-label="${esc(STD[k].label)}, everyone">${rows}</ul>`;
     };
-    const tribeBoard = () => { const md = state.tbMode === "today" ? "today" : "week";
-      return `<section class="tboard"><div class="pgsw tbsw" role="tablist" aria-label="Week or today">${[["week", "Week"], ["today", "Today"]].map(([v, t]) => `<button type="button" role="tab" data-tbmode="${v}" aria-selected="${md === v}">${t}</button>`).join("")}</div>
-        ${md === "week" ? weekChart() : todayBoard()}</section>`; };
+    // V13.3. Week and Today are two quiet text tabs in one header row: the week's
+    // arrows sit on the right, and Today carries the count of who's logged.
+    const tribeBoard = () => { const md = state.tbMode === "today" ? "today" : "week", G = state.garden || {};
+      const act = (G.people || []).filter((x) => x.id === state.meId || x.recent), lg = act.filter((x) => x.logged).length;
+      const off = Math.min(0, state.wkOff || 0);
+      const right = md === "week" ? `<span class="tbnav"><button type="button" class="jnav" data-wkoff="-1" aria-label="Earlier week">\u2039</button><span>${off === 0 ? "this week" : off === -1 ? "last week" : `${-off} weeks ago`}</span><button type="button" class="jnav" data-wkoff="1" aria-label="Later week" ${off === 0 ? "disabled" : ""}>\u203a</button></span>` : "";
+      return `<section class="tboard"><div class="tbhead"><div class="tbtabs" role="tablist" aria-label="Week or today">${[["week", "Week"], ["today", `Today <small>${lg}/${act.length || 1}</small>`]].map(([v, t]) => `<button type="button" role="tab" data-tbmode="${v}" aria-selected="${md === v}">${t}</button>`).join("")}</div>${right}</div>
+        ${md === "week" ? weekChart(true) : todayBoard()}</section>`; };
     const head = `
       <div class="hbar">
         <span class="hleft">${m ? `<button type="button" class="htname" id="tribesOpen" aria-label="${esc(state.group.name)}: your tribes">${state.group.crest ? `<span class="hcrest" aria-hidden="true">${esc(state.group.crest)}</span>` : ""}<b>${esc(state.group.name)}</b><i aria-hidden="true">\u25be</i></button>`
@@ -9818,9 +9871,8 @@ button.jtile { cursor:pointer; }
     else if (tab === "tribe") body = `
       <section class="htab htribe" aria-label="Your tribe">
         <div class="htabh"><button type="button" class="htabt" id="tribeGoal" aria-label="Tribe name, crest, goal and people"><h2>Tribe</h2></button></div>
-        ${goalLine()}
+        ${(state.group || {}).goal ? goalLine() : ""}
         ${spotlight()}
-        ${state.people.length ? rewardsRow() : ""}
         ${state.people.length ? tribeBoard() : roster}
       </section>`;
     else if (tab === "evidence") body = campfireView();
@@ -10172,49 +10224,17 @@ button.jtile { cursor:pointer; }
   // V10.5. Five per topic, all public domain, each checked word for word
   // against the page linked. (Living authors' words are copyrighted, so
   // the app ships none; people in your tribe add lines they may share.)
-  const QUOTES0 = [
-    { k: "s6", t: "Nothing can bring you peace but yourself.", a: "Ralph Waldo Emerson", s: "Self-Reliance (1841)", p: "Meditation", f: "Book", u: "https://www.gutenberg.org/files/2944/2944-h/2944-h.htm" },
-    { k: "s7", t: "Silence. Speak not but what may benefit others or yourself; avoid trifling conversation.", a: "Benjamin Franklin", s: "Autobiography, the thirteen virtues", p: "Meditation", f: "Book", u: "https://www.ushistory.org/franklin/autobiography/page38.htm" },
-    { k: "s8", t: "Tranquillity. Be not disturbed at trifles, or at accidents common or unavoidable.", a: "Benjamin Franklin", s: "Autobiography, the thirteen virtues", p: "Meditation", f: "Book", u: "https://www.ushistory.org/franklin/autobiography/page38.htm" },
-    { k: "s9", t: "A man cannot any whither retire better than to his own soul\u2026", a: "Marcus Aurelius", s: "Meditations, Book IV, tr. Meric Casaubon", p: "Meditation", f: "Book", u: "https://www.gutenberg.org/files/2680/2680-h/2680-h.htm" },
-    { k: "s10", t: "Everywhere means nowhere.", a: "Seneca", s: "Letters to Lucilius, II, tr. R. M. Gummere (1917)", p: "Meditation", f: "Book", u: "https://www.stoics.com/seneca_epistles_book_1.html" },
-    { k: "s2", t: "A strong body makes the mind strong.", a: "Thomas Jefferson", s: "Letter to Peter Carr, 19 August 1785", p: "Exercise", f: "Book", u: "https://founders.archives.gov/documents/Jefferson/01-08-02-0319" },
-    { k: "s11", t: "Walking is the best possible exercise.", a: "Thomas Jefferson", s: "Letter to Peter Carr, 19 August 1785", p: "Exercise", f: "Book", u: "https://founders.archives.gov/documents/Jefferson/01-08-02-0319" },
-    { k: "s12", t: "Keep the faculty of effort alive in you by a little gratuitous exercise every day.", a: "William James", s: "The Principles of Psychology, ch. IV, Habit (1890)", p: "Exercise", f: "Book", u: "https://psychclassics.yorku.ca/James/Principles/prin4.htm" },
-    { k: "s13", t: "I think that I cannot preserve my health and spirits, unless I spend four hours a day at least\u2026", a: "Henry David Thoreau", s: "Walking (1862)", p: "Exercise", f: "Book", u: "https://www.gutenberg.org/files/1022/1022-h/1022-h.htm" },
-    { k: "s14", t: "Now there are short and simple exercises which tire the body rapidly, and so save our time\u2026", a: "Seneca", s: "Letters to Lucilius, XV, tr. R. M. Gummere (1917)", p: "Exercise", f: "Book", u: "https://www.stoics.com/seneca_epistles_book_1.html" },
-    { k: "s4", t: "Temperance. Eat not to dullness; drink not to elevation.", a: "Benjamin Franklin", s: "Autobiography, the thirteen virtues", p: "Diet", f: "Book", u: "https://www.ushistory.org/franklin/autobiography/page38.htm" },
-    { k: "s15", t: "Eat to live, and not live to eat.", a: "Benjamin Franklin", s: "Poor Richard (1733)", p: "Diet", f: "Book", u: "https://founders.archives.gov/documents/Franklin/01-01-02-0093" },
-    { k: "s16", t: "To lengthen thy Life, lessen thy Meals.", a: "Benjamin Franklin", s: "Poor Richard (1733)", p: "Diet", f: "Book", u: "https://founders.archives.gov/documents/Franklin/01-01-02-0093" },
-    { k: "s17", t: "Cheese and salt meat, should be sparingly eat.", a: "Benjamin Franklin", s: "Poor Richard (1733)", p: "Diet", f: "Book", u: "https://founders.archives.gov/documents/Franklin/01-01-02-0093" },
-    { k: "s18", t: "Hunger never saw bad bread.", a: "Benjamin Franklin", s: "Poor Richard (1733)", p: "Diet", f: "Book", u: "https://founders.archives.gov/documents/Franklin/01-01-02-0093" },
-    { k: "s3", t: "Early to Bed, and early to rise, makes a Man healthy, wealthy and wise.", a: "Benjamin Franklin", s: "The Way to Wealth (1758)", p: "Sleep", f: "Book", u: "https://founders.archives.gov/documents/Franklin/01-07-02-0146" },
-    { k: "s19", t: "In the morning when thou findest thyself unwilling to rise, consider with thyself presently, it is to go about a man\u2019s work\u2026", a: "Marcus Aurelius", s: "Meditations, Book V, tr. Meric Casaubon", p: "Sleep", f: "Book", u: "https://www.gutenberg.org/files/2680/2680-h/2680-h.htm" },
-    { k: "s20", t: "Sleep that knits up the ravell'd sleeve of care, The death of each day's life, sore labour's bath\u2026", a: "William Shakespeare", s: "Macbeth, Act 2, Scene 2", p: "Sleep", f: "Book", u: "https://shakespeare.mit.edu/macbeth/macbeth.2.2.html" },
-    { k: "s21", t: "Balm of hurt minds, great nature's second course, Chief nourisher in life's feast\u2026", a: "William Shakespeare", s: "Macbeth, Act 2, Scene 2", p: "Sleep", f: "Book", u: "https://shakespeare.mit.edu/macbeth/macbeth.2.2.html" },
-    { k: "s22", t: "He that riseth late, must trot all Day, and shall scarce overtake his Business at Night.", a: "Benjamin Franklin", s: "The Way to Wealth (1758)", p: "Sleep", f: "Book", u: "https://founders.archives.gov/documents/Franklin/01-07-02-0146" },
-    { k: "s5", t: "Lay hold of to-day\u2019s task, and you will not need to depend so much upon to-morrow\u2019s.", a: "Seneca", s: "Letters to Lucilius, I, tr. R. M. Gummere (1917)", p: "Great Work", f: "Book", u: "https://www.stoics.com/seneca_epistles_book_1.html" },
-    { k: "s23", t: "Seize the very first possible opportunity to act on every resolution you make\u2026", a: "William James", s: "The Principles of Psychology, ch. IV, Habit (1890)", p: "Great Work", f: "Book", u: "https://psychclassics.yorku.ca/James/Principles/prin4.htm" },
-    { k: "s24", t: "\u2026dost thou love Life, then do not squander Time, for that\u2019s the Stuff Life is made of\u2026", a: "Benjamin Franklin", s: "The Way to Wealth (1758)", p: "Great Work", f: "Book", u: "https://founders.archives.gov/documents/Franklin/01-07-02-0146" },
-    { k: "s25", t: "Sloth, like Rust, consumes faster than Labour wears, while the used Key is always bright\u2026", a: "Benjamin Franklin", s: "The Way to Wealth (1758)", p: "Great Work", f: "Book", u: "https://founders.archives.gov/documents/Franklin/01-07-02-0146" },
-    { k: "s26", t: "Industry. Lose no time; be always employed in something useful; cut off all unnecessary actions.", a: "Benjamin Franklin", s: "Autobiography, the thirteen virtues", p: "Great Work", f: "Book", u: "https://www.ushistory.org/franklin/autobiography/page38.htm" },
-  ];
-  const Q_PILLARS = ["Meditation", "Exercise", "Diet", "Sleep", "Great Work"];   // V10.2. These five, in this order.
+
   async function loadQuotes() {
     if (!state.meId || (state.quotes && state.quotes.busy)) return;
     state.quotes = Object.assign({}, state.quotes || {}, { busy: true });
     const [r] = await Promise.all([call("app_quotes", { p_code: state.code, p_person: state.meId }), loadReviews()]);
     state.quotes = r && !r.error ? { owner: !!r.owner, list: r.list || [], saved: r.saved || [], hides: r.hides || {}, topics: r.topics || [], trash: r.trash || [] } : Object.assign({}, state.quotes, { busy: false, err: true });
-    if (state.view === "board" && homeTab() === "sparks") render();
+    if (state.view === "board" && (homeTab() === "sparks" || homeTab() === "evidence")) render();
   }
   // V10.4. Your tribe's newest first (the server sends them newest first), then the starter ones.
-  const allQuotes = () => ((state.quotes || {}).list || []).filter((q) => !q.own).map((q) => ({ k: "q" + q.id, id: q.id, t: q.t, a: q.a, s: q.s, p: q.p, f: q.f, u: q.u, n: q.n, by: q.by, own: !!q.mine, mine: true, at: q.at })).concat(quotesMixed());
   // V10.6. Insights › Family: what your tribe learned, in their own words.
   const familyInsights = () => ((state.quotes || {}).list || []).filter((q) => q.own).map((q) => ({ k: "q" + q.id, id: q.id, t: q.t, a: q.a, s: q.s, m: q.m || "", tp: q.tp || null, p: q.p, pid: q.pid, own: !!q.mine, at: q.at }));
-  // V10.5. The starters take turns by topic, so the feed mixes from the first card.
-  const quotesMixed = () => { const by = Q_PILLARS.map((p) => QUOTES0.filter((q) => q.p === p)), out = [];
-    for (let i = 0; by.some((g) => i < g.length); i++) by.forEach((g) => { if (g[i]) out.push(g[i]); }); return out; };
-  const Q_FMT = ["Book", "Tweet", "Article", "Video"];
   // A steady shuffle for the day, so the scroll isn't the same order each visit.
   function dayShuffle(xs) {
     let h = 0; for (const c of todayISO()) h = (h * 31 + c.charCodeAt(0)) >>> 0;
@@ -10222,7 +10242,7 @@ button.jtile { cursor:pointer; }
   }
   // V12.1. Quotes are gone: this tab is your family's Notes, nothing else.
   function sparksView() {
-    return `<section class="htab hcamp hquotes" aria-label="Insights"><div class="htabh"><h2>Insights</h2></div><p class="qtag">Replace doom scrolling with micro-learning.</p>
+    return `<section class="htab hcamp hquotes" aria-label="Insights"><div class="htabh"><h2>Insights</h2></div>
       ${familyView()}</section>`;
   }
   // V11.1. Inner life, then people, then body and mind, then money and the future, then play.
@@ -10506,72 +10526,61 @@ button.jtile { cursor:pointer; }
   // Tap it for the rest: the line, More notes, Source, Topic, Tags, who and
   // when, and Edit / Delete (yours) or Remove for me (anyone else's).
   // New notes first; then "Keep going" shows the ones you've seen, once.
-  const WORDS = 240;
+  const WORDS = 120;   // V13.3: about 8 lines in the feed; tap for the rest
   const qSeenKey = () => "fhd.qseen." + profileId();
   function qSeenSnap() { if (!state.qSeenSnap) { let a = []; try { a = JSON.parse(localStorage.getItem(qSeenKey()) || "[]"); } catch {} state.qSeenSnap = new Set(Array.isArray(a) ? a : []); } return state.qSeenSnap; }
   function qMarkSeen(keys) { if (!keys.length) return; let a = []; try { a = JSON.parse(localStorage.getItem(qSeenKey()) || "[]"); } catch {}
     const S0 = new Set(Array.isArray(a) ? a : []); let ch = false; keys.forEach((k) => { if (!S0.has(k)) { S0.add(k); ch = true; } });
     if (ch) try { localStorage.setItem(qSeenKey(), JSON.stringify([...S0].slice(-3000))); } catch {} }
   const qTagSel = () => state.qTags instanceof Set ? state.qTags : (state.qTags = new Set());
+  // V13.3. One insight card, the same in the Insights feed and Evidence's \u2605 pile.
+  function insightCard(q) {
+    const Q = state.quotes || {}, saved = new Set(Q.saved || []), key = q.k, op = state.qOpen === key, sv = saved.has(q.k), T = topicOf(q.tp);
+    if (state.qEdit && state.qEdit.id === q.id) return `<article class="qcard sp qfam qedit"><div class="qnote">${noteFields("qe", state.qEdit)}</div></article>`;
+    if (state.czPick && state.czPick.k === q.k) return `<article class="qcard sp qfam qclean czcard">${q.s ? `<b class="qsrc">${esc(q.s)}</b>` : ""}${czPicker(q)}</article>`;
+    const W = String(q.t || "").trim().split(/\s+/), long = W.length > WORDS;
+    return `<article class="qcard sp qfam qclean${op ? " open" : ""}"><button type="button" class="qbody" data-qopen="${key}" aria-expanded="${op}">
+        ${q.s ? `<b class="qsrc">${esc(q.s)}</b>` : ""}<span class="qt">${op || !long ? esc(q.t) : esc(W.slice(0, WORDS).join(" ")) + "\u2026"}</span>${op ? `<span class="qx">${q.m ? `<span class="qxr"><small>More notes</small><span class="qxm">${esc(q.m)}</span></span>` : ""}<span class="qmeta">${esc([q.s, T && T.name, tagList(q.p).join(" \u00b7 "), q.own ? "You" : firstName({ name: q.a })].filter(Boolean).join(" \u00b7 "))}</span></span>` : ""}</button>
+      <button type="button" class="qstar${sv ? " on" : ""}" data-qsave="${q.k}" aria-pressed="${sv}" aria-label="${sv ? "Saved to Learn: tap to unsave" : "Save to Learn for review"}">${sv ? "\u2605" : "\u2606"}</button>
+      ${op ? `<div class="qfbar">${sv ? `<button type="button" class="linkbtn" data-czedit="${q.k}">Words hidden in review</button>` : ""}${q.own ? `<button type="button" class="linkbtn" data-qedit="${q.id}">Edit</button><button type="button" class="linkbtn gdel" data-qdel="${q.id}">Delete</button>` : `<button type="button" class="linkbtn gdel" data-qhide="${q.id}">Remove for me</button>`}</div>` : ""}</article>`;
+  }
+  // V13.3. Insights is a daily reading feed: what the family (and your Doers
+  // favorites) teach, newest first. Filter by who wrote it, or by tag, then
+  // topic. \u2606 saves one to Evidence, where review lives. + adds one.
   function familyView() {
     const Q = state.quotes; if (!Q || (!Q.list && !Q.err)) { if (!(Q && Q.busy)) setTimeout(() => loadQuotes(), 0); }
-    const saved = new Set((Q && Q.saved) || []), favOnly = state.qFilter === "saved", who = state.qWho || "";
-    const all = familyInsights(), topics = (Q && Q.topics) || [], sel = qTagSel();
-    // Tags: the 8 Fs, then topics; pick one or more (a note matches any).
-    let xs = favOnly ? all.filter((q) => saved.has(q.k)) : all;
-    // V13.1. Topics live under their tag: pick a tag, then (optionally) one of its topics to narrow it.
+    const who = state.qWho || "", all = familyInsights(), topics = (Q && Q.topics) || [], sel = qTagSel();
+    let xs = all;
     { const tps = [...sel].filter((t) => t.startsWith("t:")), tgs = [...sel].filter((t) => !t.startsWith("t:"));
       if (tps.length) xs = xs.filter((q) => tps.includes("t:" + q.tp)); else if (tgs.length) xs = xs.filter((q) => tgs.some((t) => tagHas(q.p, t))); }
     if (who) xs = xs.filter((q) => q.pid === who);
-    const pile = (list) => list.filter((q) => saved.has(q.k));
-    const due = dueOf(pile(xs)), dueSet = new Set(due.map((q) => q.k));
     const writers = [...new Map(all.filter((q) => q.pid).map((q) => [q.pid, q])).values()];
-    const words = (t) => String(t || "").trim().split(/\s+/);
-    const card = (q) => { const key = q.k, op = state.qOpen === key, sv = saved.has(q.k), T = topicOf(q.tp), W = words(q.t), long = W.length > WORDS;
-      return `<article class="qcard sp qfam qclean${op ? " open" : ""}"><button type="button" class="qbody" data-qopen="${key}" aria-expanded="${op}">
-          ${q.s ? `<b class="qsrc">${esc(q.s)}</b>` : ""}<span class="qt">${op || !long ? esc(q.t) : esc(W.slice(0, WORDS).join(" ")) + "\u2026"}</span>${op ? `<span class="qx">${q.m ? `<span class="qxr"><small>More notes</small><span class="qxm">${esc(q.m)}</span></span>` : ""}<span class="qmeta">${esc([q.s, T && T.name, tagList(q.p).join(" \u00b7 "), q.own ? "You" : firstName({ name: q.a })].filter(Boolean).join(" \u00b7 "))}</span></span>` : ""}</button>
-        <button type="button" class="qstar${sv ? " on" : ""}" data-qsave="${q.k}" aria-pressed="${sv}" aria-label="${sv ? "Favorite (in your review pile)" : "Favorite"}">${sv ? "\u2605" : "\u2606"}</button>
-        ${op ? `<div class="qfbar">${sv ? `<button type="button" class="linkbtn" data-czedit="${q.k}">Words hidden in review</button>` : ""}${q.own ? `<button type="button" class="linkbtn" data-qedit="${q.id}">Edit</button><button type="button" class="linkbtn gdel" data-qdel="${q.id}">Delete</button>` : `<button type="button" class="linkbtn gdel" data-qhide="${q.id}">Remove for me</button>`}</div>` : ""}</article>`; };
-    const card2 = (q) => state.qEdit && state.qEdit.id === q.id ? `<article class="qcard sp qfam qedit"><div class="qnote">${noteFields("qe", state.qEdit)}</div></article>`
-      : state.czPick && state.czPick.k === q.k ? `<article class="qcard sp qfam qclean czcard">${q.s ? `<b class="qsrc">${esc(q.s)}</b>` : ""}${czPicker(q)}</article>` : card(q);
-    const snap = qSeenSnap(), plain = xs.filter((q) => !dueSet.has(q.k));
-    const fresh = plain.filter((q) => !snap.has(q.k)), old = plain.filter((q) => snap.has(q.k)).reverse();
-    const seq = fresh.concat(state.qOld ? old : []);
-    const lim = state.qLim || 15, all2 = []; let di = 0;
-    for (let i = 0; i < seq.length; i++) { if (all2.length % 4 === 3 && di < due.length) all2.push(recallCard(due[di++])); all2.push(card2(seq[i])); if (state.qOld && i === fresh.length - 1 && old.length) all2.push(`<p class="qarchh">Seen before</p>`); }
-    if (state.qOld && !fresh.length && old.length) all2.unshift(`<p class="qarchh">Seen before</p>`);
-    while (di < due.length) all2.push(recallCard(due[di++]));
+    // V13.3. What's new and unseen (added in the last 14 days) first, newest on top;
+    // then everything else in a mix that changes each day, so older ones resurface.
+    const snap = qSeenSnap(), cut = Date.now() - 14 * 864e5;
+    const isNew = (q) => !snap.has(q.k) && Date.parse(q.at || 0) > cut;
+    const fresh = xs.filter(isNew).sort((a, b) => Date.parse(b.at || 0) - Date.parse(a.at || 0));
+    const seq = fresh.concat(dayShuffle(xs.filter((q) => !isNew(q))));
+    const lim = state.qLim || 15, all2 = seq.map(insightCard);
     const out = all2.slice(0, lim), more = all2.length > lim;
     setTimeout(() => qMarkSeen(seq.slice(0, lim).map((q) => q.k)), 0);
-    const R = state.rev || {}, pileAll = pile(all).length;
-    const selName = [...sel].map((t) => t.startsWith("t:") ? (topicOf(t.slice(2)) || {}).name || "" : t).filter(Boolean).join(", ");
-    const dueBar = due.length ? `<button type="button" class="qdue" id="revGo"><span>\u{1F9E0} <b>${due.length}</b> to review${selName ? ` in ${esc(selName)}` : ""}</span><i aria-hidden="true">\u203a</i></button>`
-      : pileAll ? `<p class="qcaught">\u2713 All caught up${(() => { const ns = Object.values(R.rows || {}).map((r) => Date.parse(r.due)).filter((t) => t > revNow()).sort((a, b) => a - b)[0];
-          if (!ns) return ""; const d = (ns - revNow()) / 864e5; return d < 1 ? " \u00b7 more later today" : ` \u00b7 next in ${gapWords(d)}`; })()}</p>` : "";
-    const capRow = pileAll ? `<p class="qcap">${state.capEdit ? `New cards a day <input class="field qcapin" id="capIn" inputmode="numeric" maxlength="3" value="${R.cap || 20}" aria-label="New cards a day"><button type="button" class="linkbtn" id="capOk">Save</button>`
-      : `<button type="button" class="linkbtn" id="capEd">New cards a day: ${R.cap || 20}</button>`}</p>` : "";
     const owner = !!(Q && Q.owner) || !!(me() && me().owner), TS = state.tpEdit, selTp = [...sel].filter((t) => t.startsWith("t:"));
-    const tagChip = (v, label, n) => `<button type="button" class="qc${v.startsWith("t:") ? " qtp" : ""}" ${v.startsWith("t:") ? `data-qtp="${v.slice(2)}"` : `data-qf="${esc(v)}"`} aria-pressed="${sel.has(v)}">${esc(label)}${n ? ` <b>${n}</b>` : ""}</button>`;
-    const tpDue = (t) => dueOf(pile(all.filter((q) => String(q.tp) === String(t.id)))).length;
+    const tagChip = (v, label) => `<button type="button" class="qc${v.startsWith("t:") ? " qtp" : ""}" ${v.startsWith("t:") ? `data-qtp="${v.slice(2)}"` : `data-qf="${esc(v)}"`} aria-pressed="${sel.has(v)}">${esc(label)}</button>`;
     const trashN = ((Q && Q.trash) || []).length;
     const endBlock = more ? `<div class="qmoresent" id="qSent" aria-hidden="true"></div>`
-      : !xs.length ? `<div class="cfempty"><p>${favOnly ? "Tap \u2606 on an insight to favorite it." : "Nothing yet. Tap + to add the first thing you learned."}</p></div>`
-      : !state.qOld && old.length ? `<div class="qend"><p>${fresh.length ? "\u2713 You're up to date on new insights." : "No new insights."}</p><button type="button" class="btn-quiet" id="qKeep">Keep going \u203a</button></div>`
-      : `<div class="qend"><p>\u2713 You're all caught up.</p></div>`;
-    return `${dueBar}
-      ${writers.length > 1 ? `<div class="qwho" role="group" aria-label="Whose insights">${writers.map((q) => { const x = (state.people || []).find((y) => y.id === q.pid) || {};
+      : !xs.length ? `<div class="cfempty"><p>Nothing yet. Tap + to add the first thing you learned.</p></div>`
+      : `<div class="qend"><p>\u2713 That's all of them.</p></div>`;
+    return `${writers.length > 1 ? `<div class="qwho" role="group" aria-label="Whose insights">${writers.map((q) => { const x = (state.people || []).find((y) => y.id === q.pid) || {};
         return `<button type="button" class="qwp${who === q.pid ? " on" : ""}" data-qwho="${q.pid}" aria-pressed="${who === q.pid}"><span class="fav fsm" style="--hc:hsl(${x.hue || 200} 62% 48%)">${esc(initials(q.a || "?"))}</span>${q.pid === state.meId ? "You" : esc(firstName({ name: q.a }))}</button>`; }).join("")}</div>` : ""}
-      <div class="qchips qtop qtagrow" role="group" aria-label="Tags and topics">${`<button type="button" class="qc" data-qf="saved" aria-pressed="${favOnly}">\u2605 Favorites</button>`}${FAM_TAGS.map((f) => tagChip(f, f)).join("")}</div>
-      ${(() => { const T = topics.filter((t) => sel.has(t.f)); return T.length ? `<div class="qchips qtprow" role="group" aria-label="Topics">${T.map((t) => tagChip("t:" + t.id, t.name, tpDue(t))).join("")}</div>` : ""; })()}
+      <div class="qchips qtop qtagrow" role="group" aria-label="Tags">${FAM_TAGS.map((f) => tagChip(f, f)).join("")}</div>
+      ${(() => { const T = topics.filter((t) => sel.has(t.f)); return T.length ? `<div class="qchips qtprow" role="group" aria-label="Topics">${T.map((t) => tagChip("t:" + t.id, t.name)).join("")}</div>` : ""; })()}
       ${selTp.length === 1 && owner ? (TS && "t:" + TS.id === selTp[0] ? `<div class="qtpedit"><input class="field" id="tpName" maxlength="30" value="${esc(TS.name)}" aria-label="Topic name"><button type="button" class="linkbtn" id="tpSave">Save</button><button type="button" class="linkbtn gdel" id="tpDel">Delete</button><button type="button" class="linkbtn" id="tpX">Cancel</button></div>`
         : `<p class="qtpown"><button type="button" class="linkbtn" id="tpEd">Rename or delete this topic</button></p>`) : ""}
       <div class="qlist">${out.join("")}</div>
       ${endBlock}
-      ${capRow}
-      <p class="qtrash"><button type="button" class="linkbtn" id="qTrash">Trash${trashN ? ` \u00b7 ${trashN}` : ""}</button></p>
+      ${trashN ? `<p class="qtrash"><button type="button" class="linkbtn" id="qTrash" aria-label="Trash, ${trashN}">Trash \u00b7 ${trashN}</button></p>` : ""}
       <button type="button" class="qfab" id="qFab" aria-label="Add an insight">+</button>
-      ${state.qTrash ? trashSheet() : ""}
-      ${revSheet()}`;
+      ${state.qTrash ? trashSheet() : ""}`;
   }
   function trashSheet() {
     const T = ((state.quotes || {}).trash) || [];
@@ -10581,88 +10590,7 @@ button.jtile { cursor:pointer; }
         : `<p class="hint">Nothing here. Deleted insights wait here for 30 days.</p>`}
       <div class="stdbtns"><button type="button" class="btn" id="trX2">Done</button></div></div>`;
   }
-  function familyViewOld() {
-    const Q = state.quotes; if (!Q || (!Q.list && !Q.err)) { if (!(Q && Q.busy)) setTimeout(() => loadQuotes(), 0); }
-    const saved = new Set((Q && Q.saved) || []), f = state.qFilter && state.qFilter !== "all" ? state.qFilter : "", D = state.qMine || (state.qMine = { t: "", p: "" });
-    let xs = familyInsights(); xs = f === "saved" ? xs.filter((q) => saved.has(q.k)) : f ? xs.filter((q) => q.p === f) : xs;
-    const chip = (v, label, on) => `<button type="button" class="qc" data-qf="${esc(v)}" aria-pressed="${on}">${esc(label)}</button>`;
-    const compose = !D.open ? `<button type="button" class="qmopen" id="qmOpen">+ Share what you learned</button>` : `<section class="qmine"><textarea class="field" id="qmText" rows="2" maxlength="2000" placeholder="What did you learn? Your words.">${esc(D.t)}</textarea>
-      <div class="qmrow"><div class="qmtop" role="radiogroup" aria-label="Topic">${Q_PILLARS.map((p) => `<button type="button" class="qc" data-qmp="${esc(p)}" role="radio" aria-checked="${D.p === p}" aria-pressed="${D.p === p}">${esc(p)}</button>`).join("")}</div>
-        <button type="button" class="btn qmgo" id="qmGo" ${D.busy ? "disabled" : ""}>Share</button></div>${D.err ? `<p class="hint bad">${esc(D.err)}</p>` : ""}
-        <button type="button" class="linkbtn" id="qmX">Cancel</button></section>`;
-    const card = (q) => { const op = state.qOpen === q.k, sv = saved.has(q.k), x = (state.people || []).find((y) => y.id === q.pid) || {};
-      return `<article class="qcard sp qfam${op ? " open" : ""}"><button type="button" class="qbody" data-qopen="${q.k}" aria-expanded="${op}">
-          <span class="qa"><span class="fav fsm" style="--hc:hsl(${x.hue || 200} 62% 48%)">${esc(initials(q.a || "?"))}</span> ${esc(q.own ? "You" : firstName({ name: q.a }))} <small>\u00b7 ${esc(q.p)} \u00b7 ${chatAgo(q.at)}</small>${sv ? ` <i class="qsv" aria-label="Saved">\u2605</i>` : ""}</span>
-          <span class="qt">${esc(q.t)}</span></button>
-        ${op ? `<div class="qfbar"><button type="button" class="qsave${sv ? " on" : ""}" data-qsave="${q.k}" aria-pressed="${sv}">${sv ? "\u2605 Saved" : "\u2606 Save"}</button>${q.own || (Q && Q.owner) ? `<button type="button" class="linkbtn gdel" data-qdel="${q.id}">Remove</button>` : ""}</div>` : ""}</article>`; };
-    return `${compose}<div class="qchips qtop" role="group" aria-label="Topic">${Q_PILLARS.map((p) => chip(p, p, f === p)).join("")}${chip("saved", "\u2605 Saved", f === "saved")}</div>
-      <div class="qlist">${xs.map(card2).join("")}</div>
-      ${xs.length ? `<div class="qend"><p>That's everything your family has shared${f ? " here" : ""}.</p></div>` : `<div class="cfempty"><p>${f === "saved" ? "Tap \u2606 Save on one to keep it here." : "Nothing yet. Share the first thing you learned."}</p></div>`}`;
-  }
-  function quotesView() {
-    const Q = state.quotes; if (!Q || (!Q.list && !Q.err)) { if (!(Q && Q.busy)) setTimeout(() => loadQuotes(), 0); }
-    const saved = new Set((Q && Q.saved) || []), f = state.qFilter && state.qFilter !== "all" ? state.qFilter : "", ff = state.qFmt || "";
-    const pool = allQuotes();
-    let xs = f === "saved" ? pool.filter((q) => saved.has(q.k)) : f ? pool.filter((q) => q.p === f) : pool;
-    if (ff) xs = xs.filter((q) => q.f === ff);
-    if (state.qShuffle) xs = dayShuffle(xs);
-    // V10.5. At the end: one more round. Each round is the same insights in a new order.
-    const rounds = f === "saved" ? 1 : Math.max(1, state.qRounds || 1);
-    let all = xs.slice(); for (let r = 1; r < rounds; r++) all = all.concat(roundShuffle(xs, r));
-    const n = Math.min(all.length, state.qN || 15), more = n < all.length, shown = all.slice(0, n);
-    const chip = (attr, v, label, on) => `<button type="button" class="qc" ${attr}="${esc(v)}" aria-pressed="${on}">${esc(label)}</button>`;
-    const fchips = `<div class="qchips qfmt" role="group" aria-label="Format">${Q_FMT.map((x) => chip("data-qfmt", x, x, ff === x)).join("")}</div>`;
-    // V11.2. Formats first; then topics, Saved, shuffle and + together.
-    const chips = `<div class="qchips qtop" role="group" aria-label="Topic">${Q_PILLARS.map((p) => chip("data-qf", p, p, f === p)).join("")}${chip("data-qf", "saved", `\u2605 Saved${saved.size ? " " + saved.size : ""}`, f === "saved")}
-      <button type="button" class="qc qicon qshuf${state.qShuffle ? " on" : ""}" id="qShuf" aria-pressed="${!!state.qShuffle}" aria-label="Shuffle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c2 0 3.2 1 4.3 2.7l2.4 4.6C14.3 16 15.5 17 17.5 17H21M17.5 4.5 21 7l-3.5 2.5M3 17h3.5c1.4 0 2.4-.5 3.2-1.4M13.8 8.4C14.6 7.5 15.6 7 17.5 7H21M17.5 14.5 21 17l-3.5 2.5"/></svg></button>
-      <button type="button" class="qc qicon qplus2" id="qAdd" aria-label="Add a quote">+</button></div>`;
-    const card = (q, i) => { const op = state.qOpen === q.k + ":" + i, sv = saved.has(q.k);
-      return `<article class="qcard sp${op ? " open" : ""}${sv ? " saved" : ""}">
-        <button type="button" class="qbody" data-qopen="${q.k}:${i}" aria-expanded="${op}"><span class="qa">${esc(q.a || "Unknown")}${sv ? ` <i class="qsv" aria-label="Saved">\u2605</i>` : ""}</span>
-          <span class="qt">${esc(q.t.replace(/^[\u201c"]+|[\u201d"]+$/g, ""))}</span></button>
-        ${op ? `<dl class="qmore">${q.s ? `<dt>Source</dt><dd>${esc(q.s)}</dd>` : ""}${q.f ? `<dt>Format</dt><dd>${esc(q.f)}</dd>` : ""}${q.p ? `<dt>Topic</dt><dd>${esc(q.p)}</dd>` : ""}${q.n ? `<dt>Note</dt><dd>${esc(q.n)}</dd>` : ""}${q.by ? `<dt>Added by</dt><dd>${q.own ? "You" : esc(firstName({ name: q.by }))}</dd>` : ""}
-          ${safeUrl(q.u) ? `<dt>Link</dt><dd><a href="${esc(q.u)}" target="_blank" rel="noopener noreferrer">Read the source \u2197</a></dd>` : ""}</dl>
-          ${q.mine && (q.own || (Q && Q.owner)) ? `<button type="button" class="linkbtn gdel" data-qdel="${q.id}">Remove</button>` : ""}` : ""}
-        ${op ? `<button type="button" class="qsave${sv ? " on" : ""}" data-qsave="${q.k}" aria-pressed="${sv}">${sv ? "\u2605 Saved" : "\u2606 Save"}</button>` : ""}</article>`; };
-    const add = f === "saved" ? "" : state.qAdd ? quoteForm() : "";
-    const end = !shown.length ? `<div class="cfempty"><p>${f === "saved" ? "Tap \u2606 Save on an insight to keep it here." : "Nothing here yet. Add the first one."}</p>${f === "saved" ? "" : `<button type="button" class="qadd" id="qAdd2">+ Add an insight</button>`}</div>`
-      : more ? `<div class="qmore-sentinel" id="qMore" aria-hidden="true"></div>`
-      : f === "saved" ? `<div class="qend"><p>That's all you've saved.</p></div>`
-      : `<div class="qend"><button type="button" class="qround" id="qRound"><b>One more round of insights</b><small>(tap to load)</small></button>
-          <button type="button" class="linkbtn qadd3" id="qAdd2">+ Add an insight</button></div>`;
-    // V11.5. Today's quote removed: the list itself is the feed.
-    return `${fchips}${chips}${add}<div class="qlist">${shown.map(card).join("")}</div>${end}`;
-  }
-  function roundShuffle(xs, r) {
-    let h = 2166136261 ^ r; for (const c of todayISO()) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
-    const a = xs.slice(); for (let i = a.length - 1; i > 0; i--) { h = (Math.imul(h, 1103515245) + 12345) >>> 0; const j = h % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a;
-  }
-  function quoteForm() {
-    const A = state.qAdd;
-    return `<section class="card qform"><p class="eyebrow">Add an insight</p>
-      <div class="qtopics" role="radiogroup" aria-label="Topic">${Q_PILLARS.map((p) => `<button type="button" class="achip${A.p === p ? " on" : ""}" data-qtopic="${esc(p)}" role="radio" aria-checked="${A.p === p}">${(cfTopic(p) || [])[1] || ""} ${esc(p)}</button>`).join("")}</div>
-      <div class="qtopics" role="radiogroup" aria-label="Format">${Q_FMT.map((x) => `<button type="button" class="achip${A.f === x ? " on" : ""}" data-qfm="${x}" role="radio" aria-checked="${A.f === x}">${x}</button>`).join("")}</div>
-      <div class="qapaste"><textarea class="field" id="qaText" rows="4" maxlength="600" placeholder="The words, exactly as written or said">${esc(A.text || "")}</textarea>
-        <button type="button" class="linkbtn" id="qaPaste">Paste</button></div>
-      <input class="field" id="qaA" maxlength="80" autocomplete="off" placeholder="Who said it" value="${esc(A.a || "")}" aria-label="Who said it">
-      <input class="field" id="qaS" maxlength="160" autocomplete="off" placeholder="Title of the book, tweet, article or video" value="${esc(A.s || "")}" aria-label="Source">
-      <input class="field" id="qaU" maxlength="400" autocomplete="off" inputmode="url" placeholder="Link (optional)" value="${esc(A.u || "")}" aria-label="Link, optional">
-      ${A.err ? `<p class="hint bad">${esc(A.err)}</p>` : `<p class="hint">Your tribe sees it. Only words you have the right to share: your own, or public-domain text.</p>`}
-      <div class="stdbtns"><button type="button" class="btn-quiet" id="qaX">Cancel</button><button type="button" class="btn" id="qaGo" ${A.busy ? "disabled" : ""}>${A.busy ? "Adding\u2026" : "Add"}</button></div></section>`;
-  }
   // "Quote. — Author, Source" blocks, a blank line apart.
-  function parseQuotes(raw, pillar) {
-    return String(raw || "").split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean).map((b) => {
-      let lines = b.split("\n").map((l) => l.trim()).filter(Boolean), who = "";
-      const last = lines[lines.length - 1];
-      if (lines.length > 1 && /^[\u2014\u2013-]{1,2}\s*/.test(last)) { who = last.replace(/^[\u2014\u2013-]{1,2}\s*/, ""); lines = lines.slice(0, -1); }
-      let t = lines.join(" ");
-      const one = !who && t.match(/^(.*\S)\s+[\u2014\u2013]\s*([^\u2014\u2013]+)$/); if (one) { t = one[1]; who = one[2]; }
-      t = t.replace(/^["\u201c]+|["\u201d]+$/g, "").trim();
-      const c = who.indexOf(","), a = c > 0 ? who.slice(0, c).trim() : who.trim(), s = c > 0 ? who.slice(c + 1).trim() : "";
-      return { t, a, s, p: pillar || "" };
-    }).filter((q) => q.t);
-  }
   function wireQuotes() {
     document.querySelectorAll("[data-qfmt]").forEach((el) => el.addEventListener("click", () => { state.qFmt = state.qFmt === el.dataset.qfmt ? "" : el.dataset.qfmt; state.qOpen = null; state.qN = 15; state.qRounds = 1; render(); }));
     document.querySelectorAll("[data-qseg]").forEach((el) => el.addEventListener("click", () => { state.qSeg = el.dataset.qseg; try { localStorage.setItem("fhd.qseg", state.qSeg); } catch {}
@@ -10688,11 +10616,8 @@ button.jtile { cursor:pointer; }
       if (where === "sheet") { const S = state.revS; if (S) { if (g !== "1") S.keys.push(k); S.i++; S.n++; S.flip = false; } render(); return; }
       state.qFlip = Object.assign({}, state.qFlip, { [k]: false });
       toast(g === "1" ? `Got it. Back in ${gapWords(Number(res.ivl))}.` : "Again in 10 minutes.", "ok"); render(); }));
-    on("revGo", "click", () => { const ks = [...document.querySelectorAll(".qrecall[data-rk]")].map((x) => x.dataset.rk);
-      const Q = state.quotes || {}, saved = new Set(Q.saved || []); let xs = familyInsights().filter((q) => saved.has(q.k));
-      const sel = qTagSel(), tps = [...sel].filter((t) => t.startsWith("t:")), tgs = [...sel].filter((t) => !t.startsWith("t:"));
-      if (tps.length) xs = xs.filter((q) => tps.includes("t:" + q.tp)); else if (tgs.length) xs = xs.filter((q) => tgs.some((t) => tagHas(q.p, t)));
-      if (state.qWho) xs = xs.filter((q) => q.pid === state.qWho);
+    on("revGo", "click", () => { const ks = [];   // V13.3: Learn reviews your whole \u2605 pile, whatever Insights is filtered to
+      const Q = state.quotes || {}, saved = new Set(Q.saved || []); const xs = familyInsights().filter((q) => saved.has(q.k));
       const keys = dueOf(xs).map((q) => q.k); if (!keys.length && !ks.length) return;
       state.revS = { keys: keys.length ? keys : ks, i: 0, n: 0, flip: false }; render(); });
     on("revShow", "click", () => { if (state.revS) { state.revS.flip = true; render(); } });
@@ -10716,16 +10641,18 @@ button.jtile { cursor:pointer; }
         const r = await call("app_topic_edit", { p_code: state.code, p_person: state.meId, p_id: T.id, p_name: "", p_delete: true });
         if (r.error) { toast(r.offline ? "No signal." : r.error, "bad"); return; } state.tpEdit = null; qTagSel().delete("t:" + T.id); await loadQuotes(); render(); } }, { label: "Keep", kind: "quiet" }] }); });
     // V13.2. \u2606 favorites (then pick the words review will hide); \u2605 unfavorites anywhere, with Undo.
-    const qFav = async (k, on) => {
-      const Q = state.quotes || (state.quotes = { saved: [] });
+    const qFav = async (k, on, restore) => {
+      const Q = state.quotes || (state.quotes = { saved: [] }), prev = Q.hides && Q.hides[k];
       Q.saved = on ? [k].concat((Q.saved || []).filter((x) => x !== k)) : (Q.saved || []).filter((x) => x !== k);
       if (!on && Q.hides) delete Q.hides[k];
-      if (on && /^q\d+$/.test(k) && familyInsights().some((q) => q.k === k)) state.czPick = { k, sel: [] };
+      if (on && restore) { Q.hides = Q.hides || {}; if (restore.length) Q.hides[k] = restore; }   // V13.3: Undo puts it back as it was
+      else if (on && /^q\d+$/.test(k) && familyInsights().some((q) => q.k === k)) state.czPick = { k, sel: [] };
       if (!on && state.czPick && state.czPick.k === k) state.czPick = null;
       render(); if (state.czPick && on) document.querySelector(".czcard")?.scrollIntoView({ block: "center", behavior: "smooth" });
       const r = await call("app_quote_save", { p_code: state.code, p_person: state.meId, p_key: k, p_on: on });
       if (r && r.error) { toast(r.offline ? "No signal. Not saved yet." : r.error, "bad"); await loadQuotes(); return; }
-      if (!on) toastUndo("Unfavorited. It's out of your review.", () => qFav(k, true));
+      if (on && restore && restore.length) await call("app_quote_hide", { p_code: state.code, p_person: state.meId, p_key: k, p_hide: restore });
+      if (!on) toastUndo("Unsaved. It's out of your review.", () => qFav(k, true, prev || []));
     };
     document.querySelectorAll("[data-qsave]").forEach((el) => el.addEventListener("click", () => {
       const Q = state.quotes || {}; qFav(el.dataset.qsave, !(Q.saved || []).includes(el.dataset.qsave)); }));
@@ -10742,14 +10669,18 @@ button.jtile { cursor:pointer; }
     on("czAuto", "click", () => czSave([]));
     document.querySelectorAll("[data-czedit]").forEach((el) => el.addEventListener("click", () => {
       const k = el.dataset.czedit, h = (((state.quotes || {}).hides) || {})[k]; state.czPick = { k, sel: Array.isArray(h) ? h.map(Number) : [] }; render(); }));
-    document.querySelectorAll("[data-qdel]").forEach((el) => el.addEventListener("click", () => {
-      openModal({ title: "Delete this insight?", body: "It goes to your Trash for 30 days. You can restore it from there.", buttons: [{ label: "Delete", kind: "bad", run: async () => {
-        const id = Number(el.dataset.qdel), r = await call("app_quote_delete", { p_code: state.code, p_person: state.meId, p_id: id });
-        if (r.error) { toast(r.offline ? "No signal. Not deleted." : r.error, "bad"); return; }
-        state.qOpen = null; await loadQuotes(); render(); toast("Moved to Trash.", "ok"); } }, { label: "Keep", kind: "quiet" }] }); }));
-    document.querySelectorAll("[data-qhide]").forEach((el) => el.addEventListener("click", async () => {
-      const r = await call("app_note_trash", { p_code: state.code, p_person: state.meId, p_id: Number(el.dataset.qhide), p_act: "hide" });
-      if (r.error) { toast(r.offline ? "No signal." : r.error, "bad"); return; } state.qOpen = null; await loadQuotes(); render(); toast("Removed for you. It's in Trash if you change your mind.", "ok"); }));
+    // V13.3. Delete and Remove-for-me act at once, with Undo; Trash keeps them 30 days.
+    const qTrashAct = async (id, act, undoAct, msg) => {
+      const r = await call("app_note_trash", { p_code: state.code, p_person: state.meId, p_id: Number(id), p_act: act });
+      if (r.error) { toast(r.offline ? "No signal." : r.error, "bad"); return; }
+      state.qOpen = null; await loadQuotes(); render();
+      if (undoAct) toastUndo(msg, () => qTrashAct(id, undoAct, null, ""));
+    };
+    document.querySelectorAll("[data-qdel]").forEach((el) => el.addEventListener("click", async () => {
+      const id = Number(el.dataset.qdel), r = await call("app_quote_delete", { p_code: state.code, p_person: state.meId, p_id: id });
+      if (r.error) { toast(r.offline ? "No signal. Not deleted." : r.error, "bad"); return; }
+      state.qOpen = null; await loadQuotes(); render(); toastUndo("Deleted.", () => qTrashAct(id, "restore", null, "")); }));
+    document.querySelectorAll("[data-qhide]").forEach((el) => el.addEventListener("click", () => qTrashAct(el.dataset.qhide, "hide", "show", "Removed for you.")));
     on("qTrash", "click", () => { state.qTrash = true; render(); });
     const trShut = () => { state.qTrash = false; render(); }; on("trX2", "click", trShut); on("trBg2", "click", trShut);
     document.querySelectorAll("[data-ntr]").forEach((el) => el.addEventListener("click", async () => { const [id, act] = el.dataset.ntr.split("|");
@@ -10795,9 +10726,9 @@ button.jtile { cursor:pointer; }
     const C = state.camp || {}, seg = state.campSeg === "saved" ? "saved" : "library";
     // V8.5. Lessons are written with Claude now, so no "+ New lesson" here.
     // V10.2. Its own tab: Evidence, an essay a day built on studies.
-    const head = `<div class="htabh"><h2>Evidence</h2></div>`;
+    const head = `<div class="htabh"><h2>Learn</h2></div>`;
     if (!C.library) { if (!C.busy) setTimeout(() => loadCampfire(), 0);
-      return `<section class="htab hcamp">${head}${C.err ? `<p class="hint bad">${esc(C.err)}</p>` : `<p class="hint">Lighting the fire…</p>`}</section>`; }
+      return `<section class="htab hcamp">${head}${C.err ? `<p class="hint bad">${esc(C.err)}</p>` : `<p class="hint">Loading…</p>`}</section>`; }
     const T = C.today, L = C.library;
     if (!L.length) return `<section class="htab hcamp">${head}<div class="cfempty">${sparkSVG(72, "sleepy")}<p>The first lessons are on their way.</p></div></section>`;
     // V9.7. Today's essay on top; every pillar (and Saved) folded until tapped; ✓ Read on the ones you've read.
@@ -10820,12 +10751,23 @@ button.jtile { cursor:pointer; }
   // the study's own words, and one thing to do today. The rest folds away.
   // V10.6. Evidence: Studies (one a day, as one screen) | Essays (the owner's,
   // read in full with their sources). Saved items come off with \u00d7.
-  // V13.2. Evidence, cut to the core: today's study and its one thing to do,
-  // then every study grouped by the habit it serves. Essays, Saved and study
-  // review are gone (review lives in Insights).
+  // V13.3. Evidence is learn & remember. Top down: today's review (a few
+  // minutes, then done), today's study and its one action, your \u2605 saved
+  // insights (one line each), then every study by habit. The daily new-card
+  // number sits quietly beside the review.
   function evidenceView(C) {
     const T = C.today, L = C.library || [], O = state.cfOpen || {};
-    const head = `<div class="htabh"><h2>Evidence</h2></div>`;
+    const Q = state.quotes; if (!Q || (!Q.list && !Q.err)) { if (!(Q && Q.busy)) setTimeout(() => loadQuotes(), 0); }
+    if (!state.rev) setTimeout(() => loadReviews().then(() => render()), 0);
+    const head = `<div class="htabh"><h2>Learn</h2></div>`;
+    const saved = new Set((Q && Q.saved) || []), pile = familyInsights().filter((q) => saved.has(q.k)), due = dueOf(pile), R = state.rev || {};
+    const next = (() => { const ns = Object.values(R.rows || {}).map((r) => Date.parse(r.due)).filter((t) => t > revNow()).sort((a, b) => a - b)[0];
+      if (!ns) return ""; const d = (ns - revNow()) / 864e5; return d < 1 ? " \u00b7 more later today" : ` \u00b7 next in ${gapWords(d)}`; })();
+    const cap = state.capEdit ? `<span class="evcap">New a day <input class="field qcapin" id="capIn" inputmode="numeric" maxlength="3" value="${R.cap || 20}" aria-label="New cards a day"><button type="button" class="linkbtn" id="capOk">Save</button></span>`
+      : `<button type="button" class="linkbtn evcap" id="capEd" aria-label="New cards a day: ${R.cap || 20}. Change">${R.cap || 20} new a day</button>`;
+    const review = !pile.length ? `<p class="evhint">\u2606 an insight to save it here; it comes back for a quick review.</p>`
+      : `<div class="evrev">${due.length ? `<button type="button" class="qdue" id="revGo"><span>\u{1F9E0} <b>${due.length}</b> to review</span><i aria-hidden="true">\u203a</i></button>`
+        : `<p class="qcaught">\u2713 Review done${next}</p>`}<p class="evcapl">${cap}</p></div>`;
     const ST = L.filter((x) => (x.kind || "study") === "study");
     let today = "";
     if (T) { const [, , th] = cfTopic(T.topic);
@@ -10834,10 +10776,14 @@ button.jtile { cursor:pointer; }
       const D = E && E.data;
       today = `<article class="evtoday pf" style="--tc:${th}">${D ? proofCard(D, "ev")
         : E && E.err ? `<p class="hint bad">${esc(E.err)}</p>` : `<h3 class="lstitle">${esc(T.title)}</h3><p class="hint">Opening\u2026</p>`}</article>`; }
+    const line = (q) => state.qOpen === q.k ? insightCard(q)
+      : `<button type="button" class="evline" data-qopen="${q.k}"><b>${esc((q.s || "").split(" \u00b7 ")[0] || (q.own ? "You" : firstName({ name: q.a })))}</b><span>${esc(String(q.t || "").slice(0, 90))}</span></button>`;
     const byHabit = CF_TOPICS.map(([t, icon]) => { const xs = ST.filter((x) => x.topic === t); if (!xs.length) return "";
-        return `<div class="evgrp"><p class="evgh"><span aria-hidden="true">${icon}</span> ${esc(t)} <small>${xs.length}</small></p><div class="cfrow">${xs.map(cfCard).join("")}</div></div>`; }).join("");
-    return `<section class="htab hcamp hev" aria-label="Evidence">${head}${today}
-      <div class="evrows"><div class="evsec${O.__arch ? " on" : ""}"><button type="button" class="evrow" data-cfsec="__arch" aria-expanded="${!!O.__arch}"><b>All studies</b><small>${ST.length}</small><i aria-hidden="true">${O.__arch ? "\u2212" : "+"}</i></button>${O.__arch ? byHabit : ""}</div></div></section>`;
+        return `<div class="evgrp"><p class="evgh"><span aria-hidden="true">${icon}</span> ${esc(catName(t))} <small>${xs.length}</small></p><div class="cfrow">${xs.map(cfCard).join("")}</div></div>`; }).join("");
+    const fold = (key, label, n, body) => `<div class="evsec${O[key] ? " on" : ""}"><button type="button" class="evrow" data-cfsec="${key}" aria-expanded="${!!O[key]}"><b>${label}</b><small>${n}</small><i aria-hidden="true">${O[key] ? "\u2212" : "+"}</i></button>${O[key] ? body : ""}</div>`;
+    return `<section class="htab hcamp hev" aria-label="Learn">${head}${review}${today}
+      <div class="evrows">${pile.length ? fold("__saved", "\u2605 Saved", String(pile.length), `<div class="evlist">${pile.map(line).join("")}</div>`) : ""}${fold("__arch", "All studies", String(ST.length), byHabit)}</div>
+      ${revSheet()}</section>`;
   }
   function essayForm() {
     const N = state.essayNew;
@@ -10855,7 +10801,7 @@ button.jtile { cursor:pointer; }
   function essayView(D) {
     const [tn, ti] = cfTopic(D.topic), cites = Array.isArray(D.cites) ? D.cites : [], link = safeUrl(D.link);
     const linkify = (t) => esc(t).replace(/https:\/\/[^\s<>"']+/g, (u) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${u.length > 48 ? u.slice(0, 46) + "\u2026" : u}</a>`);
-    return `<p class="pfcat"><span aria-hidden="true">${ti}</span> ${esc(tn).toUpperCase()} \u00b7 ESSAY \u00b7 ${D.minutes || 1} MIN</p>
+    return `<p class="pfcat"><span aria-hidden="true">${ti}</span> ${esc(catName(tn)).toUpperCase()} \u00b7 ESSAY \u00b7 ${D.minutes || 1} MIN</p>
       <h3 class="pfhook">${esc(D.title)}</h3>${D.idea ? `<p class="esline">${esc(D.idea)}</p>` : ""}
       <p class="lssrc">by ${esc(D.author || "")}</p>
       <div class="lsbody esbody">${lessonHTML(D.body)}</div>
@@ -10869,7 +10815,7 @@ button.jtile { cursor:pointer; }
     const [tn, ti] = cfTopic(D.topic), url = safeUrl(D.url), L = (x) => Array.isArray(x) ? x : [];
     const m = String(D.evidence || "").match(/^([\u2605\u2606]+)/), n = m ? (m[1].match(/\u2605/g) || []).length : null;
     const open = state.pfMore === String(D.id);
-    return `<p class="pfcat"><span aria-hidden="true">${ti}</span> ${esc(tn).toUpperCase()}</p>
+    return `<p class="pfcat"><span aria-hidden="true">${ti}</span> ${esc(catName(tn)).toUpperCase()}</p>
       <h3 class="pfhook">${esc(D.hook)}</h3>
       <p class="pfwho">${esc(D.who || "")}${n !== null ? ` \u00b7 <span class="lsevs" aria-label="Evidence: ${n} of 3 stars">${"\u2605".repeat(n)}${"\u2606".repeat(3 - n)}</span>` : ""}</p>
       <blockquote class="lsquote pfq">\u201c${esc(D.proof)}\u201d<cite>${esc(D.cite || "")}${url ? ` <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">\u2197</a>` : ""}</cite></blockquote>
@@ -10945,7 +10891,7 @@ button.jtile { cursor:pointer; }
         ${R.busy ? `<p class="hint">Opening…</p>` : R.err ? `<div class="cfempty">${sparkSVG(64, "sleepy")}<p>${esc(R.err)}</p></div>`
           : D.kind === "essay" ? `<div class="pf es">${essayView(D)}</div>`
           : D.hook ? `<div class="pf">${proofCard(D, "ls")}</div>`
-          : `<p class="lsmeta"><span aria-hidden="true">${ti}</span> ${esc(tn)} · ${D.minutes || 1} min read</p><h3 class="lstitle">${esc(D.title)}</h3>
+          : `<p class="lsmeta"><span aria-hidden="true">${ti}</span> ${esc(catName(tn))} · ${D.minutes || 1} min read</p><h3 class="lstitle">${esc(D.title)}</h3>
              ${lessonParts(D)}
              <p class="lssrc">by ${esc(D.author || "Dr. Nishtar")}</p>`}
         <div class="stdbtns"><button type="button" class="btn" id="lsDone">Done</button></div>
@@ -11190,8 +11136,8 @@ button.jtile { cursor:pointer; }
   function catProgSheet(g) {
     const G = STD_GROUPS.find(([x]) => x === g), ks = G ? G[1] : [];
     const bio = ks.includes("weight") ? `<button type="button" class="linkbtn" data-go="weight">Biomarkers has its own charts \u203a</button>` : "";
-    return `<div class="sheetbg" id="cpBg"></div><div class="stdsheet cpsheet" role="dialog" aria-label="${esc(g)} progress">
-        <header class="pfhead"><span class="pfname"><b>${esc(g)}</b><small>Progress</small></span><button type="button" class="stx" id="cpX" aria-label="Close">\u2715</button></header>
+    return `<div class="sheetbg" id="cpBg"></div><div class="stdsheet cpsheet" role="dialog" aria-label="${esc(catName(g))} progress">
+        <header class="pfhead"><span class="pfname"><b>${esc(catName(g))}</b><small>Progress</small></span><button type="button" class="stx" id="cpX" aria-label="Close">\u2715</button></header>
         ${journeyMe(ks)}${bio}</div>`;
   }
   // V12.3. src: someone else's journey (their votes, profile, today).
@@ -11366,7 +11312,7 @@ button.jtile { cursor:pointer; }
     // V10.2. A scroll of short learning your tribe adds to, and the essays built on studies.
     // V10.5. Named Insights and Proof.
     ["sparks", "Insights", `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>`],
-    ["evidence", "Evidence", `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.3 5 7.6 4.5 3.5 4.8v13.4c4.1-.3 6.8.2 8.5 1.8 1.7-1.6 4.4-2.1 8.5-1.8V4.8C16.4 4.5 13.7 5 12 6.5z"/><path d="M12 6.5V20"/></svg>`],
+    ["evidence", "Learn", `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.3 5 7.6 4.5 3.5 4.8v13.4c4.1-.3 6.8.2 8.5 1.8 1.7-1.6 4.4-2.1 8.5-1.8V4.8C16.4 4.5 13.7 5 12 6.5z"/><path d="M12 6.5V20"/></svg>`],
   ];
   function homeTab() {
     // V9.5. The app opens on Today, the centre: family faces and your dial.
@@ -12176,6 +12122,8 @@ button.jtile { cursor:pointer; }
       extra = `<span class="dsub">${esc(M.label)}${M.unit ? " \u00b7 " + esc(M.unit) : ""}</span>`;
       bioOf = bioGoalWords(B.k, g).replace(/<\/?b>/g, "");
     }
+    if (k === "weight" && !past) { const bp = bioTodayPct(); ring = dialRing(bp == null ? 0 : Math.min(100, bp));   // V13.3
+      extra = `${extra || ""}<span class="dsub">${bp == null ? "log today for your %" : bp + "% of target"}</span>`; }
     if (k === "macros" && !past && state.mac && state.mac.k !== "protein") {
       const A = state.mac, G = macMeta(A.k), val = A.v == null ? "" : fmtNum(A.v);
       ring = dialRing(macPct(A.k, A.v));
@@ -12318,7 +12266,7 @@ button.jtile { cursor:pointer; }
     { at: ".hgrid", tab: "me", t: "Your habits",
       d: "A small dial for each habit you have on. Tap one to log it or see its history; + adds or removes habits." },
     { at: ".tabbar", tab: "today", t: "Five tabs",
-      d: "Check in (the middle) is where you log and share a win. Me is your habits and your progress. Tribe is the family's week and its story. Insights is what your family learns, in their own words. Evidence is a study a day, and essays." },
+      d: "Check in (the middle) is where you log and share a win. Me is your habits and your progress. Tribe is the family's week and its story. Insights is what your family learns, in their own words. Learn is your review, a study a day and the library." },
     { at: ".lgline", tab: "tribe", t: "The League",
       d: "Your tribe's place among tribes, by members' average days at goal. Tap it for the list. Top 3 win points every week." },
   ];
@@ -14252,6 +14200,14 @@ button.jtile { cursor:pointer; }
     if (k.startsWith("c:")) { const c = ((state.diet && state.diet.custom) || []).concat((state.bio && state.bio.custom) || [], (state.mac && state.mac.custom) || []).find((x) => "c:" + x.id === k) || {}; return { label: c.n || "Your measure", unit: c.u || "", custom: c }; }
     const e = (EXTRAS.weight || []).find(([x]) => x === k) || [k, k, ""];
     return { label: e[1], unit: k === "waist_in" && units.w === "kg" ? "cm" : e[2] };
+  }
+  // V13.3. The Biomarkers dial and ring: your main marker, today's value over its target (195 of 180 = 108%).
+  // Nothing logged today, or no target: no %.
+  function bioTodayPct() {
+    const B = state.bio || {}, k = B.k || bioMain(), m = me() || {};
+    const g = k === "weight" ? (bioGoal("weight") || Number(stdOf(m, "weight")) || null) : bioGoal(k);
+    const v = k === "weight" ? (board(m).weighed && m.weight != null ? Number(m.weight) : null) : (B.date === todayISO() && B.v != null ? Number(B.v) : null);
+    return v == null || !(g > 0) ? null : Math.round(v / g * 100);
   }
   function bioGoal(k) {
     if (k.startsWith("c:")) { const c = bioMeta(k).custom; return c && c.g ? Number(c.g) : null; }
@@ -18071,7 +18027,7 @@ button.jtile { cursor:pointer; }
         <button class="backlink" id="back">&larr; ${esc(state.group.name)}</button>
       </div>
       <header class="masthead">
-        <p class="eyebrow mgroup">Meditation</p>
+        <p class="eyebrow mgroup">Meditate</p>
         <h1>${MED_INFO[k].h}</h1>
         <p class="sub">${MED_INFO[k].sub}</p>
       </header>`;
@@ -18138,7 +18094,7 @@ button.jtile { cursor:pointer; }
     const sleepTile = (k) => { const x = S.sl[k], lab = k === "rise" ? "Rise" : "Rest";
       return `<li class="mtile msleep${x.ok ? " is-d" : ""}" data-bid="${k}">
           <div class="mth"><b>${lab}</b><span class="mpts">${x.ok ? 1 : 0}/1</span></div>
-          <small>${k === "rise" ? "up by " + clockWords(x.t % 1440) + " today" : "in bed by " + clockWords(x.t % 1440) + " last night"}</small>
+          <small>\u2264 ${clockWords(x.t % 1440)}</small>
           <div class="mtg"><button type="button" class="mtog${x.ok ? " on" : ""}" data-go="${k}" aria-label="${lab}${x.v === null ? ", not logged. Log it in Recovery" : x.ok ? ", on time" : ", late"}">${x.v === null ? "Log" : x.ok ? "✓ " + clockWords(x.v % 1440) : clockWords(x.v % 1440)}</button></div>
         </li>`; };
     const tile = (b) => {
@@ -18169,7 +18125,7 @@ button.jtile { cursor:pointer; }
         ${(() => { const C = attnCols(sched), byId = new Map(sched.map((b) => [b.id, b]));
           const one = (id) => id === "rise" || id === "rest" ? sleepTile(id) : byId.has(id) ? tile(byId.get(id)) : "";
           return `<div class="mgrid" id="mGrid"><ul class="mcol" data-col="L">${C.L.map(one).join("")}</ul><ul class="mcol" data-col="R">${C.R.map(one).join("")}</ul></div>`; })()}
-        <p class="hint mhint">✓ done · <span class="mhclk">${I_CLK}</span> on time · <b>+</b> done well · in full: 1 point each. Did less or more? Tap the length. Hold a block to move it.</p>
+        <p class="hint mhint">✓ done · <span class="mhclk">${I_CLK}</span> on time · <b>+</b> done well · in full: 1 point each. Rest is last night\u2019s bedtime. Did less or more? Tap the length. Hold a block to move it.</p>
         <button type="button" class="linkbtn" id="mEditDay">Edit my ideal day</button>
       </section>`;
   }
@@ -19095,7 +19051,7 @@ button.jtile { cursor:pointer; }
   }
   function metScreen() { if (!state.meId) return; const k = screenKey(); if (k === MET.screen) return; MET.screen = k; metEvent("feature", k); }
   const featName = (k) => {
-    const T = { "tab:today": "Check in", "tab:me": "Me", "tab:tribe": "Tribe", "tab:notes": "Insights", "tab:evidence": "Evidence", "tab:sparks": "Insights",
+    const T = { "tab:today": "Check in", "tab:me": "Me", "tab:tribe": "Tribe", "tab:notes": "Insights", "tab:evidence": "Learn", "tab:sparks": "Insights",
       hiit: "HIIT timer", chat: "Chat", camera: "Camera", "note-add": "Add an insight", "story-mine": "Your story", stories: "Stories", rewards: "Rewards",
       habits: "Your habits", progress: "Progress", journey: "Journeys", tribes: "Switch tribes", review: "Insight review", "notes-trash": "Insights trash",
       "tribe-settings": "Tribe settings", "page:session": "Workout", "page:detail": "Workout detail" };
@@ -19612,7 +19568,7 @@ button.jtile { cursor:pointer; }
         <p class="eyebrow">${E.id ? "Change habit" : "New habit"}</p>
         <input class="field" id="hfName" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="e.g. Family dinner, Read, Water" value="${esc(E.name || "")}" aria-label="Name">
         <p class="tlab">Category</p>
-        <div class="hcats" role="radiogroup" aria-label="Category">${STD_GROUPS.map(([g]) => `<button type="button" class="hc" role="radio" data-hf="cat:${g}" aria-checked="${E.cat === g}" aria-pressed="${E.cat === g}" style="--mc:${CAT_COL[g]}">${g}</button>`).join("")}</div>
+        <div class="hcats" role="radiogroup" aria-label="Category">${STD_GROUPS.map(([g]) => `<button type="button" class="hc" role="radio" data-hf="cat:${g}" aria-checked="${E.cat === g}" aria-pressed="${E.cat === g}" style="--mc:${CAT_COL[g]}">${catName(g)}</button>`).join("")}</div>
         <p class="tlab">Measured as</p>
         ${seg("kind", [["done", "Done \u2713"], ["number", "A number"], ["min", "Minutes"], ["time", "A time"]])}
         ${E.kind === "number" ? seg("lower", [["false", "At least"], ["true", "At most"]]) : ""}
@@ -19637,7 +19593,7 @@ button.jtile { cursor:pointer; }
       return `<div class="sheetbg" id="dialBg"></div>
       <div class="stdsheet dpick" role="dialog" aria-label="Add a habit">
         <h3 class="dph">Add a habit</h3>
-        ${hid.length ? hid.map(([g, ks]) => `<p class="dpg">${esc(g)}</p><ul class="dplist">${ks.map((k) => `<li><span class="dpn">${esc(STD[k].label)}</span><button type="button" class="btn-quiet dpadd" data-hshow="${k}">+ Add</button></li>`).join("")}</ul>`).join("")
+        ${hid.length ? hid.map(([g, ks]) => `<p class="dpg">${esc(catName(g))}</p><ul class="dplist">${ks.map((k) => `<li><span class="dpn">${esc(STD[k].label)}</span><button type="button" class="btn-quiet dpadd" data-hshow="${k}">+ Add</button></li>`).join("")}</ul>`).join("")
           : `<p class="dpsub">Every habit is on Me. Make one of your own:</p>`}
         ${customKeys().length ? `<p class="dpg">Your own</p><ul class="dplist">${customKeys().map((k) => `<li><span class="dpn">${esc(STD[k].label)} <button type="button" class="dpedit" data-hedit="${k}" aria-label="Change or delete ${esc(STD[k].label)}">\u270e</button></span>${h.includes(k) ? `<small class="dpon">On Me</small>` : `<button type="button" class="btn-quiet dpadd" data-hshow="${k}">+ Add</button>`}</li>`).join("")}</ul>` : ""}
         <button type="button" class="habnew" id="habNew">+ Make your own habit</button>
@@ -19651,7 +19607,7 @@ button.jtile { cursor:pointer; }
         <h3 class="dph">Your habits</h3>
         <p class="dpsub">Every habit shows on Me; switch one off to hide it. Tap <b class="dpst">\u2605</b> to make it a dial on Check in.</p>
         ${habitGroups().map(([g, ks]) => `
-          <p class="dpg">${esc(g)}</p>
+          <p class="dpg">${esc(catName(g))}</p>
           <ul class="dplist">${ks.map((k) => {
             const on = h.includes(k), pin = on && p.includes(k), lab = esc(STD[k].label);
             return `<li class="${on ? "on" : ""}"><span class="dpn">${lab}${STD[k].custom ? ` <button type="button" class="dpedit" data-hedit="${k}" aria-label="Change or delete ${lab}">\u270e</button>` : ""}</span>
