@@ -4488,6 +4488,76 @@ button.jtile { cursor:pointer; }
 .qmore-sentinel { height:1px; }
 /* ---------- V13.5: see progress, one Tribe view, remember + apply ---------- */
 /*V135CSS*/
+/* V13.6: Learn = Read \u00b7 Recall */
+.hlearn .lntabs { display:flex; justify-content:center; gap:4px; margin:2px auto 14px; padding:3px; width:max-content; border-radius:12px; background:color-mix(in oklab, var(--ink) 6%, transparent); }
+.hlearn .lntabs button { border:none; background:none; color:var(--muted); font:inherit; font-size:14.5px; font-weight:700; padding:7px 22px; border-radius:9px; cursor:pointer; }
+.hlearn .lntabs button[aria-selected="true"] { background:var(--surface); color:var(--ink); }
+.hlearn .lntabs small { margin-left:4px; padding:1px 7px; border-radius:99px; background:#2fbf71; color:#08130d; font-size:11.5px; font-weight:800; }
+.hlearn .lnnav { display:flex; align-items:center; justify-content:space-between; margin:0 0 6px; font-size:13px; color:var(--muted); }
+.hlearn .lnnav .jnav { width:34px; height:34px; border:none; background:none; color:var(--muted); font-size:20px; } .hlearn .lnnav .jnav:disabled { opacity:.25; }
+.hlearn .lnart { padding:18px 16px; border-radius:20px; background:var(--surface); }
+.hlearn .lnin { margin:10px 0 0; text-align:center; font-size:12.5px; color:var(--muted); }
+.hlearn .lndeck { font-size:12px; color:var(--muted); }
+.revcard .revtag { margin:0 0 10px; font-size:11.5px; font-weight:700; letter-spacing:.1em; color:var(--muted); }
+.revcard .revqn { margin:0; font-family:var(--display); font-size:24px; line-height:1.35; color:var(--ink); }
+.revcard .revcue { display:inline-block; margin-top:8px; font-family:var(--body); font-size:15px; line-height:1.4; color:var(--muted); }
+.revcard .revans { margin-top:22px; padding-top:18px; border-top:1px solid color-mix(in oklab, var(--ink) 10%, transparent); }
+.revcard .revans .revq { font-size:19px; } .revcard .reva { margin:10px 0 0; font-size:15.5px; line-height:1.55; color:var(--ink-2); white-space:pre-line; }
+.qgrade.g3 { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; }
+.qgrade .qhard { border:none; border-radius:14px; padding:12px 8px; font:inherit; font-weight:700; background:color-mix(in oklab, #e0ae72 22%, var(--surface)); color:var(--ink); cursor:pointer; }
+.qgrade .qhard small { display:block; font-size:11.5px; font-weight:500; color:var(--muted); }
+/* V13.6: Insights search; no zooming out on iPhone */
+html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+.hquotes, .hquotes .qcard, .hquotes .qbody, .hquotes .qt, .hquotes .qxm, .hquotes .qmeta, .hquotes .qsrc { min-width:0; max-width:100%; overflow-wrap:anywhere; word-break:break-word; }
+.hquotes { overflow-x:clip; }
+.qsearch { position:relative; margin:2px 0 10px; }
+.qsearch svg { position:absolute; left:12px; top:50%; width:18px; height:18px; transform:translateY(-50%); fill:none; stroke:var(--muted); stroke-width:1.8; stroke-linecap:round; pointer-events:none; }
+.qsearch input { width:100%; height:42px; margin:0; padding:0 38px 0 38px; border-radius:12px; font-size:16px; }
+.qsearch input::-webkit-search-cancel-button { display:none; }
+.qsx { position:absolute; right:6px; top:50%; transform:translateY(-50%); width:30px; height:30px; border:none; border-radius:50%; background:none; color:var(--muted); cursor:pointer; }
+/* V13.6: Share a win */
+.smsheet .smtitle { margin:0; font-family:var(--display); font-size:22px; font-weight:500; color:var(--ink); }
+.smsheet .smsub { margin:4px 0 14px; font-size:13.5px; color:var(--muted); }
+.smcam { display:flex; align-items:center; gap:14px; width:100%; padding:16px; border:none; border-radius:16px; background:var(--accent, #c9a45c); color:#17130a; font:inherit; text-align:left; cursor:pointer; }
+.smcam svg { width:30px; height:30px; flex:none; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linejoin:round; }
+.smcam b { display:block; font-size:16.5px; } .smcam small { font-size:12.5px; opacity:.75; }
+.smlist { margin:10px 0 2px; border-radius:16px; background:color-mix(in oklab, var(--ink) 5%, transparent); overflow:hidden; }
+.smli { display:flex; align-items:center; gap:14px; width:100%; padding:13px 16px; border:none; background:none; color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
+.smli + .smli { border-top:1px solid color-mix(in oklab, var(--ink) 8%, transparent); }
+.smli svg { width:24px; height:24px; flex:none; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linejoin:round; stroke-linecap:round; color:var(--ink-2); }
+.smli span { flex:1; min-width:0; } .smli b { display:block; font-size:15px; font-weight:600; } .smli small { font-size:12.5px; color:var(--muted); }
+.smli > i { font-style:normal; color:var(--muted); font-size:20px; }
+.smsheet .smhint { text-align:center; margin:10px 0 0; } .smsheet .smhint .linkbtn { font-size:13px; color:var(--muted); }
+/* V13.6: Me chart */
+.mtiles .mrw { display:flex; flex-direction:column; align-items:center; }
+.mtiles .mrname { margin-top:2px; padding:3px 5px; letter-spacing:-.01em; border:none; border-radius:99px; background:none; color:var(--muted); font:inherit; font-size:12.5px; cursor:pointer; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.mtiles .mrname[aria-pressed="true"] { background:color-mix(in oklab, var(--mc) 26%, transparent); color:var(--ink); font-weight:600; }
+.mtiles .mth { display:flex; align-items:center; gap:4px; }
+.mtiles .mth .mprog { border-radius:99px; padding:2px 8px; margin-left:-8px; }
+.mtiles .mth .mprog[aria-pressed="true"] { background:color-mix(in oklab, var(--mc) 26%, transparent); }
+.mtiles .mcren { border:none; background:none; color:var(--muted); font-size:12px; cursor:pointer; padding:2px 4px; }
+.mtname { margin:0; font-size:15px; font-weight:700; color:var(--ink); } .mtname small { font-weight:500; color:var(--muted); font-size:12.5px; }
+.mtrend .mtbig { margin:8px 0 0; }
+.mtstats { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; margin:10px 0 6px; }
+.mtstats span { display:flex; flex-direction:column; padding:8px 10px; border-radius:12px; background:color-mix(in oklab, var(--ink) 5%, transparent); min-width:0; }
+.mtstats b { font-size:16px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; } .mtstats small { font-size:11.5px; color:var(--muted); line-height:1.3; }
+.mtstats .up b { color:#5fcf8f; } .mtstats .dn b { color:#e39a6f; }
+.mtplot { position:relative; }
+.mtsvg { height:132px; }
+.mtma { fill:none; stroke:color-mix(in oklab, var(--tc) 55%, var(--ink)); stroke-width:1.6; stroke-dasharray:1 0; opacity:.55; vector-effect:non-scaling-stroke; }
+.mtsvg circle.on { fill:var(--ink); stroke:var(--tc); }
+.mthit { fill:transparent; cursor:pointer; }
+.mtbub { position:absolute; transform:translate(-50%, -100%); z-index:2; display:flex; flex-direction:column; align-items:flex-start; gap:1px; padding:7px 10px; border-radius:12px; background:var(--ink); color:var(--ground); font-size:12.5px; white-space:nowrap; box-shadow:0 8px 24px -8px rgba(0,0,0,.5); pointer-events:auto; }
+.mtbub b { font-size:12px; } .mtbub span { font-weight:600; font-variant-numeric:tabular-nums; }
+.mtbub .mtedit { border:none; background:none; padding:2px 0 0; color:#2f8f5a; font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
+.mtkey { margin:4px 0 0; display:flex; gap:12px; font-size:11px; color:var(--muted); align-items:center; }
+.mtkey i { display:inline-block; width:14px; height:2px; margin-right:4px; vertical-align:middle; } .mtkey .d { background:var(--tc); height:2.5px; } .mtkey .a { background:color-mix(in oklab, var(--tc) 55%, var(--ink)); opacity:.6; } .mtkey .g { border-top:1px dashed var(--muted); height:0; }
+/* V13.6: one clear box per biomarker */
+.xrow3 { display:grid !important; grid-template-columns:minmax(0, 1fr) 96px 52px; align-items:center; column-gap:10px; }
+.xrow3 .xl small { display:block; margin-top:2px; font-size:12px; color:var(--muted); }
+.xrow3 .xbox { width:100%; height:44px; margin:0; padding:0 10px; text-align:right; font-size:18px; font-weight:700; font-variant-numeric:tabular-nums; border-radius:12px; }
+.xrow3 > em { font-style:normal; font-size:13px; color:var(--muted); }
+.xrow3 > em ~ * { grid-column:1 / -1; }
 .hlearn .lnhero { padding:18px 16px 14px; margin:6px 0 12px; border-radius:20px; background:var(--surface); display:flex; flex-direction:column; gap:12px; }
 .hlearn .lnrow { display:flex; justify-content:space-between; align-items:center; gap:10px; }
 .hlearn .lntt { margin:0; font-weight:800; font-size:20px; color:var(--ink); }
@@ -4552,7 +4622,7 @@ button.jtile { cursor:pointer; }
 
   // Bump this when the file changes, so you can tell at a glance which
   // version a phone is actually running after a deploy.
-  const APP_VERSION = "13.5";
+  const APP_VERSION = "13.6";
 
   /* ---------- tiny helpers ---------------------------------------- */
   const app = document.getElementById("app");
@@ -5883,11 +5953,13 @@ button.jtile { cursor:pointer; }
   function shareMenu() {
     return `<div class="sheetbg" id="smBg"></div>
       <div class="stdsheet smsheet" role="dialog" aria-label="Share a win">
-        <p class="eyebrow">Share a win</p>
-        <div class="smrow sm3"><button type="button" class="smbtn" id="smCam"><span aria-hidden="true">\u{1F4F7}</span><b>Take photo</b></button>
-          <button type="button" class="smbtn" id="smPhoto"><span aria-hidden="true">\u{1F5BC}\ufe0f</span><b>Library</b></button>
-          <button type="button" class="smbtn" id="smText" style="--wb:${WIN_BG[0]}"><span aria-hidden="true">Aa</span><b>Write it</b></button></div>
-        <p class="smhint"><button type="button" class="linkbtn" id="smPaste">or paste a copied image</button></p>
+        <p class="smtitle">Share a win</p><p class="smsub">It goes on your story for 24 hours. Your tribe can cheer it.</p>
+        <button type="button" class="smcam" id="smCam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><span><b>Take a photo</b><small>Opens your camera</small></span></button>
+        <div class="smlist">
+          <button type="button" class="smli" id="smPhoto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5L20 17"/></svg><span><b>Choose from library</b><small>A photo or screenshot you already have</small></span><i aria-hidden="true">\u203a</i></button>
+          <button type="button" class="smli" id="smText"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L15.5 5.5a2.1 2.1 0 0 1 3 3L9 18z"/><path d="M13.5 7.5l3 3"/></svg><span><b>Write it</b><small>A line on a colored card</small></span><i aria-hidden="true">\u203a</i></button>
+        </div>
+        <p class="smhint"><button type="button" class="linkbtn" id="smPaste">Paste a copied image</button></p>
         ${state.pasteBox ? `<div class="smpaste" id="smPasteBox" contenteditable="true" role="textbox" aria-label="Paste your image here" inputmode="none" data-ph="${esc(state.pasteBox)}"></div>` : ""}
         <div class="stdbtns"><button type="button" class="btn-quiet" id="smX">Cancel</button></div>
       </div>`;
@@ -6235,6 +6307,7 @@ button.jtile { cursor:pointer; }
     on("allNums", "click", () => { state.allNums = !state.allNums; render(); });
     document.querySelectorAll("[data-tbmode]").forEach((el) => el.addEventListener("click", () => { state.tbMode = el.dataset.tbmode; render(); }));
     document.querySelectorAll("[data-tbhab]").forEach((el) => el.addEventListener("click", () => { state.tbHab = el.dataset.tbhab; render(); }));
+    document.querySelectorAll("[data-alltip]").forEach((el) => el.addEventListener("click", () => toast(el.dataset.alltip, "ok")));   // V13.6: a day's breakdown
     on("recapShare", "click", shareRecap);
     on("myWeekShare", "click", shareMyWeek);
     document.querySelectorAll("[data-jseg]").forEach((el) => el.addEventListener("click", () => { state.jSeg = el.dataset.jseg; render(); }));
@@ -6471,9 +6544,27 @@ button.jtile { cursor:pointer; }
           return `<button type="button" class="sphit${pick && pick.id === x.id ? " on" : ""}" ${mine ? "disabled" : `data-hreact="${x.id}"`} aria-label="${mine ? "You" : `React to ${esc(x.name)}${sent ? `, you sent ${sent}` : ""}`}"><span class="fav fsm" style="--hc:hsl(${x.hue || 200} 62% 48%)">${esc(initials(x.name))}</span>${mine ? "You" : esc(firstName(x))} <small>${num(Math.round(Number(x.steps) || 0))}</small>${sent && !mine ? ` <i>${sent}</i>` : ""}</button>`; }).join("")}</span></span></li>
       ${pick ? `<li class="hpick" role="group" aria-label="React to ${esc(pick.name)}"><span>${esc(firstName(pick))}</span>${["\u{1F525}", "\u{1F44F}", "\u{1F4AA}", "\u{1F389}"].map((e) =>
         `<button type="button" class="hpe${soc(pick.id).mine === e ? " on" : ""}" data-hre="${pick.id}|${e}" aria-label="Send ${e}">${e}</button>`).join("")}</li>` : ""}` : "";
-    if (!goal && !rows.length) return "";
+    // V13.6. Always three. When the week is quiet, the family's numbers fill in:
+    // the tribe's week so far, who improved most, and who has hit their goal today.
+    const fill = [], f0 = (x) => num(Math.round(x));
+    if (rows.length < n) {
+      const H = state.chal; if (!H || H.this === undefined) { if (!(H && H.busy)) setTimeout(() => loadChallenge(), 0); }
+      else { const now0 = Number(H.this) || 0, last0 = Number(H.last) || 0;
+        fill.push(["\u{1F463}", last0 ? `The tribe has walked <b>${f0(now0)}</b> steps this week, ${Math.round(100 * now0 / last0)}% of last week's ${f0(last0)}` : `The tribe has walked <b>${f0(now0)}</b> steps this week`]); }
+      const WS = (state.wsteps && state.wsteps.steps) || null, PW = (state.wkPast || {})[-1];
+      if (!PW && !spotlight.askedPW) { spotlight.askedPW = true; setTimeout(() => loadWeekAt(-1), 0); }
+      if (WS && PW && PW.steps) { const avg0 = (o) => { const v = Object.values(o || {}).map(Number).filter((x) => x > 0); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+        const best = Object.keys(WS).map((id) => { const a = avg0(WS[id]), b = avg0(PW.steps[id]); return a !== null && b !== null ? [id, a - b, a] : null; }).filter(Boolean).sort((x, y) => y[1] - x[1])[0];
+        if (best && best[1] > 0) { const x = gpx(best[0]) || (state.people || []).find((q) => q.id === best[0]) || { name: "" }, mine = best[0] === state.meId;
+          fill.push(["\u{1F4C8}", `${mine ? "You're" : esc(firstName(x)) + " is"} most improved: up <b>${f0(best[1])}</b> steps a day on last week`]); } }
+      if (!goal) { const ppl = (state.people || []).filter((q) => q.id === state.meId || (gpx(q.id) || {}).recent), hit = hits.length;
+        const nums = ppl.map((q) => [q, Number(((q.board || {}).steps)) || 0]).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+        fill.push(["\u{1F3AF}", `${hit} of ${ppl.length} hit their step goal today${nums.length ? ": " + nums.map(([q, v]) => `${q.id === state.meId ? "You" : esc(firstName(q))} ${f0(v)}`).join(" \u00b7 ") : ""}`]); }
+    }
+    const extra = fill.slice(0, Math.max(0, n - rows.length));
+    if (!goal && !rows.length && !extra.length) return "";
     return `<section class="spot" aria-label="Spotlight"><p class="feedh"><span>Spotlight</span></p>
-      <ul class="splist">${goal}${rows.map(([it, [ic, t]]) => `<li><span class="spic" aria-hidden="true">${ic}</span><span class="spt">${t}</span>${cheer(it)}</li>`).join("")}</ul></section>`;
+      <ul class="splist">${goal}${rows.map(([it, [ic, t]]) => `<li><span class="spic" aria-hidden="true">${ic}</span><span class="spt">${t}</span>${cheer(it)}</li>`).join("")}${extra.map(([ic, t]) => `<li class="spfill"><span class="spic" aria-hidden="true">${ic}</span><span class="spt">${t}</span></li>`).join("")}</ul></section>`;
   }
   // V9.7. The week in one card, all day Sunday; gone at midnight.
   function recapWeek() { return new Date().getDay() === 0 ? mondayOf(todayISO()) : null; }
@@ -9946,59 +10037,78 @@ button.jtile { cursor:pointer; }
     // goal (the dashed line is 100%). Chips or a swipe switch habits; W \u00b7 M \u00b7 Y
     // switch the span (30 days to start). The headline: the span's average,
     // its raw number, and the change on the span before.
+    // V13.6. Me's progress chart. A habit's name (or a category's title) puts it
+    // here; its ring still opens it to log. The line is the daily % of goal (the
+    // dashed line is 100%), with a 7-day average under it. Tap a point: the day,
+    // its value and % (and Edit). On top: % of goal, the streak of days at goal
+    // (and your best), consistency, and the change on the span before.
     const meTrend = (p, groups, pctToday) => {
       if (p.id !== state.meId) return "";
-      const rows = groups.flatMap(([g, ks]) => ks.map((k) => [k, catTint(g)]));
+      const rows = groups.flatMap(([g, ks]) => ks.map((k) => [k, catTint(g), g]));
       if (!rows.length) return "";
       const T = state.meTr || (state.meTr = {});
       if (!T.k) { try { T.k = localStorage.getItem("fhd.metr") || ""; } catch {} }
-      // First visit: open on Steps if you track it, else the first habit you've logged lately.
-      const recent = (x) => { const V = votesOf(x), D = V && V.days && !Array.isArray(V.days) ? V.days : {}; return Object.keys(D).some((d) => d >= shiftISO(todayISO(), -30)); };
-      const k = rows.some(([x]) => x === T.k) ? T.k : rows.some(([x]) => x === "steps") ? "steps" : (rows.find(([x]) => recent(x)) || rows[0])[0], col = rows.find(([x]) => x === k)[1];
-      T.keys = rows.map(([x]) => x);
+      const isG = String(T.k).startsWith("g:") && groups.some(([g]) => "g:" + g === T.k);
+      const k = isG ? T.k : rows.some(([x]) => x === T.k) ? T.k : rows.some(([x]) => x === "steps") ? "steps" : rows[0][0];
+      const G = isG ? groups.find(([g]) => "g:" + g === k) : null, keys = G ? G[1] : [k];
+      const col = G ? catTint(G[0]) : rows.find(([x]) => x === k)[1];
+      T.keys = rows.map(([x]) => x); T.cur = k;
       const span = ["w", "m", "y"].includes(T.span) ? T.span : "m", n = span === "w" ? 7 : span === "m" ? 30 : 364, today = todayISO();
       const days = Array.from({ length: 2 * n }, (_, i) => shiftISO(today, i - (2 * n - 1)));
-      const P0 = habitSpan(k, days), m0 = me(), done = STD[k] && STD[k].hk === "done";
-      const std = k === "rise" || k === "rest" ? (hasTarget(m0, k) ? target(m0, k) : STD[k].def) : stdOf(m0, k);
-      const pctOf = (pt) => { if (pt.iso === today) { const t = pctToday(k); if (t !== null && t !== undefined) return t; }
-        if (pt.v === null) return null; if (done) return 100;
-        if (k === "weight") { const g = bioGoal("weight") || Number(std); return g > 0 ? Math.round(pt.v / g * 100) : null; }
-        const r = stdPct(k, pt.v, std); return r === null || r === undefined || isNaN(r) ? null : r; };
-      const pts = P0.map((pt) => ({ iso: pt.iso, v: pt.v, pc: pctOf(pt) }));
-      const prev = pts.slice(0, n), cur = pts.slice(n);
+      const m0 = me();
+      const perHabit = keys.map((hk) => { const P0 = habitSpan(hk, days), done = STD[hk] && STD[hk].hk === "done";
+        const std = hk === "rise" || hk === "rest" ? (hasTarget(m0, hk) ? target(m0, hk) : STD[hk].def) : stdOf(m0, hk);
+        return P0.map((pt) => { let pc = null;
+          if (pt.iso === today) { const t = pctToday(hk); if (t !== null && t !== undefined) pc = t; }
+          if (pc === null && pt.v !== null) { if (done) pc = 100;
+            else if (hk === "weight") { const g = bioGoal("weight") || Number(std); pc = g > 0 ? Math.round(pt.v / g * 100) : null; }
+            else { const r = stdPct(hk, pt.v, std); pc = r === null || r === undefined || isNaN(r) ? null : r; } }
+          return { iso: pt.iso, v: pt.v, pc }; }); });
       const avg = (xs) => { const L = xs.filter((x) => x !== null && x !== undefined); return L.length ? L.reduce((s0, x) => s0 + x, 0) / L.length : null; };
-      // A year reads as 52 weekly averages; a week or a month, a point a day.
-      const series = span === "y" ? Array.from({ length: 52 }, (_, w) => ({ iso: cur[w * 7].iso, pc: avg(cur.slice(w * 7, w * 7 + 7).map((x) => x.pc)) })) : cur;
+      // A category's day is the average of its habits' % that day.
+      const pts = days.map((iso, i) => ({ iso, v: G ? null : perHabit[0][i].v, pc: avg(perHabit.map((h) => h[i].pc)), parts: G ? perHabit.map((h, j) => [keys[j], h[i].pc]) : null }));
+      const prev = pts.slice(0, n), cur = pts.slice(n);
+      const series = span === "y" ? Array.from({ length: 52 }, (_, w) => ({ iso: cur[w * 7].iso, end: cur[w * 7 + 6].iso, pc: avg(cur.slice(w * 7, w * 7 + 7).map((x) => x.pc)), v: avg(cur.slice(w * 7, w * 7 + 7).map((x) => x.v)), wk: true })) : cur;
       const aNow = avg(cur.map((x) => x.pc)), aPrev = avg(prev.map((x) => x.pc)), logged = cur.filter((x) => x.pc !== null).length;
-      const rawAvg = avg(cur.map((x) => x.v));
-      const delta = aNow !== null && aPrev !== null ? Math.round(aNow - aPrev) : null;
-      const W = 320, H = 124, L0 = 6, R0 = 6, T0 = 12, B0 = 18, top = Math.max(150, Math.min(200, Math.ceil(Math.max(0, ...series.map((x) => x.pc || 0)) / 25) * 25));
+      const hitN = cur.filter((x) => x.pc !== null && x.pc >= 100).length, cons = Math.round(hitN / n * 100);
+      // Streak: days at goal in a row, up to today (today still open counts if met, else from yesterday).
+      const all = pts; let stk = 0; for (let i = all.length - 1; i >= 0; i--) { const x = all[i]; if (x.pc !== null && x.pc >= 100) stk++; else if (i === all.length - 1) continue; else break; }
+      let best = 0, run = 0; all.forEach((x) => { if (x.pc !== null && x.pc >= 100) { run++; best = Math.max(best, run); } else run = 0; });
+      const rawAvg = G ? null : avg(cur.map((x) => x.v)), delta = aNow !== null && aPrev !== null ? Math.round(aNow - aPrev) : null;
+      const W = 320, H = 132, L0 = 6, R0 = 6, T0 = 14, B0 = 18, top = Math.max(150, Math.min(200, Math.ceil(Math.max(0, ...series.map((x) => x.pc || 0)) / 25) * 25));
       const X = (i) => L0 + (series.length < 2 ? 0 : i * (W - L0 - R0) / (series.length - 1)), Y = (pc) => T0 + (H - T0 - B0) * (1 - Math.min(top, Math.max(0, pc)) / top);
-      let line = "", area = "", seg = [];
-      const flush = () => { if (!seg.length) return;
-        line += "M" + seg.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join("L");
-        if (seg.length > 1) area += `M${seg[0][0].toFixed(1)},${Y(0).toFixed(1)}L` + seg.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join("L") + `L${seg[seg.length - 1][0].toFixed(1)},${Y(0).toFixed(1)}Z`;
-        seg = []; };
-      series.forEach((x, i) => { if (x.pc === null) flush(); else seg.push([X(i), Y(x.pc)]); }); flush();
-      const dots = series.map((x, i) => x.pc === null || (span !== "w" && i !== series.length - 1) ? "" : `<circle cx="${X(i).toFixed(1)}" cy="${Y(x.pc).toFixed(1)}" r="${span === "w" ? 3.4 : 3}" class="${x.pc >= 100 ? "hit" : ""}"/>`).join("");
+      const pathOf = (vals) => { let d = "", a2 = "", seg = []; const flush = () => { if (!seg.length) return;
+          d += "M" + seg.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join("L");
+          if (seg.length > 1) a2 += `M${seg[0][0].toFixed(1)},${Y(0).toFixed(1)}L` + seg.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join("L") + `L${seg[seg.length - 1][0].toFixed(1)},${Y(0).toFixed(1)}Z`; seg = []; };
+        vals.forEach((v, i) => { if (v === null) flush(); else seg.push([X(i), Y(v)]); }); flush(); return [d, a2]; };
+      const [line, area] = pathOf(series.map((x) => x.pc));
+      // The 7-day average: each day, the mean of the logged days in the 7 ending there.
+      const ma = span === "y" ? null : cur.map((x, i) => { const j = n + i; return avg(pts.slice(Math.max(0, j - 6), j + 1).map((y) => y.pc)); });
+      const [maLine] = ma ? pathOf(ma) : [""];
+      const tip = Number.isInteger(T.tip) && T.tip >= 0 && T.tip < series.length && series[T.tip].pc !== null ? T.tip : null;
+      const dots = series.map((x, i) => x.pc === null ? "" : `<circle cx="${X(i).toFixed(1)}" cy="${Y(x.pc).toFixed(1)}" r="${span === "y" ? 2.4 : span === "m" ? 2.6 : 3.6}" class="${x.pc >= 100 ? "hit" : ""}${tip === i ? " on" : ""}"/>`).join("");
       const MS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], md = (iso) => `${MS[Number(iso.slice(5, 7)) - 1]} ${Number(iso.slice(8, 10))}`;
       const labs = span === "w" ? series.map((x, i) => [i, WD[(new Date(x.iso + "T00:00:00Z").getUTCDay() + 6) % 7]])
         : span === "m" ? [[0, md(series[0].iso)], [14, md(series[14].iso)], [29, "Today"]]
         : [0, 13, 26, 39].map((i) => [i, MS[Number(series[i].iso.slice(5, 7)) - 1]]).concat([[51, "Now"]]);
-      const words = done ? `${logged} of ${n} days` : rawAvg !== null ? `${esc(stdWords(k, k === "steps" || k === "dd" || k === "tasks" ? Math.round(rawAvg) : Math.round(rawAvg * 10) / 10))} avg` : "";
+      const name = G ? catName(G[0]) : STD[k].short || STD[k].label;
+      const valWords = (x) => G ? (x.parts || []).filter(([, pc]) => pc !== null).map(([hk, pc]) => `${STD[hk].short || STD[hk].label} ${Math.round(pc)}%`).join(" · ") || ""
+        : x.v === null ? "" : STD[k] && STD[k].hk === "done" ? "done" : stdWords(k, k === "steps" || k === "dd" || k === "tasks" || !x.wk ? (x.wk ? Math.round(x.v) : x.v) : Math.round(x.v * 10) / 10);
+      const bub = tip === null ? "" : (() => { const x = series[tip], lp = Math.min(84, Math.max(16, X(tip) / W * 100));
+        return `<div class="mtbub" style="left:${lp.toFixed(1)}%;top:${(Y(x.pc) / H * 124 - 8).toFixed(0)}px" role="status"><b>${x.wk ? "Week of " + md(x.iso) : esc(shortDay(x.iso))}</b><span>${esc(valWords(x))}${valWords(x) ? " · " : ""}${Math.round(x.pc)}%</span>${!G && !x.wk ? `<button type="button" class="mtedit" data-mtedit="${k}|${x.iso}">Edit ›</button>` : ""}</div>`; })();
+      const hits = series.map((x, i) => x.pc === null ? "" : `<rect x="${(X(i) - (W - L0 - R0) / Math.max(1, series.length - 1) / 2).toFixed(1)}" y="0" width="${((W - L0 - R0) / Math.max(1, series.length - 1)).toFixed(1)}" height="${H}" class="mthit" data-mttip="${i}"/>`).join("");
       const since = span === "w" ? "last week" : span === "m" ? "the 30 days before" : "the year before";
-      const chips = rows.map(([x, c]) => `<button type="button" class="mtc" data-mtk="${x}" aria-pressed="${x === k}" style="--tc:${c}">${esc(STD[x].short || STD[x].label)}</button>`).join("");
-      return `<section class="mtrend" aria-label="Progress: ${esc(STD[k].label)}" style="--tc:${col}">
-        <div class="mtchips" role="group" aria-label="Habit">${chips}</div>
+      return `<section class="mtrend" aria-label="Progress: ${esc(name)}" style="--tc:${col}">
         <div class="mtcard" id="mtCard">
-          <div class="mthead"><p class="mtbig"><b>${aNow === null ? "\u2013" : Math.round(aNow) + "%"}</b><small>of goal \u00b7 ${span === "w" ? "7 days" : span === "m" ? "30 days" : "year"}</small></p>
+          <div class="mthead"><p class="mtname">${esc(name)}${G ? " <small>average</small>" : ""}</p>
             <span class="mtspan" role="group" aria-label="Span">${[["w", "W"], ["m", "M"], ["y", "Y"]].map(([v0, t]) => `<button type="button" data-mtspan="${v0}" aria-pressed="${v0 === span}">${t}</button>`).join("")}</span></div>
-          <p class="mtsub">${words ? `<span>${words}</span>` : ""}${delta !== null ? `<span class="${delta > 0 ? "up" : delta < 0 ? "dn" : ""}">${delta > 0 ? "\u25b2" : delta < 0 ? "\u25bc" : "\u2022"} ${Math.abs(delta)} pts vs ${since}</span>` : `<span>${logged} of ${n} days logged</span>`}</p>
-          <svg class="mtsvg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(STD[k].label)}: daily percent of goal">
+          <p class="mtbig"><b>${aNow === null ? "–" : Math.round(aNow) + "%"}</b><small>of goal${rawAvg !== null && !(STD[k] && STD[k].hk === "done") ? ` · ${esc(stdWords(k, k === "steps" || k === "dd" || k === "tasks" ? Math.round(rawAvg) : Math.round(rawAvg * 10) / 10))} avg` : ""}</small></p>
+          <div class="mtstats"><span><b>\u{1F525} ${stk}</b><small>day${stk === 1 ? "" : "s"} at goal · best ${best}</small></span><span><b>${cons}%</b><small>${hitN} of ${n} days hit</small></span>${delta !== null ? `<span class="${delta > 0 ? "up" : delta < 0 ? "dn" : ""}"><b>${delta > 0 ? "▲" : delta < 0 ? "▼" : "•"} ${Math.abs(delta)}</b><small>pts vs ${since}</small></span>` : ""}</div>
+          <div class="mtplot"><svg class="mtsvg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(name)}: daily percent of goal">
             <line x1="${L0}" x2="${W - R0}" y1="${Y(100).toFixed(1)}" y2="${Y(100).toFixed(1)}" class="mtgoal"/>
-            <path d="${area}" class="mtarea"/><path d="${line}" class="mtline"/>${dots}</svg>
+            <path d="${area}" class="mtarea"/>${maLine ? `<path d="${maLine}" class="mtma"/>` : ""}<path d="${line}" class="mtline"/>${dots}${hits}</svg>${bub}</div>
           <div class="mtx" aria-hidden="true">${labs.map(([i, t]) => `<span style="left:${(X(i) / W * 100).toFixed(1)}%">${t}</span>`).join("")}</div>
-          ${logged ? "" : `<p class="mtnone">Nothing logged ${span === "w" ? "this week" : span === "m" ? "in 30 days" : "this year"}. <button type="button" class="linkbtn" data-go="${k}">Log ${esc(STD[k].short || STD[k].label)}</button></p>`}
+          ${logged ? `<p class="mtkey" aria-hidden="true"><i class="d"></i>daily <i class="a"></i>7-day avg <i class="g"></i>goal</p>` : `<p class="mtnone">Nothing logged ${span === "w" ? "this week" : span === "m" ? "in 30 days" : "this year"}.${G ? "" : ` <button type="button" class="linkbtn" data-go="${k}">Log ${esc(name)}</button>`}</p>`}
         </div></section>`;
     };
     const habitGrid = (p) => {
@@ -10014,13 +10124,15 @@ button.jtile { cursor:pointer; }
         return `<span class="mrw"><button type="button" class="mring${pc !== null && pc >= 100 ? " met" : ""}" data-go="${k}" aria-label="${esc(lab)}: ${u === "\u2013" ? "not logged" : esc(u)}. Open">
           <span class="mrg"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25" class="mtr"></circle>
             <circle cx="30" cy="30" r="25" class="mfl" style="stroke:${col}" stroke-dasharray="157.08" stroke-dashoffset="${(157.08 * (1 - f)).toFixed(2)}"></circle></svg>
-            <i class="${pc === null && u === "\u2013" ? "nil" : ""}" aria-hidden="true">${inside}</i></span><small class="mrn">${esc(STD[k].short || lab)}</small></button></span>`; };
+            <i class="${pc === null && u === "\u2013" ? "nil" : ""}" aria-hidden="true">${inside}</i></span></button>
+          <button type="button" class="mrname" data-mtk="${k}" aria-pressed="${cur === k}" aria-label="Chart ${esc(lab)}">${esc(STD[k].short || lab)}</button></span>`; };
       // V13.5. Each category its own muted tint, so they tell apart at a glance.
-      const tiles = groups.map(([g, ks], i) => { const col = catTint(g), std = STD_GROUPS.some(([x]) => x === g), own = String(g).startsWith("cat:");
-        return `<section class="mtile${ks.length > 2 ? " mwide" : ""}${ks.length > 4 ? " mmany" : ""}" style="--mc:${col}"><p class="mth">${std ? `<button type="button" class="mprog" data-catprog="${esc(g)}" aria-label="${esc(catName(g))} progress"><span>${esc(catName(g))}</span> \u203a</button>`
-            : own ? `<button type="button" class="mprog" data-catren="${esc(g.slice(4))}" aria-label="Rename ${esc(catName(g))}"><span>${esc(catName(g))}</span> <i aria-hidden="true">\u270e</i></button>` : `<span>${esc(catName(g))}</span>`}</p>
+      // V13.6. A ring opens its habit (to log); its name charts it on top; a category's title charts the category.
+      const trendHtml = meTrend(p, groups, pctOf), cur = (state.meTr || {}).cur;
+      const tiles = groups.map(([g, ks], i) => { const col = catTint(g), own = String(g).startsWith("cat:");
+        return `<section class="mtile${ks.length > 2 ? " mwide" : ""}${ks.length > 4 ? " mmany" : ""}" style="--mc:${col}"><p class="mth"><button type="button" class="mprog" data-mtk="g:${esc(g)}" aria-pressed="${cur === "g:" + g}" aria-label="Chart ${esc(catName(g))}"><span>${esc(catName(g))}</span></button>${own ? `<button type="button" class="mcren" data-catren="${esc(g.slice(4))}" aria-label="Rename ${esc(catName(g))}">\u270e</button>` : ""}</p>
           <div class="mrings">${ks.map((k) => ring(k, col)).join("")}</div></section>`; });
-      return `${meTrend(p, groups, pctOf)}<div class="hgrid mtiles" aria-label="Your habits today">${tiles.join("")}</div>
+      return `${trendHtml}<div class="hgrid mtiles" aria-label="Your habits today">${tiles.join("")}</div>
         <p class="mfoot mfoot1"><button type="button" class="linkbtn" id="meAdd">+ Add (or remove) a habit</button></p>`;
     };
     // V7.7. The tribe's full table is back: badge and name, streak, days
@@ -10084,22 +10196,33 @@ button.jtile { cursor:pointer; }
         Promise.all(need.map((d) => call("app_board", { p_code: state.code, p_day: d }).then((r) => {
           C[d] = { at: Date.now(), m: r && !r.error && r.people ? Object.fromEntries(r.people.map((x) => [x.id, x.board || {}])) : {} }; })))
           .catch(() => {}).finally(() => { habitWeek.busy = false; if (state.view === "board" && homeTab() === "tribe") render(); }); }
-      const valOn = (p, d) => d === today ? todayOf(p, k) : C[d] ? cardVal(C[d].m[p.id] || {}, k, p, d) : undefined;
-      const hasV = (v) => v !== null && v !== undefined && v !== false && !(k === "tasks" && !v);
-      const ppl = ordered.filter((p) => tracks(p, k));
+      const hasV0 = (hk, v) => v !== null && v !== undefined && v !== false && !(hk === "tasks" && !v);
+      const metOf = (p, hk, v) => v === true || (hasV0(hk, v) && (stdPct(hk, Number(v), stdOf(p, hk)) || 0) >= 100);
+      const valOf = (p, hk, d) => d === today ? todayOf(p, hk) : C[d] ? cardVal(C[d].m[p.id] || {}, hk, p, d) : undefined;
+      // V13.6. All habits: a person's day as one dot. \u2713 = 80%+ of their habits at goal, \u25cf = some logged, \u25cb = none.
+      const theirs = (p) => [...new Set(dialsOf(p).map((x) => MERGED[x] || x).filter((x) => DIAL_KEYS.includes(x)))];
+      const dayAll = (p, d) => { const ks0 = theirs(p); if (!ks0.length) return null; let hit = 0, lg = 0, und = false;
+        const parts = ks0.map((hk) => { const v = valOf(p, hk, d); if (v === undefined) und = true; const h = hasV0(hk, v), m = h && metOf(p, hk, v); if (h) lg++; if (m) hit++; return [hk, m ? "\u2713" : h ? "\u25cf" : "\u25cb"]; });
+        return und ? undefined : { hit, lg, of: ks0.length, parts }; };
+      const valOn = (p, d) => k === "all" ? dayAll(p, d) : valOf(p, k, d);
+      const hasV = (v) => k === "all" ? !!(v && v.lg) : hasV0(k, v);
+      const ppl = k === "all" ? ordered.filter((p) => p.id === state.meId || (gp(p.id) || {}).recent) : ordered.filter((p) => tracks(p, k));
       const rows = ppl.map((p) => { const mine = p.id === state.meId, x = gp(p.id) || { id: p.id, name: p.name, streak: 0, logged: false };
         const cells = days.map((d) => { if (d > today) return `<i class="fut"></i>`;
           const v = valOn(p, d); if (v === undefined) return `<i class="off wait"></i>`;
+          if (k === "all") { const met = !!(v && v.of && v.hit / v.of >= 0.8), has = !!(v && v.lg), why = v ? v.parts.filter(([, s0]) => s0 !== "\u25cb").map(([hk, s0]) => `${STD[hk].short || STD[hk].label} ${s0}`).join(" \u00b7 ") + (v.of - v.lg ? `${v.lg ? " \u00b7 " : ""}${v.of - v.lg} not logged` : "") : "";
+            return `<i class="${met ? "met" : has ? "on" : "off"}${d === today ? " now" : ""}" data-alltip="${esc((p.id === state.meId ? "You" : firstName(p)) + ", " + shortDay(d) + ": " + (v ? `${v.hit} of ${v.of} at goal \u00b7 ` + why : "no habits"))}" aria-label="${esc(shortDay(d))}: ${v ? `${v.hit} of ${v.of} habits at goal` : "nothing"}">${met ? "\u2713" : ""}</i>`; }
           const has = hasV(v), pc = v === true ? 100 : has ? stdPct(k, Number(v), stdOf(p, k)) : null, met = pc !== null && pc >= 100;
           return `<i class="${met ? "met" : has ? "on" : "off"}${d === today ? " now" : ""}" aria-label="${esc(shortDay(d))}: ${has ? esc(v === true ? "done" : stdWords(k, v)) : "nothing"}" title="${has ? esc(v === true ? "\u2713" : stdWords(k, v)) : ""}">${met ? "\u2713" : ""}</i>`; }).join("");
-        return `<li><button type="button" class="wkn" data-prof="${p.id}">${mine ? "You" : esc(firstName(p))}</button><span class="wkd">${cells}</span>${off ? `<span class="wkend"></span>` : wkEnd(x, hasV(todayOf(p, k)), k, mine)}</li>`; }).join("");
-      return `<section class="wkchart bare allwk" aria-label="${esc(STD[k].label)}, everyone who tracks it, this week">
+        return `<li><button type="button" class="wkn" data-prof="${p.id}">${mine ? "You" : esc(firstName(p))}</button><span class="wkd">${cells}</span>${off ? `<span class="wkend"></span>` : wkEnd(x, hasV(valOn(p, today)), k === "all" ? "steps" : k, mine)}</li>`; }).join("");
+      return `<section class="wkchart bare allwk" aria-label="${k === "all" ? "All habits" : esc(STD[k].label)}, this week">
         <div class="wkhead" aria-hidden="true"><span></span><span class="wkd">${WD.map((d, i) => `<b class="${days[i] === today ? "now" : ""}">${d}</b>`).join("")}</span><span></span></div>
         <ul class="wklist">${rows}</ul></section>`;
     };
     const tribeBoard = () => {
-      const ks = tbKeys(), k = ks.includes(state.tbHab) ? state.tbHab : "steps", off = Math.min(0, state.wkOff || 0);
-      const chips = ks.map((x) => `<button type="button" class="qc tbchip" data-tbhab="${x}" aria-pressed="${x === k}">${esc(STD[x].short || STD[x].label)}</button>`).join("");
+      // V13.6. Two views: Steps (the family's game) and All habits.
+      const ks = ["steps", "all"], k = ks.includes(state.tbHab) ? state.tbHab : "steps", off = Math.min(0, state.wkOff || 0);
+      const chips = ks.map((x) => `<button type="button" class="qc tbchip" data-tbhab="${x}" aria-pressed="${x === k}">${x === "all" ? "All habits" : "Steps"}</button>`).join("");
       return `<section class="tboard"><div class="tbchips" role="group" aria-label="Habit">${chips}</div>
         <div class="tbhead"><span class="tbnav"><button type="button" class="jnav" data-wkoff="-1" aria-label="Earlier week">\u2039</button><span>${off === 0 ? "this week" : off === -1 ? "last week" : `${-off} weeks ago`}</span><button type="button" class="jnav" data-wkoff="1" aria-label="Later week" ${off === 0 ? "disabled" : ""}>\u203a</button></span>
           <button type="button" class="hshare" id="waShare" aria-label="Share today on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M6 11v9h12v-9"/></svg></button></div>
@@ -10498,6 +10621,19 @@ button.jtile { cursor:pointer; }
   // V10.6. Insights › Family: what your tribe learned, in their own words.
   const familyInsights = () => ((state.quotes || {}).list || []).filter((q) => q.own).map((q) => ({ k: "q" + q.id, id: q.id, t: q.t, a: q.a, s: q.s, m: q.m || "", tp: q.tp || null, p: q.p, pid: q.pid, own: !!q.mine, at: q.at, w: q.w || "", u: q.u || "" }));
   // A steady shuffle for the day, so the scroll isn't the same order each visit.
+  // V13.6. Insights reshuffles each time you come back after an hour or more away;
+  // never while you're reading.
+  function qSeed() {
+    const now = Date.now(); let s = state.qSeedNow, at = state.qSeedAt || 0;
+    if (!s) { try { s = localStorage.getItem("fhd.qseed"); at = Number(localStorage.getItem("fhd.qseed_at") || 0); } catch {} }
+    if (!s || now - at > 3600e3) { s = String(Math.floor(Math.random() * 1e9)); try { localStorage.setItem("fhd.qseed", s); } catch {} }
+    state.qSeedNow = s; state.qSeedAt = now; try { localStorage.setItem("fhd.qseed_at", String(now)); } catch {}
+    return s;
+  }
+  function seedShuffle(xs, seed) {
+    let h = 0; for (const c of String(seed)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    const a = xs.slice(); for (let i = a.length - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; const j = h % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a;
+  }
   function dayShuffle(xs) {
     let h = 0; for (const c of todayISO()) h = (h * 31 + c.charCodeAt(0)) >>> 0;
     const a = xs.slice(); for (let i = a.length - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; const j = h % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a;
@@ -10530,7 +10666,7 @@ button.jtile { cursor:pointer; }
         <input class="field ntwho" id="${px}Who" maxlength="80" autocomplete="off" placeholder="Author (optional)" value="${esc(D.who || "")}" aria-label="Author, optional">
         <input class="field ntsrc" id="${px}Src" maxlength="160" autocomplete="off" ${px === "ns" ? `list="nsSrcList"` : ""} placeholder="Source (optional)" value="${esc(D.src || "")}" aria-label="Source, optional">
         <input class="field ntsrc ntlink" id="${px}Url" maxlength="400" autocomplete="off" inputmode="url" placeholder="Link to the source (optional)" value="${esc(D.url || "")}" aria-label="Link to the source, optional">
-        <div class="ntbar"><span></span><span>${px === "qn" || px === "qe" ? `<button type="button" class="linkbtn" data-ntx="${px}">Cancel</button>` : ""}<button type="button" class="btn ntgo" data-ntgo="${px}" ${D.busy ? "disabled" : ""}>${D.busy ? "Saving\u2026" : px === "qe" ? "Save" : "Share"}</button></span></div>
+        <div class="ntbar"><span>${px === "qe" ? `<button type="button" class="linkbtn gdel" data-qdel="${D.id}">Delete</button>` : ""}</span><span>${px === "qn" || px === "qe" ? `<button type="button" class="linkbtn" data-ntx="${px}">Cancel</button>` : ""}<button type="button" class="btn ntgo" data-ntgo="${px}" ${D.busy ? "disabled" : ""}>${D.busy ? "Saving\u2026" : px === "qe" ? "Save" : "Share"}</button></span></div>
         ${D.err ? `<p class="hint bad">${esc(D.err)}</p>` : ""}</div></div>`;
   }
   // V12.6. The + on Notes: a full-screen note, keyboard up.
@@ -10710,7 +10846,7 @@ button.jtile { cursor:pointer; }
   async function loadReviews() {
     if (!state.meId) return;
     const r = await call("app_reviews", { p_code: state.code, p_person: state.meId });
-    if (r && !r.error) state.rev = { cap: r.cap || 5, newToday: r.new_today || 0, todayN: Number(r.today_n) || 0, streak: Number(r.streak) || 0, tried: r.tried || [], rows: r.rows || {}, pins: r.pins || [], lessons: r.lessons || [], skew: r.now ? Date.parse(r.now) - Date.now() : 0 };
+    if (r && !r.error) state.rev = { cap: r.cap || 5, newToday: r.new_today || 0, todayN: Number(r.today_n) || 0, streak: Number(r.streak) || 0, tried: r.tried || [], deck: r.deck || [], rows: r.rows || {}, pins: r.pins || [], lessons: r.lessons || [], skew: r.now ? Date.parse(r.now) - Date.now() : 0 };
     else if (!state.rev) state.rev = { cap: 20, newToday: 0, todayN: 0, streak: 0, rows: {}, pins: [], lessons: [], skew: 0, err: true };   // V13.4: never ask again in a loop
   }
   const revNow = () => Date.now() + (((state.rev || {}).skew) || 0);
@@ -10725,9 +10861,9 @@ button.jtile { cursor:pointer; }
   }
   const gapWords = (d) => d < 1 ? "10m" : d < 30 ? Math.round(d) + "d" : d < 365 ? (Math.round(d / 7) >= 8 ? Math.round(d / 30) + "mo" : Math.round(d / 7) + "w") : (Math.round(d / 36.5) / 10) + "y";
   const nextGap = (k) => { const r = revRow(k); if (!r || Number(r.ivl) < 1) return 1; return Math.round(Number(r.ivl) * Number(r.ease || 2.5)); };
-  async function gradeCard(k, good) {
+  async function gradeCard(k, good, hard) {
     const R = state.rev || (state.rev = { cap: 20, newToday: 0, rows: {}, pins: [] }), was = revRow(k);
-    const res = await call("app_review", { p_code: state.code, p_person: state.meId, p_key: k, p_good: !!good });
+    const res = await call("app_review", { p_code: state.code, p_person: state.meId, p_key: k, p_good: !!good, p_hard: !!hard });
     if (res.error) { toast(res.offline ? "No signal. Not saved yet." : res.error, "bad"); return null; }
     R.rows[k] = { due: res.due, ivl: res.ivl, ease: was ? was.ease : 2.5, reps: ((was && was.reps) || 0) + (good ? 1 : 0) };
     if (good && was) R.rows[k].ease = was.ease; if (!good && was) R.rows[k].ease = Math.max(1.3, Number(was.ease || 2.5) - 0.2);
@@ -10739,6 +10875,9 @@ button.jtile { cursor:pointer; }
   // The back of a note: the line, then More notes, Source, Topic and Tag.
 
   const topicOf = (id) => id ? (((state.quotes || {}).topics) || []).find((t) => String(t.id) === String(id)) || null : null;
+  // V13.6. Recall's three grades: Again (soon), Hard (a little later), Good.
+  const nextGapHard = (k) => { const r = revRow(k); if (!r || Number(r.ivl) < 1) return 1; return Math.max(Number(r.ivl) + 1, Math.round(Number(r.ivl) * 1.2)); };
+  const gradeBtns3 = (k) => `<div class="qgrade g3"><button type="button" class="qagain" data-grade="${k}|0|sheet">Again <small>10m</small></button><button type="button" class="qhard" data-grade="${k}|2|sheet">Hard <small>${gapWords(nextGapHard(k))}</small></button><button type="button" class="qgot" data-grade="${k}|1|sheet">Good <small>${gapWords(nextGap(k))}</small></button></div>`;
   const gradeBtns = (k, where) => `<div class="qgrade"><button type="button" class="qagain" data-grade="${k}|0|${where}">Again <small>10m</small></button><button type="button" class="qgot" data-grade="${k}|1|${where}">Got it <small>${gapWords(nextGap(k))}</small></button></div>`;
   /* V13.2. Review is fill-in-the-blank. The front is the insight with its key
      words hidden; the back shows them. Nothing else (no source, no tags). You
@@ -10780,15 +10919,22 @@ button.jtile { cursor:pointer; }
   // A review session: one card at a time, then All caught up.
   function revSheet() {
     const S = state.revS; if (!S) return "";
-    const all = familyInsights(), q = all.find((x) => x.k === S.keys[S.i]);
-    if (!q) return `<div class="revsheet" role="dialog" aria-label="Review"><header class="revh"><span></span><button type="button" class="stx" id="revX" aria-label="Close">\u2715</button></header>
-      <div class="revdone"><span aria-hidden="true">\u2713</span><h3>Done for today</h3><p>${S.n} card${S.n === 1 ? "" : "s"} reviewed.${learnTry() ? " One thing to try today is waiting." : " See you tomorrow."}</p><button type="button" class="btn" id="revX2">${learnTry() ? "Next: try this today" : "Done"}</button></div></div>`;
-    // V13.5. Reread and rate: the whole insight, who said it, then Again or Got it.
-    const T = topicOf(q.tp), who = q.w || firstName({ name: q.a || "" });
-    return `<div class="revsheet" role="dialog" aria-label="Review"><header class="revh"><span class="revn">${S.i + 1} / ${S.keys.length}</span><span class="revhr"><button type="button" class="qstar on revstar" data-revunfav="${q.k}" aria-label="Unfavorite: take it out of review">\u2605</button><button type="button" class="stx" id="revX" aria-label="Close">\u2715</button></span></header>
-      <div class="revcard"><p class="qt revq">${esc(String(q.t || "").trim())}</p>
-        <p class="revw">\u2014 ${esc(who)}${q.s ? `, <i>${esc(q.s)}</i>` : ""}${T ? ` <small>\u00b7 ${esc(T.name)}</small>` : ""}</p></div>
-      <footer class="revf">${gradeBtns(q.k, "sheet")}</footer></div>`;
+    const card = learnPile().find((x) => x.k === S.keys[S.i]);
+    if (!card) return `<div class="revsheet" role="dialog" aria-label="Recall"><header class="revh"><span></span><button type="button" class="stx" id="revX" aria-label="Close">✕</button></header>
+      <div class="revdone"><span aria-hidden="true">✓</span><h3>Done for today</h3><p>${S.n} card${S.n === 1 ? "" : "s"} recalled. See you tomorrow.</p><button type="button" class="btn" id="revX2">Done</button></div></div>`;
+    // V13.6. The question; think; Show answer; then Again · Hard · Good.
+    let tag = "", qn = "", ans = "";
+    if (card.kind === "ins") { const T = topicOf(card.tp), who = card.w || firstName({ name: card.a || "" }), W0 = String(card.t || "").trim().split(/\s+/);
+      tag = T ? T.name : tagList(card.p)[0] || ""; qn = `${esc(who)} on ${esc(tag || "this")}:<br><span class="revcue">“${esc(W0.slice(0, 5).join(" "))}…”</span>`;
+      ans = `<p class="revq">${esc(String(card.t || "").trim())}</p><p class="revw">— ${esc(who)}${card.s ? `, <i>${esc(card.s)}</i>` : ""}</p>`; }
+    else { const E = lsCache()[card.lid], D = E && E.data; if (!E) setTimeout(() => loadLs(card.lid).then(() => render()), 0);
+      if (!D) return `<div class="revsheet" role="dialog" aria-label="Recall"><header class="revh"><span class="revn">${S.i + 1} / ${S.keys.length}</span><button type="button" class="stx" id="revX" aria-label="Close">✕</button></header><div class="revcard"><p class="hint">Opening…</p></div></div>`;
+      const [tn] = cfTopic(D.topic); tag = catName(tn);
+      if (card.kind === "lf") { qn = `${esc(D.who || "A study")}.<br>What did it find?`; ans = `<p class="revq">${esc(D.hook || D.title)}</p>${D.explain ? `<p class="reva">${esc(D.explain)}</p>` : ""}`; }
+      else { qn = `Why does it work?<br><span class="revcue">${esc(D.hook || D.title)}</span>`; ans = `<p class="reva">${esc(D.why || "")}</p>`; } }
+    return `<div class="revsheet" role="dialog" aria-label="Recall"><header class="revh"><span class="revn">${S.i + 1} / ${S.keys.length}</span><span class="revhr">${card.kind === "ins" ? `<button type="button" class="qstar on revstar" data-revunfav="${card.k}" aria-label="Unfavorite: take it out of Recall">★</button>` : ""}<button type="button" class="stx" id="revX" aria-label="Close">✕</button></span></header>
+      <div class="revcard"><p class="revtag">${esc(String(tag).toUpperCase())}</p><p class="revqn">${qn}</p>${S.flip ? `<div class="revans">${ans}</div>` : ""}</div>
+      <footer class="revf">${S.flip ? gradeBtns3(card.k) : `<button type="button" class="btn revshow" id="revShow">Show answer</button>`}</footer></div>`;
   }
   // V12.7. Notes, clean: a card is its idea (up to 240 words) and a star.
   // Tap it for the rest: the line, More notes, Source, Topic, Tags, who and
@@ -10808,17 +10954,18 @@ button.jtile { cursor:pointer; }
     // V13.4. The author on top (the Doer, else who wrote it); the words as they
     // were written, line breaks kept, ten lines then \u2026; tap for the rest.
     // \u2606 saves in one tap. Edit holds Delete; anyone else's note has \u22ef.
-    const who = q.w || firstName({ name: q.a || "" }), url = safeUrl(q.u);
-    return `<article class="qcard sp qfam qclean${op ? " open" : ""}"><button type="button" class="qhidex" data-qx="${q.id}|${q.own ? 1 : 0}" aria-label="Hide this note (it goes to \u{1F5D1})">\u2715</button><button type="button" class="qbody" data-qopen="${key}" aria-expanded="${op}">
+    const who = q.w || firstName({ name: q.a || "" }), url = safeUrl(q.u), menu = state.qMenu === key;
+    return `<article class="qcard sp qfam qclean${op ? " open" : ""}"><button type="button" class="qbody" data-qopen="${key}" aria-expanded="${op}">
         ${who ? `<b class="qsrc">${esc(who)}</b>` : ""}<span class="qt${op ? "" : " qclamp"}">${esc(String(q.t || "").trim())}</span>${op ? `<span class="qx">${q.m ? `<span class="qxr"><small>More notes</small><span class="qxm">${esc(q.m)}</span></span>` : ""}<span class="qmeta">${esc([q.s, T && T.name, tagList(q.p)[0], q.w ? (q.own ? "added by you" : "added by " + firstName({ name: q.a || "" })) : ""].filter(Boolean).join(" \u00b7 "))}</span></span>` : ""}</button>
       <button type="button" class="qstar${sv ? " on" : ""}" data-qsave="${q.k}" aria-pressed="${sv}" aria-label="${sv ? "Saved to Learn: tap to unsave" : "Save to Learn for review"}">${sv ? "\u2605" : "\u2606"}</button>
-      ${op && (q.own || url) ? `<div class="qfbar">${url ? `<a class="linkbtn qlink" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Source \u2197</a>` : ""}${q.own ? `<button type="button" class="linkbtn" data-qedit="${q.id}">Edit</button>` : ""}</div>` : ""}</article>`;
+      ${op ? `<div class="qfbar">${url ? `<a class="linkbtn qlink" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Source \u2197</a>` : ""}${q.own ? `<button type="button" class="linkbtn" data-qedit="${q.id}">Edit</button>`
+        : menu ? `<button type="button" class="linkbtn gdel" data-qhide="${q.id}">Remove for me</button>` : `<button type="button" class="linkbtn qdots" data-qmenu="${key}" aria-label="More">\u22ef</button>`}</div>` : ""}</article>`;
   }
   // V13.4. \u{1F5D1} in the tag row: what was deleted (yours) or removed for you, in the feed.
   function trashCard(x) {
     return `<article class="qcard sp qfam qclean qgone"><div class="qbody"><b class="qsrc">${esc(x.w || firstName({ name: x.by || "" }))}</b><span class="qt qclamp">${esc(String(x.t || "").trim())}</span>
-      <span class="qmeta">Hidden \u00b7 ${chatAgo(x.at)}</span></div>
-      <div class="qfbar">${x.hidden ? `<button type="button" class="linkbtn" data-ntr="${x.id}|show">Show again</button><button type="button" class="linkbtn gdel" data-ntr="${x.id}|forget">Delete forever</button>` : `<button type="button" class="linkbtn" data-ntr="${x.id}|restore">Show again</button><button type="button" class="linkbtn gdel" data-ntr="${x.id}|purge">Delete forever</button>`}</div></article>`;
+      <span class="qmeta">${x.hidden ? "Removed for you" : "Deleted"} \u00b7 ${(() => { const d = Math.max(0, 30 - Math.floor((Date.now() - Date.parse(x.at || 0)) / 864e5)); return d <= 1 ? "goes for good tomorrow" : `goes for good in ${d} days`; })()}</span></div>
+      <div class="qfbar">${x.hidden ? `<button type="button" class="linkbtn" data-ntr="${x.id}|show">Show again</button><button type="button" class="linkbtn gdel" data-ntr="${x.id}|forget">Delete forever</button>` : `<button type="button" class="linkbtn" data-ntr="${x.id}|restore">Restore</button><button type="button" class="linkbtn gdel" data-ntr="${x.id}|purge">Delete forever</button>`}</div></article>`;
   }
   // V13.3. Insights is a daily reading feed: what the family (and your Doers
   // favorites) teach, newest first. Filter by who wrote it, or by tag, then
@@ -10830,6 +10977,10 @@ button.jtile { cursor:pointer; }
     { const tps = [...sel].filter((t) => t.startsWith("t:")), tgs = [...sel].filter((t) => !t.startsWith("t:"));
       if (tps.length) xs = xs.filter((q) => tps.includes("t:" + q.tp)); else if (tgs.length) xs = xs.filter((q) => tgs.some((t) => tagHas(q.p, t))); }
     if (who) xs = xs.filter((q) => q.pid === who);
+    // V13.6. Search: every word you type must appear somewhere in the note (its words,
+    // the Doer, source, more notes, topic or tag).
+    const qq = String(state.qQ || "").trim().toLowerCase(), toks = qq ? qq.split(/\s+/) : [];
+    if (toks.length) xs = xs.filter((q) => { const T0 = topicOf(q.tp), hay = [q.t, q.w, q.s, q.m, q.a, q.p, T0 && T0.name].join(" ").toLowerCase(); return toks.every((t) => hay.includes(t)); });
     const QF = state.qFilter === "saved" || state.qFilter === "trash" ? state.qFilter : "";
     if (QF === "saved") { const sv = new Set((Q && Q.saved) || []); xs = xs.filter((q) => sv.has(q.k)); }
     // V13.5. People on top, You always first: tap You to see only your notes, and how many.
@@ -10840,7 +10991,7 @@ button.jtile { cursor:pointer; }
     const snap = qSeenSnap(), cut = Date.now() - 14 * 864e5;
     const isNew = (q) => !snap.has(q.k) && Date.parse(q.at || 0) > cut;
     const fresh = xs.filter(isNew).sort((a, b) => Date.parse(b.at || 0) - Date.parse(a.at || 0));
-    const seq = fresh.concat(dayShuffle(xs.filter((q) => !isNew(q))));
+    const seq = fresh.concat(seedShuffle(xs.filter((q) => !isNew(q)), qSeed()));
     const TR = (Q && Q.trash) || [];
     const lim = state.qLim || 15, all2 = QF === "trash" ? TR.map(trashCard) : seq.map(insightCard);
     const out = all2.slice(0, lim), more = all2.length > lim;
@@ -10848,15 +10999,16 @@ button.jtile { cursor:pointer; }
     const owner = !!(Q && Q.owner) || !!(me() && me().owner), TS = state.tpEdit, selTp = [...sel].filter((t) => t.startsWith("t:"));
     const tagChip = (v, label) => `<button type="button" class="qc${v.startsWith("t:") ? " qtp" : ""}" ${v.startsWith("t:") ? `data-qtp="${v.slice(2)}"` : `data-qf="${esc(v)}"`} aria-pressed="${sel.has(v)}">${esc(label)}</button>`;
     const endBlock = more ? `<div class="qmoresent" id="qSent" aria-hidden="true"></div>`
-      : QF === "trash" ? (TR.length ? `<div class="qend"><p>Kept here until you delete them forever.</p></div>` : `<div class="cfempty"><p>Nothing deleted.</p></div>`)
+      : QF === "trash" ? (TR.length ? `<div class="qend"><p>The bin keeps notes for 30 days.</p></div>` : `<div class="cfempty"><p>Nothing deleted.</p></div>`)
       : QF === "saved" && !xs.length ? `<div class="cfempty"><p>\u2606 an insight to save it.</p></div>`
       : !xs.length ? `<div class="cfempty"><p>Nothing yet. Tap + to add the first thing you learned.</p></div>`
       : `<div class="qend"><p>\u2713 That's all of them.</p></div>`;
-    return `${state.meId ? `<div class="qwho" role="group" aria-label="Whose insights">${writers.map((q) => { const x = (state.people || []).find((y) => y.id === q.pid) || {};
+    const search = `<div class="qsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input class="field" id="qSearch" type="search" maxlength="80" autocomplete="off" enterkeyhint="search" placeholder="Search notes" value="${esc(state.qQ || "")}" aria-label="Search notes">${qq ? `<button type="button" class="qsx" id="qSearchX" aria-label="Clear search">\u2715</button>` : ""}</div>${qq ? `<p class="qmine">${xs.length} note${xs.length === 1 ? "" : "s"} match</p>` : ""}`;
+    return `${search}${state.meId ? `<div class="qwho" role="group" aria-label="Whose insights">${writers.map((q) => { const x = (state.people || []).find((y) => y.id === q.pid) || {};
         return `<button type="button" class="qwp${who === q.pid ? " on" : ""}" data-qwho="${q.pid}" aria-pressed="${who === q.pid}">${avHTML(q.pid, q.a, x.hue, "fsm")}${q.pid === state.meId ? "You" : esc(firstName({ name: q.a }))}</button>`; }).join("")}</div>${who === state.meId ? `<p class="qmine">${mineAll.length} note${mineAll.length === 1 ? "" : "s"} by you \u00b7 ${mineWk} this week</p>` : ""}` : ""}
       <div class="qchips qtop qtagrow" role="group" aria-label="Tags">${FAM_TAGS.map((f) => tagChip(f, f)).join("")}<button type="button" class="qc qsym" data-qf="saved" aria-pressed="${QF === "saved"}" aria-label="Saved">\u2605</button><button type="button" class="qc qsym" data-qf="trash" aria-pressed="${QF === "trash"}" aria-label="Deleted">\u{1F5D1}</button></div>
       ${(() => { const T = topics.filter((t) => sel.has(t.f)); return T.length ? `<div class="qchips qtprow" role="group" aria-label="Topics">${T.map((t) => tagChip("t:" + t.id, t.name)).join("")}</div>` : ""; })()}
-      ${selTp.length === 1 && owner ? (TS && "t:" + TS.id === selTp[0] ? `<div class="qtpedit"><input class="field" id="tpName" maxlength="30" value="${esc(TS.name)}" aria-label="Topic name"><button type="button" class="linkbtn" id="tpSave">Save</button><button type="button" class="linkbtn gdel" id="tpDel">Delete</button><button type="button" class="linkbtn" id="tpX">Cancel</button></div>`
+      ${false ? (TS && "t:" + TS.id === selTp[0] ? `<div class="qtpedit"><input class="field" id="tpName" maxlength="30" value="${esc(TS.name)}" aria-label="Topic name"><button type="button" class="linkbtn" id="tpSave">Save</button><button type="button" class="linkbtn gdel" id="tpDel">Delete</button><button type="button" class="linkbtn" id="tpX">Cancel</button></div>`
         : `<p class="qtpown"><button type="button" class="linkbtn" id="tpEd">Rename or delete this topic</button></p>`) : ""}
       <div class="qlist">${out.join("")}</div>
       ${endBlock}
@@ -10870,6 +11022,10 @@ button.jtile { cursor:pointer; }
     document.querySelectorAll("[data-qedit]").forEach((el) => el.addEventListener("click", () => {
       const q = familyInsights().find((x) => String(x.id) === el.dataset.qedit); if (!q) return;
       state.qEdit = { id: q.id, t: q.t, tag: tagList(q.p)[0] || "", src: q.s || "", who: q.w || "", url: q.u || "", more: q.m || "", tp: q.tp ? String(q.tp) : null }; render(); document.getElementById("qeText")?.focus(); }));
+    { const qs = document.getElementById("qSearch"); if (qs) { let t0 = null;
+      qs.addEventListener("input", () => { clearTimeout(t0); t0 = setTimeout(() => { state.qQ = qs.value; state.qLim = 15; state.qOpen = null; render(); }, 220); });
+      qs.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(t0); state.qQ = qs.value; state.qLim = 15; render(); qs.blur(); } }); } }
+    on("qSearchX", "click", () => { state.qQ = ""; state.qLim = 15; render(); });
     document.querySelectorAll("[data-qwho]").forEach((el) => el.addEventListener("click", () => { state.qWho = state.qWho === el.dataset.qwho ? "" : el.dataset.qwho; state.qOpen = null; render(); }));
 
     on("qRound", "click", () => { state.qRounds = (state.qRounds || 1) + 1; state.qN = (state.qN || 15) + 15; render(); });
@@ -10877,7 +11033,7 @@ button.jtile { cursor:pointer; }
     // V12.7. Tags and topics: pick one or more; \u2605 Favorites is its own switch.
     document.querySelectorAll("[data-qf]").forEach((el) => el.addEventListener("click", () => { const v = el.dataset.qf;
       if (v === "saved" || v === "trash") state.qFilter = state.qFilter === v ? "" : v; else { const S0 = qTagSel();
-        if (S0.has(v)) { S0.delete(v); (((state.quotes || {}).topics) || []).filter((t) => t.f === v).forEach((t) => S0.delete("t:" + t.id)); } else S0.add(v); }
+        const was = S0.has(v); S0.clear(); if (!was) S0.add(v); }   // V13.6: a tag shows all its topics; one tag at a time
       state.qOpen = null; state.qLim = 15; state.qOld = false; state.tpEdit = null; render(); }));
     document.querySelectorAll("[data-qopen]").forEach((el) => el.addEventListener("click", () => { const k = el.dataset.qopen, was = state.qOpen === k, card = el.closest(".qcard, .evline"), t0 = card ? card.getBoundingClientRect().top : 0;
       state.qOpen = was ? null : k; state.qMenu = null; render();
@@ -10887,14 +11043,19 @@ button.jtile { cursor:pointer; }
     document.querySelectorAll("[data-flip]").forEach((el) => el.addEventListener("click", () => { state.qFlip = Object.assign({}, state.qFlip, { [el.dataset.flip]: true }); render(); }));
     document.querySelectorAll('[data-grade$="|feed"], [data-grade$="|sheet"]').forEach((el) => el.addEventListener("click", async () => {
       const [k, g, where] = el.dataset.grade.split("|"); el.disabled = true;
-      const res = await gradeCard(k, g === "1"); if (!res) { el.disabled = false; return; }
-      if (where === "sheet") { const S = state.revS; if (S) { if (g !== "1") S.keys.push(k); S.i++; S.n++; S.flip = false; } render(); return; }
+      const res = await gradeCard(k, g !== "0", g === "2"); if (!res) { el.disabled = false; return; }
+      if (where === "sheet") { const S = state.revS; if (S) { if (g === "0") S.keys.push(k); S.i++; S.n++; S.flip = false; } render(); return; }
       state.qFlip = Object.assign({}, state.qFlip, { [k]: false });
       toast(g === "1" ? `Got it. Back in ${gapWords(Number(res.ivl))}.` : "Again in 10 minutes.", "ok"); render(); }));
     on("revGo", "click", () => { const ks = [];   // V13.3: Learn reviews your whole \u2605 pile, whatever Insights is filtered to
-      const keys = learnLeft().map((q) => q.k); if (!keys.length && !ks.length) return;   // V13.5: today's few
+      const left0 = learnLeft(), keys = left0.map((q) => q.k); if (!keys.length && !ks.length) return;   // V13.5: today's few
+      left0.filter((c) => c.lid).forEach((c) => loadLs(c.lid).then(() => { if (state.revS) render(); }));   // V13.6
       state.revS = { keys: keys.length ? keys : ks, i: 0, n: 0, flip: false }; render(); });
     on("revShow", "click", () => { if (state.revS) { state.revS.flip = true; render(); } });
+    document.querySelectorAll("[data-lntab]").forEach((el) => el.addEventListener("click", () => { state.lnTab = el.dataset.lntab; try { localStorage.setItem("fhd.lntab", state.lnTab); } catch {} render(); }));
+    document.querySelectorAll("[data-lnstep]").forEach((el) => el.addEventListener("click", () => { const C = state.camp || {}, L = (C.library || []).filter((x) => (x.kind || "study") === "study"), T = C.today;
+      const ti = Math.max(0, T ? L.findIndex((x) => String(x.id) === String(T.id)) : L.length - 1), i = Number.isInteger(state.lnIdx) ? state.lnIdx : ti;
+      state.lnIdx = Math.min(ti, Math.max(0, i + Number(el.dataset.lnstep))); render(); window.scrollTo(0, 0); }));
     on("revMore", "click", () => { state.revMore = (state.revMore || 0) + ((state.rev || {}).cap || 5); render(); document.getElementById("revGo")?.click(); });
     on("tryChk", "click", async () => { const tr = learnTry(); if (!tr) return; const R = state.rev || (state.rev = {}), on0 = !tr.done;
       R.tried = on0 ? (R.tried || []).concat([tr.id]) : (R.tried || []).filter((x) => String(x) !== String(tr.id)); render();
@@ -10910,7 +11071,7 @@ button.jtile { cursor:pointer; }
       const r = await call("app_srs_cap", { p_code: state.code, p_person: state.meId, p_n: n }); if (r.error) { toast(r.offline ? "No signal." : r.error, "bad"); return; }
       if (state.rev) state.rev.cap = n; state.capEdit = false; toast(`${n} cards a day.`, "ok"); render(); };
     on("capOk", "click", capSave); document.getElementById("capIn")?.addEventListener("keydown", (e) => { if (e.key === "Enter") capSave(); });
-    document.querySelectorAll("[data-qtp]").forEach((el) => el.addEventListener("click", () => { const S0 = qTagSel(), v = "t:" + el.dataset.qtp; S0.has(v) ? S0.delete(v) : S0.add(v); state.qLim = 15; state.qOld = false; state.tpEdit = null; render(); }));
+    document.querySelectorAll("[data-qtp]").forEach((el) => el.addEventListener("click", () => { const S0 = qTagSel(), v = "t:" + el.dataset.qtp, was = S0.has(v); [...S0].filter((x) => x.startsWith("t:")).forEach((x) => S0.delete(x)); if (!was) S0.add(v); state.qLim = 15; state.qOld = false; state.tpEdit = null; render(); }));
     on("tpEd", "click", () => { const one = [...qTagSel()].filter((t) => t.startsWith("t:")); const T = one.length === 1 ? topicOf(one[0].slice(2)) : null; if (T) { state.tpEdit = { id: T.id, name: T.name }; render(); document.getElementById("tpName")?.focus(); } });
     on("tpX", "click", () => { state.tpEdit = null; render(); });
     on("tpSave", "click", async () => { const T = state.tpEdit; if (!T) return; const nm = (document.getElementById("tpName") || {}).value || "";
@@ -10958,16 +11119,8 @@ button.jtile { cursor:pointer; }
     document.querySelectorAll("[data-qdel]").forEach((el) => el.addEventListener("click", async () => {
       const id = Number(el.dataset.qdel), r = await call("app_quote_delete", { p_code: state.code, p_person: state.meId, p_id: id });
       if (r.error) { toast(r.offline ? "No signal. Not deleted." : r.error, "bad"); return; }
-      state.qOpen = null; state.qEdit = null; await loadQuotes(); render(); toastUndo("Deleted.", () => qTrashAct(id, "restore", null, "")); }));
+      state.qOpen = null; state.qEdit = null; await loadQuotes(); render(); toastUndo("Deleted. It's in the bin for 30 days.", () => qTrashAct(id, "restore", null, "")); }));
     document.querySelectorAll("[data-qhide]").forEach((el) => el.addEventListener("click", () => qTrashAct(el.dataset.qhide, "hide", "show", "Removed for you.")));
-    // V13.5. \u2715 hides any note: yours or anyone's, it waits in \u{1F5D1} until you delete it forever there.
-    document.querySelectorAll("[data-qx]").forEach((el) => el.addEventListener("click", async (e) => { e.stopPropagation(); const [id, own] = el.dataset.qx.split("|");
-      const card = el.closest(".qcard"); if (card) card.classList.add("qgoing");
-      const r = own === "1" ? await call("app_quote_delete", { p_code: state.code, p_person: state.meId, p_id: Number(id) })
-        : await call("app_note_trash", { p_code: state.code, p_person: state.meId, p_id: Number(id), p_act: "hide" });
-      if (r.error) { if (card) card.classList.remove("qgoing"); toast(r.offline ? "No signal. Not hidden yet." : r.error, "bad"); return; }
-      if (state.qOpen === "q" + id) state.qOpen = null; await loadQuotes(); render();
-      toastUndo("Hidden. It's in \u{1F5D1}.", () => qTrashAct(id, own === "1" ? "restore" : "show", null, "")); }));
     document.querySelectorAll("[data-qmenu]").forEach((el) => el.addEventListener("click", () => { state.qMenu = el.dataset.qmenu; render(); }));
     document.querySelectorAll("[data-ntr]").forEach((el) => el.addEventListener("click", async () => { const [id, act] = el.dataset.ntr.split("|");
       const go = async () => { const r = await call("app_note_trash", { p_code: state.code, p_person: state.meId, p_id: Number(id), p_act: act });
@@ -11041,47 +11194,56 @@ button.jtile { cursor:pointer; }
   // minutes, then done), today's study and its one action, your \u2605 saved
   // insights (one line each), then every study by habit. The daily new-card
   // number sits quietly beside the review.
-  // V13.5. Learn = remember + apply. One card: today's few minutes of review
-  // (reread, then Again or Got it) and a flame. Then one thing to try today,
-  // from today's study, ticked off. Then two quiet rows: \u2605 Saved and Library.
-  const learnPile = () => { const Q = state.quotes || {}, saved = new Set(Q.saved || []); return familyInsights().filter((q) => saved.has(q.k)); };
-  const learnLeft = () => { const R = state.rev || {}, room = Math.max(0, (R.cap || 5) - (R.todayN || 0) + (state.revMore || 0)); return dueOf(learnPile(), state.revMore || 0).slice(0, room); };
-  function learnTry() {
-    const C = state.camp || {}, T = C.today; if (!T) return null;
-    const E = state.evToday && String(state.evToday.id) === String(T.id) ? state.evToday : null;
-    if (!E) setTimeout(() => loadEvToday(T.id), 0);
-    const D = E && E.data; return { id: T.id, topic: T.topic, title: T.hook || T.title, act: D ? D.act || "" : null, done: (((state.rev || {}).tried) || []).map(String).includes(String(T.id)) };
+  // V13.6. Learn = Read · Recall. Read: one study a day (step back to earlier ones);
+  // reading it puts two questions in your deck. Recall: your deck (those questions
+  // and your ★ insights), a few a day: the question, think, reveal, then rate it.
+  const lsCache = () => state.lsData || (state.lsData = {});
+  async function loadLs(id) { const L = lsCache(); if (L[id] && (L[id].data || L[id].busy)) return L[id];
+    L[id] = { busy: true }; const r = await call("app_lesson", { p_code: state.code, p_person: state.meId, p_id: Number(id) });
+    L[id] = r && !r.error ? { data: r } : { err: (r && r.offline) ? "No signal." : (r && r.error) || "Couldn't open it." }; return L[id]; }
+  function learnPile() {
+    const Q = state.quotes || {}, saved = new Set(Q.saved || []), L = lsCache(), out = [];
+    (((state.rev || {}).deck) || []).forEach((id) => { const D = L[id] && L[id].data;
+      out.push({ k: "l" + id + "a", kind: "lf", lid: id }); if (!D || D.why) out.push({ k: "l" + id + "b", kind: "lw", lid: id }); });
+    return out.concat(familyInsights().filter((q) => saved.has(q.k)).map((q) => Object.assign({ kind: "ins" }, q)));
   }
-  function evidenceView(C) {
-    const L = C.library || [], O = state.cfOpen || {};
-    const Q = state.quotes; if (!Q || (!Q.list && !Q.err)) { if (!(Q && Q.busy)) setTimeout(() => loadQuotes(), 0); }
-    if (!state.rev) setTimeout(() => loadReviews().then(() => render()), 0);
-    const head = `<div class="htabh"><h2>Learn</h2></div>`;
-    const R = state.rev || {}, pile = learnPile(), left = learnLeft(), done = R.todayN || 0, tot = Math.max(done + left.length, 1), stk = R.streak || 0;
-    const anyDue = dueOf(pile, (state.revMore || 0) + (R.cap || 5)).length > 0;
-    const mins = Math.max(1, Math.round(left.length * 20 / 60));
+  const learnLeft = () => { const R = state.rev || {}, room = Math.max(0, (R.cap || 5) - (R.todayN || 0) + (state.revMore || 0)); return dueOf(learnPile(), state.revMore || 0).slice(0, room); };
+  function learnTry() { return null; }
+  function readView(C) {
+    const L = (C.library || []).filter((x) => (x.kind || "study") === "study"), T = C.today; if (!L.length) return `<p class="lnh">The first studies are on their way.</p>`;
+    const ti = Math.max(0, T ? L.findIndex((x) => String(x.id) === String(T.id)) : L.length - 1);
+    const i = Number.isInteger(state.lnIdx) ? Math.min(Math.max(0, state.lnIdx), ti) : ti, x = L[i], E = lsCache()[x.id];
+    if (!E) setTimeout(() => loadLs(x.id).then(() => render()), 0);
+    const D = E && E.data, R = state.rev || {}, inDeck = (R.deck || []).map(String).includes(String(x.id));
+    if (D && R.deck && !inDeck && !readView.adding) { readView.adding = true;   // reading it puts its questions in your deck
+      call("app_deck_add", { p_code: state.code, p_person: state.meId, p_lesson: Number(x.id) }).then((r) => { readView.adding = false;
+        if (r && !r.error) { R.deck = (R.deck || []).concat([x.id]); toast(`${D.why ? 2 : 1} question${D.why ? "s" : ""} added to Recall`, "ok"); render(); } }); }
+    const [, , th] = cfTopic(x.topic);
+    return `<div class="lnread"><div class="lnnav"><button type="button" class="jnav" data-lnstep="-1" aria-label="Earlier study" ${i <= 0 ? "disabled" : ""}>‹</button><span>${i === ti ? "Today's study" : `${ti - i} study${ti - i === 1 ? "" : "s"} back`}</span><button type="button" class="jnav" data-lnstep="1" aria-label="Later study" ${i >= ti ? "disabled" : ""}>›</button></div>
+      <article class="evtoday pf lnart" style="--tc:${th}">${D ? proofCard(D, "ls") : E && E.err ? `<p class="hint bad">${esc(E.err)}</p>` : `<h3 class="lstitle">${esc(x.hook || x.title)}</h3><p class="hint">Opening…</p>`}</article>
+      ${D && inDeck ? `<p class="lnin">✓ Its questions are in your Recall deck</p>` : ""}</div>`;
+  }
+  function recallView() {
+    const R = state.rev || {}, pile = learnPile(), left = learnLeft(), done = R.todayN || 0, stk = R.streak || 0;
+    const anyDue = dueOf(pile, (state.revMore || 0) + (R.cap || 5)).length > 0, mins = Math.max(1, Math.round(left.length * 25 / 60));
     const dots = Array.from({ length: Math.min(12, done + left.length) }, (_, i) => `<i class="${i < done ? "on" : ""}"></i>`).join("");
+    const nA = pile.filter((c) => c.kind !== "ins").length, nI = pile.length - nA;
     const cap = state.capEdit ? `<span class="evcap">Cards a day <input class="field qcapin" id="capIn" inputmode="numeric" maxlength="3" value="${R.cap || 5}" aria-label="Cards a day"><button type="button" class="linkbtn" id="capOk">Save</button></span>`
       : `<button type="button" class="linkbtn evcap" id="capEd" aria-label="Cards a day: ${R.cap || 5}. Change">${R.cap || 5} a day</button>`;
-    const hero = `<section class="lnhero" aria-label="Today's review">
-      <div class="lnrow"><p class="lntt">${!pile.length ? "Nothing to review yet" : left.length ? `Today \u00b7 ~${mins} min` : "\u2713 Done for today"}</p><span class="lnstk${stk ? "" : " cold"}" aria-label="${stk}-day learning streak">\u{1F525} ${stk}</span></div>
-      ${pile.length ? `<div class="lndots" aria-label="${done} of ${done + left.length} cards today">${dots}<small>${left.length ? `${left.length} card${left.length === 1 ? "" : "s"}` : `${done} reviewed`}</small></div>` : `<p class="lnh">\u2606 an insight in Insights; it comes back here to keep.</p>`}
-      ${left.length ? `<button type="button" class="btn lngo" id="revGo">Start</button>` : anyDue ? `<button type="button" class="linkbtn lnmore" id="revMore">Review ${R.cap || 5} more</button>` : ""}
-      <p class="lncap">${cap}</p></section>`;
-    const tr = learnTry();
-    const tryCard = tr ? (() => { const [, ti, th] = cfTopic(tr.topic);
-      return `<section class="lntry${tr.done ? " done" : ""}" style="--tc:${th}" aria-label="Try this today"><p class="lnty"><span aria-hidden="true">${ti}</span> TRY THIS TODAY</p>
-        <div class="lntrow"><button type="button" class="lnchk" id="tryChk" aria-pressed="${tr.done}" aria-label="${tr.done ? "Done. Tap to undo" : "Mark done"}">${tr.done ? "\u2713" : ""}</button>
-          <p class="lnact">${tr.act === null ? "Opening\u2026" : esc(tr.act || tr.title)}</p></div>
-        <button type="button" class="linkbtn lnwhy" data-lesson="${tr.id}">Why: ${esc(tr.title)} \u203a</button></section>`; })() : "";
-    const ST = L.filter((x) => (x.kind || "study") === "study");
-    const line = (q) => state.qOpen === q.k ? insightCard(q)
-      : `<button type="button" class="evline" data-qopen="${q.k}"><b>${esc(q.w || (q.own ? "You" : firstName({ name: q.a })))}</b><span>${esc(String(q.t || "").replace(/\s+/g, " ").slice(0, 90))}</span></button>`;
-    const byHabit = CF_TOPICS.map(([t, icon]) => { const xs = ST.filter((x) => x.topic === t); if (!xs.length) return "";
-        return `<div class="evgrp"><p class="evgh"><span aria-hidden="true">${icon}</span> ${esc(catName(t))} <small>${xs.length}</small></p><div class="cfrow">${xs.map(cfCard).join("")}</div></div>`; }).join("");
-    const fold = (key, label, n, body) => `<div class="evsec${O[key] ? " on" : ""}"><button type="button" class="evrow" data-cfsec="${key}" aria-expanded="${!!O[key]}"><b>${label}</b><small>${n}</small><i aria-hidden="true">${O[key] ? "\u2212" : "\u203a"}</i></button>${O[key] ? body : ""}</div>`;
-    return `<section class="htab hcamp hev hlearn" aria-label="Learn">${head}${hero}${tryCard}
-      <div class="evrows">${fold("__saved", "\u2605 Saved", String(pile.length), pile.length ? `<div class="evlist">${pile.map(line).join("")}</div>` : `<p class="lnh">Nothing saved yet.</p>`)}${fold("__arch", "Library", String(ST.length), byHabit)}</div>
+    return `<section class="lnhero" aria-label="Today's recall">
+      <div class="lnrow"><p class="lntt">${!pile.length ? "Your deck is empty" : left.length ? `${left.length} card${left.length === 1 ? "" : "s"} · ~${mins} min` : "✓ Done for today"}</p><span class="lnstk${stk ? "" : " cold"}" aria-label="${stk}-day learning streak">\u{1F525} ${stk}</span></div>
+      ${pile.length ? `<div class="lndots" aria-label="${done} of ${done + left.length} cards today">${dots}<small>${left.length ? "to recall today" : `${done} recalled`}</small></div>` : `<p class="lnh">Read a study (its questions join here) or ☆ an insight in Insights.</p>`}
+      ${left.length ? `<button type="button" class="btn lngo" id="revGo">Start</button>` : anyDue ? `<button type="button" class="linkbtn lnmore" id="revMore">Recall ${R.cap || 5} more</button>` : ""}
+      <p class="lncap">${pile.length ? `<span class="lndeck">${nA} from studies · ${nI} insight${nI === 1 ? "" : "s"}</span> · ` : ""}${cap}</p></section>`;
+  }
+  function evidenceView(C) {
+    const Q = state.quotes; if (!Q || (!Q.list && !Q.err)) { if (!(Q && Q.busy)) setTimeout(() => loadQuotes(), 0); }
+    if (!state.rev) setTimeout(() => loadReviews().then(() => render()), 0);
+    if (state.lnTab === undefined) { try { state.lnTab = localStorage.getItem("fhd.lntab") || "read"; } catch { state.lnTab = "read"; } }   // V13.6: Learn opens where you left it
+    const tabN = state.lnTab === "recall" ? "recall" : "read", due = learnLeft().length;
+    return `<section class="htab hcamp hev hlearn" aria-label="Learn"><div class="htabh"><h2>Learn</h2></div>
+      <div class="lntabs" role="tablist" aria-label="Read or Recall"><button type="button" role="tab" data-lntab="read" aria-selected="${tabN === "read"}">Read</button><button type="button" role="tab" data-lntab="recall" aria-selected="${tabN === "recall"}">Recall${due ? ` <small>${due}</small>` : ""}</button></div>
+      ${tabN === "read" ? readView(C) : recallView()}
       ${revSheet()}</section>`;
   }
   function essayForm() {
@@ -14709,20 +14871,21 @@ button.jtile { cursor:pointer; }
       const val = k === "bp" ? (x.v != null && x.v2 != null ? `${fmtNum(x.v)}/${fmtNum(x.v2)}` : null)
         : x.v != null ? fmtNum(k === "waist_in" && units.w === "kg" ? Math.round(x.v * 2.54 * 10) / 10 : x.v) : null;
       const u = k === "waist_in" && units.w === "kg" ? "cm" : unit;
-      return `<li class="xrow2">
-          <span class="xl">${esc(label)}${mode === "last" && x.date && val ? `<small>${x.date === todayISO() ? "today" : esc(shortDay(x.date))}</small>` : ""}${gl(k)}</span>
-          ${ed ? `<input class="field xin" id="xIn" data-x="${k}" inputmode="${k === "bp" ? "text" : "decimal"}" enterkeyhint="done" autocomplete="off" placeholder="${k === "bp" ? "120/80" : "0"}" value="${esc(val || "")}" aria-label="${esc(label)}">`
-            : `<button type="button" class="xv${val ? "" : " nil"}" data-xedit="${k}">${val ? esc(val) : "+ log"}</button>`}
+      // V13.6. The same clear box on every marker: today's value in it, the last one under the name.
+      const isToday = mode !== "last" || x.date === todayISO(), boxV = isToday ? val || "" : "";
+      return `<li class="xrow2 xrow3">
+          <span class="xl">${esc(label)}${mode === "last" && x.date && val && !isToday ? `<small>last ${esc(val)} \u00b7 ${esc(shortDay(x.date))}</small>` : ""}${gl(k)}</span>
+          <input class="field xin xbox" id="xb_${esc(k)}" data-x="${k}" data-v0="${esc(boxV)}" inputmode="${k === "bp" ? "text" : "decimal"}" enterkeyhint="done" autocomplete="off" placeholder="${k === "bp" ? "120/80" : "\u2013"}" value="${esc(boxV)}" aria-label="${esc(label)}${u ? ", " + esc(u) : ""}">
           <em>${esc(u)}</em>${editBar(D, page, k)}</li>${mode === "last" ? miniPlot(((D.xh || {})[k] || []), (v) => fmtNum(k === "waist_in" && units.w === "kg" ? Math.round(v * 2.54 * 10) / 10 : v), k === "bp" ? (D.xh || {}).bp2 : null) : ""}`;
     };
     const pick = D.xpick === page;
     // V5.4. Your own measures sit with the built-in ones.
     const mine = (D.custom || []).filter((c) => c.page === page && "c:" + c.id !== bm && shownX(page, "c:" + c.id));
-    const crow = (c) => { const ed = D.xedit === "c:" + c.id, val = c.v != null ? fmtNum(Number(c.v)) : null;
-      return `<li class="xrow2">
-          <span class="xl">${esc(c.n)}${page === "weight" && c.date && val ? `<small>${c.date === todayISO() ? "today" : esc(shortDay(c.date))}</small>` : ""}${gl("c:" + c.id)}</span>
-          ${ed ? `<input class="field xin" id="xIn" data-x="c:${esc(c.id)}" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="0" value="${esc(val || "")}" aria-label="${esc(c.n)}">`
-            : `<button type="button" class="xv${val ? "" : " nil"}" data-xedit="c:${esc(c.id)}">${val ? esc(val) : "+ log"}</button>`}
+    const crow = (c) => { const ed = false, val = c.v != null ? fmtNum(Number(c.v)) : null;
+      return `<li class="xrow2 xrow3">
+          ${(() => { const isT = page !== "weight" || c.date === todayISO(), bv = isT ? val || "" : "";
+            return `<span class="xl">${esc(c.n)}${page === "weight" && c.date && val && !isT ? `<small>last ${esc(val)} \u00b7 ${esc(shortDay(c.date))}</small>` : ""}${gl("c:" + c.id)}</span>
+          <input class="field xin xbox" id="xb_c_${esc(c.id)}" data-x="c:${esc(c.id)}" data-v0="${esc(bv)}" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="\u2013" value="${esc(bv)}" aria-label="${esc(c.n)}">`; })()}
           <em>${esc(c.u || "")}</em>${editBar(D, page, "c:" + c.id)}</li>${page === "weight" ? miniPlot(c.hist || [], (v) => fmtNum(Number(v))) : ""}`; };
     return `${on.length || mine.length ? `<section class="card dsec dmini xcard2" style="--dc:var(--diet)"><ul class="xlist">${on.map(row).join("")}${mine.map(crow).join("")}</ul>
         ${D.msg && D.msgFor === "extra" ? `<p class="hint bad">${esc(D.msg)}</p>` : ""}</section>` : ""}
@@ -14952,12 +15115,14 @@ button.jtile { cursor:pointer; }
         await loadExtras(); render(); };
       gin.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); gin.blur(); } });
       gin.addEventListener("blur", commit); }
-    const xin = document.getElementById("xIn");
-    if (xin) {
+    // V13.6. Every marker has its own box; it saves when you press Done or move on.
+    document.querySelectorAll("#xIn, .xbox").forEach((xin) => {
       let done = false;
       const commit = async () => {
-        if (done) return; done = true;
+        if (done || repainting) return;
         const k = xin.dataset.x, raw = (xin.value || "").trim();
+        if (xin.classList.contains("xbox") && raw === (xin.dataset.v0 || "")) return;   // nothing changed
+        done = true;
         D.xedit = null;
         if (!raw) { render(); return; }
         const day = D.page === "macros" ? D.day || todayISO() : todayISO();
@@ -14980,10 +15145,11 @@ button.jtile { cursor:pointer; }
         if (res.error) { D.msg = res.offline ? "No signal. Not saved yet." : res.error; D.msgFor = "extra"; }
         else if (D.msgFor === "extra") D.msg = null;
         await loadExtras(); render();
+        if (!res.error) toast("Saved \u2713", "ok");
       };
       xin.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); xin.blur(); } });
       xin.addEventListener("blur", commit);
-    }
+    });
     // V4.6. Weight in lb or kg; body fat ranges, pictured.
     document.querySelectorAll("[data-wu]").forEach((el) =>
       el.addEventListener("click", () => { units.w = el.dataset.wu; render(); }));
@@ -20005,16 +20171,20 @@ button.jtile { cursor:pointer; }
     document.querySelectorAll("[data-catprog]").forEach((el) => el.addEventListener("click", () => { state.catProg = el.dataset.catprog; state.jOff = 0; render(); }));
     // V13.4. Rename one of your own categories.
     // V13.5. Me's progress chart: a chip or a swipe picks the habit; W \u00b7 M \u00b7 Y the span.
-    const mtPick = (k) => { const T = state.meTr || (state.meTr = {}); T.k = k; try { localStorage.setItem("fhd.metr", k); } catch {} render();
+    const mtPick = (k) => { const T = state.meTr || (state.meTr = {}); T.k = k; T.tip = null; try { localStorage.setItem("fhd.metr", k); } catch {} render();
  };
     { const ch = document.querySelector('.mtc[aria-pressed="true"]'), row = ch && ch.parentElement;   // keep the chosen chip in view
       if (row) row.scrollLeft = Math.max(0, ch.offsetLeft - row.offsetLeft - (row.clientWidth - ch.offsetWidth) / 2); }
     document.querySelectorAll("[data-mtk]").forEach((el) => el.addEventListener("click", () => mtPick(el.dataset.mtk)));
-    document.querySelectorAll("[data-mtspan]").forEach((el) => el.addEventListener("click", () => { (state.meTr || (state.meTr = {})).span = el.dataset.mtspan; render(); }));
+    document.querySelectorAll("[data-mtspan]").forEach((el) => el.addEventListener("click", () => { const T = state.meTr || (state.meTr = {}); T.span = el.dataset.mtspan; T.tip = null; render(); }));
+    // V13.6. Tap a point for its day; Edit opens that day of the habit.
+    document.querySelectorAll("[data-mttip]").forEach((el) => el.addEventListener("click", (e) => { e.stopPropagation(); const T = state.meTr || (state.meTr = {}), i = Number(el.dataset.mttip); T.tip = T.tip === i ? null : i; render(); }));
+    document.querySelectorAll("[data-mtedit]").forEach((el) => el.addEventListener("click", async () => { const [k, iso] = el.dataset.mtedit.split("|"); (state.meTr || {}).tip = null;
+      await openExercise(k); if (state.view !== "board" && state.goDay && iso !== todayISO()) await state.goDay(iso); }));
     { const c = document.getElementById("mtCard"); if (c) { let x0 = null, y0 = null;
       c.addEventListener("touchstart", (e) => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; }, { passive: true });
       c.addEventListener("touchend", (e) => { if (x0 === null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
-        if (Math.abs(dx) < 50 || Math.abs(dy) > Math.abs(dx)) return; const T = state.meTr || {}, ks = T.keys || [], i = ks.indexOf(document.querySelector('.mtc[aria-pressed="true"]')?.dataset.mtk);
+        if (Math.abs(dx) < 50 || Math.abs(dy) > Math.abs(dx)) return; const T = state.meTr || {}, ks = T.keys || [], i = ks.indexOf(T.cur);
         const j = i + (dx < 0 ? 1 : -1); if (j >= 0 && j < ks.length) mtPick(ks[j]); }, { passive: true }); } }
     document.querySelectorAll("[data-catren]").forEach((el) => el.addEventListener("click", () => { const c = myCats().find((x) => x.id === el.dataset.catren); if (!c) return;
       state.catRen = { id: c.id, name: c.name }; render(); const f = document.getElementById("crName"); if (f) { f.focus(); f.select(); } }));
