@@ -4488,6 +4488,35 @@ button.jtile { cursor:pointer; }
 .qmore-sentinel { height:1px; }
 /* ---------- V13.5: see progress, one Tribe view, remember + apply ---------- */
 /*V135CSS*/
+/* V13.7: Insights text full width (\u2606 sits in the author line); Add on threads */
+.qclean.qfam { padding-right:0; }
+.qfam.qclean .qbody .qsrc { padding-right:30px; }
+.qfam.qclean .qbody .qsrc:empty, .qfam.qclean .qbody > .qt:first-child { padding-right:30px; }
+.qrc { display:block; margin-top:8px; font-size:12.5px; color:var(--muted); }
+.qthread { margin:0 24px 16px; padding-top:10px; border-top:1px solid color-mix(in oklab, var(--ink) 8%, transparent); }
+.qrep { margin:0 0 8px; font-size:14.5px; line-height:1.45; color:var(--ink-2); overflow-wrap:anywhere; } .qrep b { color:var(--ink); margin-right:4px; } .qrep small { color:var(--muted); font-size:11.5px; }
+.qrx { border:none; background:none; color:var(--muted); font-size:15px; cursor:pointer; padding:0 4px; }
+.qradd { display:flex; gap:8px; align-items:center; margin-top:6px; }
+.qradd input { flex:1; height:38px; margin:0; border-radius:999px; padding:0 14px; font-size:16px; }
+.qrsend { flex:none; width:36px; height:36px; border:none; border-radius:50%; background:var(--accent, #c9a45c); color:#17130a; font-size:17px; font-weight:800; cursor:pointer; }
+/* V13.7: a shared photo shows whole (no crop), over a soft blur of itself */
+.snimg, .snap .snmedia .snimg, .snpimg { object-fit:contain !important; z-index:1; }
+.snmedia, .snprev { background:#000; }
+.snblur { position:absolute; inset:-30px; z-index:0; background-size:cover; background-position:center; filter:blur(28px) brightness(.55); }
+.sdsheet .sdimg { object-fit:contain; background:#000; }
+.snmedia .sncap, .snprev .snptop, .snprev .snpcap, .snprev .snpbot { z-index:2; }
+/* V13.7: Tribe text tabs */
+.tbtabs2 { display:flex; gap:18px; overflow-x:auto; scrollbar-width:none; margin:6px 0 4px; border-bottom:1px solid color-mix(in oklab, var(--ink) 8%, transparent); }
+.tbtabs2::-webkit-scrollbar { display:none; }
+.tbtab { flex:none; padding:8px 0 9px; border:none; border-bottom:2px solid transparent; margin-bottom:-1px; background:none; color:var(--muted); font:inherit; font-size:15px; font-weight:600; cursor:pointer; white-space:nowrap; }
+.tbtab[aria-selected="true"] { color:var(--ink); border-bottom-color:var(--accent, #c9a45c); }
+/* V13.7: Me chart, essentials only, picked from text tabs */
+.mttabs { display:flex; gap:18px; overflow-x:auto; scrollbar-width:none; margin:4px 0 10px; padding:0 2px; border-bottom:1px solid color-mix(in oklab, var(--ink) 8%, transparent); -webkit-overflow-scrolling:touch; }
+.mttabs::-webkit-scrollbar { display:none; }
+.mttab { flex:none; padding:8px 0 9px; border:none; border-bottom:2px solid transparent; margin-bottom:-1px; background:none; color:var(--muted); font:inherit; font-size:15px; font-weight:600; cursor:pointer; white-space:nowrap; }
+.mttab[aria-selected="true"] { color:var(--ink); border-bottom-color:var(--tc); }
+.mtdays { margin:0; font-size:15px; color:var(--muted); } .mtdays b { font-size:28px; font-weight:800; color:var(--ink); margin-right:4px; font-variant-numeric:tabular-nums; }
+.mthead { align-items:center; }
 /* V13.6: Learn = Read \u00b7 Recall */
 .hlearn .lntabs { display:flex; justify-content:center; gap:4px; margin:2px auto 14px; padding:3px; width:max-content; border-radius:12px; background:color-mix(in oklab, var(--ink) 6%, transparent); }
 .hlearn .lntabs button { border:none; background:none; color:var(--muted); font:inherit; font-size:14.5px; font-weight:700; padding:7px 22px; border-radius:9px; cursor:pointer; }
@@ -4622,7 +4651,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 
   // Bump this when the file changes, so you can tell at a glance which
   // version a phone is actually running after a deploy.
-  const APP_VERSION = "13.6";
+  const APP_VERSION = "13.7";
 
   /* ---------- tiny helpers ---------------------------------------- */
   const app = document.getElementById("app");
@@ -4796,11 +4825,12 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
            "schedule should revolve around it. The bed is for sleeping only — " +
            "do anything else in it and your brain learns to associate it with " +
            "being awake. Same time, same place, weekends included." },
-    { bit:6,  t:"Light",        sub:"on waking",        long:"Morning light",
-      full:"View bright light within 15 to 30 minutes of waking, at about the " +
-           "same time each day. Aim for 10 minutes of sunlight, and wake at the " +
-           "same hour on weekends too. A light therapy device works if you are " +
-           "up before the sun." },
+    { bit:9,  t:"Last meal",    sub:"4h before",        long:"Last meal 4h before bed",
+      full:"Finish eating at least four hours before bed, and avoid fluids in " +
+           "the last two. A body still digesting sleeps worse: eating close to " +
+           "bed makes a large metabolic demand, swings blood glucose, reduces " +
+           "melatonin, and works against the fall in core body temperature that " +
+           "sleep depends on." },
     { bit:7,  t:"Wind-down",    sub:"the last hour",    long:"The wind-down hour",
       full:"Warm, dim lighting for the hour before bed — a red light is better " +
            "still — and screens down for at least that hour. Unwinding is " +
@@ -4826,12 +4856,11 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
            "Caffeine still in your system near bedtime also disrupts your sleep " +
            "phases and the quality of the later night. Swap to herbal tea or " +
            "another relaxing drink, ideally two hours before bed." },
-    { bit:9,  t:"Last meal",    sub:"4h before",        long:"Last meal 4h before bed",
-      full:"Finish eating at least four hours before bed, and avoid fluids in " +
-           "the last two. A body still digesting sleeps worse: eating close to " +
-           "bed makes a large metabolic demand, swings blood glucose, reduces " +
-           "melatonin, and works against the fall in core body temperature that " +
-           "sleep depends on." },
+    { bit:6,  t:"Light",        sub:"on waking",        long:"Morning light",
+      full:"View bright light within 15 to 30 minutes of waking, at about the " +
+           "same time each day. Aim for 10 minutes of sunlight, and wake at the " +
+           "same hour on weekends too. A light therapy device works if you are " +
+           "up before the sun." },
     { bit:11, t:"Exercise early", sub:"not within 3h",  long:"Exercise early",
       full:"Keep strenuous exercise out of the last three hours before bed. It " +
            "makes it harder for the brain to wind down. Train earlier in the " +
@@ -5451,7 +5480,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
         <div class="stdbtns"><button type="button" class="btn-quiet" id="sdX">Cancel</button><button type="button" class="btn" id="sdGo" ${D.busy ? "disabled" : ""}>${D.busy ? "Sharing…" : "Share"}</button></div>
       </div>`;
     return `<div class="snprev" role="dialog" aria-label="Share a win">
-        <img class="snpimg" src="${esc(D.img)}" alt="Your photo">
+        <div class="snblur" style="background-image:url('${esc(D.thumb || D.img)}')" aria-hidden="true"></div><img class="snpimg" src="${esc(D.img)}" alt="Your photo">
         <header class="snptop"><button type="button" class="camb" id="sdX" aria-label="Cancel">\u2715</button><button type="button" class="camb" id="sdCapGo" aria-label="Add a caption">Aa</button></header>
         <div class="snpcap${D.caption || D.capOpen ? " on" : ""}"><input id="sdCap" maxlength="80" autocomplete="off" enterkeyhint="done" placeholder="Add a caption" value="${esc(D.caption || "")}" aria-label="Caption"></div>
         <footer class="snpbot">${D.err ? `<p class="hint bad">${esc(D.err)}</p>` : ""}<button type="button" class="snsend" id="sdGo" ${D.busy ? "disabled" : ""}>${D.busy ? "Sending\u2026" : "Send to Story \u203a"}</button></footer></div>`;
@@ -6037,7 +6066,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     const cms = (D && D.list) || [];
     const cm = (c) => `<p class="cmt"><b>${c.mine ? "You" : esc(firstName(c))}</b> ${esc(c.body)}${c.del ? ` <button type="button" class="cmx" data-dcdel="${c.id}|${id}" aria-label="Delete this comment">\u00d7</button>` : ""}</p>`;
     const media = loading ? `<p class="stwait">Loading\u2026</p>`
-      : w ? (w.img ? `<img class="snimg" src="${esc(w.img)}" alt="${mine ? "Your" : esc(first) + "'s"} photo">${w.caption ? `<p class="sncap">${esc(w.caption)}</p>` : ""}` : `<div class="sntxt">${winText(w, "big")}</div>`)
+      : w ? (w.img ? `<div class="snblur" style="background-image:url('${esc(w.thumb || w.img)}')" aria-hidden="true"></div><img class="snimg" src="${esc(w.img)}" alt="${mine ? "Your" : esc(first) + "'s"} photo">${w.caption ? `<p class="sncap">${esc(w.caption)}</p>` : ""}` : `<div class="sntxt">${winText(w, "big")}</div>`)
       : `<ul class="stnums stbig">${storyNums(p)}</ul>`;
     const paused = !!state.snThread || !!state.snPaused;
     return `<div class="story stfull snap${paused ? " paused" : ""}" role="dialog" aria-label="${mine ? "Your story" : esc(x.name) + "'s story"}" data-snap="${id}">
@@ -10048,67 +10077,52 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       if (!rows.length) return "";
       const T = state.meTr || (state.meTr = {});
       if (!T.k) { try { T.k = localStorage.getItem("fhd.metr") || ""; } catch {} }
-      const isG = String(T.k).startsWith("g:") && groups.some(([g]) => "g:" + g === T.k);
-      const k = isG ? T.k : rows.some(([x]) => x === T.k) ? T.k : rows.some(([x]) => x === "steps") ? "steps" : rows[0][0];
-      const G = isG ? groups.find(([g]) => "g:" + g === k) : null, keys = G ? G[1] : [k];
-      const col = G ? catTint(G[0]) : rows.find(([x]) => x === k)[1];
+      // V13.7. The chart is one habit: picked from the text tabs above it (or a swipe).
+      // It shows the essentials only: days at goal, the daily line and the goal line.
+      const k = rows.some(([x]) => x === T.k) ? T.k : rows.some(([x]) => x === "steps") ? "steps" : rows[0][0];
+      const col = rows.find(([x]) => x === k)[1];
       T.keys = rows.map(([x]) => x); T.cur = k;
       const span = ["w", "m", "y"].includes(T.span) ? T.span : "m", n = span === "w" ? 7 : span === "m" ? 30 : 364, today = todayISO();
-      const days = Array.from({ length: 2 * n }, (_, i) => shiftISO(today, i - (2 * n - 1)));
-      const m0 = me();
-      const perHabit = keys.map((hk) => { const P0 = habitSpan(hk, days), done = STD[hk] && STD[hk].hk === "done";
-        const std = hk === "rise" || hk === "rest" ? (hasTarget(m0, hk) ? target(m0, hk) : STD[hk].def) : stdOf(m0, hk);
-        return P0.map((pt) => { let pc = null;
-          if (pt.iso === today) { const t = pctToday(hk); if (t !== null && t !== undefined) pc = t; }
-          if (pc === null && pt.v !== null) { if (done) pc = 100;
-            else if (hk === "weight") { const g = bioGoal("weight") || Number(std); pc = g > 0 ? Math.round(pt.v / g * 100) : null; }
-            else { const r = stdPct(hk, pt.v, std); pc = r === null || r === undefined || isNaN(r) ? null : r; } }
-          return { iso: pt.iso, v: pt.v, pc }; }); });
+      const days = Array.from({ length: n }, (_, i) => shiftISO(today, i - (n - 1)));
+      const m0 = me(), P0 = habitSpan(k, days), done = STD[k] && STD[k].hk === "done";
+      const std = k === "rise" || k === "rest" ? (hasTarget(m0, k) ? target(m0, k) : STD[k].def) : stdOf(m0, k);
+      const cur = P0.map((pt) => { let pc = null;
+        if (pt.iso === today) { const t = pctToday(k); if (t !== null && t !== undefined) pc = t; }
+        if (pc === null && pt.v !== null) { if (done) pc = 100;
+          else if (k === "weight") { const g = bioGoal("weight") || Number(std); pc = g > 0 ? Math.round(pt.v / g * 100) : null; }
+          else { const r = stdPct(k, pt.v, std); pc = r === null || r === undefined || isNaN(r) ? null : r; } }
+        return { iso: pt.iso, v: pt.v, pc }; });
       const avg = (xs) => { const L = xs.filter((x) => x !== null && x !== undefined); return L.length ? L.reduce((s0, x) => s0 + x, 0) / L.length : null; };
-      // A category's day is the average of its habits' % that day.
-      const pts = days.map((iso, i) => ({ iso, v: G ? null : perHabit[0][i].v, pc: avg(perHabit.map((h) => h[i].pc)), parts: G ? perHabit.map((h, j) => [keys[j], h[i].pc]) : null }));
-      const prev = pts.slice(0, n), cur = pts.slice(n);
-      const series = span === "y" ? Array.from({ length: 52 }, (_, w) => ({ iso: cur[w * 7].iso, end: cur[w * 7 + 6].iso, pc: avg(cur.slice(w * 7, w * 7 + 7).map((x) => x.pc)), v: avg(cur.slice(w * 7, w * 7 + 7).map((x) => x.v)), wk: true })) : cur;
-      const aNow = avg(cur.map((x) => x.pc)), aPrev = avg(prev.map((x) => x.pc)), logged = cur.filter((x) => x.pc !== null).length;
-      const hitN = cur.filter((x) => x.pc !== null && x.pc >= 100).length, cons = Math.round(hitN / n * 100);
-      // Streak: days at goal in a row, up to today (today still open counts if met, else from yesterday).
-      const all = pts; let stk = 0; for (let i = all.length - 1; i >= 0; i--) { const x = all[i]; if (x.pc !== null && x.pc >= 100) stk++; else if (i === all.length - 1) continue; else break; }
-      let best = 0, run = 0; all.forEach((x) => { if (x.pc !== null && x.pc >= 100) { run++; best = Math.max(best, run); } else run = 0; });
-      const rawAvg = G ? null : avg(cur.map((x) => x.v)), delta = aNow !== null && aPrev !== null ? Math.round(aNow - aPrev) : null;
+      const series = span === "y" ? Array.from({ length: 52 }, (_, w) => ({ iso: cur[w * 7].iso, pc: avg(cur.slice(w * 7, w * 7 + 7).map((x) => x.pc)), v: avg(cur.slice(w * 7, w * 7 + 7).map((x) => x.v)), wk: true })) : cur;
+      const logged = cur.filter((x) => x.pc !== null).length, hitN = cur.filter((x) => x.pc !== null && x.pc >= 100).length;
       const W = 320, H = 132, L0 = 6, R0 = 6, T0 = 14, B0 = 18, top = Math.max(150, Math.min(200, Math.ceil(Math.max(0, ...series.map((x) => x.pc || 0)) / 25) * 25));
       const X = (i) => L0 + (series.length < 2 ? 0 : i * (W - L0 - R0) / (series.length - 1)), Y = (pc) => T0 + (H - T0 - B0) * (1 - Math.min(top, Math.max(0, pc)) / top);
-      const pathOf = (vals) => { let d = "", a2 = "", seg = []; const flush = () => { if (!seg.length) return;
-          d += "M" + seg.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join("L");
-          if (seg.length > 1) a2 += `M${seg[0][0].toFixed(1)},${Y(0).toFixed(1)}L` + seg.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join("L") + `L${seg[seg.length - 1][0].toFixed(1)},${Y(0).toFixed(1)}Z`; seg = []; };
-        vals.forEach((v, i) => { if (v === null) flush(); else seg.push([X(i), Y(v)]); }); flush(); return [d, a2]; };
-      const [line, area] = pathOf(series.map((x) => x.pc));
-      // The 7-day average: each day, the mean of the logged days in the 7 ending there.
-      const ma = span === "y" ? null : cur.map((x, i) => { const j = n + i; return avg(pts.slice(Math.max(0, j - 6), j + 1).map((y) => y.pc)); });
-      const [maLine] = ma ? pathOf(ma) : [""];
+      let line = "", area = "", seg = [];
+      const flush = () => { if (!seg.length) return; line += "M" + seg.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join("L");
+        if (seg.length > 1) area += `M${seg[0][0].toFixed(1)},${Y(0).toFixed(1)}L` + seg.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join("L") + `L${seg[seg.length - 1][0].toFixed(1)},${Y(0).toFixed(1)}Z`; seg = []; };
+      series.forEach((x, i) => { if (x.pc === null) flush(); else seg.push([X(i), Y(x.pc)]); }); flush();
       const tip = Number.isInteger(T.tip) && T.tip >= 0 && T.tip < series.length && series[T.tip].pc !== null ? T.tip : null;
       const dots = series.map((x, i) => x.pc === null ? "" : `<circle cx="${X(i).toFixed(1)}" cy="${Y(x.pc).toFixed(1)}" r="${span === "y" ? 2.4 : span === "m" ? 2.6 : 3.6}" class="${x.pc >= 100 ? "hit" : ""}${tip === i ? " on" : ""}"/>`).join("");
       const MS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], md = (iso) => `${MS[Number(iso.slice(5, 7)) - 1]} ${Number(iso.slice(8, 10))}`;
       const labs = span === "w" ? series.map((x, i) => [i, WD[(new Date(x.iso + "T00:00:00Z").getUTCDay() + 6) % 7]])
         : span === "m" ? [[0, md(series[0].iso)], [14, md(series[14].iso)], [29, "Today"]]
         : [0, 13, 26, 39].map((i) => [i, MS[Number(series[i].iso.slice(5, 7)) - 1]]).concat([[51, "Now"]]);
-      const name = G ? catName(G[0]) : STD[k].short || STD[k].label;
-      const valWords = (x) => G ? (x.parts || []).filter(([, pc]) => pc !== null).map(([hk, pc]) => `${STD[hk].short || STD[hk].label} ${Math.round(pc)}%`).join(" · ") || ""
-        : x.v === null ? "" : STD[k] && STD[k].hk === "done" ? "done" : stdWords(k, k === "steps" || k === "dd" || k === "tasks" || !x.wk ? (x.wk ? Math.round(x.v) : x.v) : Math.round(x.v * 10) / 10);
+      const valW = (x) => x.v === null ? "" : done ? "done" : stdWords(k, x.wk ? (k === "steps" || k === "dd" || k === "tasks" ? Math.round(x.v) : Math.round(x.v * 10) / 10) : x.v);
       const bub = tip === null ? "" : (() => { const x = series[tip], lp = Math.min(84, Math.max(16, X(tip) / W * 100));
-        return `<div class="mtbub" style="left:${lp.toFixed(1)}%;top:${(Y(x.pc) / H * 124 - 8).toFixed(0)}px" role="status"><b>${x.wk ? "Week of " + md(x.iso) : esc(shortDay(x.iso))}</b><span>${esc(valWords(x))}${valWords(x) ? " · " : ""}${Math.round(x.pc)}%</span>${!G && !x.wk ? `<button type="button" class="mtedit" data-mtedit="${k}|${x.iso}">Edit ›</button>` : ""}</div>`; })();
+        return `<div class="mtbub" style="left:${lp.toFixed(1)}%;top:${(Y(x.pc) / H * 132 - 8).toFixed(0)}px" role="status"><b>${x.wk ? "Week of " + md(x.iso) : esc(shortDay(x.iso))}</b><span>${esc(valW(x))}${valW(x) ? " · " : ""}${Math.round(x.pc)}%</span>${!x.wk ? `<button type="button" class="mtedit" data-mtedit="${k}|${x.iso}">Edit ›</button>` : ""}</div>`; })();
       const hits = series.map((x, i) => x.pc === null ? "" : `<rect x="${(X(i) - (W - L0 - R0) / Math.max(1, series.length - 1) / 2).toFixed(1)}" y="0" width="${((W - L0 - R0) / Math.max(1, series.length - 1)).toFixed(1)}" height="${H}" class="mthit" data-mttip="${i}"/>`).join("");
-      const since = span === "w" ? "last week" : span === "m" ? "the 30 days before" : "the year before";
+      const tabs = rows.map(([x, c]) => `<button type="button" class="mttab" role="tab" data-mtk="${x}" aria-selected="${x === k}" style="--tc:${c}">${esc(STD[x].short || STD[x].label)}</button>`).join("");
+      const name = STD[k].short || STD[k].label;
       return `<section class="mtrend" aria-label="Progress: ${esc(name)}" style="--tc:${col}">
+        <div class="mttabs" role="tablist" aria-label="Habit">${tabs}</div>
         <div class="mtcard" id="mtCard">
-          <div class="mthead"><p class="mtname">${esc(name)}${G ? " <small>average</small>" : ""}</p>
+          <div class="mthead"><p class="mtdays"><b>${hitN}</b> of ${n} days at goal</p>
             <span class="mtspan" role="group" aria-label="Span">${[["w", "W"], ["m", "M"], ["y", "Y"]].map(([v0, t]) => `<button type="button" data-mtspan="${v0}" aria-pressed="${v0 === span}">${t}</button>`).join("")}</span></div>
-          <p class="mtbig"><b>${aNow === null ? "–" : Math.round(aNow) + "%"}</b><small>of goal${rawAvg !== null && !(STD[k] && STD[k].hk === "done") ? ` · ${esc(stdWords(k, k === "steps" || k === "dd" || k === "tasks" ? Math.round(rawAvg) : Math.round(rawAvg * 10) / 10))} avg` : ""}</small></p>
-          <div class="mtstats"><span><b>\u{1F525} ${stk}</b><small>day${stk === 1 ? "" : "s"} at goal · best ${best}</small></span><span><b>${cons}%</b><small>${hitN} of ${n} days hit</small></span>${delta !== null ? `<span class="${delta > 0 ? "up" : delta < 0 ? "dn" : ""}"><b>${delta > 0 ? "▲" : delta < 0 ? "▼" : "•"} ${Math.abs(delta)}</b><small>pts vs ${since}</small></span>` : ""}</div>
           <div class="mtplot"><svg class="mtsvg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(name)}: daily percent of goal">
             <line x1="${L0}" x2="${W - R0}" y1="${Y(100).toFixed(1)}" y2="${Y(100).toFixed(1)}" class="mtgoal"/>
-            <path d="${area}" class="mtarea"/>${maLine ? `<path d="${maLine}" class="mtma"/>` : ""}<path d="${line}" class="mtline"/>${dots}${hits}</svg>${bub}</div>
+            <path d="${area}" class="mtarea"/><path d="${line}" class="mtline"/>${dots}${hits}</svg>${bub}</div>
           <div class="mtx" aria-hidden="true">${labs.map(([i, t]) => `<span style="left:${(X(i) / W * 100).toFixed(1)}%">${t}</span>`).join("")}</div>
-          ${logged ? `<p class="mtkey" aria-hidden="true"><i class="d"></i>daily <i class="a"></i>7-day avg <i class="g"></i>goal</p>` : `<p class="mtnone">Nothing logged ${span === "w" ? "this week" : span === "m" ? "in 30 days" : "this year"}.${G ? "" : ` <button type="button" class="linkbtn" data-go="${k}">Log ${esc(name)}</button>`}</p>`}
+          ${logged ? "" : `<p class="mtnone">Nothing logged ${span === "w" ? "this week" : span === "m" ? "in 30 days" : "this year"}. <button type="button" class="linkbtn" data-go="${k}">Log ${esc(name)}</button></p>`}
         </div></section>`;
     };
     const habitGrid = (p) => {
@@ -10124,13 +10138,12 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
         return `<span class="mrw"><button type="button" class="mring${pc !== null && pc >= 100 ? " met" : ""}" data-go="${k}" aria-label="${esc(lab)}: ${u === "\u2013" ? "not logged" : esc(u)}. Open">
           <span class="mrg"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25" class="mtr"></circle>
             <circle cx="30" cy="30" r="25" class="mfl" style="stroke:${col}" stroke-dasharray="157.08" stroke-dashoffset="${(157.08 * (1 - f)).toFixed(2)}"></circle></svg>
-            <i class="${pc === null && u === "\u2013" ? "nil" : ""}" aria-hidden="true">${inside}</i></span></button>
-          <button type="button" class="mrname" data-mtk="${k}" aria-pressed="${cur === k}" aria-label="Chart ${esc(lab)}">${esc(STD[k].short || lab)}</button></span>`; };
+            <i class="${pc === null && u === "\u2013" ? "nil" : ""}" aria-hidden="true">${inside}</i></span><small class="mrn">${esc(STD[k].short || lab)}</small></button></span>`; };
       // V13.5. Each category its own muted tint, so they tell apart at a glance.
       // V13.6. A ring opens its habit (to log); its name charts it on top; a category's title charts the category.
-      const trendHtml = meTrend(p, groups, pctOf), cur = (state.meTr || {}).cur;
+      const trendHtml = meTrend(p, groups, pctOf);
       const tiles = groups.map(([g, ks], i) => { const col = catTint(g), own = String(g).startsWith("cat:");
-        return `<section class="mtile${ks.length > 2 ? " mwide" : ""}${ks.length > 4 ? " mmany" : ""}" style="--mc:${col}"><p class="mth"><button type="button" class="mprog" data-mtk="g:${esc(g)}" aria-pressed="${cur === "g:" + g}" aria-label="Chart ${esc(catName(g))}"><span>${esc(catName(g))}</span></button>${own ? `<button type="button" class="mcren" data-catren="${esc(g.slice(4))}" aria-label="Rename ${esc(catName(g))}">\u270e</button>` : ""}</p>
+        return `<section class="mtile${ks.length > 2 ? " mwide" : ""}${ks.length > 4 ? " mmany" : ""}" style="--mc:${col}"><p class="mth"><span class="mprog">${esc(catName(g))}</span>${own ? `<button type="button" class="mcren" data-catren="${esc(g.slice(4))}" aria-label="Rename ${esc(catName(g))}">\u270e</button>` : ""}</p>
           <div class="mrings">${ks.map((k) => ring(k, col)).join("")}</div></section>`; });
       return `${trendHtml}<div class="hgrid mtiles" aria-label="Your habits today">${tiles.join("")}</div>
         <p class="mfoot mfoot1"><button type="button" class="linkbtn" id="meAdd">+ Add (or remove) a habit</button></p>`;
@@ -10220,10 +10233,13 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
         <ul class="wklist">${rows}</ul></section>`;
     };
     const tribeBoard = () => {
-      // V13.6. Two views: Steps (the family's game) and All habits.
-      const ks = ["steps", "all"], k = ks.includes(state.tbHab) ? state.tbHab : "steps", off = Math.min(0, state.wkOff || 0);
-      const chips = ks.map((x) => `<button type="button" class="qc tbchip" data-tbhab="${x}" aria-pressed="${x === k}">${x === "all" ? "All habits" : "Steps"}</button>`).join("");
-      return `<section class="tboard"><div class="tbchips" role="group" aria-label="Habit">${chips}</div>
+      // V13.7. Text tabs: Steps, then each habit two or more of you track. Each shows
+      // the people who track it, their week as dots, and Cheer / Nudge.
+      const act = ordered.filter((p) => p.id === state.meId || (gp(p.id) || {}).recent);
+      const ks = ["steps"].concat(DIAL_KEYS.filter((x) => x !== "steps" && act.filter((p) => tracks(p, x)).length >= 2));
+      const k = ks.includes(state.tbHab) ? state.tbHab : "steps", off = Math.min(0, state.wkOff || 0);
+      const chips = ks.map((x) => `<button type="button" class="tbtab" role="tab" data-tbhab="${x}" aria-selected="${x === k}">${esc(STD[x].short || STD[x].label)}</button>`).join("");
+      return `<section class="tboard"><div class="tbtabs2" role="tablist" aria-label="Habit">${chips}</div>
         <div class="tbhead"><span class="tbnav"><button type="button" class="jnav" data-wkoff="-1" aria-label="Earlier week">\u2039</button><span>${off === 0 ? "this week" : off === -1 ? "last week" : `${-off} weeks ago`}</span><button type="button" class="jnav" data-wkoff="1" aria-label="Later week" ${off === 0 ? "disabled" : ""}>\u203a</button></span>
           <button type="button" class="hshare" id="waShare" aria-label="Share today on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M6 11v9h12v-9"/></svg></button></div>
         ${k === "steps" ? weekChart(true) : habitWeek(k)}</section>`; };
@@ -10619,8 +10635,27 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   }
   // V10.4. Your tribe's newest first (the server sends them newest first), then the starter ones.
   // V10.6. Insights › Family: what your tribe learned, in their own words.
-  const familyInsights = () => ((state.quotes || {}).list || []).filter((q) => q.own).map((q) => ({ k: "q" + q.id, id: q.id, t: q.t, a: q.a, s: q.s, m: q.m || "", tp: q.tp || null, p: q.p, pid: q.pid, own: !!q.mine, at: q.at, w: q.w || "", u: q.u || "" }));
+  const familyInsights = () => ((state.quotes || {}).list || []).filter((q) => q.own).map((q) => ({ k: "q" + q.id, id: q.id, t: q.t, a: q.a, s: q.s, m: q.m || "", tp: q.tp || null, p: q.p, pid: q.pid, own: !!q.mine, at: q.at, w: q.w || "", u: q.u || "", r: Array.isArray(q.r) ? q.r : [] }));
   // A steady shuffle for the day, so the scroll isn't the same order each visit.
+  // V13.7. Search helpers: one plain form of every word (lowercase, no accents or
+  // punctuation, a light plural/-ing trim), then a score per note.
+  const searchNorm = (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[\u2018\u2019']/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  const searchStem = (w) => w.length > 4 && w.endsWith("ies") ? w.slice(0, -3) + "y" : w.length > 4 && /(ches|shes|sses|xes)$/.test(w) ? w.slice(0, -2) : w.length > 5 && w.endsWith("ing") ? w.slice(0, -3) : w.length > 4 && w.endsWith("ed") ? w.slice(0, -2) : w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w;
+  const searchToks = (q) => [...new Set(searchNorm(q).split(" ").filter((w) => w.length > 1 && !["the", "and", "of", "to", "in", "on", "for", "an", "is", "it", "my", "how", "do", "what", "with"].includes(w)).map(searchStem))];
+  function searchScore(q, toks) {
+    const T0 = topicOf(q.tp), who = " " + searchNorm([q.w, q.a].join(" ")) + " ", src = " " + searchNorm([q.s, T0 && T0.name, q.p].join(" ")) + " ";
+    const body = " " + searchNorm([q.t, q.m, (q.r || []).map((r) => r.t).join(" ")].join(" ")) + " ";
+    let sc = 0;
+    for (const t of toks) {
+      // the whole word, in its common forms: price \u2192 prices, priced, pricing (never Priestley)
+      const alt = t.endsWith("y") && t.length > 3 ? `${t}|${t.slice(0, -1)}(?:ies|ied)` : t;
+      const re = new RegExp("\\b(?:" + alt + ")(?:s|es|e|ed|er|ers|ing|d)?\\b", "g");
+      const inWho = re.test(who); re.lastIndex = 0; const inSrc = re.test(src); re.lastIndex = 0; const n = (body.match(re) || []).length;
+      if (!inWho && !inSrc && !n) return 0;
+      sc += (inWho ? 6 : 0) + (inSrc ? 3 : 0) + Math.min(3, n) + (n && body.indexOf(" " + t) < 120 ? 1 : 0);
+    }
+    return sc;
+  }
   // V13.6. Insights reshuffles each time you come back after an hour or more away;
   // never while you're reading.
   function qSeed() {
@@ -10956,10 +10991,17 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     // \u2606 saves in one tap. Edit holds Delete; anyone else's note has \u22ef.
     const who = q.w || firstName({ name: q.a || "" }), url = safeUrl(q.u), menu = state.qMenu === key;
     return `<article class="qcard sp qfam qclean${op ? " open" : ""}"><button type="button" class="qbody" data-qopen="${key}" aria-expanded="${op}">
-        ${who ? `<b class="qsrc">${esc(who)}</b>` : ""}<span class="qt${op ? "" : " qclamp"}">${esc(String(q.t || "").trim())}</span>${op ? `<span class="qx">${q.m ? `<span class="qxr"><small>More notes</small><span class="qxm">${esc(q.m)}</span></span>` : ""}<span class="qmeta">${esc([q.s, T && T.name, tagList(q.p)[0], q.w ? (q.own ? "added by you" : "added by " + firstName({ name: q.a || "" })) : ""].filter(Boolean).join(" \u00b7 "))}</span></span>` : ""}</button>
+        ${who ? `<b class="qsrc">${esc(who)}</b>` : ""}<span class="qt${op ? "" : " qclamp"}">${esc(String(q.t || "").trim())}</span>${!op && q.r.length ? `<span class="qrc">\u{1F4AC} ${q.r.length} add-on${q.r.length === 1 ? "" : "s"}</span>` : ""}${op ? `<span class="qx">${q.m ? `<span class="qxr"><small>More notes</small><span class="qxm">${esc(q.m)}</span></span>` : ""}<span class="qmeta">${esc([q.s, T && T.name, tagList(q.p)[0], q.w ? (q.own ? "added by you" : "added by " + firstName({ name: q.a || "" })) : ""].filter(Boolean).join(" \u00b7 "))}</span></span>` : ""}</button>
       <button type="button" class="qstar${sv ? " on" : ""}" data-qsave="${q.k}" aria-pressed="${sv}" aria-label="${sv ? "Saved to Learn: tap to unsave" : "Save to Learn for review"}">${sv ? "\u2605" : "\u2606"}</button>
       ${op ? `<div class="qfbar">${url ? `<a class="linkbtn qlink" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Source \u2197</a>` : ""}${q.own ? `<button type="button" class="linkbtn" data-qedit="${q.id}">Edit</button>`
-        : menu ? `<button type="button" class="linkbtn gdel" data-qhide="${q.id}">Remove for me</button>` : `<button type="button" class="linkbtn qdots" data-qmenu="${key}" aria-label="More">\u22ef</button>`}</div>` : ""}</article>`;
+        : menu ? `<button type="button" class="linkbtn gdel" data-qhide="${q.id}">Remove for me</button>` : `<button type="button" class="linkbtn qdots" data-qmenu="${key}" aria-label="More">\u22ef</button>`}</div>
+      ${qThread(q)}` : ""}</article>`;
+  }
+  // V13.7. Add on: under an open note, everyone's short replies, oldest first, and a box to add yours.
+  function qThread(q) {
+    const R0 = q.r || [];
+    return `<div class="qthread">${R0.map((r) => `<p class="qrep"><b>${r.mine ? "You" : esc(firstName({ name: r.by || "" }))}</b> ${esc(r.t)} <small>${chatAgo(r.at)}</small>${r.mine ? ` <button type="button" class="qrx" data-qrdel="${r.id}" aria-label="Delete your add-on">\u00d7</button>` : ""}</p>`).join("")}
+      <div class="qradd"><input class="field" id="qr_${q.id}" maxlength="1000" autocomplete="off" enterkeyhint="send" placeholder="${R0.length ? "Add on\u2026" : "Add on to this\u2026"}" aria-label="Add on to this note"><button type="button" class="qrsend" data-qrsend="${q.id}" aria-label="Send">\u2191</button></div></div>`;
   }
   // V13.4. \u{1F5D1} in the tag row: what was deleted (yours) or removed for you, in the feed.
   function trashCard(x) {
@@ -10979,8 +11021,12 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     if (who) xs = xs.filter((q) => q.pid === who);
     // V13.6. Search: every word you type must appear somewhere in the note (its words,
     // the Doer, source, more notes, topic or tag).
-    const qq = String(state.qQ || "").trim().toLowerCase(), toks = qq ? qq.split(/\s+/) : [];
-    if (toks.length) xs = xs.filter((q) => { const T0 = topicOf(q.tp), hay = [q.t, q.w, q.s, q.m, q.a, q.p, T0 && T0.name].join(" ").toLowerCase(); return toks.every((t) => hay.includes(t)); });
+    // V13.7. Forgiving of case, accents, curly quotes and plurals; every word must match;
+    // best match first (the Doer, the source, then how often the words appear).
+    const qq = String(state.qQ || "").trim(), toks = searchToks(qq);
+    let qMiss = false;
+    if (toks.length) { const scored = xs.map((q) => [q, searchScore(q, toks)]).filter(([, sc]) => sc > 0);
+      qMiss = !scored.length; xs = scored.sort((a, b) => b[1] - a[1] || Date.parse(b[0].at || 0) - Date.parse(a[0].at || 0)).map(([q]) => q); }
     const QF = state.qFilter === "saved" || state.qFilter === "trash" ? state.qFilter : "";
     if (QF === "saved") { const sv = new Set((Q && Q.saved) || []); xs = xs.filter((q) => sv.has(q.k)); }
     // V13.5. People on top, You always first: tap You to see only your notes, and how many.
@@ -10991,7 +11037,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     const snap = qSeenSnap(), cut = Date.now() - 14 * 864e5;
     const isNew = (q) => !snap.has(q.k) && Date.parse(q.at || 0) > cut;
     const fresh = xs.filter(isNew).sort((a, b) => Date.parse(b.at || 0) - Date.parse(a.at || 0));
-    const seq = fresh.concat(seedShuffle(xs.filter((q) => !isNew(q)), qSeed()));
+    const seq = toks.length ? xs : fresh.concat(seedShuffle(xs.filter((q) => !isNew(q)), qSeed()));   // V13.7: a search keeps its ranking
     const TR = (Q && Q.trash) || [];
     const lim = state.qLim || 15, all2 = QF === "trash" ? TR.map(trashCard) : seq.map(insightCard);
     const out = all2.slice(0, lim), more = all2.length > lim;
@@ -11003,7 +11049,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       : QF === "saved" && !xs.length ? `<div class="cfempty"><p>\u2606 an insight to save it.</p></div>`
       : !xs.length ? `<div class="cfempty"><p>Nothing yet. Tap + to add the first thing you learned.</p></div>`
       : `<div class="qend"><p>\u2713 That's all of them.</p></div>`;
-    const search = `<div class="qsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input class="field" id="qSearch" type="search" maxlength="80" autocomplete="off" enterkeyhint="search" placeholder="Search notes" value="${esc(state.qQ || "")}" aria-label="Search notes">${qq ? `<button type="button" class="qsx" id="qSearchX" aria-label="Clear search">\u2715</button>` : ""}</div>${qq ? `<p class="qmine">${xs.length} note${xs.length === 1 ? "" : "s"} match</p>` : ""}`;
+    const search = `<div class="qsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input class="field" id="qSearch" type="search" maxlength="80" autocomplete="off" enterkeyhint="search" placeholder="Search notes" value="${esc(state.qQ || "")}" aria-label="Search notes">${qq ? `<button type="button" class="qsx" id="qSearchX" aria-label="Clear search">\u2715</button>` : ""}</div>${qq ? `<p class="qmine">${qMiss ? "No note has all those words. Try fewer." : `${xs.length} note${xs.length === 1 ? "" : "s"}, best match first`}</p>` : ""}`;
     return `${search}${state.meId ? `<div class="qwho" role="group" aria-label="Whose insights">${writers.map((q) => { const x = (state.people || []).find((y) => y.id === q.pid) || {};
         return `<button type="button" class="qwp${who === q.pid ? " on" : ""}" data-qwho="${q.pid}" aria-pressed="${who === q.pid}">${avHTML(q.pid, q.a, x.hue, "fsm")}${q.pid === state.meId ? "You" : esc(firstName({ name: q.a }))}</button>`; }).join("")}</div>${who === state.meId ? `<p class="qmine">${mineAll.length} note${mineAll.length === 1 ? "" : "s"} by you \u00b7 ${mineWk} this week</p>` : ""}` : ""}
       <div class="qchips qtop qtagrow" role="group" aria-label="Tags">${FAM_TAGS.map((f) => tagChip(f, f)).join("")}<button type="button" class="qc qsym" data-qf="saved" aria-pressed="${QF === "saved"}" aria-label="Saved">\u2605</button><button type="button" class="qc qsym" data-qf="trash" aria-pressed="${QF === "trash"}" aria-label="Deleted">\u{1F5D1}</button></div>
@@ -11121,6 +11167,17 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       if (r.error) { toast(r.offline ? "No signal. Not deleted." : r.error, "bad"); return; }
       state.qOpen = null; state.qEdit = null; await loadQuotes(); render(); toastUndo("Deleted. It's in the bin for 30 days.", () => qTrashAct(id, "restore", null, "")); }));
     document.querySelectorAll("[data-qhide]").forEach((el) => el.addEventListener("click", () => qTrashAct(el.dataset.qhide, "hide", "show", "Removed for you.")));
+    // V13.7. Add on: send with \u2191 or Return; your own can be deleted.
+    const qrSend = async (id) => { const f = document.getElementById("qr_" + id); const t = ((f && f.value) || "").trim(); if (!t) return;
+      if (f) f.disabled = true;
+      const r = await call("app_note_reply", { p_code: state.code, p_person: state.meId, p_quote: Number(id), p_text: t });
+      if (r.error) { if (f) f.disabled = false; toast(r.offline ? "No signal. Not sent yet." : r.error, "bad"); return; }
+      if (f) f.value = ""; await loadQuotes(); render(); };
+    document.querySelectorAll("[data-qrsend]").forEach((el) => el.addEventListener("click", () => qrSend(el.dataset.qrsend)));
+    document.querySelectorAll('.qradd input[id^="qr_"]').forEach((f) => f.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); qrSend(f.id.slice(3)); } }));
+    document.querySelectorAll("[data-qrdel]").forEach((el) => el.addEventListener("click", async () => {
+      const r = await call("app_note_reply_delete", { p_code: state.code, p_person: state.meId, p_id: Number(el.dataset.qrdel) });
+      if (r.error) { toast(r.offline ? "No signal." : r.error, "bad"); return; } await loadQuotes(); render(); }));
     document.querySelectorAll("[data-qmenu]").forEach((el) => el.addEventListener("click", () => { state.qMenu = el.dataset.qmenu; render(); }));
     document.querySelectorAll("[data-ntr]").forEach((el) => el.addEventListener("click", async () => { const [id, act] = el.dataset.ntr.split("|");
       const go = async () => { const r = await call("app_note_trash", { p_code: state.code, p_person: state.meId, p_id: Number(id), p_act: act });
@@ -20173,7 +20230,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     // V13.5. Me's progress chart: a chip or a swipe picks the habit; W \u00b7 M \u00b7 Y the span.
     const mtPick = (k) => { const T = state.meTr || (state.meTr = {}); T.k = k; T.tip = null; try { localStorage.setItem("fhd.metr", k); } catch {} render();
  };
-    { const ch = document.querySelector('.mtc[aria-pressed="true"]'), row = ch && ch.parentElement;   // keep the chosen chip in view
+    { const ch = document.querySelector('.mttab[aria-selected="true"]'), row = ch && ch.parentElement;   // keep the chosen chip in view
       if (row) row.scrollLeft = Math.max(0, ch.offsetLeft - row.offsetLeft - (row.clientWidth - ch.offsetWidth) / 2); }
     document.querySelectorAll("[data-mtk]").forEach((el) => el.addEventListener("click", () => mtPick(el.dataset.mtk)));
     document.querySelectorAll("[data-mtspan]").forEach((el) => el.addEventListener("click", () => { const T = state.meTr || (state.meTr = {}); T.span = el.dataset.mtspan; T.tip = null; render(); }));
