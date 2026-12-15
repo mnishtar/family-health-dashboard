@@ -4488,6 +4488,77 @@ button.jtile { cursor:pointer; }
 .qmore-sentinel { height:1px; }
 /* ---------- V13.5: see progress, one Tribe view, remember + apply ---------- */
 /*V135CSS*/
+/* V14.1: Tribe All grid */
+.agwrap { overflow-x:auto; margin:8px -4px 0; padding:0 4px; }
+.agrid { border-collapse:separate; border-spacing:4px; min-width:100%; }
+.agrid thead th { font-size:11px; font-weight:600; color:var(--muted); text-align:center; padding:0 2px 4px; white-space:nowrap; }
+.agrid tbody th { text-align:left; padding-right:6px; } .agrid tbody th .wkn { font-size:14.5px; }
+.agrid td { text-align:center; padding:0; }
+.agc { width:100%; min-width:40px; height:36px; border:none; border-radius:10px; background:color-mix(in oklab, #2fbf71 calc(var(--a) * 100%), var(--surface)); color:var(--ink); font:inherit; font-weight:800; font-size:15px; font-variant-numeric:tabular-nums; cursor:pointer; }
+.agn, .agw { color:var(--muted); font-size:14px; height:36px; }
+.aghint { margin:8px 0 0; font-size:12px; color:var(--muted); }
+.tbback { margin:8px 0 0; font-size:14px; } .tbhabn { margin:2px 0 0; font-weight:700; }
+/* V14.1: Notes */
+.hnotes .htabh { display:flex; align-items:center; justify-content:space-between; }
+.pnew { border:none; border-radius:99px; padding:8px 16px; background:var(--accent, #c9a45c); color:#17130a; font:inherit; font-weight:800; font-size:14px; cursor:pointer; }
+.plist { display:flex; flex-direction:column; gap:12px; }
+.post { padding:14px 16px 10px; border-radius:20px; background:var(--surface); overflow-wrap:anywhere; }
+.post .ph { display:flex; align-items:center; gap:8px; margin-bottom:8px; } .post .ph b { font-size:15px; } .post .ph small { color:var(--muted); font-size:12.5px; }
+.post .pdots { margin-left:auto; border:none; background:none; color:var(--muted); font-size:18px; cursor:pointer; }
+.post .pbody { margin:0 0 8px; font-size:16px; line-height:1.5; white-space:pre-line; color:var(--ink); }
+.post .pimgb { display:block; width:100%; padding:0; margin:0 0 8px; border:none; background:#000; border-radius:14px; overflow:hidden; cursor:pointer; }
+.post .pimg { display:block; width:100%; max-height:70vh; object-fit:contain; }
+.post .plong { display:block; width:100%; padding:0; margin:0 0 6px; border:none; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; }
+.post .plong h3 { margin:0 0 6px; font-family:var(--display); font-size:22px; font-weight:500; line-height:1.25; color:var(--ink); }
+.post .plong p { margin:0; font-size:15px; line-height:1.55; color:var(--ink-2); white-space:pre-line; } .post .plong span { display:inline-block; margin-top:8px; font-size:13.5px; font-weight:700; color:var(--accent, #c9a45c); }
+.post .pf2 { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.post .prx, .post .padd, .post .pcom { display:inline-flex; align-items:center; gap:4px; height:32px; padding:0 10px; border:1px solid color-mix(in oklab, var(--ink) 10%, transparent); border-radius:99px; background:none; color:var(--ink); font:inherit; font-size:14px; cursor:pointer; }
+.post .prx small { font-size:12.5px; color:var(--muted); } .post .prx.on { border-color:var(--accent, #c9a45c); background:color-mix(in oklab, var(--accent, #c9a45c) 16%, transparent); }
+.post .pcom { margin-left:auto; color:var(--muted); }
+.post .ppick { display:flex; gap:6px; margin-top:8px; } .post .ppick button { width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--surface); font-size:21px; cursor:pointer; } .post .ppick button[aria-pressed="true"] { border-color:var(--accent, #c9a45c); }
+.post .pthread { margin:10px 0 4px; }
+.preader, .plsheet { position:fixed; inset:0; z-index:70; background:var(--ground); overflow:auto; padding:calc(env(safe-area-inset-top, 0px) + 12px) 18px 40px; }
+.preader header { display:flex; justify-content:flex-end; } .preader .prbody { max-width:620px; margin:0 auto; }
+.preader h2 { font-family:var(--display); font-size:28px; font-weight:500; line-height:1.2; margin:6px 0 16px; } .preader .prtext { font-size:17px; line-height:1.65; white-space:pre-line; color:var(--ink); overflow-wrap:anywhere; }
+.preader img { display:block; width:100%; border-radius:14px; margin:6px 0 14px; }
+.plsheet .nshead { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; } .plsheet .plgo { padding:8px 18px; }
+.plsheet .pltitle { font-family:var(--display); font-size:22px; height:52px; } .plsheet .plbody { min-height:55vh; font-size:16.5px; line-height:1.6; }
+/* V14.1: Recall and today's study behind \u2605 */
+.qtagrow .qsym { position:relative; } .qbadge { position:absolute; top:-5px; right:-5px; min-width:17px; height:17px; padding:0 4px; border-radius:99px; background:#2fbf71; color:#08130d; font-size:10.5px; font-weight:800; display:grid; place-items:center; }
+.strec { display:flex; align-items:center; gap:12px; justify-content:space-between; padding:14px 16px; margin:0 0 10px; border-radius:18px; background:var(--surface); }
+.strec .strl { display:flex; flex-direction:column; gap:2px; min-width:0; } .strec b { font-size:16.5px; color:var(--ink); } .strec small { font-size:12.5px; color:var(--muted); }
+.strec .strgo { flex:none; background:#2fbf71; color:#08130d; font-weight:800; border-radius:12px; padding:10px 18px; }
+.strec .evcap { font-size:12px; color:var(--muted); }
+.ststudy { display:flex; flex-direction:column; align-items:flex-start; gap:3px; width:100%; position:relative; padding:13px 40px 13px 16px; margin:0 0 14px; border:none; border-radius:18px; background:color-mix(in oklab, var(--ink) 5%, var(--surface)); color:inherit; font:inherit; text-align:left; cursor:pointer; }
+.ststudy small { font-size:11px; font-weight:700; letter-spacing:.08em; color:var(--muted); } .ststudy b { font-size:15.5px; font-weight:600; color:var(--ink); }
+.ststudy i { position:absolute; right:14px; top:50%; transform:translateY(-50%); font-style:normal; color:var(--muted); font-size:20px; }
+/* V14.1: pull to refresh */
+.qpull { position:fixed; left:0; right:0; top:0; z-index:60; display:flex; align-items:flex-end; justify-content:center; padding-bottom:8px; overflow:hidden; font-size:13px; font-weight:600; color:var(--muted); background:linear-gradient(var(--ground), transparent); pointer-events:none; }
+.qpull.go { color:var(--ink); }
+html { overscroll-behavior-y:contain; }
+/* V14.1: the routine sheet */
+.hipick .hiflds { display:grid; gap:8px; margin:12px 0 6px; }
+.hipick .hifld { display:grid; grid-template-columns:1fr auto 34px; align-items:center; gap:10px; font-size:15px; }
+.hipick .hiin { display:flex; align-items:center; gap:6px; } .hipick .hiin input { width:62px; height:40px; margin:0; text-align:center; font-size:17px; font-weight:700; border-radius:10px; padding:0; }
+.hipick .hist { width:36px; height:36px; border-radius:50%; border:1px solid var(--line); background:none; color:var(--ink); font-size:18px; cursor:pointer; }
+.hipick .hifld small { color:var(--muted); font-size:12.5px; }
+.hipick .himore { margin:8px 0 0; font-size:13.5px; } .hipick .hisave { display:flex; gap:8px; margin-top:8px; } .hipick .hisave input { flex:1; margin:0; }
+.hifoot { display:flex; gap:10px; justify-content:center; } .hifoot .hiskip { min-width:110px; }
+/* V14.1: Cardio, two quiet groups, one tile style */
+.ccard .cgrp { margin:14px 0 8px; font-size:11.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+.ccard .ctiles.c2 { display:grid; grid-template-columns:repeat(auto-fill, minmax(96px, 1fr)); gap:8px; }
+.ccard .ctile.ct2 { display:flex; flex-direction:column; align-items:flex-start; gap:2px; min-height:84px; padding:11px 12px; border:1px solid color-mix(in oklab, var(--ink) 8%, transparent); border-radius:14px; background:color-mix(in oklab, var(--ink) 4%, var(--surface)); color:var(--ink); text-align:left; }
+.ccard .ctile.ct2 b { font-size:14.5px; font-weight:650; color:var(--ink); } .ccard .ctile.ct2 > span:not(.cic) { font-size:12.5px; color:var(--muted); }
+.ccard .ctile.ct2.on { border-color:color-mix(in oklab, #3fb96b 55%, transparent); } .ccard .ctile.ct2.on > span:not(.cic) { color:#5fcf8f; font-weight:600; }
+.ccard .cic svg { width:20px; height:20px; fill:none; stroke:var(--ink-2); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; margin-bottom:4px; }
+.ccard .cadd { display:block; margin:10px 0 0; font-size:13.5px; }
+.ccard .ctile.ct2 b { white-space:normal; overflow:visible; text-overflow:clip; line-height:1.2; }
+/* V14.1: Me chart, names pick it; the goal line speaks */
+.mtiles .mrw { display:flex; flex-direction:column; align-items:center; }
+.mtiles .mrnb { border:none; background:none; padding:2px 6px; margin-top:1px; border-radius:99px; font-family:inherit; font-size:11.5px; color:var(--muted); max-width:84px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; cursor:pointer; }
+.mtiles .mrnb[aria-pressed="true"] { background:color-mix(in oklab, var(--mc) 24%, transparent); color:var(--ink); }
+.mtgoalhit { fill:transparent; cursor:pointer; }
+.mtgb { white-space:nowrap; }
 /* V13.7: Insights text full width (\u2606 sits in the author line); Add on threads */
 .qclean.qfam { padding-right:0; }
 .qfam.qclean .qbody .qsrc { padding-right:30px; }
@@ -4651,7 +4722,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 
   // Bump this when the file changes, so you can tell at a glance which
   // version a phone is actually running after a deploy.
-  const APP_VERSION = "13.7";
+  const APP_VERSION = "14.1";
 
   /* ---------- tiny helpers ---------------------------------------- */
   const app = document.getElementById("app");
@@ -5316,6 +5387,15 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       img.onerror = () => { URL.revokeObjectURL(url); bad(new Error("That file isn't a picture we can read.")); };
       img.src = url; });
   }
+  // V14.1. A medium copy (720 px) for the Notes feed; the full photo opens on tap.
+  function medOf(src) {
+    return new Promise((ok) => { if (!src) return ok(null); const img = new Image();
+      img.onload = () => { const k = Math.min(1, 720 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        let q = 0.78, d = c.toDataURL("image/jpeg", q); while (d.length > 250000 && q > 0.3) { q -= 0.1; d = c.toDataURL("image/jpeg", q); }
+        ok(d.length <= 250000 ? d : null); };
+      img.onerror = () => ok(null); img.src = src; });
+  }
   // V9.7. A small copy (about 320 px) for the profile circles and collages.
   function thumbOf(src) {
     return new Promise((ok) => { const img = new Image();
@@ -5394,11 +5474,16 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   }
   async function postDraft() {
     const D = state.snapDraft; if (!D || D.busy || D.done) return;
-    if (D.text && !(D.caption || "").trim()) { D.err = "Write your win first."; render(); return; }
+    if (D.text && !(D.caption || "").trim()) { D.err = "Write something first."; render(); return; }
     D.busy = true; D.err = null; render();
     const r = await call("app_win_share", { p_code: state.code, p_person: state.meId, p_img: D.text ? null : D.img, p_thumb: D.text ? null : D.thumb,
       p_caption: (D.caption || "").trim().slice(0, D.text ? 160 : 80), p_bg: D.text ? D.bg : 0 });
     if (r.error) { D.busy = false; D.err = r.offline ? "No signal. Not shared yet." : r.error; render(); return; }
+    // V14.1. One composer: the win is today's story and a lasting post in Notes, in all your tribes.
+    { const cap = (D.caption || "").trim(), med = D.text ? null : await medOf(D.img);
+      const pr = await call("app_post_add", { p_code: state.code, p_person: state.meId, p_kind: D.text ? "update" : "photo", p_title: null, p_body: cap.slice(0, 2000), p_img: D.text ? null : D.img, p_med: med });
+      if (pr && pr.error) toast(pr.offline ? "On your story; not in Notes yet (no signal)." : "On your story; " + pr.error, "bad");
+      if (state.posts) state.posts.stale = true; }
     D.busy = false; D.done = true;
     if (state.winFull) Object.keys(state.winFull).forEach((k) => { if (k.startsWith(state.meId + "|")) delete state.winFull[k]; });
     if (state.pweek) delete state.pweek[state.meId];
@@ -5469,7 +5554,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     // V12.6. Like Snapchat: the shot full screen, the caption on it, Send to Story.
     if (D.text) return `<div class="snprev sntext" role="dialog" aria-label="Write a win" style="--wb:${winBg(D.bg)}">
         <header class="snptop"><button type="button" class="camb" id="sdX" aria-label="Cancel">\u2715</button></header>
-        <div class="snpbody"><textarea id="sdCap" maxlength="160" rows="4" placeholder="What's your win today?" aria-label="Your win">${esc(D.caption || "")}</textarea></div>
+        <div class="snpbody"><textarea id="sdCap" maxlength="2000" rows="4" placeholder="What happened today?" aria-label="Your update">${esc(D.caption || "")}</textarea></div>
         <footer class="snpbot"><div class="sdbgs" role="radiogroup" aria-label="Colour">${WIN_BG.map((c, i) => `<button type="button" class="sdbg${D.bg === i ? " on" : ""}" data-sdbg="${i}" style="--wb:${c}" role="radio" aria-checked="${D.bg === i}" aria-label="Colour ${i + 1}"></button>`).join("")}</div>
           ${D.err ? `<p class="hint bad">${esc(D.err)}</p>` : ""}<button type="button" class="snsend" id="sdGo" ${D.busy ? "disabled" : ""}>${D.busy ? "Sending\u2026" : "Send to Story \u203a"}</button></footer></div>`;
     if (false) return `<div class="sheetbg" id="sdBg"></div>
@@ -5982,11 +6067,12 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   function shareMenu() {
     return `<div class="sheetbg" id="smBg"></div>
       <div class="stdsheet smsheet" role="dialog" aria-label="Share a win">
-        <p class="smtitle">Share a win</p><p class="smsub">It goes on your story for 24 hours. Your tribe can cheer it.</p>
+        <p class="smtitle">Share</p><p class="smsub">A photo or an update goes on your story today and stays in Notes, for all your tribes.</p>
         <button type="button" class="smcam" id="smCam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><span><b>Take a photo</b><small>Opens your camera</small></span></button>
         <div class="smlist">
           <button type="button" class="smli" id="smPhoto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5L20 17"/></svg><span><b>Choose from library</b><small>A photo or screenshot you already have</small></span><i aria-hidden="true">\u203a</i></button>
-          <button type="button" class="smli" id="smText"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L15.5 5.5a2.1 2.1 0 0 1 3 3L9 18z"/><path d="M13.5 7.5l3 3"/></svg><span><b>Write it</b><small>A line on a colored card</small></span><i aria-hidden="true">\u203a</i></button>
+          <button type="button" class="smli" id="smText"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L15.5 5.5a2.1 2.1 0 0 1 3 3L9 18z"/><path d="M13.5 7.5l3 3"/></svg><span><b>Write it</b><small>An update from your day</small></span><i aria-hidden="true">\u203a</i></button>
+          <button type="button" class="smli" id="smLong"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l3 3V20.5H6z"/><path d="M9 10h6M9 13.5h6M9 17h4"/></svg><span><b>Long post</b><small>A title and as many words as you need</small></span><i aria-hidden="true">\u203a</i></button>
         </div>
         <p class="smhint"><button type="button" class="linkbtn" id="smPaste">Paste a copied image</button></p>
         ${state.pasteBox ? `<div class="smpaste" id="smPasteBox" contenteditable="true" role="textbox" aria-label="Paste your image here" inputmode="none" data-ph="${esc(state.pasteBox)}"></div>` : ""}
@@ -10076,13 +10162,13 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       const rows = groups.flatMap(([g, ks]) => ks.map((k) => [k, catTint(g), g]));
       if (!rows.length) return "";
       const T = state.meTr || (state.meTr = {});
-      if (!T.k) { try { T.k = localStorage.getItem("fhd.metr") || ""; } catch {} }
+      // V14.1. Each app launch opens on Steps \u00b7 W (state lives in memory only).
       // V13.7. The chart is one habit: picked from the text tabs above it (or a swipe).
       // It shows the essentials only: days at goal, the daily line and the goal line.
       const k = rows.some(([x]) => x === T.k) ? T.k : rows.some(([x]) => x === "steps") ? "steps" : rows[0][0];
       const col = rows.find(([x]) => x === k)[1];
       T.keys = rows.map(([x]) => x); T.cur = k;
-      const span = ["w", "m", "y"].includes(T.span) ? T.span : "m", n = span === "w" ? 7 : span === "m" ? 30 : 364, today = todayISO();
+      const span = ["w", "m", "y"].includes(T.span) ? T.span : "w", n = span === "w" ? 7 : span === "m" ? 30 : 364, today = todayISO();
       const days = Array.from({ length: n }, (_, i) => shiftISO(today, i - (n - 1)));
       const m0 = me(), P0 = habitSpan(k, days), done = STD[k] && STD[k].hk === "done";
       const std = k === "rise" || k === "rest" ? (hasTarget(m0, k) ? target(m0, k) : STD[k].def) : stdOf(m0, k);
@@ -10109,18 +10195,19 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
         : [0, 13, 26, 39].map((i) => [i, MS[Number(series[i].iso.slice(5, 7)) - 1]]).concat([[51, "Now"]]);
       const valW = (x) => x.v === null ? "" : done ? "done" : stdWords(k, x.wk ? (k === "steps" || k === "dd" || k === "tasks" ? Math.round(x.v) : Math.round(x.v * 10) / 10) : x.v);
       const bub = tip === null ? "" : (() => { const x = series[tip], lp = Math.min(84, Math.max(16, X(tip) / W * 100));
-        return `<div class="mtbub" style="left:${lp.toFixed(1)}%;top:${(Y(x.pc) / H * 132 - 8).toFixed(0)}px" role="status"><b>${x.wk ? "Week of " + md(x.iso) : esc(shortDay(x.iso))}</b><span>${esc(valW(x))}${valW(x) ? " · " : ""}${Math.round(x.pc)}%</span>${!x.wk ? `<button type="button" class="mtedit" data-mtedit="${k}|${x.iso}">Edit ›</button>` : ""}</div>`; })();
+        return `<div class="mtbub" style="left:${lp.toFixed(1)}%;top:${(Y(x.pc) / H * 132 - 8).toFixed(0)}px" role="status"><b>${x.wk ? "Week of " + md(x.iso) : esc(shortDay(x.iso))}</b><span>${esc((() => { const v0 = valW(x) || "logged"; return /^[\d,.]+$/.test(v0) && STD[k].unit ? `${v0} ${STD[k].unit}` : v0; })())}</span>${!x.wk ? `<button type="button" class="mtedit" data-mtedit="${k}|${x.iso}">Edit ›</button>` : ""}</div>`; })();
       const hits = series.map((x, i) => x.pc === null ? "" : `<rect x="${(X(i) - (W - L0 - R0) / Math.max(1, series.length - 1) / 2).toFixed(1)}" y="0" width="${((W - L0 - R0) / Math.max(1, series.length - 1)).toFixed(1)}" height="${H}" class="mthit" data-mttip="${i}"/>`).join("");
       const tabs = rows.map(([x, c]) => `<button type="button" class="mttab" role="tab" data-mtk="${x}" aria-selected="${x === k}" style="--tc:${c}">${esc(STD[x].short || STD[x].label)}</button>`).join("");
       const name = STD[k].short || STD[k].label;
+      const gw0 = done ? "done each day" : k === "weight" ? stdWords(k, bioGoal("weight") || Number(std)) : stdWords(k, std);
+      const goalWords = /^[\d,.]+$/.test(String(gw0)) && STD[k].unit ? `${gw0} ${STD[k].unit}` : gw0;   // 8,000 \u2192 8,000 steps
       return `<section class="mtrend" aria-label="Progress: ${esc(name)}" style="--tc:${col}">
-        <div class="mttabs" role="tablist" aria-label="Habit">${tabs}</div>
         <div class="mtcard" id="mtCard">
           <div class="mthead"><p class="mtdays"><b>${hitN}</b> of ${n} days at goal</p>
             <span class="mtspan" role="group" aria-label="Span">${[["w", "W"], ["m", "M"], ["y", "Y"]].map(([v0, t]) => `<button type="button" data-mtspan="${v0}" aria-pressed="${v0 === span}">${t}</button>`).join("")}</span></div>
           <div class="mtplot"><svg class="mtsvg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(name)}: daily percent of goal">
             <line x1="${L0}" x2="${W - R0}" y1="${Y(100).toFixed(1)}" y2="${Y(100).toFixed(1)}" class="mtgoal"/>
-            <path d="${area}" class="mtarea"/><path d="${line}" class="mtline"/>${dots}${hits}</svg>${bub}</div>
+            <path d="${area}" class="mtarea"/><path d="${line}" class="mtline"/>${dots}${hits}<rect x="0" y="${(Y(100) - 7).toFixed(1)}" width="${W}" height="14" class="mtgoalhit" data-mtgoal="1"/></svg>${bub}${T.goal ? `<div class="mtbub mtgb" style="left:50%;top:${(Y(100) / H * 132 - 8).toFixed(0)}px" role="status"><b>Goal: ${esc(goalWords)}</b></div>` : ""}</div>
           <div class="mtx" aria-hidden="true">${labs.map(([i, t]) => `<span style="left:${(X(i) / W * 100).toFixed(1)}%">${t}</span>`).join("")}</div>
           ${logged ? "" : `<p class="mtnone">Nothing logged ${span === "w" ? "this week" : span === "m" ? "in 30 days" : "this year"}. <button type="button" class="linkbtn" data-go="${k}">Log ${esc(name)}</button></p>`}
         </div></section>`;
@@ -10138,7 +10225,8 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
         return `<span class="mrw"><button type="button" class="mring${pc !== null && pc >= 100 ? " met" : ""}" data-go="${k}" aria-label="${esc(lab)}: ${u === "\u2013" ? "not logged" : esc(u)}. Open">
           <span class="mrg"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25" class="mtr"></circle>
             <circle cx="30" cy="30" r="25" class="mfl" style="stroke:${col}" stroke-dasharray="157.08" stroke-dashoffset="${(157.08 * (1 - f)).toFixed(2)}"></circle></svg>
-            <i class="${pc === null && u === "\u2013" ? "nil" : ""}" aria-hidden="true">${inside}</i></span><small class="mrn">${esc(STD[k].short || lab)}</small></button></span>`; };
+            <i class="${pc === null && u === "\u2013" ? "nil" : ""}" aria-hidden="true">${inside}</i></span></button>
+          <button type="button" class="mrn mrnb" data-mtk="${k}" aria-pressed="${(state.meTr || {}).cur === k}" aria-label="Chart ${esc(lab)}">${esc(STD[k].short || lab)}</button></span>`; };
       // V13.5. Each category its own muted tint, so they tell apart at a glance.
       // V13.6. A ring opens its habit (to log); its name charts it on top; a category's title charts the category.
       const trendHtml = meTrend(p, groups, pctOf);
@@ -10233,16 +10321,40 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
         <ul class="wklist">${rows}</ul></section>`;
     };
     const tribeBoard = () => {
-      // V13.7. Text tabs: Steps, then each habit two or more of you track. Each shows
-      // the people who track it, their week as dots, and Cheer / Nudge.
+      // V14.1. Two tabs: Steps (the family's game) and All: one grid, a row per person,
+      // a column per habit two or more of you track, each cell this week's days at goal.
+      // Tap a cell for that habit's week.
       const act = ordered.filter((p) => p.id === state.meId || (gp(p.id) || {}).recent);
-      const ks = ["steps"].concat(DIAL_KEYS.filter((x) => x !== "steps" && act.filter((p) => tracks(p, x)).length >= 2));
-      const k = ks.includes(state.tbHab) ? state.tbHab : "steps", off = Math.min(0, state.wkOff || 0);
-      const chips = ks.map((x) => `<button type="button" class="tbtab" role="tab" data-tbhab="${x}" aria-selected="${x === k}">${esc(STD[x].short || STD[x].label)}</button>`).join("");
+      const shared = ["steps"].concat(DIAL_KEYS.filter((x) => x !== "steps" && act.filter((p) => tracks(p, x)).length >= 2));
+      const hab = state.tbHab && state.tbHab !== "steps" && state.tbHab !== "all" && shared.includes(state.tbHab) ? state.tbHab : null;
+      const k = hab ? "all" : state.tbHab === "all" ? "all" : "steps", off = Math.min(0, state.wkOff || 0);
+      const chips = [["steps", "Steps"], ["all", "All"]].map(([x, t]) => `<button type="button" class="tbtab" role="tab" data-tbhab="${x}" aria-selected="${x === k}">${t}</button>`).join("");
       return `<section class="tboard"><div class="tbtabs2" role="tablist" aria-label="Habit">${chips}</div>
         <div class="tbhead"><span class="tbnav"><button type="button" class="jnav" data-wkoff="-1" aria-label="Earlier week">\u2039</button><span>${off === 0 ? "this week" : off === -1 ? "last week" : `${-off} weeks ago`}</span><button type="button" class="jnav" data-wkoff="1" aria-label="Later week" ${off === 0 ? "disabled" : ""}>\u203a</button></span>
           <button type="button" class="hshare" id="waShare" aria-label="Share today on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M6 11v9h12v-9"/></svg></button></div>
-        ${k === "steps" ? weekChart(true) : habitWeek(k)}</section>`; };
+        ${k === "steps" ? weekChart(true) : hab ? `<button type="button" class="linkbtn tbback" data-tbhab="all">\u2039 All</button><p class="tbhabn">${esc(STD[hab].label)}, this week</p>${habitWeek(hab)}` : allGrid(shared, act)}</section>`; };
+    // The All grid. Each cell: days at goal so far this week, shaded toward 7.
+    const allGrid = (ks, ppl) => {
+      const today = familyISO(), dow = dowOf(today), off = Math.min(0, state.wkOff || 0);
+      const days = [0, 1, 2, 3, 4, 5, 6].map((i) => isoPlus(today, i - (dow - 1) + off * 7)).filter((d) => d <= today);
+      const C = state.wkCards || (state.wkCards = {});
+      const need = days.filter((d) => d < today && (!C[d] || Date.now() - C[d].at > 120000));
+      if (need.length && !allGrid.busy) { allGrid.busy = true;
+        Promise.all(need.map((d) => call("app_board", { p_code: state.code, p_day: d }).then((r) => {
+          C[d] = { at: Date.now(), m: r && !r.error && r.people ? Object.fromEntries(r.people.map((x) => [x.id, x.board || {}])) : {} }; })))
+          .catch(() => {}).finally(() => { allGrid.busy = false; if (state.view === "board" && homeTab() === "tribe") render(); }); }
+      const wait = days.some((d) => d < today && !C[d]);
+      const hasV0 = (hk, v) => v !== null && v !== undefined && v !== false && !(hk === "tasks" && !v);
+      const metOf = (p, hk, v) => v === true || (hasV0(hk, v) && (stdPct(hk, Number(v), stdOf(p, hk)) || 0) >= 100);
+      const valOf = (p, hk, d) => d === today ? todayOf(p, hk) : C[d] ? cardVal(C[d].m[p.id] || {}, hk, p, d) : undefined;
+      const cell = (p, hk) => { if (!tracks(p, hk)) return `<td class="agn" aria-label="doesn't track it">\u2013</td>`;
+        if (wait) return `<td class="agw">\u00b7</td>`;
+        const n = days.filter((d) => metOf(p, hk, valOf(p, hk, d))).length;
+        return `<td><button type="button" class="agc" data-tbhab="${hk}" style="--a:${(0.12 + 0.88 * n / 7).toFixed(2)}" aria-label="${esc(firstName(p))}, ${esc(STD[hk].label)}: ${n} of ${days.length} days at goal. Open the week">${n}</button></td>`; };
+      return `<div class="agwrap"><table class="agrid"><thead><tr><th></th>${ks.map((hk) => `<th scope="col">${esc(STD[hk].short || STD[hk].label)}</th>`).join("")}</tr></thead>
+        <tbody>${ppl.map((p) => `<tr><th scope="row"><button type="button" class="wkn" data-prof="${p.id}">${p.id === state.meId ? "You" : esc(firstName(p))}</button></th>${ks.map((hk) => cell(p, hk)).join("")}</tr>`).join("")}</tbody></table></div>
+        <p class="aghint">Days at goal ${off === 0 ? "this week" : "that week"}, out of ${days.length}. Tap a number for the week.</p>`;
+    };
     const head = `
       <div class="hbar">
         <span class="hleft">${m ? `<button type="button" class="htname" id="tribesOpen" aria-label="${esc(state.group.name)}: your tribes">${state.group.crest ? `<span class="hcrest" aria-hidden="true">${esc(state.group.crest)}</span>` : ""}<b>${esc(state.group.name)}</b><i aria-hidden="true">\u25be</i></button>`
@@ -10273,7 +10385,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
         ${spotlight()}
         ${state.people.length ? tribeBoard() : roster}
       </section>`;
-    else if (tab === "evidence") body = campfireView();
+    else if (tab === "notes") body = notesView();
     else if (tab === "sparks") body = sparksView();
     // V9.5. Me is your record: today's photo and streak, then every habit,
     // any day. Logging lives on Today.
@@ -10603,7 +10715,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     const res = await call("app_campfire", { p_code: state.code, p_person: state.meId });
     state.camp = res && !res.error ? { today: res.today || null, library: res.library || [], counts: res.counts || {}, owner: !!res.owner, at: Date.now(), busy: false }
       : Object.assign({}, C || {}, { busy: false, at: Date.now(), err: res && res.offline ? "No signal." : (res && res.error) || "Could not load Campfire." });
-    if (state.view === "board" && homeTab() === "evidence") render();
+    if (state.view === "board" && homeTab() === "sparks") render();
   }
   const campReadKey = () => "fhd.camp.read." + state.meId;
   function campUnread() {
@@ -10658,12 +10770,28 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   }
   // V13.6. Insights reshuffles each time you come back after an hour or more away;
   // never while you're reading.
-  function qSeed() {
-    const now = Date.now(); let s = state.qSeedNow, at = state.qSeedAt || 0;
-    if (!s) { try { s = localStorage.getItem("fhd.qseed"); at = Number(localStorage.getItem("fhd.qseed_at") || 0); } catch {} }
-    if (!s || now - at > 3600e3) { s = String(Math.floor(Math.random() * 1e9)); try { localStorage.setItem("fhd.qseed", s); } catch {} }
-    state.qSeedNow = s; state.qSeedAt = now; try { localStorage.setItem("fhd.qseed_at", String(now)); } catch {}
-    return s;
+  // V14.1. The order holds until you pull the page down to refresh.
+  function qSeed(fresh) {
+    let s = fresh ? null : state.qSeedNow;
+    if (!s && !fresh) { try { s = localStorage.getItem("fhd.qseed"); } catch {} }
+    if (!s) { s = String(Math.floor(Math.random() * 1e9)); try { localStorage.setItem("fhd.qseed", s); } catch {} }
+    state.qSeedNow = s; return s;
+  }
+  // Pull to refresh (Insights): pull at the top, "Release to refresh", let go.
+  async function qRefresh() {
+    qSeed(true); state.qSeenSnap = null; state.qLim = 15; state.qOpen = null;
+    if (state.quotes) state.quotes.busy = false;
+    await loadQuotes(); render(); window.scrollTo(0, 0); toast("Fresh order \u2713", "ok");
+  }
+  if (!window.__qPull) { window.__qPull = true; let y0 = null, dy = 0, el = null;
+    const on0 = () => state.view === "board" && homeTab() === "sparks" && !state.noteSheet && !state.revS && !document.querySelector(".stdsheet, .revsheet, .nsfull");
+    const show = (d) => { if (!el) { el = document.createElement("div"); el.className = "qpull"; document.body.appendChild(el); }
+      const h = Math.min(90, d * 0.5); el.style.height = h + "px"; el.style.opacity = String(Math.min(1, h / 40));
+      el.textContent = h >= 60 ? "\u21bb Release to refresh" : "\u2193 Pull to refresh"; el.classList.toggle("go", h >= 60); };
+    const hide = () => { if (el) { el.remove(); el = null; } };
+    addEventListener("touchstart", (e) => { y0 = on0() && window.scrollY <= 0 ? e.touches[0].clientY : null; dy = 0; }, { passive: true });
+    addEventListener("touchmove", (e) => { if (y0 === null) return; dy = e.touches[0].clientY - y0; if (dy > 8 && window.scrollY <= 0) show(dy); else hide(); }, { passive: true });
+    addEventListener("touchend", () => { if (y0 === null) return; const go = Math.min(90, dy * 0.5) >= 60; y0 = null; hide(); if (go) qRefresh(); }, { passive: true });
   }
   function seedShuffle(xs, seed) {
     let h = 0; for (const c of String(seed)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
@@ -10674,6 +10802,85 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     const a = xs.slice(); for (let i = a.length - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; const j = h % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a;
   }
   // V12.1. Quotes are gone: this tab is your family's Notes, nothing else.
+  /* ---------- V14.1: Notes (what you write) --------------------------
+     Your tribes' posts, newest first: updates, photos and long posts. Each
+     has emoji reactions and add-ons. + opens the same Share composer. */
+  async function loadPosts(more) {
+    const P0 = state.posts; if (!state.meId || (P0 && P0.busy)) return;
+    if (!more && P0 && P0.list && !P0.stale && Date.now() - (P0.at || 0) < 30000) return;
+    const before = more && P0 && P0.list && P0.list.length ? P0.list[P0.list.length - 1].at : null;
+    state.posts = Object.assign({}, P0 || {}, { busy: true });
+    const r = await call("app_posts", { p_code: state.code, p_person: state.meId, p_before: before });
+    const got = r && !r.error ? r.posts || [] : [];
+    state.posts = { list: more && P0 && P0.list ? P0.list.concat(got) : got, at: Date.now(), end: got.length < 15, err: r && r.error ? (r.offline ? "No signal." : r.error) : null };
+    if (state.view === "board" && homeTab() === "notes") render();
+  }
+  const POST_EMO = ["\u{1F525}", "\u{1F44F}", "\u{1F4AA}", "\u{1F389}", "\u2764\ufe0f"];
+  function postCard(x) {
+    const p = (state.people || []).find((q) => q.id === x.pid) || {}, open = state.pOpen === x.id, pick = state.pReact === x.id;
+    const R0 = x.reacts || {}, rx = POST_EMO.filter((e) => R0[e]).map((e) => `<button type="button" class="prx${x.mine_react === e ? " on" : ""}" data-preact="${x.id}|${e}" aria-label="${e} ${R0[e]}">${e}<small>${R0[e]}</small></button>`).join("");
+    const reps = x.replies || [], other = x.tribe && state.group && x.tribe !== state.group.name;
+    const body = x.kind === "long" ? `<button type="button" class="plong" data-pread="${x.id}"><h3>${esc(x.title)}</h3><p>${esc(x.body)}${x.more ? "\u2026" : ""}</p><span>Read \u203a</span></button>`
+      : `${x.med ? `<button type="button" class="pimgb" data-pread="${x.id}" aria-label="Open the photo"><img class="pimg" src="${esc(x.med)}" alt="${esc(x.name)}'s photo" loading="lazy"></button>` : ""}${x.body ? `<p class="pbody">${esc(x.body)}</p>` : ""}`;
+    return `<article class="post">
+      <header class="ph">${avHTML(x.pid, x.name, p.hue, "fsm")}<b>${x.mine ? "You" : esc(firstName({ name: x.name }))}</b><small>${chatAgo(x.at)}${other ? ` \u00b7 ${esc(x.tribe)}` : ""}</small>${x.mine ? `<button type="button" class="pdots" data-pdel="${x.id}" aria-label="Delete your post">\u22ef</button>` : ""}</header>
+      ${body}
+      <footer class="pf2">${rx}<button type="button" class="padd" data-ppick="${x.id}" aria-label="React">${pick ? "\u2715" : "\u263a\ufe0e+"}</button><button type="button" class="pcom" data-pcom="${x.id}" aria-expanded="${open}">\u{1F4AC}${reps.length ? ` ${reps.length}` : ""}</button></footer>
+      ${pick ? `<div class="ppick" role="group" aria-label="Pick a reaction">${POST_EMO.map((e) => `<button type="button" data-preact="${x.id}|${e}" aria-pressed="${x.mine_react === e}">${e}</button>`).join("")}</div>` : ""}
+      ${open ? `<div class="qthread pthread">${reps.map((r) => `<p class="qrep"><b>${r.mine ? "You" : esc(firstName({ name: r.by || "" }))}</b> ${esc(r.t)} <small>${chatAgo(r.at)}</small>${r.mine ? ` <button type="button" class="qrx" data-prdel="${r.id}" aria-label="Delete your add-on">\u00d7</button>` : ""}</p>`).join("")}
+        <div class="qradd"><input class="field" id="pr_${x.id}" maxlength="1000" autocomplete="off" enterkeyhint="send" placeholder="Add on\u2026" aria-label="Add on to this post"><button type="button" class="qrsend" data-prsend="${x.id}" aria-label="Send">\u2191</button></div></div>` : ""}
+    </article>`;
+  }
+  function postReader() {
+    const R = state.pRead; if (!R) return "";
+    const D = R.data;
+    return `<div class="preader" role="dialog" aria-label="Post"><header><button type="button" class="stx" id="prX" aria-label="Close">\u2715</button></header>
+      <div class="prbody">${!D ? `<p class="hint">Opening\u2026</p>` : D.kind === "long" ? `<h2>${esc(D.title)}</h2><div class="prtext">${esc(D.body)}</div>` : `${D.img ? `<img src="${esc(D.img)}" alt="Photo">` : ""}${D.body ? `<p class="prtext">${esc(D.body)}</p>` : ""}`}</div></div>`;
+  }
+  function longSheet() {
+    const L = state.longDraft; if (!L) return "";
+    return `<div class="plsheet" role="dialog" aria-label="Long post"><header class="nshead"><button type="button" class="linkbtn" id="plX">Cancel</button><b>Long post</b><button type="button" class="btn plgo" id="plGo" ${L.busy ? "disabled" : ""}>${L.busy ? "Posting\u2026" : "Post"}</button></header>
+      <input class="field pltitle" id="plTitle" maxlength="140" placeholder="Title" value="${esc(L.title || "")}" aria-label="Title">
+      <textarea class="field plbody" id="plBody" maxlength="20000" placeholder="Write\u2026" aria-label="Your post">${esc(L.body || "")}</textarea>
+      ${L.err ? `<p class="hint bad">${esc(L.err)}</p>` : `<p class="hint">Goes to Notes in all your tribes.</p>`}</div>`;
+  }
+  function notesView() {
+    const P0 = state.posts; if (!P0 || (!P0.list && !P0.busy) || P0.stale) { if (!(P0 && P0.busy)) setTimeout(() => loadPosts(), 0); }
+    const L = (P0 && P0.list) || [];
+    return `<section class="htab hnotes" aria-label="Notes"><div class="htabh"><h2>Notes</h2><button type="button" class="pnew" id="pNew" aria-label="Write a note">+ Write</button></div>
+      ${P0 && P0.err && !L.length ? `<p class="hint bad">${esc(P0.err)}</p>` : ""}
+      ${!L.length ? (P0 && P0.list ? `<div class="cfempty"><p>Nothing yet. Share an update, a photo or a long post: your tribes will see it here.</p></div>` : `<p class="hint">Loading\u2026</p>`) : `<div class="plist">${L.map(postCard).join("")}</div>`}
+      ${L.length && !(P0 && P0.end) ? `<div class="qmoresent" id="pSent" aria-hidden="true"></div>` : L.length ? `<div class="qend"><p>\u2713 You're all caught up.</p></div>` : ""}
+      ${postReader()}${longSheet()}</section>`;
+  }
+  function wirePosts() {
+    const go = async (fn, args, after) => { const r = await call(fn, Object.assign({ p_code: state.code, p_person: state.meId }, args)); if (r && r.error) { toast(r.offline ? "No signal." : r.error, "bad"); return null; } if (after) after(r); if (state.posts) state.posts.stale = true; await loadPosts(); render(); return r; };
+    on("pNew", "click", () => { if (myWins() >= 20) { state.longDraft = { title: "", body: "" }; render(); return; } state.shareMenu = true; state.pasteBox = null; render(); });
+    on("smLong", "click", () => { state.shareMenu = false; state.longDraft = { title: "", body: "" }; render(); document.getElementById("plTitle")?.focus(); });
+    on("plX", "click", () => { state.longDraft = null; render(); });
+    on("plGo", "click", async () => { const L = state.longDraft; if (!L || L.busy) return; L.title = (document.getElementById("plTitle") || {}).value || ""; L.body = (document.getElementById("plBody") || {}).value || "";
+      if (!L.title.trim() || !L.body.trim()) { L.err = "Give it a title and some words."; render(); return; }
+      L.busy = true; L.err = null; render();
+      const r = await call("app_post_add", { p_code: state.code, p_person: state.meId, p_kind: "long", p_title: L.title, p_body: L.body, p_img: null, p_med: null });
+      if (r.error) { L.busy = false; L.err = r.offline ? "No signal. Not posted yet." : r.error; render(); return; }
+      state.longDraft = null; state.homeTab = "notes"; if (state.posts) state.posts.stale = true; toast("Posted to Notes.", "ok"); await loadPosts(); render(); window.scrollTo(0, 0); });
+    ["plTitle", "plBody"].forEach((id) => document.getElementById(id)?.addEventListener("input", (e) => { const L = state.longDraft; if (L) L[id === "plTitle" ? "title" : "body"] = e.target.value; }));
+    document.querySelectorAll("[data-ppick]").forEach((el) => el.addEventListener("click", () => { const id = Number(el.dataset.ppick); state.pReact = state.pReact === id ? null : id; render(); }));
+    document.querySelectorAll("[data-preact]").forEach((el) => el.addEventListener("click", () => { const [id, e] = el.dataset.preact.split("|"), x = ((state.posts || {}).list || []).find((y) => String(y.id) === id);
+      state.pReact = null; go("app_post_react", { p_id: Number(id), p_emoji: x && x.mine_react === e ? null : e }); }));
+    document.querySelectorAll("[data-pcom]").forEach((el) => el.addEventListener("click", () => { const id = Number(el.dataset.pcom); state.pOpen = state.pOpen === id ? null : id; render(); if (state.pOpen) document.getElementById("pr_" + id)?.focus(); }));
+    const prSend = (id) => { const f = document.getElementById("pr_" + id), t = ((f && f.value) || "").trim(); if (!t) return; if (f) f.disabled = true; go("app_post_reply", { p_id: Number(id), p_text: t }); };
+    document.querySelectorAll("[data-prsend]").forEach((el) => el.addEventListener("click", () => prSend(el.dataset.prsend)));
+    document.querySelectorAll('.pthread input[id^="pr_"]').forEach((f) => f.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); prSend(f.id.slice(3)); } }));
+    document.querySelectorAll("[data-prdel]").forEach((el) => el.addEventListener("click", () => go("app_post_reply_delete", { p_id: Number(el.dataset.prdel) })));
+    document.querySelectorAll("[data-pdel]").forEach((el) => el.addEventListener("click", () => openModal({ title: "Delete this post?", body: "It goes from Notes in all your tribes.", buttons: [
+      { label: "Delete", kind: "bad", run: () => go("app_post_delete", { p_id: Number(el.dataset.pdel) }) }, { label: "Keep", kind: "quiet" }] })));
+    document.querySelectorAll("[data-pread]").forEach((el) => el.addEventListener("click", async () => { const id = Number(el.dataset.pread); state.pRead = { id }; render();
+      const r = await call("app_post", { p_code: state.code, p_person: state.meId, p_id: id }); if (state.pRead && state.pRead.id === id) { state.pRead = r && !r.error ? { id, data: r } : null; if (r && r.error) toast(r.offline ? "No signal." : r.error, "bad"); render(); } }));
+    on("prX", "click", () => { state.pRead = null; render(); });
+    const sent = document.getElementById("pSent");
+    if (sent && "IntersectionObserver" in window) { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); loadPosts(true); } }, { rootMargin: "600px" }); io.observe(sent); }
+  }
   function sparksView() {
     return `<section class="htab hcamp hquotes" aria-label="Insights"><div class="htabh"><h2>Insights</h2></div>
       ${familyView()}</section>`;
@@ -11049,16 +11256,28 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       : QF === "saved" && !xs.length ? `<div class="cfempty"><p>\u2606 an insight to save it.</p></div>`
       : !xs.length ? `<div class="cfempty"><p>Nothing yet. Tap + to add the first thing you learned.</p></div>`
       : `<div class="qend"><p>\u2713 That's all of them.</p></div>`;
+    // V14.1. Learning lives behind \u2605: Recall (when cards are due) and today's study, then your saved notes.
+    const starTop = QF === "saved" ? (() => {
+      const C = state.camp; if (!C || !C.library) { if (!(C && C.busy)) setTimeout(() => loadCampfire(), 0); }
+      if (!state.rev) setTimeout(() => loadReviews().then(() => render()), 0);
+      const R = state.rev || {}, left = learnLeft(), pile = learnPile(), stk = R.streak || 0, mins = Math.max(1, Math.round(left.length * 25 / 60)), T = C && C.today;
+      const anyDue = dueOf(pile, (state.revMore || 0) + (R.cap || 5)).length > 0;
+      const cap = state.capEdit ? `<span class="evcap">Cards a day <input class="field qcapin" id="capIn" inputmode="numeric" maxlength="3" value="${R.cap || 5}" aria-label="Cards a day"><button type="button" class="linkbtn" id="capOk">Save</button></span>`
+        : `<button type="button" class="linkbtn evcap" id="capEd" aria-label="Cards a day: ${R.cap || 5}. Change">${R.cap || 5} a day</button>`;
+      const [, ti] = T ? cfTopic(T.topic) : [];
+      return `<section class="strec"><div class="strl"><b>${!pile.length ? "Recall" : left.length ? `${left.length} to recall` : "\u2713 Recall done"}</b><small>${pile.length ? (left.length ? `~${mins} min \u00b7 ` : "") : "\u2606 notes come back here to keep \u00b7 "}\u{1F525} ${stk} \u00b7 ${cap}</small></div>
+          ${left.length ? `<button type="button" class="btn strgo" id="revGo">Recall</button>` : anyDue ? `<button type="button" class="linkbtn" id="revMore">${R.cap || 5} more</button>` : ""}</section>
+        ${T ? `<button type="button" class="ststudy" data-lesson="${T.id}"><small>TODAY'S STUDY \u00b7 ${esc(catName(cfTopic(T.topic)[0]).toUpperCase())}</small><b><span aria-hidden="true">${ti}</span> ${esc(T.hook || T.title)}</b><i aria-hidden="true">\u203a</i></button>` : ""}`; })() : "";
     const search = `<div class="qsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input class="field" id="qSearch" type="search" maxlength="80" autocomplete="off" enterkeyhint="search" placeholder="Search notes" value="${esc(state.qQ || "")}" aria-label="Search notes">${qq ? `<button type="button" class="qsx" id="qSearchX" aria-label="Clear search">\u2715</button>` : ""}</div>${qq ? `<p class="qmine">${qMiss ? "No note has all those words. Try fewer." : `${xs.length} note${xs.length === 1 ? "" : "s"}, best match first`}</p>` : ""}`;
     return `${search}${state.meId ? `<div class="qwho" role="group" aria-label="Whose insights">${writers.map((q) => { const x = (state.people || []).find((y) => y.id === q.pid) || {};
         return `<button type="button" class="qwp${who === q.pid ? " on" : ""}" data-qwho="${q.pid}" aria-pressed="${who === q.pid}">${avHTML(q.pid, q.a, x.hue, "fsm")}${q.pid === state.meId ? "You" : esc(firstName({ name: q.a }))}</button>`; }).join("")}</div>${who === state.meId ? `<p class="qmine">${mineAll.length} note${mineAll.length === 1 ? "" : "s"} by you \u00b7 ${mineWk} this week</p>` : ""}` : ""}
-      <div class="qchips qtop qtagrow" role="group" aria-label="Tags">${FAM_TAGS.map((f) => tagChip(f, f)).join("")}<button type="button" class="qc qsym" data-qf="saved" aria-pressed="${QF === "saved"}" aria-label="Saved">\u2605</button><button type="button" class="qc qsym" data-qf="trash" aria-pressed="${QF === "trash"}" aria-label="Deleted">\u{1F5D1}</button></div>
+      <div class="qchips qtop qtagrow" role="group" aria-label="Tags">${FAM_TAGS.map((f) => tagChip(f, f)).join("")}<button type="button" class="qc qsym" data-qf="saved" aria-pressed="${QF === "saved"}" aria-label="Saved${state.rev && learnLeft().length ? `, ${learnLeft().length} to recall` : ""}">\u2605${state.rev && learnLeft().length ? `<small class="qbadge">${learnLeft().length}</small>` : ""}</button><button type="button" class="qc qsym" data-qf="trash" aria-pressed="${QF === "trash"}" aria-label="Deleted">\u{1F5D1}</button></div>
       ${(() => { const T = topics.filter((t) => sel.has(t.f)); return T.length ? `<div class="qchips qtprow" role="group" aria-label="Topics">${T.map((t) => tagChip("t:" + t.id, t.name)).join("")}</div>` : ""; })()}
       ${false ? (TS && "t:" + TS.id === selTp[0] ? `<div class="qtpedit"><input class="field" id="tpName" maxlength="30" value="${esc(TS.name)}" aria-label="Topic name"><button type="button" class="linkbtn" id="tpSave">Save</button><button type="button" class="linkbtn gdel" id="tpDel">Delete</button><button type="button" class="linkbtn" id="tpX">Cancel</button></div>`
         : `<p class="qtpown"><button type="button" class="linkbtn" id="tpEd">Rename or delete this topic</button></p>`) : ""}
-      <div class="qlist">${out.join("")}</div>
+      ${starTop}<div class="qlist">${out.join("")}</div>
       ${endBlock}
-      <button type="button" class="qfab" id="qFab" aria-label="Add an insight">+</button>`;
+      <button type="button" class="qfab" id="qFab" aria-label="Add an insight">+</button>${revSheet()}`;
   }
   // "Quote. — Author, Source" blocks, a blank line apart.
   function wireQuotes() {
@@ -11241,7 +11460,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     state.evToday = res && !res.error ? { id, data: res } : { id, err: (res && res.offline) ? "No signal. Pull to try again." : (res && res.error) || "Could not open it." };
     const x = ((state.camp && state.camp.library) || []).find((y) => String(y.id) === String(id));
     if (res && !res.error && x) { x.read = true; x.open = true; try { localStorage.setItem(campReadKey(), String(id)); } catch {} }
-    if (state.view === "board" && homeTab() === "evidence") render();
+    if (state.view === "board" && homeTab() === "sparks") render();
   }
   // V10.5. Proof: today's study as one screen. The number, who was studied,
   // the study's own words, and one thing to do today. The rest folds away.
@@ -11437,10 +11656,15 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     if (res && !res.error && x.id) { x.read = true; x.open = true; }
     const T = state.camp && state.camp.today;
     if (res && !res.error && T && String(T.id) === String(id)) { try { localStorage.setItem(campReadKey(), String(T.id)); } catch {} }
+    // V14.1. Reading a study puts its questions in your Recall deck.
+    const R = state.rev; if (res && !res.error && R && !(R.deck || []).map(String).includes(String(id))) {
+      lsCache()[id] = { data: res };
+      call("app_deck_add", { p_code: state.code, p_person: state.meId, p_lesson: Number(id) }).then((r) => { if (r && !r.error) { R.deck = (R.deck || []).concat([Number(id)]); toast(`${res.why ? 2 : 1} question${res.why ? "s" : ""} added to Recall`, "ok"); } }); }
     render();
   }
   function wireCamp() {
     wireQuotes();   // Sparks (V10.2: a tab of its own; same wiring)
+    wirePosts();   // V14.1
     document.querySelectorAll("[data-lesson]").forEach((el) => el.addEventListener("click", () => openLesson(el.dataset.lesson)));
     on("cfToday", "click", (e) => { if (!e.currentTarget.dataset.lesson) openExercise("steps"); });
     document.querySelectorAll("[data-cfall]").forEach((el) => el.addEventListener("click", () => { state.campAll = el.dataset.cfall; render(); }));
@@ -11830,11 +12054,12 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     // V10.2. A scroll of short learning your tribe adds to, and the essays built on studies.
     // V10.5. Named Insights and Proof.
     ["sparks", "Insights", `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>`],
-    ["evidence", "Learn", `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.3 5 7.6 4.5 3.5 4.8v13.4c4.1-.3 6.8.2 8.5 1.8 1.7-1.6 4.4-2.1 8.5-1.8V4.8C16.4 4.5 13.7 5 12 6.5z"/><path d="M12 6.5V20"/></svg>`],
+    // V14.1. Insights is what you read; Notes is what you write.
+    ["notes", "Notes", `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L15.5 5.5a2.1 2.1 0 0 1 3 3L9 18z"/><path d="M13.5 7.5l3 3M4 21h16"/></svg>`],
   ];
   function homeTab() {
     // V9.5. The app opens on Today, the centre: family faces and your dial.
-    const t = state.homeTab; return t === "league" ? "tribe" : t === "journey" ? "me" : t === "campfire" ? "evidence" : t === "tribe" || t === "sparks" || t === "evidence" || t === "me" ? t : "today";
+    const t = state.homeTab; return t === "league" ? "tribe" : t === "journey" ? "me" : t === "campfire" || t === "evidence" ? "notes" : t === "tribe" || t === "sparks" || t === "notes" || t === "me" ? t : "today";
   }
   // V9.5. The centre button is a small copy of your steps ring: it fills
   // as you log and shows a tick once today is logged. It pulses until then.
@@ -11849,7 +12074,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     return `<nav class="tabbar" aria-label="Home">${HOME_TABS.map(([k, label, icon]) =>
       `<button type="button" class="tabb${k === tab ? " on" : ""}${k === "today" ? " ctr" + (iLogged() ? "" : " due") : ""}" data-htab="${k}" ${k === tab ? 'aria-current="page"' : ""} ${k === "today" ? `aria-label="Check in${iLogged() ? ", logged today" : ", not logged yet today"}"` : ""}>${k === "today" ? centreIcon() : icon}<span>${label}</span>${
         k === "tribe" && gardenMe() && !gardenMe().pledged ? `<i class="tabdot" aria-label="Set your goal"></i>`
-        : k === "evidence" && campUnread() ? `<i class="tabdot" aria-label="Today's essay is ready"></i>` : ""}</button>`).join("")}</nav>`;
+        : ""}</button>`).join("")}</nav>`;
   }
   // V7.2. The League: every tribe that is playing, ranked by the average
   // points of the people in it who pledged. Names of tribes only.
@@ -13211,6 +13436,16 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   const CARDIO_BASE = ["Swim", "Hike", "Run"];
   const cardioKey = () => "fhd.cardioOwn." + (state.meId || "anon");
   const cardioLastKey = () => "fhd.cardioLast." + (state.meId || "anon");
+  // V14.1. One quiet tile style for Cardio, each with a thin line icon.
+  const CICON = {
+    timer: `<svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7"/><path d="M12 13.5V10M10 3h4M18.5 6.5l1.5-1.5"/></svg>`,
+    run: `<svg viewBox="0 0 24 24"><circle cx="14.5" cy="4.5" r="1.8"/><path d="M6 20l3.5-5 3 2 1-5 3 3.5h3M9 9.5l3.5-1.5 2 4"/></svg>`,
+    swim: `<svg viewBox="0 0 24 24"><path d="M3 16c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0M3 20c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/><circle cx="16" cy="7" r="1.8"/><path d="M5 13l5-5 3 3"/></svg>`,
+    hike: `<svg viewBox="0 0 24 24"><path d="M2 20l7-11 4 6 3-4 6 9z"/></svg>`,
+    bike: `<svg viewBox="0 0 24 24"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h5l3 7M10 9l3 7"/></svg>`,
+    walk: `<svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"/><path d="M9 21l2-6 2 2v4M12 8l-3 4 2 1M12 8l3 3 2 0"/></svg>`,
+    any: `<svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>` };
+  const cIcon = (n) => { const x = String(n || "").toLowerCase(); return CICON[/run|jog|sprint/.test(x) ? "run" : /swim/.test(x) ? "swim" : /hike|climb|trail/.test(x) ? "hike" : /bike|cycl|spin|peloton/.test(x) ? "bike" : /walk|ruck/.test(x) ? "walk" : "any"]; };
   function cardioOwn() {
     let saved = [];
     try { saved = JSON.parse(localStorage.getItem(cardioKey()) || "[]"); } catch {}
@@ -13282,11 +13517,19 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
         `<label><span class="tlab">${l}</span><input class="field" id="${id}" inputmode="numeric" value="${esc(String(v ?? ""))}"></label>`).join("")}</div>
       ${N.err ? `<p class="hint bad">${esc(N.err)}</p>` : ""}
       <div class="stdbtns"><button type="button" class="btn-quiet" id="hiNewX">Cancel</button><button type="button" class="btn" id="hiNewGo">Save</button></div></div>`;
-    if (Pk) { const P = hiitOf(Pk); if (!P) return "";
-      return `<div class="sheetbg" id="hiBg"></div><div class="stdsheet hipick" role="dialog" aria-label="${esc(P.name)}"><p class="eyebrow">HIIT</p><h3 class="dph">${esc(P.name)} <small>\u00b7 ${Math.round(hiitTotal(P) / 60)} min</small></h3>
-        ${P.tip ? `<p class="dpsub">${esc(P.tip)}</p>` : ""}
-        <ol class="hiplan">${P.warm ? `<li class="warm">Warm up \u00b7 ${hiSec(P.warm)}</li>` : ""}<li class="work">${P.rounds} \u00d7 hard ${hiSec(P.work)}${P.rest ? ` \u00b7 easy ${hiSec(P.rest)}` : ""}</li>${P.cool ? `<li class="cool">Cool down \u00b7 ${hiSec(P.cool)}</li>` : ""}</ol>
-        <div class="stdbtns">${String(Pk).startsWith("own") ? `<button type="button" class="btn-quiet bad" id="hiDel">Delete</button>` : `<button type="button" class="btn-quiet" id="hiNew">+ Your own</button>`}<button type="button" class="btn" id="hiGo">Start</button></div></div>`; }
+    // V14.1. A timer opens on its numbers, ready to change: Start runs it as shown;
+    // Save as my routine keeps your version as its own tile; Reset goes back.
+    if (Pk) { const P0 = hiitOf(Pk); if (!P0) return ""; const E = state.hiEd && state.hiEd.id === Pk ? state.hiEd : (state.hiEd = { id: Pk, work: P0.work, rest: P0.rest, rounds: P0.rounds, warm: Math.round(P0.warm / 60), cool: Math.round(P0.cool / 60) });
+      const P = { work: E.work, rest: E.rest, rounds: E.rounds, warm: E.warm * 60, cool: E.cool * 60 }, own = String(Pk).startsWith("own");
+      const changed = E.work !== P0.work || E.rest !== P0.rest || E.rounds !== P0.rounds || E.warm * 60 !== P0.warm || E.cool * 60 !== P0.cool;
+      const f = (k0, lab, unit) => `<label class="hifld"><span>${lab}</span><span class="hiin"><button type="button" class="hist" data-hist="${k0}|-1" aria-label="Less">\u2212</button><input class="field" id="hi_${k0}" inputmode="numeric" value="${E[k0]}" aria-label="${lab}"><button type="button" class="hist" data-hist="${k0}|1" aria-label="More">+</button></span><small>${unit}</small></label>`;
+      return `<div class="sheetbg" id="hiBg"></div><div class="stdsheet hipick" role="dialog" aria-label="${esc(P0.name)}"><p class="eyebrow">Timer</p><h3 class="dph">${esc(P0.name)} <small>\u00b7 ${Math.max(1, Math.round(hiitTotal(P) / 60))} min</small></h3>
+        ${P0.tip ? `<p class="dpsub">${esc(P0.tip)}</p>` : ""}
+        <div class="hiflds">${f("work", "Hard", "sec")}${f("rest", "Easy", "sec")}${f("rounds", "Rounds", "")}${f("warm", "Warm-up", "min")}${f("cool", "Cool-down", "min")}</div>
+        ${E.saving ? `<div class="hisave"><input class="field" id="hiSaveName" maxlength="24" placeholder="Name it, e.g. Hill sprints" value="${esc(E.name || "")}" aria-label="Routine name"><button type="button" class="btn" id="hiSaveGo">Save</button></div>` : ""}
+        ${E.err ? `<p class="hint bad">${esc(E.err)}</p>` : ""}
+        <p class="himore">${own ? `${changed ? `<button type="button" class="linkbtn" id="hiUpd">Save changes</button> \u00b7 ` : ""}<button type="button" class="linkbtn gdel" id="hiDel">Delete</button>` : `<button type="button" class="linkbtn" id="hiSaveAs">Save as my routine</button>${changed ? ` \u00b7 <button type="button" class="linkbtn" id="hiReset">Reset</button>` : ""}`}</p>
+        <div class="stdbtns"><button type="button" class="btn-quiet" id="hiX">Cancel</button><button type="button" class="btn" id="hiGo">Start</button></div></div>`; }
     if (!H) return "";
     const C = hiitNow(), ph = C.ph, nx = ph ? H.phases[C.i + 1] : null, works = H.phases.filter((x) => x.k === "work").length;
     if (!ph || H.done) return `<div class="hiit hdone" role="dialog" aria-label="Done"><div class="himid"><span class="hiok">\u2713</span><h2>${esc(H.name)} done</h2><p>${H.min || Math.round(hiitTotal(H.plan) / 60)} minutes ${H.logged ? "logged to Cardio." : "\u2026"}</p>
@@ -13296,7 +13539,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       <div class="himid"><p class="hiph" id="hiPh">${esc(ph.l)}</p><b class="hiclock" id="hiClock">${mmssMs(C.left * 1000)}</b>
         <p class="hiround">${ph.r ? `Round ${ph.r} of ${works}` : "&nbsp;"}</p>
         <p class="hinext">${nx ? `Next: ${esc(nx.l)} \u00b7 ${hiSec(nx.t)}` : "Last one"}</p></div>
-      <footer class="hifoot"><button type="button" class="btn hipp" id="hiPause">${H.pausedAt ? "Resume" : "Pause"}</button></footer></div>`;
+      <footer class="hifoot"><button type="button" class="btn hipp" id="hiPause">${H.pausedAt ? "Resume" : "Pause"}</button>${nx ? `<button type="button" class="btn-quiet hiskip" id="hiSkip">Skip \u203a</button>` : ""}</footer></div>`;
   }
   function hiitStart(P) {
     try { hiitCtx = hiitCtx || new (window.AudioContext || window.webkitAudioContext)(); if (hiitCtx.state === "suspended") hiitCtx.resume().catch(() => {}); } catch {}
@@ -13308,7 +13551,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     hiitTick = setInterval(async () => {
       const H = state.hiit; if (!H) { clearInterval(hiitTick); return; } if (H.pausedAt) return;
       const C = hiitNow(); if (!C) return;
-      if (!C.ph && !H.done) { H.done = true; clearInterval(hiitTick); silLock(false); render(); await hiitLog(Math.round(hiitTotal(H.plan) / 60)); return; }
+      if (!C.ph && !H.done) { H.done = true; clearInterval(hiitTick); silLock(false); render(); await hiitLog(Math.max(1, Math.round((hiitTotal(H.plan) - (H.skipped || 0)) / 60))); return; }   // V14.1: the time you actually did
       const ck = document.getElementById("hiClock"); if (ck) ck.textContent = mmssMs(C.left * 1000);
       if (H.shownI !== C.i) { H.shownI = C.i; render(); try { navigator.vibrate && navigator.vibrate(120); } catch {} }
     }, 200);
@@ -13324,10 +13567,31 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     await loadLift(); await loadHistory(); await refresh(); render();
   }
   function wireHiit() {
-    document.querySelectorAll("[data-hiit]").forEach((el) => el.addEventListener("click", () => { state.hiitPick = el.dataset.hiit; render(); }));
+    document.querySelectorAll("[data-hiit]").forEach((el) => el.addEventListener("click", () => { state.hiitPick = el.dataset.hiit; state.hiEd = null; render(); }));
     const shut = () => { state.hiitPick = null; state.hiitNew = null; render(); };
     on("hiBg", "click", shut); on("hiNewX", "click", shut);
-    on("hiGo", "click", () => { const P = hiitOf(state.hiitPick); if (P) hiitStart(P); });
+    // V14.1. The routine sheet: \u2212 / + or type; Start runs it as shown.
+    const hiRead = () => { const E = state.hiEd; if (!E) return null; ["work", "rest", "rounds", "warm", "cool"].forEach((k0) => { const f = document.getElementById("hi_" + k0); if (f) { const v = Math.round(Number(f.value)); if (Number.isFinite(v)) E[k0] = v; } }); return E; };
+    const hiOk = (E) => E.work >= 5 && E.work <= 1800 && E.rounds >= 1 && E.rounds <= 50 && E.rest >= 0 && E.rest <= 1800 && E.warm >= 0 && E.warm <= 60 && E.cool >= 0 && E.cool <= 60;
+    const hiPlan = (E, base) => Object.assign({}, base, { work: E.work, rest: E.rest, rounds: E.rounds, warm: E.warm * 60, cool: E.cool * 60 });
+    document.querySelectorAll("[data-hist]").forEach((el) => el.addEventListener("click", () => { const E = hiRead(); if (!E) return; const [k0, d] = el.dataset.hist.split("|");
+      const step = k0 === "work" || k0 === "rest" ? (E[k0] >= 60 ? 15 : 5) : 1; E[k0] = Math.max(k0 === "rounds" ? 1 : 0, E[k0] + Number(d) * step); E.err = null; render(); }));
+    ["work", "rest", "rounds", "warm", "cool"].forEach((k0) => document.getElementById("hi_" + k0)?.addEventListener("change", () => { hiRead(); render(); }));
+    on("hiX", "click", () => { state.hiitPick = null; state.hiEd = null; render(); });
+    on("hiReset", "click", () => { state.hiEd = null; render(); });
+    on("hiSaveAs", "click", () => { const E = hiRead(); if (!E) return; E.saving = true; render(); document.getElementById("hiSaveName")?.focus(); });
+    on("hiSaveGo", "click", () => { const E = hiRead(); if (!E) return; const name = ((document.getElementById("hiSaveName") || {}).value || "").trim();
+      if (!name) { E.err = "Name it."; render(); return; } if (!hiOk(E)) { E.err = "Hard 5 s to 30 min, rounds 1 to 50."; render(); return; }
+      const NP = hiPlan(E, { id: "own" + Date.now(), name }); try { localStorage.setItem(hiitKey(), JSON.stringify(hiitOwn().concat([NP]))); } catch {}
+      state.hiitPick = NP.id; state.hiEd = null; toast(`Saved: ${name} is in your timers.`, "ok"); render(); });
+    on("hiUpd", "click", () => { const E = hiRead(); if (!E || !hiOk(E)) { if (E) { E.err = "Hard 5 s to 30 min, rounds 1 to 50."; render(); } return; }
+      try { localStorage.setItem(hiitKey(), JSON.stringify(hiitOwn().map((x) => x.id === E.id ? hiPlan(E, x) : x))); } catch {} state.hiEd = null; toast("Saved.", "ok"); render(); });
+    on("hiGo", "click", () => { const P0 = hiitOf(state.hiitPick); if (!P0) return; const E = hiRead();
+      if (E && !hiOk(E)) { E.err = "Hard 5 s to 30 min, rounds 1 to 50."; render(); return; }
+      state.hiEd = null; hiitStart(E ? hiPlan(E, P0) : P0); });
+    on("hiSkip", "click", () => { const H = state.hiit; if (!H) return; const C = hiitNow(); if (!C || !C.ph) return;   // V14.1: skip to the next phase
+      if (H.pausedAt) { H.pausedMs += Date.now() - H.pausedAt; H.pausedAt = null; }
+      H.startedAt -= C.left * 1000; H.skipped = (H.skipped || 0) + C.left; hiitSchedule(); render(); });
     on("hiNew", "click", () => { state.hiitPick = null; state.hiitNew = { name: "", work: 30, rest: 30, rounds: 6, warm: 5, cool: 5 }; render(); document.getElementById("hiName")?.focus(); });
     on("hiDel", "click", () => { const id = state.hiitPick; try { localStorage.setItem(hiitKey(), JSON.stringify(hiitOwn().filter((x) => x.id !== id))); } catch {} shut(); });
     on("hiNewGo", "click", () => { const v = (id) => Number((document.getElementById(id) || {}).value), N = state.hiitNew, name = ((document.getElementById("hiName") || {}).value || "").trim();
@@ -13338,7 +13602,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       state.hiitNew = null; state.hiitPick = P.id; render(); });
     on("hiPause", "click", () => { const H = state.hiit; if (!H) return;
       if (H.pausedAt) { H.pausedMs += Date.now() - H.pausedAt; H.pausedAt = null; } else H.pausedAt = Date.now(); hiitSchedule(); render(); });
-    on("hiEnd", "click", () => { const H = state.hiit; if (!H) return; const C = hiitNow(), min = Math.round((C ? C.el : 0) / 60);
+    on("hiEnd", "click", () => { const H = state.hiit; if (!H) return; const C = hiitNow(), min = Math.round(((C ? C.el : 0) - (H.skipped || 0)) / 60);
       openModal({ title: "End this workout?", body: min >= 1 ? `${min} min so far.` : "Under a minute so far.", buttons: [
         ...(min >= 1 ? [{ label: `Log ${min} min`, kind: "go", run: async () => { H.done = true; clearInterval(hiitTick); hiitSchedule(); silLock(false); render(); await hiitLog(min); } }] : []),
         { label: "Discard", kind: "bad", run: () => { clearInterval(hiitTick); state.hiit = null; hiitSchedule(); silLock(false); render(); } },
@@ -13715,8 +13979,8 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     const tile = (n) => {
       const t = routineOf(n), mins = by(n);
       const prog = t && t.t > 0 ? Math.min(100, Math.round(Number((t.days || {})[today] || 0) / t.t * 100)) : null;
-      return `<button type="button" class="ctile${mins ? " on" : ""}" data-cqgo="${esc(n)}" aria-label="${esc(n)}${mins ? ", " + hm(mins) + " today" : ""}. Log">
-          <b>${esc(n)}</b><span>${mins ? hm(mins) : t && t.t > 0 ? `${rFmt(t, Number((t.days || {})[today] || 0))} / ${rFmt(t, t.t)}${t.kind === "time" ? "" : ""}` : "–"}</span>
+      return `<button type="button" class="ctile ct2${mins ? " on" : ""}" data-cqgo="${esc(n)}" aria-label="${esc(n)}${mins ? ", " + hm(mins) + " today" : ""}. Log">
+          <span class="cic" aria-hidden="true">${cIcon(n)}</span><b>${esc(n)}</b><span>${mins ? hm(mins) : t && t.t > 0 ? `${rFmt(t, Number((t.days || {})[today] || 0))} / ${rFmt(t, t.t)}${t.kind === "time" ? "" : ""}` : "–"}</span>
           ${prog !== null ? `<i class="cbar"><i style="width:${prog}%"></i></i>` : ""}</button>`;
     };
     const L = cqLast();
@@ -13728,8 +13992,11 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
                  aria-label="Cardio minutes on ${isToday ? "today" : esc(fullDate(iso))}, tap to type"><small>min</small></span>
           <button type="button" class="of" data-edit="goal" data-metric="train">${target(m, "train") ? `with lifting, of <b>${hm(target(m, "train"))}</b>` : "set a train target"}</button></div>
         ${L && L.act && L.min ? `<button type="button" class="crep" id="cqRepeat" aria-label="Log ${esc(L.act)} ${hm(L.min)} again">↻ ${esc(L.act)} ${hm(L.min)}${L.reps ? ` · ${num(L.reps)} reps` : ""}</button>` : ""}
-        <div class="ctiles">${hiitAll().map((P) => `<button type="button" class="ctile chiit" data-hiit="${esc(P.id)}" aria-label="${esc(P.name)} HIIT"><b>\u26a1 ${esc(P.name)}</b><span>${Math.round(hiitTotal(P) / 60)} min</span></button>`).join("")}${cardioActs().map(tile).join("")}
-          <button type="button" class="ctile cnew" id="cqNew" aria-label="Add an activity">+</button></div>
+        <p class="cgrp">Timers</p>
+        <div class="ctiles c2">${hiitAll().map((P) => `<button type="button" class="ctile ct2" data-hiit="${esc(P.id)}" aria-label="${esc(P.name)}, timer"><span class="cic" aria-hidden="true">${CICON.timer}</span><b>${esc(P.name)}</b><span>${Math.round(hiitTotal(P) / 60)} min</span></button>`).join("")}</div>
+        <p class="cgrp">Log minutes</p>
+        <div class="ctiles c2">${cardioActs().map(tile).join("")}</div>
+        <button type="button" class="linkbtn cadd" id="cqNew" aria-label="Add an activity">+ Add</button>
         ${acts.length || extra ? `<ul class="sesslist cacts">${acts.map((x) => `
           <li><span>${hm(x.duration_min)}</span>
             <em><b>${esc(x.label || "Cardio")}</b>${Number(x.distance) > 0 ? ` · ${esc(distWords(x.distance))}` : ""}${(() => {
@@ -13737,7 +14004,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
             <button type="button" data-cdel="${x.id}" aria-label="Delete ${esc(x.label || "this activity")}">&times;</button></li>`).join("")}${extra ? `
           <li><span>${hm(extra)}</span><em>Typed</em>
             <button type="button" id="cardioUntyped" aria-label="Delete those minutes">&times;</button></li>` : ""}</ul>` : ""}
-        <p class="hint chold">Tap to log · hold to change or remove</p>
+        <p class="hint chold">Tap to log \u00b7 hold one to change or remove it</p>
       </section>`;
   }
 
@@ -20228,14 +20495,15 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     document.querySelectorAll("[data-catprog]").forEach((el) => el.addEventListener("click", () => { state.catProg = el.dataset.catprog; state.jOff = 0; render(); }));
     // V13.4. Rename one of your own categories.
     // V13.5. Me's progress chart: a chip or a swipe picks the habit; W \u00b7 M \u00b7 Y the span.
-    const mtPick = (k) => { const T = state.meTr || (state.meTr = {}); T.k = k; T.tip = null; try { localStorage.setItem("fhd.metr", k); } catch {} render();
+    const mtPick = (k) => { const T = state.meTr || (state.meTr = {}); T.k = k; T.tip = null; T.goal = false; render();
  };
     { const ch = document.querySelector('.mttab[aria-selected="true"]'), row = ch && ch.parentElement;   // keep the chosen chip in view
       if (row) row.scrollLeft = Math.max(0, ch.offsetLeft - row.offsetLeft - (row.clientWidth - ch.offsetWidth) / 2); }
     document.querySelectorAll("[data-mtk]").forEach((el) => el.addEventListener("click", () => mtPick(el.dataset.mtk)));
     document.querySelectorAll("[data-mtspan]").forEach((el) => el.addEventListener("click", () => { const T = state.meTr || (state.meTr = {}); T.span = el.dataset.mtspan; T.tip = null; render(); }));
     // V13.6. Tap a point for its day; Edit opens that day of the habit.
-    document.querySelectorAll("[data-mttip]").forEach((el) => el.addEventListener("click", (e) => { e.stopPropagation(); const T = state.meTr || (state.meTr = {}), i = Number(el.dataset.mttip); T.tip = T.tip === i ? null : i; render(); }));
+    document.querySelectorAll("[data-mttip]").forEach((el) => el.addEventListener("click", (e) => { e.stopPropagation(); const T = state.meTr || (state.meTr = {}), i = Number(el.dataset.mttip); T.tip = T.tip === i ? null : i; T.goal = false; render(); }));
+    document.querySelectorAll("[data-mtgoal]").forEach((el) => el.addEventListener("click", (e) => { e.stopPropagation(); const T = state.meTr || (state.meTr = {}); T.goal = !T.goal; T.tip = null; render(); }));   // V14.1: the goal line says your standard
     document.querySelectorAll("[data-mtedit]").forEach((el) => el.addEventListener("click", async () => { const [k, iso] = el.dataset.mtedit.split("|"); (state.meTr || {}).tip = null;
       await openExercise(k); if (state.view !== "board" && state.goDay && iso !== todayISO()) await state.goDay(iso); }));
     { const c = document.getElementById("mtCard"); if (c) { let x0 = null, y0 = null;
@@ -20436,8 +20704,8 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     document.querySelectorAll("[data-htab], [data-gotab]").forEach((el) => el.addEventListener("click", () => {
       const k = el.dataset.htab || el.dataset.gotab; if (k === homeTab()) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
       state.homeTab = k; state.adding = false; state.person = null; state.catProg = null; state.streakOpen = false; state.tribeSheet = null; render(); window.scrollTo(0, 0);
-      if (k === "evidence") loadCampfire();
-      if (k === "sparks") loadQuotes();
+      if (k === "notes") loadPosts();
+      if (k === "sparks" && !(state.quotes && state.quotes.list)) loadQuotes();   // V14.1: no refresh on its own; pull down to refresh
       if (k === "me" || k === "tribe") loadJourney();
       if (k === "tribe") { loadSpotlight(true); loadTribeDay(true); }
     }));
