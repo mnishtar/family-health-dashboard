@@ -4488,6 +4488,54 @@ button.jtile { cursor:pointer; }
 .qmore-sentinel { height:1px; }
 /* ---------- V13.5: see progress, one Tribe view, remember + apply ---------- */
 /*V135CSS*/
+/* V14.2: Insights, more air; search suggestions; today's study as the first card */
+.hquotes .qlist { display:flex; flex-direction:column; gap:20px; }
+.hquotes .qlist > .qcard { margin:0; }
+.qfam.qclean .qbody { padding:34px 26px 30px; }
+.qfam.qclean .qbody .qsrc { font-size:17px; margin-bottom:8px; }
+.qfam.qclean .qt { font-size:18px; line-height:1.6; }
+.qsugg { display:flex; flex-direction:column; margin:-4px 0 12px; border-radius:14px; background:var(--surface); overflow:hidden; }
+.qsg { display:grid; grid-template-columns:52px minmax(0, 1fr) auto; align-items:center; gap:8px; padding:11px 14px; border:none; border-top:1px solid color-mix(in oklab, var(--ink) 6%, transparent); background:none; color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
+.qsg:first-child { border-top:none; } .qsg small { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); } .qsg b { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .qsg em { font-style:normal; color:var(--muted); font-size:13px; }
+.qxchip { height:42px; width:100%; display:flex; align-items:center; justify-content:space-between; padding:0 14px 0 38px; border:1px solid var(--ink); border-radius:12px; background:none; color:var(--ink); font:inherit; font-weight:700; cursor:pointer; }
+.qxchip i { font-style:normal; color:var(--muted); font-weight:400; }
+.qstudy { position:relative; } .qstudy .qslab { display:block; margin-bottom:8px; font-size:11.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+.qstudy.lead { box-shadow:inset 0 0 0 1px color-mix(in oklab, var(--ink) 12%, transparent); }
+/* V14.2: Notes, a quick jot */
+.jot { margin:4px 0 18px; padding:12px 14px 10px; border-radius:18px; background:var(--surface); }
+.jot .jottext { width:100%; margin:0; border:none; background:none; padding:4px 2px; font-family:inherit; font-size:16.5px; line-height:1.5; resize:none; box-shadow:none; }
+.jot .jottext:focus { outline:none; }
+.jot .jotbar { display:flex; align-items:center; gap:8px; margin-top:6px; }
+.jot .jotcam { flex:none; width:36px; height:36px; border:none; border-radius:50%; background:none; color:var(--muted); cursor:pointer; } .jot .jotcam svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linejoin:round; }
+.jot .jotto { flex:1; display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; } .jot .jotto::-webkit-scrollbar { display:none; }
+.jot .jchip { flex:none; height:30px; padding:0 12px; border:1px solid color-mix(in oklab, var(--ink) 12%, transparent); border-radius:99px; background:none; color:var(--muted); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+.jot .jchip.on { color:var(--ink); border-color:var(--ink); }
+.jot .jotgo { flex:none; padding:8px 16px; border-radius:12px; font-weight:800; }
+.jot .jotimg { position:relative; margin:6px 0 2px; } .jot .jotimg img { display:block; max-width:100%; max-height:220px; border-radius:12px; } .jot .jotimg .stx { position:absolute; top:6px; left:6px; }
+/* V14.2: Spotlight two things; Tribe All as clean cards */
+.spot2 .splist > li { display:block; }
+.spot2 .spmh { display:block; font-size:11.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+.spot2 .spmrow { display:flex; align-items:center; gap:12px; } .spot2 .spmrow .spt { flex:1; display:flex; flex-direction:column; gap:2px; } .spot2 .spmrow small { color:var(--muted); font-size:13px; }
+.spot2 .sgn { margin:0; font-size:15px; color:var(--muted); } .spot2 .sgn b { font-size:22px; color:var(--ink); font-weight:800; margin-right:2px; font-variant-numeric:tabular-nums; }
+.spot2 .sgbar { position:relative; height:8px; margin:10px 0 8px; border-radius:99px; background:color-mix(in oklab, var(--ink) 10%, transparent); }
+.spot2 .sgbar i { position:absolute; left:0; top:0; bottom:0; border-radius:99px; background:var(--ink); }
+.spot2 .sgbar em { position:absolute; top:-4px; width:2px; height:16px; margin-left:-1px; background:var(--muted); border-radius:2px; }
+.spot2 .sgs { margin:0; display:flex; justify-content:space-between; gap:10px; font-size:12.5px; color:var(--muted); }
+.apdate { margin:10px 0 4px; font-size:12.5px; color:var(--muted); }
+.aplist { display:flex; flex-direction:column; gap:14px; margin-top:6px; }
+.apcard { padding:18px 20px 14px; border-radius:18px; background:var(--surface); }
+.apcard .apname { display:block; margin:0 0 10px; padding:0; border:none; background:none; color:var(--ink); font:inherit; font-size:17px; font-weight:700; cursor:pointer; }
+.apcard ul { margin:0; padding:0; list-style:none; }
+.apcard li { display:grid; grid-template-columns:minmax(0, 1fr) auto; grid-template-rows:auto auto; column-gap:12px; padding:9px 0; border-top:1px solid color-mix(in oklab, var(--ink) 6%, transparent); }
+.apcard li:first-child { border-top:none; }
+.apcard .apn { font-size:15px; color:var(--ink-2); } .apcard .apv { font-size:15px; font-weight:700; color:var(--ink); text-align:right; font-variant-numeric:tabular-nums; } .apcard .apv.nil { color:var(--muted); font-weight:500; }
+.apcard .apnone { margin:0; font-size:14px; color:var(--muted); } .apcard .apq { margin:8px 0 0; font-size:12.5px; line-height:1.5; color:var(--muted); }
+.apcard .apw { grid-column:2; text-align:right; font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums; }
+/* V14.2: Me chart header and period nav */
+.mtname2 { margin:0; font-size:16px; font-weight:700; color:var(--tc); letter-spacing:.01em; }
+.mtrend .mtdays { margin:4px 0 0; }
+.mtnav { display:flex; align-items:center; justify-content:center; gap:6px; margin:6px 0 2px; font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; }
+.mtnav span { min-width:120px; text-align:center; } .mtnav .jnav { width:30px; height:28px; border:none; background:none; color:var(--muted); font-size:18px; cursor:pointer; } .mtnav .jnav:disabled { opacity:.2; }
 /* V14.1: Tribe All grid */
 .agwrap { overflow-x:auto; margin:8px -4px 0; padding:0 4px; }
 .agrid { border-collapse:separate; border-spacing:4px; min-width:100%; }
@@ -4722,7 +4770,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 
   // Bump this when the file changes, so you can tell at a glance which
   // version a phone is actually running after a deploy.
-  const APP_VERSION = "14.1";
+  const APP_VERSION = "14.2";
 
   /* ---------- tiny helpers ---------------------------------------- */
   const app = document.getElementById("app");
@@ -4796,7 +4844,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     "app_cycle", "app_med", "app_year", "app_work_day", "app_family", "app_ex_progress", "app_custom", "app_board", "app_lift_detail",
     "app_template", "app_lift_open", "app_lift_home",
     // V10.1. Reads, so opening them never marks the page as changed.
-    "app_feed", "app_my_tribes", "app_quotes", "app_reviews", "app_scenes", "app_scene", "app_comment_alerts", "app_quests", "app_win_img", "app_wins", "app_person_week", "app_spotlight", "app_challenge", "app_clans", "app_week_steps", "app_social", "app_journey", "app_recap", "app_chats",
+    "app_feed", "app_my_tribes", "app_quotes", "app_comment_alerts", "app_quests", "app_win_img", "app_wins", "app_person_week", "app_spotlight", "app_challenge", "app_clans", "app_week_steps", "app_social", "app_journey", "app_recap", "app_chats",
     "app_events_add", "app_checkin", "app_tribe_health", "app_photos", "app_photo"]);   // V13.1, V13.4
   async function call(fn, args) {
     if (!READS.has(fn)) state.dirty = true;
@@ -5481,7 +5529,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     if (r.error) { D.busy = false; D.err = r.offline ? "No signal. Not shared yet." : r.error; render(); return; }
     // V14.1. One composer: the win is today's story and a lasting post in Notes, in all your tribes.
     { const cap = (D.caption || "").trim(), med = D.text ? null : await medOf(D.img);
-      const pr = await call("app_post_add", { p_code: state.code, p_person: state.meId, p_kind: D.text ? "update" : "photo", p_title: null, p_body: cap.slice(0, 2000), p_img: D.text ? null : D.img, p_med: med });
+      const pr = await call("app_post_add", { p_code: state.code, p_person: state.meId, p_kind: D.text ? "update" : "photo", p_title: null, p_body: cap.slice(0, 2000), p_img: D.text ? null : D.img, p_med: med, p_tribes: [state.code] });   // V14.2: shared with this tribe
       if (pr && pr.error) toast(pr.offline ? "On your story; not in Notes yet (no signal)." : "On your story; " + pr.error, "bad");
       if (state.posts) state.posts.stale = true; }
     D.busy = false; D.done = true;
@@ -5949,9 +5997,6 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     chatTick = setInterval(() => { if (!state.chat || !state.chat.thread || document.hidden) return; loadThread(); }, 4000);
   }
   document.addEventListener("paste", (e) => {
-    try { if (state.sceneEd) { const cd0 = e.clipboardData; let f0 = [...((cd0 && cd0.files) || [])].find((x) => /^image\//.test(x.type));
-      if (!f0) { const it = [...((cd0 && cd0.items) || [])].find((x) => x.kind === "file" && /^image\//.test(x.type)); f0 = it ? it.getAsFile() : null; }
-      if (f0) { e.preventDefault(); setSceneImg(f0); } return; } } catch { return; }
     try { if (!state.shareMenu && !state.cam) return; } catch { return; }
     const cd = e.clipboardData;
     let f = [...((cd && cd.files) || [])].find((x) => /^image\//.test(x.type));
@@ -6067,12 +6112,11 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   function shareMenu() {
     return `<div class="sheetbg" id="smBg"></div>
       <div class="stdsheet smsheet" role="dialog" aria-label="Share a win">
-        <p class="smtitle">Share</p><p class="smsub">A photo or an update goes on your story today and stays in Notes, for all your tribes.</p>
+        <p class="smtitle">Share</p><p class="smsub">It goes on your story today and stays in Notes for this tribe.</p>
         <button type="button" class="smcam" id="smCam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><span><b>Take a photo</b><small>Opens your camera</small></span></button>
         <div class="smlist">
           <button type="button" class="smli" id="smPhoto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5L20 17"/></svg><span><b>Choose from library</b><small>A photo or screenshot you already have</small></span><i aria-hidden="true">\u203a</i></button>
           <button type="button" class="smli" id="smText"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L15.5 5.5a2.1 2.1 0 0 1 3 3L9 18z"/><path d="M13.5 7.5l3 3"/></svg><span><b>Write it</b><small>An update from your day</small></span><i aria-hidden="true">\u203a</i></button>
-          <button type="button" class="smli" id="smLong"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l3 3V20.5H6z"/><path d="M9 10h6M9 13.5h6M9 17h4"/></svg><span><b>Long post</b><small>A title and as many words as you need</small></span><i aria-hidden="true">\u203a</i></button>
         </div>
         <p class="smhint"><button type="button" class="linkbtn" id="smPaste">Paste a copied image</button></p>
         ${state.pasteBox ? `<div class="smpaste" id="smPasteBox" contenteditable="true" role="textbox" aria-label="Paste your image here" inputmode="none" data-ph="${esc(state.pasteBox)}"></div>` : ""}
@@ -6641,45 +6685,41 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     }
   }
   const SPOT_W = { pbday: 10, pbweek: 9, jump: 8, full: 8, streak: 7, week: 7, back: 6, "10k": 5, goal: 5, up: 4, wins: 3, cheered: 2 };
+  // V14.2. Spotlight is two things: one member of the tribe each day, and the
+  // tribe's step goal (last week, now, this week's target).
   function spotlight() {
-    const S = state.spot, F = state.tday;
-    if (!S || !S.items) { if (!(S && S.busy)) setTimeout(() => loadSpotlight(), 0); return ""; }
-    const cheer = (it) => { const x = it.id && it.id !== state.meId ? gpx(it.id) : null; if (!x || !(x.logged || soc(x.id).photo)) return "";
-      return soc(x.id).mine ? `<span class="spc sent" aria-label="You cheered ${esc(x.name)}">\u2764</span>`
-        : `<button type="button" class="spc" data-cheer="${x.id}" aria-label="Cheer ${esc(x.name)}">\u{1F389}</button>`; };
-    const hits = (F && F.hits) || [], n = hits.length ? 2 : 3;
-    // The biggest moments; which of them show turns over each day.
-    // V11.3. Not "everyone logged", "N logged all 7 days" or "up from": the week chart shows those.
-    const pool = S.items.filter((it) => !["full", "week", "up"].includes(it.kind)).map((it) => [it, spotLine(it)]).filter(([, l]) => l).sort((a, b) => (SPOT_W[b[0].kind] || 1) - (SPOT_W[a[0].kind] || 1)).slice(0, 6);
-    // V13.1. A record always shows; the rest turn over each day.
-    const rows = pool.filter(([it]) => it.kind === "pbday").concat(dayShuffle(pool.filter(([it]) => it.kind !== "pbday"))).slice(0, n).sort((a, b) => (SPOT_W[b[0].kind] || 1) - (SPOT_W[a[0].kind] || 1));
-    const pick = state.hreact && hits.find((x) => x.id === state.hreact && x.id !== state.meId);
-    const goal = hits.length ? `<li class="spgoal"><span class="spic" aria-hidden="true">\u{1F3AF}</span><span class="spt">Hit their goal today
-        <span class="sphits">${hits.map((x) => { const mine = x.id === state.meId, sent = soc(x.id).mine;
-          return `<button type="button" class="sphit${pick && pick.id === x.id ? " on" : ""}" ${mine ? "disabled" : `data-hreact="${x.id}"`} aria-label="${mine ? "You" : `React to ${esc(x.name)}${sent ? `, you sent ${sent}` : ""}`}"><span class="fav fsm" style="--hc:hsl(${x.hue || 200} 62% 48%)">${esc(initials(x.name))}</span>${mine ? "You" : esc(firstName(x))} <small>${num(Math.round(Number(x.steps) || 0))}</small>${sent && !mine ? ` <i>${sent}</i>` : ""}</button>`; }).join("")}</span></span></li>
-      ${pick ? `<li class="hpick" role="group" aria-label="React to ${esc(pick.name)}"><span>${esc(firstName(pick))}</span>${["\u{1F525}", "\u{1F44F}", "\u{1F4AA}", "\u{1F389}"].map((e) =>
-        `<button type="button" class="hpe${soc(pick.id).mine === e ? " on" : ""}" data-hre="${pick.id}|${e}" aria-label="Send ${e}">${e}</button>`).join("")}</li>` : ""}` : "";
-    // V13.6. Always three. When the week is quiet, the family's numbers fill in:
-    // the tribe's week so far, who improved most, and who has hit their goal today.
-    const fill = [], f0 = (x) => num(Math.round(x));
-    if (rows.length < n) {
-      const H = state.chal; if (!H || H.this === undefined) { if (!(H && H.busy)) setTimeout(() => loadChallenge(), 0); }
-      else { const now0 = Number(H.this) || 0, last0 = Number(H.last) || 0;
-        fill.push(["\u{1F463}", last0 ? `The tribe has walked <b>${f0(now0)}</b> steps this week, ${Math.round(100 * now0 / last0)}% of last week's ${f0(last0)}` : `The tribe has walked <b>${f0(now0)}</b> steps this week`]); }
-      const WS = (state.wsteps && state.wsteps.steps) || null, PW = (state.wkPast || {})[-1];
-      if (!PW && !spotlight.askedPW) { spotlight.askedPW = true; setTimeout(() => loadWeekAt(-1), 0); }
-      if (WS && PW && PW.steps) { const avg0 = (o) => { const v = Object.values(o || {}).map(Number).filter((x) => x > 0); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
-        const best = Object.keys(WS).map((id) => { const a = avg0(WS[id]), b = avg0(PW.steps[id]); return a !== null && b !== null ? [id, a - b, a] : null; }).filter(Boolean).sort((x, y) => y[1] - x[1])[0];
-        if (best && best[1] > 0) { const x = gpx(best[0]) || (state.people || []).find((q) => q.id === best[0]) || { name: "" }, mine = best[0] === state.meId;
-          fill.push(["\u{1F4C8}", `${mine ? "You're" : esc(firstName(x)) + " is"} most improved: up <b>${f0(best[1])}</b> steps a day on last week`]); } }
-      if (!goal) { const ppl = (state.people || []).filter((q) => q.id === state.meId || (gpx(q.id) || {}).recent), hit = hits.length;
-        const nums = ppl.map((q) => [q, Number(((q.board || {}).steps)) || 0]).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
-        fill.push(["\u{1F3AF}", `${hit} of ${ppl.length} hit their step goal today${nums.length ? ": " + nums.map(([q, v]) => `${q.id === state.meId ? "You" : esc(firstName(q))} ${f0(v)}`).join(" \u00b7 ") : ""}`]); }
-    }
-    const extra = fill.slice(0, Math.max(0, n - rows.length));
-    if (!goal && !rows.length && !extra.length) return "";
-    return `<section class="spot" aria-label="Spotlight"><p class="feedh"><span>Spotlight</span></p>
-      <ul class="splist">${goal}${rows.map(([it, [ic, t]]) => `<li><span class="spic" aria-hidden="true">${ic}</span><span class="spt">${t}</span>${cheer(it)}</li>`).join("")}${extra.map(([ic, t]) => `<li class="spfill"><span class="spic" aria-hidden="true">${ic}</span><span class="spt">${t}</span></li>`).join("")}</ul></section>`;
+    const G = state.garden; if (!G) return "";
+    const ppl = (G.people || []).filter((x) => x.id === state.meId || x.recent).sort((a, b) => String(a.id).localeCompare(String(b.id)));
+    const H = state.chal; if (!H || H.this === undefined) { if (!(H && H.busy)) setTimeout(() => loadChallenge(), 0); }
+    const WS = (state.wsteps && state.wsteps.steps) || null; if (!state.wsteps || Date.now() - (state.wsteps.at || 0) > 45000) setTimeout(() => loadWeekSteps(), 0);
+    let member = "";
+    if (ppl.length) { const dayN = Math.floor(Date.parse(familyISO() + "T00:00:00Z") / 864e5), x = ppl[dayN % ppl.length], mine = x.id === state.meId, p = (state.people || []).find((q) => q.id === x.id) || {};
+      const wk = WS && WS[x.id] ? Object.values(WS[x.id]).reduce((a0, v) => a0 + (Number(v) || 0), 0) : null;
+      const best = spotBest(x.id), S = soc(x.id);
+      const cheer = mine ? "" : !x.logged ? "" : S.mine ? `<span class="spc sent" aria-label="You cheered ${esc(x.name)}">❤</span>` : `<button type="button" class="spc" data-cheer="${x.id}" aria-label="Cheer ${esc(x.name)}">\u{1F389}</button>`;
+      member = `<li class="spmem"><span class="spmh">Today: ${mine ? "You" : esc(firstName(x))}</span><span class="spmrow">${avHTML(x.id, x.name, p.hue, "")}<span class="spt"><b>\u{1F525} ${x.streak || 0} day${(x.streak || 0) === 1 ? "" : "s"}${wk !== null ? ` · ${num(Math.round(wk))} steps this week` : ""}</b>${best ? `<small>Best: ${esc(best)}</small>` : ""}</span>${cheer}</span></li>`; }
+    let goal = "";
+    if (H && H.this !== undefined) { const now0 = Number(H.this) || 0, last0 = Number(H.last) || 0, left = Number(H.days_left);
+      const tgt = last0 > 0 ? Math.max(1000, Math.round(last0 * 1.05 / 1000) * 1000) : null;
+      const f = tgt ? Math.min(1, now0 / tgt) : 0, lt = tgt ? Math.min(1, last0 / tgt) : 0;
+      goal = `<li class="spgoal2"><span class="spmh">Tribe goal · this week</span>
+        <p class="sgn"><b>${num(Math.round(now0))}</b>${tgt ? ` of ${num(tgt)} steps` : " steps so far"}</p>
+        ${tgt ? `<div class="sgbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(f * 100)}"><i style="width:${(f * 100).toFixed(1)}%"></i><em style="left:${(lt * 100).toFixed(1)}%" aria-hidden="true"></em></div>
+        <p class="sgs"><span>Last week ${num(Math.round(last0))}</span><span>${now0 >= tgt ? "✓ Goal reached" : `${num(Math.round(tgt - now0))} to go${Number.isFinite(left) ? ` · ${left === 0 ? "last day" : left + " day" + (left === 1 ? "" : "s") + " left"}` : ""}`}</span></p>` : `<p class="sgs"><span>Next week's goal: beat this.</span></p>`}</li>`; }
+    if (!member && !goal) return "";
+    return `<section class="spot spot2" aria-label="Spotlight"><p class="feedh"><span>Spotlight</span></p><ul class="splist">${member}${goal}</ul></section>`;
+  }
+  // The member's best habit this week (from the week cards Tribe already loads).
+  function spotBest(id) {
+    const C = state.wkCards || {}, today = familyISO(), dow = dowOf(today), p = (state.people || []).find((q) => q.id === id); if (!p) return "";
+    const days = Array.from({ length: dow }, (_, i) => shiftISO(today, i - (dow - 1)));
+    const ks = (p.id === state.meId ? myDials() : (Array.isArray(p.dials) ? fixDials(p.dials) : ["steps"]) || ["steps"]).map((x) => MERGED[x] || x).filter((x) => DIAL_KEYS.includes(x));
+    let best = null;
+    for (const k of [...new Set(ks)]) { let n = 0;
+      for (const d of days) { const v = d === today ? todayOf(p, k) : C[d] ? cardVal(C[d].m[p.id] || {}, k, p, d) : null;
+        if (v === true || (v !== null && v !== undefined && v !== false && (stdPct(k, Number(v), stdOf(p, k)) || 0) >= 100)) n++; }
+      if (n && (!best || n > best[1])) best = [k, n]; }
+    return best ? `${STD[best[0]].short || STD[best[0]].label} ${best[1]} of ${days.length}` : "";
   }
   // V9.7. The week in one card, all day Sunday; gone at midnight.
   function recapWeek() { return new Date().getDay() === 0 ? mondayOf(todayISO()) : null; }
@@ -10163,24 +10203,34 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       if (!rows.length) return "";
       const T = state.meTr || (state.meTr = {});
       // V14.1. Each app launch opens on Steps \u00b7 W (state lives in memory only).
-      // V13.7. The chart is one habit: picked from the text tabs above it (or a swipe).
-      // It shows the essentials only: days at goal, the daily line and the goal line.
+      // V14.2. One habit, named in its color. W = Monday to Sunday, M = the calendar
+      // month, Y = January to December as 12 monthly points; ‹ › step back in time.
       const k = rows.some(([x]) => x === T.k) ? T.k : rows.some(([x]) => x === "steps") ? "steps" : rows[0][0];
       const col = rows.find(([x]) => x === k)[1];
       T.keys = rows.map(([x]) => x); T.cur = k;
-      const span = ["w", "m", "y"].includes(T.span) ? T.span : "w", n = span === "w" ? 7 : span === "m" ? 30 : 364, today = todayISO();
-      const days = Array.from({ length: n }, (_, i) => shiftISO(today, i - (n - 1)));
+      const span = ["w", "m", "y"].includes(T.span) ? T.span : "w", off = Math.min(0, T.off || 0), today = todayISO();
+      const MS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      const ty = Number(today.slice(0, 4)), tm = Number(today.slice(5, 7)) - 1;
+      const ymd = (y0, m0, d0) => { const D0 = new Date(Date.UTC(y0, m0, d0)); return D0.toISOString().slice(0, 10); };
+      let days, label;
+      if (span === "w") { const mon = shiftISO(mondayOf(today), 7 * off); days = Array.from({ length: 7 }, (_, i) => shiftISO(mon, i));
+        const a0 = days[0], b0 = days[6]; label = a0.slice(5, 7) === b0.slice(5, 7) ? `${MS[Number(a0.slice(5, 7)) - 1]} ${Number(a0.slice(8))} – ${Number(b0.slice(8))}` : `${MS[Number(a0.slice(5, 7)) - 1]} ${Number(a0.slice(8))} – ${MS[Number(b0.slice(5, 7)) - 1]} ${Number(b0.slice(8))}`; }
+      else if (span === "m") { const D0 = new Date(Date.UTC(ty, tm + off, 1)), y0 = D0.getUTCFullYear(), m0 = D0.getUTCMonth(), nd = new Date(Date.UTC(y0, m0 + 1, 0)).getUTCDate();
+        days = Array.from({ length: nd }, (_, i) => ymd(y0, m0, i + 1)); label = `${MONTHS[m0]}${y0 !== ty ? " " + y0 : ""}`; }
+      else { const y0 = ty + off, nd = ((y0 % 4 === 0 && y0 % 100 !== 0) || y0 % 400 === 0) ? 366 : 365; days = Array.from({ length: nd }, (_, i) => shiftISO(`${y0}-01-01`, i)); label = String(y0); }
       const m0 = me(), P0 = habitSpan(k, days), done = STD[k] && STD[k].hk === "done";
       const std = k === "rise" || k === "rest" ? (hasTarget(m0, k) ? target(m0, k) : STD[k].def) : stdOf(m0, k);
       const cur = P0.map((pt) => { let pc = null;
+        if (pt.iso > today) return { iso: pt.iso, v: null, pc: null, fut: true };
         if (pt.iso === today) { const t = pctToday(k); if (t !== null && t !== undefined) pc = t; }
         if (pc === null && pt.v !== null) { if (done) pc = 100;
           else if (k === "weight") { const g = bioGoal("weight") || Number(std); pc = g > 0 ? Math.round(pt.v / g * 100) : null; }
           else { const r = stdPct(k, pt.v, std); pc = r === null || r === undefined || isNaN(r) ? null : r; } }
         return { iso: pt.iso, v: pt.v, pc }; });
       const avg = (xs) => { const L = xs.filter((x) => x !== null && x !== undefined); return L.length ? L.reduce((s0, x) => s0 + x, 0) / L.length : null; };
-      const series = span === "y" ? Array.from({ length: 52 }, (_, w) => ({ iso: cur[w * 7].iso, pc: avg(cur.slice(w * 7, w * 7 + 7).map((x) => x.pc)), v: avg(cur.slice(w * 7, w * 7 + 7).map((x) => x.v)), wk: true })) : cur;
-      const logged = cur.filter((x) => x.pc !== null).length, hitN = cur.filter((x) => x.pc !== null && x.pc >= 100).length;
+      const series = span === "y" ? Array.from({ length: 12 }, (_, mi) => { const xs = cur.filter((x) => Number(x.iso.slice(5, 7)) - 1 === mi);
+          return { iso: xs[0].iso, mo: mi, pc: avg(xs.map((x) => x.pc)), v: avg(xs.map((x) => x.v)), hit: xs.filter((x) => x.pc !== null && x.pc >= 100).length, of: xs.filter((x) => !x.fut).length }; }) : cur;
+      const past = cur.filter((x) => !x.fut), logged = past.filter((x) => x.pc !== null).length, hitN = past.filter((x) => x.pc !== null && x.pc >= 100).length;
       const W = 320, H = 132, L0 = 6, R0 = 6, T0 = 14, B0 = 18, top = Math.max(150, Math.min(200, Math.ceil(Math.max(0, ...series.map((x) => x.pc || 0)) / 25) * 25));
       const X = (i) => L0 + (series.length < 2 ? 0 : i * (W - L0 - R0) / (series.length - 1)), Y = (pc) => T0 + (H - T0 - B0) * (1 - Math.min(top, Math.max(0, pc)) / top);
       let line = "", area = "", seg = [];
@@ -10188,28 +10238,29 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
         if (seg.length > 1) area += `M${seg[0][0].toFixed(1)},${Y(0).toFixed(1)}L` + seg.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join("L") + `L${seg[seg.length - 1][0].toFixed(1)},${Y(0).toFixed(1)}Z`; seg = []; };
       series.forEach((x, i) => { if (x.pc === null) flush(); else seg.push([X(i), Y(x.pc)]); }); flush();
       const tip = Number.isInteger(T.tip) && T.tip >= 0 && T.tip < series.length && series[T.tip].pc !== null ? T.tip : null;
-      const dots = series.map((x, i) => x.pc === null ? "" : `<circle cx="${X(i).toFixed(1)}" cy="${Y(x.pc).toFixed(1)}" r="${span === "y" ? 2.4 : span === "m" ? 2.6 : 3.6}" class="${x.pc >= 100 ? "hit" : ""}${tip === i ? " on" : ""}"/>`).join("");
-      const MS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], md = (iso) => `${MS[Number(iso.slice(5, 7)) - 1]} ${Number(iso.slice(8, 10))}`;
-      const labs = span === "w" ? series.map((x, i) => [i, WD[(new Date(x.iso + "T00:00:00Z").getUTCDay() + 6) % 7]])
-        : span === "m" ? [[0, md(series[0].iso)], [14, md(series[14].iso)], [29, "Today"]]
-        : [0, 13, 26, 39].map((i) => [i, MS[Number(series[i].iso.slice(5, 7)) - 1]]).concat([[51, "Now"]]);
-      const valW = (x) => x.v === null ? "" : done ? "done" : stdWords(k, x.wk ? (k === "steps" || k === "dd" || k === "tasks" ? Math.round(x.v) : Math.round(x.v * 10) / 10) : x.v);
+      const dots = series.map((x, i) => x.pc === null ? "" : `<circle cx="${X(i).toFixed(1)}" cy="${Y(x.pc).toFixed(1)}" r="${span === "m" ? 2.6 : 3.6}" class="${x.pc >= 100 ? "hit" : ""}${tip === i ? " on" : ""}"/>`).join("");
+      const labs = span === "w" ? series.map((x, i) => [i, WD[i]]) : span === "m" ? [0, 7, 14, 21, 28].filter((i) => i < series.length).map((i) => [i, String(i + 1)]) : series.map((x, i) => [i, MS[i][0]]);
+      const unitW = (v0) => /^[\d,.]+$/.test(String(v0)) && STD[k].unit ? `${v0} ${STD[k].unit}` : v0;
+      const valW = (x) => x.v === null ? "" : done ? "done" : stdWords(k, x.v);
       const bub = tip === null ? "" : (() => { const x = series[tip], lp = Math.min(84, Math.max(16, X(tip) / W * 100));
-        return `<div class="mtbub" style="left:${lp.toFixed(1)}%;top:${(Y(x.pc) / H * 132 - 8).toFixed(0)}px" role="status"><b>${x.wk ? "Week of " + md(x.iso) : esc(shortDay(x.iso))}</b><span>${esc((() => { const v0 = valW(x) || "logged"; return /^[\d,.]+$/.test(v0) && STD[k].unit ? `${v0} ${STD[k].unit}` : v0; })())}</span>${!x.wk ? `<button type="button" class="mtedit" data-mtedit="${k}|${x.iso}">Edit ›</button>` : ""}</div>`; })();
+        return `<div class="mtbub" style="left:${lp.toFixed(1)}%;top:${(Y(x.pc) / H * 132 - 8).toFixed(0)}px" role="status">${span === "y"
+          ? `<b>${MONTHS[x.mo]}</b><span>${x.hit} of ${x.of} days at goal</span>`
+          : `<b>${esc(shortDay(x.iso))}</b><span>${esc(unitW(valW(x)) || "logged")}</span><button type="button" class="mtedit" data-mtedit="${k}|${x.iso}">Edit ›</button>`}</div>`; })();
       const hits = series.map((x, i) => x.pc === null ? "" : `<rect x="${(X(i) - (W - L0 - R0) / Math.max(1, series.length - 1) / 2).toFixed(1)}" y="0" width="${((W - L0 - R0) / Math.max(1, series.length - 1)).toFixed(1)}" height="${H}" class="mthit" data-mttip="${i}"/>`).join("");
-      const tabs = rows.map(([x, c]) => `<button type="button" class="mttab" role="tab" data-mtk="${x}" aria-selected="${x === k}" style="--tc:${c}">${esc(STD[x].short || STD[x].label)}</button>`).join("");
       const name = STD[k].short || STD[k].label;
       const gw0 = done ? "done each day" : k === "weight" ? stdWords(k, bioGoal("weight") || Number(std)) : stdWords(k, std);
-      const goalWords = /^[\d,.]+$/.test(String(gw0)) && STD[k].unit ? `${gw0} ${STD[k].unit}` : gw0;   // 8,000 \u2192 8,000 steps
+      const goalWords = unitW(gw0);
       return `<section class="mtrend" aria-label="Progress: ${esc(name)}" style="--tc:${col}">
         <div class="mtcard" id="mtCard">
-          <div class="mthead"><p class="mtdays"><b>${hitN}</b> of ${n} days at goal</p>
+          <div class="mthead"><p class="mtname2">${esc(name)}</p>
             <span class="mtspan" role="group" aria-label="Span">${[["w", "W"], ["m", "M"], ["y", "Y"]].map(([v0, t]) => `<button type="button" data-mtspan="${v0}" aria-pressed="${v0 === span}">${t}</button>`).join("")}</span></div>
+          <p class="mtdays"><b>${hitN}</b> of ${past.length} days at goal</p>
+          <div class="mtnav"><button type="button" class="jnav" data-mtoff="-1" aria-label="Earlier">‹</button><span>${label}</span><button type="button" class="jnav" data-mtoff="1" aria-label="Later" ${off === 0 ? "disabled" : ""}>›</button></div>
           <div class="mtplot"><svg class="mtsvg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(name)}: daily percent of goal">
             <line x1="${L0}" x2="${W - R0}" y1="${Y(100).toFixed(1)}" y2="${Y(100).toFixed(1)}" class="mtgoal"/>
             <path d="${area}" class="mtarea"/><path d="${line}" class="mtline"/>${dots}${hits}<rect x="0" y="${(Y(100) - 7).toFixed(1)}" width="${W}" height="14" class="mtgoalhit" data-mtgoal="1"/></svg>${bub}${T.goal ? `<div class="mtbub mtgb" style="left:50%;top:${(Y(100) / H * 132 - 8).toFixed(0)}px" role="status"><b>Goal: ${esc(goalWords)}</b></div>` : ""}</div>
           <div class="mtx" aria-hidden="true">${labs.map(([i, t]) => `<span style="left:${(X(i) / W * 100).toFixed(1)}%">${t}</span>`).join("")}</div>
-          ${logged ? "" : `<p class="mtnone">Nothing logged ${span === "w" ? "this week" : span === "m" ? "in 30 days" : "this year"}. <button type="button" class="linkbtn" data-go="${k}">Log ${esc(name)}</button></p>`}
+          ${logged ? "" : `<p class="mtnone">Nothing logged ${span === "w" ? "that week" : span === "m" ? "that month" : "that year"}.${off === 0 ? ` <button type="button" class="linkbtn" data-go="${k}">Log ${esc(name)}</button>` : ""}</p>`}
         </div></section>`;
     };
     const habitGrid = (p) => {
@@ -10333,7 +10384,8 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
         <div class="tbhead"><span class="tbnav"><button type="button" class="jnav" data-wkoff="-1" aria-label="Earlier week">\u2039</button><span>${off === 0 ? "this week" : off === -1 ? "last week" : `${-off} weeks ago`}</span><button type="button" class="jnav" data-wkoff="1" aria-label="Later week" ${off === 0 ? "disabled" : ""}>\u203a</button></span>
           <button type="button" class="hshare" id="waShare" aria-label="Share today on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M6 11v9h12v-9"/></svg></button></div>
         ${k === "steps" ? weekChart(true) : hab ? `<button type="button" class="linkbtn tbback" data-tbhab="all">\u2039 All</button><p class="tbhabn">${esc(STD[hab].label)}, this week</p>${habitWeek(hab)}` : allGrid(shared, act)}</section>`; };
-    // The All grid. Each cell: days at goal so far this week, shaded toward 7.
+    // V14.2. All: a clean card per person, every habit they track with its real
+    // number today (how long they trained, how much they slept) and their week's average.
     const allGrid = (ks, ppl) => {
       const today = familyISO(), dow = dowOf(today), off = Math.min(0, state.wkOff || 0);
       const days = [0, 1, 2, 3, 4, 5, 6].map((i) => isoPlus(today, i - (dow - 1) + off * 7)).filter((d) => d <= today);
@@ -10343,18 +10395,24 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
         Promise.all(need.map((d) => call("app_board", { p_code: state.code, p_day: d }).then((r) => {
           C[d] = { at: Date.now(), m: r && !r.error && r.people ? Object.fromEntries(r.people.map((x) => [x.id, x.board || {}])) : {} }; })))
           .catch(() => {}).finally(() => { allGrid.busy = false; if (state.view === "board" && homeTab() === "tribe") render(); }); }
-      const wait = days.some((d) => d < today && !C[d]);
-      const hasV0 = (hk, v) => v !== null && v !== undefined && v !== false && !(hk === "tasks" && !v);
-      const metOf = (p, hk, v) => v === true || (hasV0(hk, v) && (stdPct(hk, Number(v), stdOf(p, hk)) || 0) >= 100);
+      const lastDay = days[days.length - 1], isNow = lastDay === today;
       const valOf = (p, hk, d) => d === today ? todayOf(p, hk) : C[d] ? cardVal(C[d].m[p.id] || {}, hk, p, d) : undefined;
-      const cell = (p, hk) => { if (!tracks(p, hk)) return `<td class="agn" aria-label="doesn't track it">\u2013</td>`;
-        if (wait) return `<td class="agw">\u00b7</td>`;
-        const n = days.filter((d) => metOf(p, hk, valOf(p, hk, d))).length;
-        return `<td><button type="button" class="agc" data-tbhab="${hk}" style="--a:${(0.12 + 0.88 * n / 7).toFixed(2)}" aria-label="${esc(firstName(p))}, ${esc(STD[hk].label)}: ${n} of ${days.length} days at goal. Open the week">${n}</button></td>`; };
-      return `<div class="agwrap"><table class="agrid"><thead><tr><th></th>${ks.map((hk) => `<th scope="col">${esc(STD[hk].short || STD[hk].label)}</th>`).join("")}</tr></thead>
-        <tbody>${ppl.map((p) => `<tr><th scope="row"><button type="button" class="wkn" data-prof="${p.id}">${p.id === state.meId ? "You" : esc(firstName(p))}</button></th>${ks.map((hk) => cell(p, hk)).join("")}</tr>`).join("")}</tbody></table></div>
-        <p class="aghint">Days at goal ${off === 0 ? "this week" : "that week"}, out of ${days.length}. Tap a number for the week.</p>`;
+      const has = (hk, v) => v !== null && v !== undefined && v !== false && !(hk === "tasks" && !v);
+      const theirs = (p) => [...new Set(dialsOf(p).map((x) => MERGED[x] || x).filter((x) => DIAL_KEYS.includes(x)))].sort((x, y) => (x === "steps" ? -1 : y === "steps" ? 1 : DIAL_KEYS.indexOf(x) - DIAL_KEYS.indexOf(y)));
+      const unitW = (hk, v0) => /^[\d,.]+$/.test(String(v0)) && STD[hk].unit ? `${v0} ${STD[hk].unit}` : v0;
+      const line = (p, hk) => { const vals = days.map((d) => valOf(p, hk, d)), vNow = vals[vals.length - 1], logged = vals.filter((v) => has(hk, v));
+        const isDone = vNow === true || logged.some((v) => v === true);
+        const now = !has(hk, vNow) ? "–" : vNow === true ? "✓" : unitW(hk, stdWords(hk, vNow));
+        const nums = logged.filter((v) => v !== true).map(Number).filter((v) => Number.isFinite(v));
+        const wk = isDone ? `${logged.length} of ${days.length} days` : nums.length ? `avg ${stdWords(hk, hk === "steps" ? Math.round(nums.reduce((a0, b0) => a0 + b0, 0) / nums.length) : Math.round(nums.reduce((a0, b0) => a0 + b0, 0) / nums.length * 10) / 10)}` : "";
+        return `<li><span class="apn">${esc(STD[hk].short || STD[hk].label)}</span><b class="apv${now === "–" ? " nil" : ""}">${esc(now)}</b><small class="apw">${esc(wk)}</small></li>`; };
+      return `<p class="apdate">${isNow ? "Today" : esc(fullDate(lastDay))} · this week's average beside it</p>
+        <div class="aplist">${ppl.map((p) => { const ks0 = theirs(p);
+          // Habits with something this week get a line; the rest share one quiet line.
+          const act0 = ks0.filter((hk) => days.some((d) => has(hk, valOf(p, hk, d)))), quiet = ks0.filter((hk) => !act0.includes(hk));
+          return `<article class="apcard"><button type="button" class="apname" data-prof="${p.id}">${p.id === state.meId ? "You" : esc(firstName(p))}</button>${act0.length ? `<ul>${act0.map((hk) => line(p, hk)).join("")}</ul>` : `<p class="apnone">Nothing logged ${isNow ? "this week" : "that week"} yet.</p>`}${quiet.length ? `<p class="apq">Not logged: ${quiet.map((hk) => esc(STD[hk].short || STD[hk].label)).join(", ")}</p>` : ""}</article>`; }).join("")}</div>`;
     };
+
     const head = `
       <div class="hbar">
         <span class="hleft">${m ? `<button type="button" class="htname" id="tribesOpen" aria-label="${esc(state.group.name)}: your tribes">${state.group.crest ? `<span class="hcrest" aria-hidden="true">${esc(state.group.crest)}</span>` : ""}<b>${esc(state.group.name)}</b><i aria-hidden="true">\u25be</i></button>`
@@ -10741,7 +10799,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   async function loadQuotes() {
     if (!state.meId || (state.quotes && state.quotes.busy)) return;
     state.quotes = Object.assign({}, state.quotes || {}, { busy: true });
-    const [r] = await Promise.all([call("app_quotes", { p_code: state.code, p_person: state.meId }), loadReviews()]);
+    const r = await call("app_quotes", { p_code: state.code, p_person: state.meId });
     state.quotes = r && !r.error ? { owner: !!r.owner, list: r.list || [], saved: r.saved || [], hides: r.hides || {}, topics: r.topics || [], trash: r.trash || [] } : Object.assign({}, state.quotes, { busy: false, err: true });
     if (state.view === "board" && (homeTab() === "sparks" || homeTab() === "evidence")) render();
   }
@@ -10758,10 +10816,12 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     const T0 = topicOf(q.tp), who = " " + searchNorm([q.w, q.a].join(" ")) + " ", src = " " + searchNorm([q.s, T0 && T0.name, q.p].join(" ")) + " ";
     const body = " " + searchNorm([q.t, q.m, (q.r || []).map((r) => r.t).join(" ")].join(" ")) + " ";
     let sc = 0;
-    for (const t of toks) {
+    for (const t0 of toks) { const pre = typeof t0 === "object" && t0.pre, t = pre ? t0.st : t0;
       // the whole word, in its common forms: price \u2192 prices, priced, pricing (never Priestley)
       const alt = t.endsWith("y") && t.length > 3 ? `${t}|${t.slice(0, -1)}(?:ies|ied)` : t;
-      const re = new RegExp("\\b(?:" + alt + ")(?:s|es|e|ed|er|ers|ing|d)?\\b", "g");
+      const whole = "(?:" + alt + ")(?:s|es|e|ed|er|ers|ing|d)?\\b";
+      // V14.2. The word still being typed also matches as a beginning (nav \u2192 Naval).
+      const re = new RegExp("\\b(?:" + (pre ? t0.t + "|" : "") + whole + ")", "g");
       const inWho = re.test(who); re.lastIndex = 0; const inSrc = re.test(src); re.lastIndex = 0; const n = (body.match(re) || []).length;
       if (!inWho && !inSrc && !n) return 0;
       sc += (inWho ? 6 : 0) + (inSrc ? 3 : 0) + Math.min(3, n) + (n && body.indexOf(" " + t) < 120 ? 1 : 0);
@@ -10784,7 +10844,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     await loadQuotes(); render(); window.scrollTo(0, 0); toast("Fresh order \u2713", "ok");
   }
   if (!window.__qPull) { window.__qPull = true; let y0 = null, dy = 0, el = null;
-    const on0 = () => state.view === "board" && homeTab() === "sparks" && !state.noteSheet && !state.revS && !document.querySelector(".stdsheet, .revsheet, .nsfull");
+    const on0 = () => state.view === "board" && homeTab() === "sparks" && !state.noteSheet && !document.querySelector(".stdsheet, .nsfull");
     const show = (d) => { if (!el) { el = document.createElement("div"); el.className = "qpull"; document.body.appendChild(el); }
       const h = Math.min(90, d * 0.5); el.style.height = h + "px"; el.style.opacity = String(Math.min(1, h / 40));
       el.textContent = h >= 60 ? "\u21bb Release to refresh" : "\u2193 Pull to refresh"; el.classList.toggle("go", h >= 60); };
@@ -10823,9 +10883,9 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     const body = x.kind === "long" ? `<button type="button" class="plong" data-pread="${x.id}"><h3>${esc(x.title)}</h3><p>${esc(x.body)}${x.more ? "\u2026" : ""}</p><span>Read \u203a</span></button>`
       : `${x.med ? `<button type="button" class="pimgb" data-pread="${x.id}" aria-label="Open the photo"><img class="pimg" src="${esc(x.med)}" alt="${esc(x.name)}'s photo" loading="lazy"></button>` : ""}${x.body ? `<p class="pbody">${esc(x.body)}</p>` : ""}`;
     return `<article class="post">
-      <header class="ph">${avHTML(x.pid, x.name, p.hue, "fsm")}<b>${x.mine ? "You" : esc(firstName({ name: x.name }))}</b><small>${chatAgo(x.at)}${other ? ` \u00b7 ${esc(x.tribe)}` : ""}</small>${x.mine ? `<button type="button" class="pdots" data-pdel="${x.id}" aria-label="Delete your post">\u22ef</button>` : ""}</header>
+      <header class="ph">${avHTML(x.pid, x.name, p.hue, "fsm")}<b>${x.mine ? "You" : esc(firstName({ name: x.name }))}</b><small>${chatAgo(x.at)} \u00b7 ${(x.shared || []).length ? esc((x.shared || []).join(", ")) : x.mine ? "private" : esc(x.tribe || "")}</small>${x.mine ? `<button type="button" class="pdots" data-pdel="${x.id}" aria-label="Delete your post">\u22ef</button>` : ""}</header>
       ${body}
-      <footer class="pf2">${rx}<button type="button" class="padd" data-ppick="${x.id}" aria-label="React">${pick ? "\u2715" : "\u263a\ufe0e+"}</button><button type="button" class="pcom" data-pcom="${x.id}" aria-expanded="${open}">\u{1F4AC}${reps.length ? ` ${reps.length}` : ""}</button></footer>
+      ${!(x.shared || []).length && x.mine ? "" : `<footer class="pf2">${rx}<button type="button" class="padd" data-ppick="${x.id}" aria-label="React">${pick ? "\u2715" : "\u263a\ufe0e+"}</button><button type="button" class="pcom" data-pcom="${x.id}" aria-expanded="${open}">\u{1F4AC}${reps.length ? ` ${reps.length}` : ""}</button></footer>`}
       ${pick ? `<div class="ppick" role="group" aria-label="Pick a reaction">${POST_EMO.map((e) => `<button type="button" data-preact="${x.id}|${e}" aria-pressed="${x.mine_react === e}">${e}</button>`).join("")}</div>` : ""}
       ${open ? `<div class="qthread pthread">${reps.map((r) => `<p class="qrep"><b>${r.mine ? "You" : esc(firstName({ name: r.by || "" }))}</b> ${esc(r.t)} <small>${chatAgo(r.at)}</small>${r.mine ? ` <button type="button" class="qrx" data-prdel="${r.id}" aria-label="Delete your add-on">\u00d7</button>` : ""}</p>`).join("")}
         <div class="qradd"><input class="field" id="pr_${x.id}" maxlength="1000" autocomplete="off" enterkeyhint="send" placeholder="Add on\u2026" aria-label="Add on to this post"><button type="button" class="qrsend" data-prsend="${x.id}" aria-label="Send">\u2191</button></div></div>` : ""}
@@ -10847,14 +10907,42 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   function notesView() {
     const P0 = state.posts; if (!P0 || (!P0.list && !P0.busy) || P0.stale) { if (!(P0 && P0.busy)) setTimeout(() => loadPosts(), 0); }
     const L = (P0 && P0.list) || [];
-    return `<section class="htab hnotes" aria-label="Notes"><div class="htabh"><h2>Notes</h2><button type="button" class="pnew" id="pNew" aria-label="Write a note">+ Write</button></div>
+    // V14.2. Notes is a quick jot: the box is always on top. A note is yours until
+    // you tap a tribe to share it there (as many as you like).
+    const J = state.jot || (state.jot = { t: "", img: null, med: null, to: [] });
+    if (!state.tribes && !notesView.askedT) { notesView.askedT = true; setTimeout(() => loadTribes().then(() => render()), 0); }
+    const TR = ((state.tribes || {}).tribes || [{ code: state.code, name: (state.group || {}).name || "This tribe" }]);
+    const jot = `<div class="jot"><textarea class="field jottext" id="jotText" rows="${J.t ? 3 : 2}" maxlength="2000" placeholder="Jot something\u2026" aria-label="Jot a note">${esc(J.t || "")}</textarea>
+      ${J.img ? `<div class="jotimg"><img src="${esc(J.med || J.img)}" alt="Your photo"><button type="button" class="stx" id="jotImgX" aria-label="Remove the photo">\u2715</button></div>` : ""}
+      <div class="jotbar"><button type="button" class="jotcam" id="jotPhoto" aria-label="Add a photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg></button><input type="file" id="jotFile" accept="image/*" hidden>
+        <span class="jotto" role="group" aria-label="Share with"><button type="button" class="jchip${J.to.length ? "" : " on"}" data-jto="" aria-pressed="${!J.to.length}">Private</button>${TR.map((t) => `<button type="button" class="jchip${J.to.includes(t.code) ? " on" : ""}" data-jto="${esc(t.code)}" aria-pressed="${J.to.includes(t.code)}">${esc(t.name)}</button>`).join("")}</span>
+        <button type="button" class="btn jotgo" id="jotSave" ${J.busy ? "disabled" : ""}>${J.busy ? "\u2026" : "Save"}</button></div></div>`;
+    return `<section class="htab hnotes" aria-label="Notes"><div class="htabh"><h2>Notes</h2></div>${jot}
       ${P0 && P0.err && !L.length ? `<p class="hint bad">${esc(P0.err)}</p>` : ""}
-      ${!L.length ? (P0 && P0.list ? `<div class="cfempty"><p>Nothing yet. Share an update, a photo or a long post: your tribes will see it here.</p></div>` : `<p class="hint">Loading\u2026</p>`) : `<div class="plist">${L.map(postCard).join("")}</div>`}
+      ${!L.length ? (P0 && P0.list ? `<div class="cfempty"><p>Nothing yet. Jot your first note above.</p></div>` : `<p class="hint">Loading\u2026</p>`) : `<div class="plist">${L.map(postCard).join("")}</div>`}
       ${L.length && !(P0 && P0.end) ? `<div class="qmoresent" id="pSent" aria-hidden="true"></div>` : L.length ? `<div class="qend"><p>\u2713 You're all caught up.</p></div>` : ""}
       ${postReader()}${longSheet()}</section>`;
   }
   function wirePosts() {
     const go = async (fn, args, after) => { const r = await call(fn, Object.assign({ p_code: state.code, p_person: state.meId }, args)); if (r && r.error) { toast(r.offline ? "No signal." : r.error, "bad"); return null; } if (after) after(r); if (state.posts) state.posts.stale = true; await loadPosts(); render(); return r; };
+    // V14.2. The jot box.
+    { const t = document.getElementById("jotText"); if (t) t.addEventListener("input", () => { (state.jot || (state.jot = { t: "", to: [] })).t = t.value; }); }
+    document.querySelectorAll("[data-jto]").forEach((el) => el.addEventListener("click", () => { const J = state.jot || (state.jot = { t: "", to: [] }), c = el.dataset.jto;
+      const t = document.getElementById("jotText"); if (t) J.t = t.value;
+      J.to = !c ? [] : J.to.includes(c) ? J.to.filter((x) => x !== c) : J.to.concat([c]); render(); }));
+    on("jotPhoto", "click", () => document.getElementById("jotFile")?.click());
+    on("jotFile", "change", async (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; const J = state.jot || (state.jot = { t: "", to: [] });
+      const t = document.getElementById("jotText"); if (t) J.t = t.value;
+      try { J.img = await shrinkPhoto(f); J.med = await medOf(J.img); render(); } catch (err) { toast((err && err.message) || "Couldn't read that photo.", "bad"); } });
+    on("jotImgX", "click", () => { const J = state.jot; if (J) { const t = document.getElementById("jotText"); if (t) J.t = t.value; J.img = null; J.med = null; } render(); });
+    on("jotSave", "click", async () => { const J = state.jot; if (!J || J.busy) return; const t = document.getElementById("jotText"); if (t) J.t = t.value;
+      if (!String(J.t || "").trim() && !J.img) { toast("Jot something first.", "bad"); return; }
+      if (J.img && !J.med) { toast("That photo is too large. Try another.", "bad"); return; }
+      J.busy = true; render();
+      const r = await call("app_post_add", { p_code: state.code, p_person: state.meId, p_kind: J.img ? "photo" : "update", p_title: null, p_body: String(J.t || "").trim(), p_img: J.img || null, p_med: J.med || null, p_tribes: J.to });
+      if (r.error) { J.busy = false; toast(r.offline ? "No signal. Not saved yet." : r.error, "bad"); render(); return; }
+      const shared = J.to.length; state.jot = { t: "", img: null, med: null, to: [] }; if (state.posts) state.posts.stale = true;
+      toast(shared ? `Saved and shared with ${shared === 1 ? "1 tribe" : shared + " tribes"}.` : "Saved. Only you can see it.", "ok"); await loadPosts(); render(); });
     on("pNew", "click", () => { if (myWins() >= 20) { state.longDraft = { title: "", body: "" }; render(); return; } state.shareMenu = true; state.pasteBox = null; render(); });
     on("smLong", "click", () => { state.shareMenu = false; state.longDraft = { title: "", body: "" }; render(); document.getElementById("plTitle")?.focus(); });
     on("plX", "click", () => { state.longDraft = null; render(); });
@@ -10918,266 +11006,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     return `<div class="nsfull" role="dialog" aria-label="New insight"><header class="nshead"><button type="button" class="linkbtn" id="nsX">${D.added ? "Done" : "Cancel"}</button><b>${D.added ? `${D.added} added` : "New insight"}</b>${D.tag || D.tp || D.src || D.who ? `<button type="button" class="linkbtn" id="nsClear">Clear</button>` : "<span></span>"}</header>
       <div class="nsbody">${D.draft ? `<p class="hint">Your unsent draft is back.</p>` : ""}${noteFields("ns", D)}<datalist id="nsSrcList">${srcs.map((x) => `<option value="${esc(x)}"></option>`).join("")}</datalist></div></div>`;
   }
-  /* ---------- V12.5: Memory scenes --------------------------------
-     A picture with numbered pins; each pin stands for one fact (the
-     memory-palace idea behind Sketchy, with your own art). Study: tap a
-     pin for its fact. Recall: the facts hide; tap a pin, say it, flip it,
-     grade it. Saving a scene puts its pins in your review pile. */
-  async function loadScenes(force) {
-    const S = state.scenes; if (!state.meId || (!force && S && (S.busy || Date.now() - (S.at || 0) < 30000))) return;
-    state.scenes = Object.assign({}, S || {}, { busy: true });
-    const r = await call("app_scenes", { p_code: state.code, p_person: state.meId });
-    state.scenes = r && !r.error ? { list: r.list || [], at: Date.now() } : Object.assign({}, S || {}, { busy: false, at: Date.now(), err: true });
-    if (!state.rev) await loadReviews();
-    render();
-  }
-  async function sceneData(id) {
-    const C = state.sceneCache || (state.sceneCache = {});
-    if (C[id] && !C[id].busy) return C[id];
-    C[id] = { busy: true };
-    const r = await call("app_scene", { p_code: state.code, p_person: state.meId, p_id: Number(id) });
-    C[id] = r && !r.error ? r : { err: (r && r.error) || "Could not open it." };
-    return C[id];
-  }
-  const duePins = () => dueOf(((state.rev || {}).pins || []).map((x) => ({ k: x.k, scene: x.scene })));
-  function scenesBody() {
-    const S = state.scenes; if (!S) setTimeout(() => loadScenes(), 0);
-    const L = (S && S.list) || [], dp = duePins();
-    return `${dp.length ? `<button type="button" class="qdue" id="pinGo"><span>\u{1F9E0} <b>${dp.length}</b> pin${dp.length === 1 ? "" : "s"} to review</span><i aria-hidden="true">›</i></button>` : ""}
-      ${L.length ? `<div class="sclist">${L.map((x) => `<div class="sccard"><button type="button" class="scopen" data-scopen="${x.id}">${x.thumb ? `<img src="${esc(x.thumb)}" alt="">` : `<span class="scph" aria-hidden="true">\u{1F5BC}️</span>`}
-          <span><b>${esc(x.title)}</b><small>${x.pins} pin${x.pins === 1 ? "" : "s"} · ${x.mine ? "you" : esc(firstName({ name: x.by || "" }))}</small></span></button>
-          <button type="button" class="scstar${x.saved ? " on" : ""}" data-scsave="${x.id}" aria-pressed="${!!x.saved}" aria-label="${x.saved ? "In your review pile" : "Save to review"}">${x.saved ? "★" : "☆"}</button></div>`).join("")}</div>`
-        : S && !S.busy ? `<p class="hint cfnone">No scenes yet. Draw a picture where each object stands for a fact, then pin the facts on it.</p>` : `<p class="hint">Opening…</p>`}
-      <button type="button" class="btn-quiet scnew" id="scNew">+ New scene</button>`;
-  }
-  const pinDots = (pins, opts) => pins.map((p0) => { const glow = opts.glow && String(opts.glow) === String(p0.id), dim = opts.glow && !glow, sel = String(opts.sel) === String(p0.id);
-    return `<button type="button" class="scpin${glow ? " glow" : ""}${dim ? " dim" : ""}${sel ? " sel" : ""}" ${opts.attr ? `${opts.attr}="${p0.id}"` : "tabindex=\"-1\""} style="left:${(p0.x * 100).toFixed(2)}%;top:${(p0.y * 100).toFixed(2)}%" aria-label="Pin ${p0.n}">${p0.n}</button>`; }).join("");
-  function sceneSheet() {
-    const V = state.scene, E = state.sceneEd, PR = state.pinRev;
-    if (E) {
-      const pins = E.pins.map((p0, i) => Object.assign({ n: i + 1, id: "e" + i }, p0, { n: i + 1, id: "e" + i }));
-      const lessons = (((state.camp || {}).library) || []).filter((x) => (x.kind || "study") === "study");
-      return `<div class="scview scedit" role="dialog" aria-label="${E.id ? "Edit scene" : "New scene"}">
-        <header class="schead"><b>${E.id ? "Edit scene" : "New scene"}</b><button type="button" class="stx" id="scEdX" aria-label="Close">✕</button></header>
-        <div class="scbody">
-          <input class="field" id="scTitle" maxlength="80" placeholder="Title, e.g. Beta blockers" value="${esc(E.title || "")}" aria-label="Title">
-          ${E.img ? `<div class="scimg" id="scCanvas"><img src="${esc(E.img)}" alt="Your scene">${pinDots(pins, { sel: "e" + E.sel })}</div>
-              <p class="hint">Tap the picture to drop a pin. <button type="button" class="linkbtn" id="scRepick">Change picture</button></p>`
-            : `<div class="scpick"><button type="button" class="btn" id="scPick">\u{1F4F7} Choose a picture</button><button type="button" class="btn-quiet" id="scPaste">Paste a copied image</button>
-               ${E.pasteBox ? `<div class="smpaste" id="scPasteBox" contenteditable="true" role="textbox" aria-label="Paste your image here" inputmode="none" data-ph="Hold here, then tap Paste"></div>` : ""}
-               <p class="hint">Draw it on paper or in any app, or make it with an AI image tool. Each object stands for one fact.</p></div>`}
-          <input type="file" id="scFile" accept="image/*" hidden>
-          ${E.pins.length ? `<ol class="scfacts">${E.pins.map((p0, i) => `<li class="${E.sel === i ? "sel" : ""}"><span class="scn">${i + 1}</span><textarea class="field" data-pinfact="${i}" rows="1" maxlength="300" placeholder="What does pin ${i + 1} stand for?">${esc(p0.fact || "")}</textarea><button type="button" class="mdel" data-pindel="${i}" aria-label="Delete pin ${i + 1}">×</button></li>`).join("")}</ol>` : ""}
-          ${lessons.length ? `<label class="tlab" for="scLesson">From a study (optional)</label><select class="field" id="scLesson"><option value="">None</option>${lessons.map((x) => `<option value="${x.id}"${String(E.lesson || "") === String(x.id) ? " selected" : ""}>${esc(x.title)}</option>`).join("")}</select>` : ""}
-          ${E.err ? `<p class="hint bad">${esc(E.err)}</p>` : ""}
-        </div>
-        <footer class="scfoot">${E.id ? `<button type="button" class="linkbtn gdel" id="scDel">Delete</button>` : "<span></span>"}<button type="button" class="btn" id="scSave" ${E.busy ? "disabled" : ""}>${E.busy ? "Saving…" : "Save"}</button></footer></div>`;
-    }
-    if (PR) {
-      const k = PR.keys[PR.i];
-      if (!k) return `<div class="scview" role="dialog" aria-label="Review"><header class="schead"><span></span><button type="button" class="stx" id="prX" aria-label="Close">✕</button></header>
-        <div class="revdone"><span aria-hidden="true">✓</span><h3>All caught up</h3><p>${PR.n} pin${PR.n === 1 ? "" : "s"} reviewed.</p><button type="button" class="btn" id="prX2">Done</button></div></div>`;
-      const pin = ((state.rev || {}).pins || []).find((x) => x.k === k) || {}, D = (state.sceneCache || {})[pin.scene];
-      if (!D || D.busy) { if (!D) sceneData(pin.scene).then(() => render()); return `<div class="scview" role="dialog"><p class="hint" style="padding:80px 20px">Opening…</p></div>`; }
-      if (D.err) return `<div class="scview" role="dialog"><header class="schead"><span></span><button type="button" class="stx" id="prX" aria-label="Close">✕</button></header><p class="hint bad" style="padding:20px">${esc(D.err)}</p></div>`;
-      const P = (D.pins || []).find((x) => "p" + x.id === k) || {};
-      return `<div class="scview" role="dialog" aria-label="Review a pin"><header class="schead"><span class="revn">${PR.i + 1} / ${PR.keys.length} · ${esc(D.scene.title)}</span><button type="button" class="stx" id="prX" aria-label="Close">✕</button></header>
-        <div class="scbody"><div class="scimg"><img src="${esc(D.scene.img)}" alt="${esc(D.scene.title)}">${pinDots(D.pins || [], { glow: P.id })}</div>
-          <p class="scq">What does pin <b>${P.n}</b> stand for?</p>${PR.flip ? `<p class="scans">${esc(P.fact || "")}</p>` : ""}</div>
-        <footer class="revf">${PR.flip ? gradeBtns(k, "pins") : `<button type="button" class="btn revshow" id="prShow">Show answer</button>`}</footer></div>`;
-    }
-    if (V) {
-      const D = (state.sceneCache || {})[V.id];
-      if (!D || D.busy) return `<div class="scview" role="dialog"><header class="schead"><span></span><button type="button" class="stx" id="scX" aria-label="Close">✕</button></header><p class="hint" style="padding:20px">Opening…</p></div>`;
-      if (D.err) return `<div class="scview" role="dialog"><header class="schead"><span></span><button type="button" class="stx" id="scX" aria-label="Close">✕</button></header><p class="hint bad" style="padding:20px">${esc(D.err)}</p></div>`;
-      const sc = D.scene, pins = D.pins || [], rc = V.mode === "recall", sel = pins.find((x) => String(x.id) === String(V.sel));
-      const L = sc.lesson ? (((state.camp || {}).library) || []).find((x) => String(x.id) === String(sc.lesson)) : null;
-      return `<div class="scview" role="dialog" aria-label="${esc(sc.title)}">
-        <header class="schead"><span class="scht"><b>${esc(sc.title)}</b><small>${pins.length} pins · ${sc.mine ? "you" : esc(firstName({ name: sc.by || "" }))}</small></span>
-          <button type="button" class="scstar${sc.saved ? " on" : ""}" data-scsave="${sc.id}" aria-pressed="${!!sc.saved}" aria-label="${sc.saved ? "In your review pile" : "Save to review"}">${sc.saved ? "★" : "☆"}</button>
-          ${sc.edit ? `<button type="button" class="linkbtn" id="scEdit">Edit</button>` : ""}<button type="button" class="stx" id="scX" aria-label="Close">✕</button></header>
-        <div class="pgsw scsw" role="tablist" aria-label="Study or recall">${[["study", "Study"], ["recall", "Recall"]].map(([v, t]) => `<button type="button" role="tab" data-scmode="${v}" aria-selected="${(V.mode || "study") === v}">${t}</button>`).join("")}</div>
-        <div class="scbody"><div class="scimg">${`<img src="${esc(sc.img)}" alt="${esc(sc.title)}">`}${pinDots(pins, { attr: "data-scpin", sel: V.sel })}</div>
-          ${rc ? (sel ? `<p class="scq">Pin <b>${sel.n}</b>: what does it stand for?</p>${V.flip ? `<p class="scans">${esc(sel.fact)}</p>${gradeBtns("p" + sel.id, "scene")}` : `<button type="button" class="btn revshow" id="scShow">Show answer</button>`}` : `<p class="scq">Tap a pin and say what it stands for.</p>`)
-            : `<ol class="scread">${pins.map((x) => `<li class="${String(V.sel) === String(x.id) ? "sel" : ""}"><span class="scn">${x.n}</span><span>${esc(x.fact)}</span></li>`).join("")}</ol>`}
-          ${L ? `<button type="button" class="linkbtn sclesson" data-lesson="${L.id}">From the study: ${esc(L.title)} ›</button>` : ""}
-        </div></div>`;
-    }
-    return "";
-  }
-  function lessonScenes(id) {
-    const xs = (((state.scenes || {}).list) || []).filter((x) => String(x.lesson) === String(id));
-    if (!state.scenes) setTimeout(() => loadScenes(), 0);
-    return xs.length ? `<div class="lsscenes">${xs.map((x) => `<button type="button" class="linkbtn" data-scopen="${x.id}">\u{1F5BC}️ Memory scene: ${esc(x.title)} ›</button>`).join("")}</div>` : "";
-  }
-  async function setSceneImg(file) {
-    const E = state.sceneEd; if (!E || !file) return;
-    try { const d = await shrinkPhoto(file), t = await thumbOf(d); E.img = d; E.thumb = t; E.imgNew = true; E.pasteBox = false; E.err = null; render(); }
-    catch (e) { toast((e && e.message) || "Couldn't read that picture.", "bad"); }
-  }
-  function wireScenes() {
-    document.querySelectorAll("[data-scopen]").forEach((el) => el.addEventListener("click", async () => {
-      const id = el.dataset.scopen; state.lesson = null; state.scene = { id, mode: "study" }; render(); await sceneData(id); render(); }));
-    document.querySelectorAll("[data-scsave]").forEach((el) => el.addEventListener("click", async (e) => { e.stopPropagation();
-      const id = el.dataset.scsave, x = (((state.scenes || {}).list) || []).find((y) => String(y.id) === id), D = (state.sceneCache || {})[id];
-      const on = !(x ? x.saved : D && D.scene && D.scene.saved);
-      if (x) x.saved = on; if (D && D.scene) D.scene.saved = on; render();
-      const r = await call("app_quote_save", { p_code: state.code, p_person: state.meId, p_key: "m" + id, p_on: on });
-      if (r.error) { toast(r.offline ? "No signal. Not saved yet." : r.error, "bad"); await loadScenes(true); return; }
-      toast(on ? "Its pins are in your review pile." : "Out of your review pile.", "ok"); await loadReviews(); render(); }));
-    on("scX", "click", () => { state.scene = null; render(); });
-    document.querySelectorAll("[data-scmode]").forEach((el) => el.addEventListener("click", () => { if (state.scene) { state.scene.mode = el.dataset.scmode; state.scene.sel = null; state.scene.flip = false; render(); } }));
-    document.querySelectorAll("[data-scpin]").forEach((el) => el.addEventListener("click", () => { if (state.scene) { state.scene.sel = el.dataset.scpin; state.scene.flip = false; render(); } }));
-    on("scShow", "click", () => { if (state.scene) { state.scene.flip = true; render(); } });
-    on("scEdit", "click", () => { const V = state.scene, D = V && (state.sceneCache || {})[V.id]; if (!D || !D.scene) return;
-      state.sceneEd = { id: D.scene.id, title: D.scene.title, img: D.scene.img, imgNew: false, lesson: D.scene.lesson, pins: (D.pins || []).map((x) => ({ id: x.id, x: x.x, y: x.y, fact: x.fact })), sel: null };
-      state.scene = null; render(); });
-    on("scNew", "click", () => { state.sceneEd = { id: null, title: "", img: null, pins: [], sel: null }; render(); document.getElementById("scTitle")?.focus(); });
-    const E = state.sceneEd;
-    if (E) {
-      const keepEd = () => { const t = document.getElementById("scTitle"); if (t) E.title = t.value; const l = document.getElementById("scLesson"); if (l) E.lesson = l.value || null;
-        document.querySelectorAll("[data-pinfact]").forEach((x) => { const p0 = E.pins[Number(x.dataset.pinfact)]; if (p0) p0.fact = x.value; }); };
-      document.querySelectorAll("[data-pinfact]").forEach((x) => x.addEventListener("input", () => { const p0 = E.pins[Number(x.dataset.pinfact)]; if (p0) p0.fact = x.value; }));
-      document.getElementById("scTitle")?.addEventListener("input", (e) => { E.title = e.target.value; });
-      document.getElementById("scLesson")?.addEventListener("change", (e) => { E.lesson = e.target.value || null; });
-      on("scEdX", "click", () => { state.sceneEd = null; render(); });
-      const pick = () => { keepEd(); document.getElementById("scFile")?.click(); };
-      on("scPick", "click", pick); on("scRepick", "click", pick);
-      document.getElementById("scFile")?.addEventListener("change", (e) => { const f = e.target.files && e.target.files[0]; if (f) setSceneImg(f); });
-      on("scPaste", "click", async () => { keepEd();
-        try { if (!navigator.clipboard || !navigator.clipboard.read) throw 0; const items = await navigator.clipboard.read();
-          for (const it of items) { const ty = it.types.find((t) => t.startsWith("image/")); if (ty) { setSceneImg(new File([await it.getType(ty)], "pasted", { type: ty })); return; } } throw 0; }
-        catch { E.pasteBox = true; render(); document.getElementById("scPasteBox")?.focus(); } });
-      const cv = document.getElementById("scCanvas");
-      if (cv) cv.addEventListener("click", (e) => { if (e.target.closest(".scpin")) return; const r = cv.getBoundingClientRect(); keepEd();
-        if (E.pins.length >= 40) { toast("40 pins at most.", "bad"); return; }
-        E.pins.push({ x: Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), y: Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)), fact: "" });
-        E.sel = E.pins.length - 1; render(); document.querySelector(`[data-pinfact="${E.sel}"]`)?.focus(); });
-      document.querySelectorAll("#scCanvas .scpin").forEach((el) => el.addEventListener("click", () => { keepEd(); E.sel = Number(String(el.getAttribute("aria-label")).replace(/\D/g, "")) - 1; render(); document.querySelector(`[data-pinfact="${E.sel}"]`)?.focus(); }));
-      document.querySelectorAll("[data-pindel]").forEach((el) => el.addEventListener("click", () => { keepEd(); E.pins.splice(Number(el.dataset.pindel), 1); E.sel = null; render(); }));
-      on("scSave", "click", async () => { keepEd();
-        if (!E.title.trim()) { E.err = "Give the scene a title."; render(); return; }
-        if (!E.img) { E.err = "Add a picture."; render(); return; }
-        if (!E.pins.length) { E.err = "Tap the picture to drop at least one pin."; render(); return; }
-        if (E.pins.some((p0) => !String(p0.fact || "").trim())) { E.err = "Every pin needs its fact."; render(); return; }
-        E.busy = true; E.err = null; render();
-        const r = await call("app_scene_save", { p_code: state.code, p_person: state.meId, p_id: E.id || null, p_title: E.title.trim(), p_img: E.id && !E.imgNew ? null : E.img, p_thumb: E.id && !E.imgNew ? null : (E.thumb || ""),
-          p_lesson: E.lesson ? Number(E.lesson) : null, p_pins: E.pins.map((p0) => Object.assign({ x: p0.x, y: p0.y, fact: String(p0.fact).trim() }, p0.id ? { id: p0.id } : {})) });
-        if (r.error) { E.busy = false; E.err = r.offline ? "No signal. Not saved yet." : r.error; render(); return; }
-        if (state.sceneCache) delete state.sceneCache[r.id];
-        state.sceneEd = null; state.cfOpen = Object.assign({}, state.cfOpen, { __arch: true }); state.evSaved = 2; toast("Scene saved.", "ok");
-        await loadScenes(true); await loadReviews(); state.scene = { id: String(r.id), mode: "study" }; render(); await sceneData(String(r.id)); render(); });
-      on("scDel", "click", () => openModal({ title: "Delete this scene?", body: "Its pins leave everyone's review pile.", buttons: [{ label: "Delete", kind: "bad", run: async () => {
-        const r = await call("app_scene_delete", { p_code: state.code, p_person: state.meId, p_id: E.id });
-        if (r.error) { toast(r.offline ? "No signal." : r.error, "bad"); return; }
-        if (state.sceneCache) delete state.sceneCache[E.id]; state.sceneEd = null; await loadScenes(true); await loadReviews(); render(); } }, { label: "Keep", kind: "quiet" }] }));
-    }
-    on("pinGo", "click", () => { const ks = duePins().map((x) => x.k); if (!ks.length) return; state.pinRev = { keys: ks, i: 0, n: 0, flip: false }; render(); });
-    on("prShow", "click", () => { if (state.pinRev) { state.pinRev.flip = true; render(); } });
-    const prShut = () => { state.pinRev = null; render(); }; on("prX", "click", prShut); on("prX2", "click", prShut);
-    document.querySelectorAll('[data-grade$="|pins"], [data-grade$="|scene"]').forEach((el) => el.addEventListener("click", async () => {
-      const [k, g, where] = el.dataset.grade.split("|"); el.disabled = true;
-      const res = await gradeCard(k, g === "1"); if (!res) { el.disabled = false; return; }
-      if (where === "pins") { const P = state.pinRev; if (P) { if (g !== "1") P.keys.push(k); P.i++; P.n++; P.flip = false; } }
-      else if (state.scene) { state.scene.flip = false; state.scene.sel = null; toast(g === "1" ? `Got it. Back in ${gapWords(Number(res.ivl))}.` : "Again in 10 minutes.", "ok"); }
-      render(); }));
-  }
-  // V12.5. Spaced repetition. Saving a card puts it in your review pile;
-  // Again brings it back in 10 minutes, Got it pushes it out (1d, 3d, 8d,
-  // 3w...). New cards come in at most N a day (20 unless you change it).
-  async function loadReviews() {
-    if (!state.meId) return;
-    const r = await call("app_reviews", { p_code: state.code, p_person: state.meId });
-    if (r && !r.error) state.rev = { cap: r.cap || 5, newToday: r.new_today || 0, todayN: Number(r.today_n) || 0, streak: Number(r.streak) || 0, tried: r.tried || [], deck: r.deck || [], rows: r.rows || {}, pins: r.pins || [], lessons: r.lessons || [], skew: r.now ? Date.parse(r.now) - Date.now() : 0 };
-    else if (!state.rev) state.rev = { cap: 20, newToday: 0, todayN: 0, streak: 0, rows: {}, pins: [], lessons: [], skew: 0, err: true };   // V13.4: never ask again in a loop
-  }
-  const revNow = () => Date.now() + (((state.rev || {}).skew) || 0);
-  const revRow = (k) => (((state.rev || {}).rows) || {})[k] || null;
-  // Of these cards (all in your pile): the ones due now, oldest first, then new ones up to today's room.
-  function dueOf(cards, extra) {
-    const R = state.rev || {}, now = revNow(), due = [], fresh = [];
-    cards.forEach((c) => { const r = revRow(c.k); if (!r) fresh.push(c); else if (Date.parse(r.due) <= now) due.push(c); });
-    due.sort((x, y) => Date.parse(revRow(x.k).due) - Date.parse(revRow(y.k).due));
-    const room = Math.max(0, (R.cap || 5) - (R.newToday || 0) + (extra || 0));   // V13.5: "Review more" opens a little more room
-    return due.concat(fresh.slice(0, room));
-  }
-  const gapWords = (d) => d < 1 ? "10m" : d < 30 ? Math.round(d) + "d" : d < 365 ? (Math.round(d / 7) >= 8 ? Math.round(d / 30) + "mo" : Math.round(d / 7) + "w") : (Math.round(d / 36.5) / 10) + "y";
-  const nextGap = (k) => { const r = revRow(k); if (!r || Number(r.ivl) < 1) return 1; return Math.round(Number(r.ivl) * Number(r.ease || 2.5)); };
-  async function gradeCard(k, good, hard) {
-    const R = state.rev || (state.rev = { cap: 20, newToday: 0, rows: {}, pins: [] }), was = revRow(k);
-    const res = await call("app_review", { p_code: state.code, p_person: state.meId, p_key: k, p_good: !!good, p_hard: !!hard });
-    if (res.error) { toast(res.offline ? "No signal. Not saved yet." : res.error, "bad"); return null; }
-    R.rows[k] = { due: res.due, ivl: res.ivl, ease: was ? was.ease : 2.5, reps: ((was && was.reps) || 0) + (good ? 1 : 0) };
-    if (good && was) R.rows[k].ease = was.ease; if (!good && was) R.rows[k].ease = Math.max(1.3, Number(was.ease || 2.5) - 0.2);
-    if (res.new) R.newToday = (R.newToday || 0) + 1;
-    if (!R.todayN) R.streak = (R.streak || 0) + 1;   // V13.4: the first card of the day keeps the flame going
-    R.todayN = (R.todayN || 0) + 1;
-    return res;
-  }
-  // The back of a note: the line, then More notes, Source, Topic and Tag.
-
   const topicOf = (id) => id ? (((state.quotes || {}).topics) || []).find((t) => String(t.id) === String(id)) || null : null;
-  // V13.6. Recall's three grades: Again (soon), Hard (a little later), Good.
-  const nextGapHard = (k) => { const r = revRow(k); if (!r || Number(r.ivl) < 1) return 1; return Math.max(Number(r.ivl) + 1, Math.round(Number(r.ivl) * 1.2)); };
-  const gradeBtns3 = (k) => `<div class="qgrade g3"><button type="button" class="qagain" data-grade="${k}|0|sheet">Again <small>10m</small></button><button type="button" class="qhard" data-grade="${k}|2|sheet">Hard <small>${gapWords(nextGapHard(k))}</small></button><button type="button" class="qgot" data-grade="${k}|1|sheet">Good <small>${gapWords(nextGap(k))}</small></button></div>`;
-  const gradeBtns = (k, where) => `<div class="qgrade"><button type="button" class="qagain" data-grade="${k}|0|${where}">Again <small>10m</small></button><button type="button" class="qgot" data-grade="${k}|1|${where}">Got it <small>${gapWords(nextGap(k))}</small></button></div>`;
-  /* V13.2. Review is fill-in-the-blank. The front is the insight with its key
-     words hidden; the back shows them. Nothing else (no source, no tags). You
-     choose the words when you favorite; if you don't, the longest words of
-     its last sentence are hidden for you. */
-  const CZ_STOP = new Set("about above after again against because before being below between could doing during every further having itself myself other ought ourselves should their theirs them themselves there these they this those through under until which while whom would yours yourself".split(" "));
-  const czTok = (t) => String(t || "").trim().split(/\s+/).filter(Boolean);
-  const czCore = (w) => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
-  function czAuto(q) {
-    const T = czTok(q.t); if (!T.length) return [];
-    let start = 0; for (let i = 0; i < T.length - 1; i++) if (/[.!?]["\u201d)]?$/.test(T[i])) start = i + 1;
-    const pick = (from) => T.map((w, i) => [i, czCore(w)]).filter(([i, c]) => i >= from && c.length >= 5 && !CZ_STOP.has(c.toLowerCase()))
-      .sort((a, b) => b[1].length - a[1].length || a[0] - b[0]).slice(0, 2).map(([i]) => i).sort((a, b) => a - b);
-    let r = pick(start); if (!r.length) r = pick(0);
-    if (!r.length) r = [T.map((w, i) => [i, czCore(w).length]).sort((a, b) => b[1] - a[1])[0][0]];
-    return r;
-  }
-  const czHide = (q) => { const h = (((state.quotes || {}).hides) || {})[q.k]; return Array.isArray(h) && h.length ? h.map(Number) : czAuto(q); };
-  function czText(q, reveal) {
-    const H = new Set(czHide(q));
-    return czTok(q.t).map((w, i) => { if (!H.has(i)) return esc(w);
-      const m = w.match(/^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}]*)$/u) || ["", "", w, ""];
-      return `${esc(m[1])}${reveal ? `<mark class="qcz on">${esc(m[2])}</mark>` : `<span class="qcz" style="width:${Math.max(3, Math.min(14, m[2].length))}ch" aria-label="hidden word"></span>`}${esc(m[3])}`; }).join(" ");
-  }
-  // Pick the words to hide: tap them; Done saves (none picked: automatic).
-  function czPicker(q) {
-    const P = state.czPick, H = new Set(P.sel);
-    return `<div class="czpick" role="group" aria-label="Words to hide in review"><p class="czh">Tap the words to hide when you review it <small>(1 to 3; none = automatic)</small></p>
-      <p class="czwords">${czTok(q.t).map((w, i) => `<button type="button" class="czw${H.has(i) ? " on" : ""}" data-czw="${i}" aria-pressed="${H.has(i)}">${esc(w)}</button>`).join(" ")}</p>
-      <div class="czbar"><button type="button" class="linkbtn" id="czAuto">Automatic</button><button type="button" class="btn czok" id="czDone">Done</button></div></div>`;
-  }
-  const czStar = (q) => `<button type="button" class="qstar on" data-qsave="${q.k}" aria-pressed="true" aria-label="Unfavorite (leaves your review)">\u2605</button>`;
-  function recallCard(q) {
-    if (state.czPick && state.czPick.k === q.k) return `<article class="qcard sp qfam qclean czcard">${q.s ? `<b class="qsrc">${esc(q.s)}</b>` : ""}${czPicker(q)}</article>`;
-    const fl = (state.qFlip || {})[q.k], T = topicOf(q.tp);
-    return `<article class="qcard qrecall${fl ? " open" : ""}" data-rk="${q.k}"><p class="qrh"><span>\u{1F9E0} Fill the blanks</span><small>${T ? esc(T.name) : esc(tagList(q.p).join(" \u00b7 "))}</small></p>${czStar(q)}
-      <p class="qt">${czText(q, !!fl)}</p>${fl ? gradeBtns(q.k, "feed") : `<button type="button" class="qshow" data-flip="${q.k}">Show answer</button>`}</article>`;
-  }
-  // A review session: one card at a time, then All caught up.
-  function revSheet() {
-    const S = state.revS; if (!S) return "";
-    const card = learnPile().find((x) => x.k === S.keys[S.i]);
-    if (!card) return `<div class="revsheet" role="dialog" aria-label="Recall"><header class="revh"><span></span><button type="button" class="stx" id="revX" aria-label="Close">✕</button></header>
-      <div class="revdone"><span aria-hidden="true">✓</span><h3>Done for today</h3><p>${S.n} card${S.n === 1 ? "" : "s"} recalled. See you tomorrow.</p><button type="button" class="btn" id="revX2">Done</button></div></div>`;
-    // V13.6. The question; think; Show answer; then Again · Hard · Good.
-    let tag = "", qn = "", ans = "";
-    if (card.kind === "ins") { const T = topicOf(card.tp), who = card.w || firstName({ name: card.a || "" }), W0 = String(card.t || "").trim().split(/\s+/);
-      tag = T ? T.name : tagList(card.p)[0] || ""; qn = `${esc(who)} on ${esc(tag || "this")}:<br><span class="revcue">“${esc(W0.slice(0, 5).join(" "))}…”</span>`;
-      ans = `<p class="revq">${esc(String(card.t || "").trim())}</p><p class="revw">— ${esc(who)}${card.s ? `, <i>${esc(card.s)}</i>` : ""}</p>`; }
-    else { const E = lsCache()[card.lid], D = E && E.data; if (!E) setTimeout(() => loadLs(card.lid).then(() => render()), 0);
-      if (!D) return `<div class="revsheet" role="dialog" aria-label="Recall"><header class="revh"><span class="revn">${S.i + 1} / ${S.keys.length}</span><button type="button" class="stx" id="revX" aria-label="Close">✕</button></header><div class="revcard"><p class="hint">Opening…</p></div></div>`;
-      const [tn] = cfTopic(D.topic); tag = catName(tn);
-      if (card.kind === "lf") { qn = `${esc(D.who || "A study")}.<br>What did it find?`; ans = `<p class="revq">${esc(D.hook || D.title)}</p>${D.explain ? `<p class="reva">${esc(D.explain)}</p>` : ""}`; }
-      else { qn = `Why does it work?<br><span class="revcue">${esc(D.hook || D.title)}</span>`; ans = `<p class="reva">${esc(D.why || "")}</p>`; } }
-    return `<div class="revsheet" role="dialog" aria-label="Recall"><header class="revh"><span class="revn">${S.i + 1} / ${S.keys.length}</span><span class="revhr">${card.kind === "ins" ? `<button type="button" class="qstar on revstar" data-revunfav="${card.k}" aria-label="Unfavorite: take it out of Recall">★</button>` : ""}<button type="button" class="stx" id="revX" aria-label="Close">✕</button></span></header>
-      <div class="revcard"><p class="revtag">${esc(String(tag).toUpperCase())}</p><p class="revqn">${qn}</p>${S.flip ? `<div class="revans">${ans}</div>` : ""}</div>
-      <footer class="revf">${S.flip ? gradeBtns3(card.k) : `<button type="button" class="btn revshow" id="revShow">Show answer</button>`}</footer></div>`;
-  }
   // V12.7. Notes, clean: a card is its idea (up to 240 words) and a star.
   // Tap it for the rest: the line, More notes, Source, Topic, Tags, who and
   // when, and Edit / Delete (yours) or Remove for me (anyone else's).
@@ -11192,7 +11021,6 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   function insightCard(q) {
     const Q = state.quotes || {}, saved = new Set(Q.saved || []), key = q.k, op = state.qOpen === key, sv = saved.has(q.k), T = topicOf(q.tp);
     if (state.qEdit && state.qEdit.id === q.id) return `<article class="qcard sp qfam qedit"><div class="qnote">${noteFields("qe", state.qEdit)}</div></article>`;
-    if (state.czPick && state.czPick.k === q.k) return `<article class="qcard sp qfam qclean czcard">${q.s ? `<b class="qsrc">${esc(q.s)}</b>` : ""}${czPicker(q)}</article>`;
     // V13.4. The author on top (the Doer, else who wrote it); the words as they
     // were written, line breaks kept, ten lines then \u2026; tap for the rest.
     // \u2606 saves in one tap. Edit holds Delete; anyone else's note has \u22ef.
@@ -11230,7 +11058,12 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     // the Doer, source, more notes, topic or tag).
     // V13.7. Forgiving of case, accents, curly quotes and plurals; every word must match;
     // best match first (the Doer, the source, then how often the words appear).
+    // V14.2. A suggestion tapped under the search bar filters exactly: a Doer, a topic or a book.
+    const QX = state.qExact; if (QX) xs = xs.filter((q) => QX.kind === "doer" ? (q.w || "") === QX.v : QX.kind === "topic" ? String(q.tp) === String(QX.v) : (q.s || "") === QX.v);
     const qq = String(state.qQ || "").trim(), toks = searchToks(qq);
+    // As you type, the word you're still typing matches as a beginning (nav \u2192 Naval).
+    { const raw = searchNorm(state.qQ || "").split(" ").filter(Boolean), lastW = raw[raw.length - 1];
+      if (lastW && !/\s$/.test(state.qQ || "") && toks.length && toks[toks.length - 1] === searchStem(lastW)) toks[toks.length - 1] = { t: lastW, st: toks[toks.length - 1], pre: true }; }
     let qMiss = false;
     if (toks.length) { const scored = xs.map((q) => [q, searchScore(q, toks)]).filter(([, sc]) => sc > 0);
       qMiss = !scored.length; xs = scored.sort((a, b) => b[1] - a[1] || Date.parse(b[0].at || 0) - Date.parse(a[0].at || 0)).map(([q]) => q); }
@@ -11254,30 +11087,35 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     const endBlock = more ? `<div class="qmoresent" id="qSent" aria-hidden="true"></div>`
       : QF === "trash" ? (TR.length ? `<div class="qend"><p>The bin keeps notes for 30 days.</p></div>` : `<div class="cfempty"><p>Nothing deleted.</p></div>`)
       : QF === "saved" && !xs.length ? `<div class="cfempty"><p>\u2606 an insight to save it.</p></div>`
+      : !xs.length && (qq || state.qExact) ? ""
       : !xs.length ? `<div class="cfempty"><p>Nothing yet. Tap + to add the first thing you learned.</p></div>`
       : `<div class="qend"><p>\u2713 That's all of them.</p></div>`;
     // V14.1. Learning lives behind \u2605: Recall (when cards are due) and today's study, then your saved notes.
-    const starTop = QF === "saved" ? (() => {
-      const C = state.camp; if (!C || !C.library) { if (!(C && C.busy)) setTimeout(() => loadCampfire(), 0); }
-      if (!state.rev) setTimeout(() => loadReviews().then(() => render()), 0);
-      const R = state.rev || {}, left = learnLeft(), pile = learnPile(), stk = R.streak || 0, mins = Math.max(1, Math.round(left.length * 25 / 60)), T = C && C.today;
-      const anyDue = dueOf(pile, (state.revMore || 0) + (R.cap || 5)).length > 0;
-      const cap = state.capEdit ? `<span class="evcap">Cards a day <input class="field qcapin" id="capIn" inputmode="numeric" maxlength="3" value="${R.cap || 5}" aria-label="Cards a day"><button type="button" class="linkbtn" id="capOk">Save</button></span>`
-        : `<button type="button" class="linkbtn evcap" id="capEd" aria-label="Cards a day: ${R.cap || 5}. Change">${R.cap || 5} a day</button>`;
-      const [, ti] = T ? cfTopic(T.topic) : [];
-      return `<section class="strec"><div class="strl"><b>${!pile.length ? "Recall" : left.length ? `${left.length} to recall` : "\u2713 Recall done"}</b><small>${pile.length ? (left.length ? `~${mins} min \u00b7 ` : "") : "\u2606 notes come back here to keep \u00b7 "}\u{1F525} ${stk} \u00b7 ${cap}</small></div>
-          ${left.length ? `<button type="button" class="btn strgo" id="revGo">Recall</button>` : anyDue ? `<button type="button" class="linkbtn" id="revMore">${R.cap || 5} more</button>` : ""}</section>
-        ${T ? `<button type="button" class="ststudy" data-lesson="${T.id}"><small>TODAY'S STUDY \u00b7 ${esc(catName(cfTopic(T.topic)[0]).toUpperCase())}</small><b><span aria-hidden="true">${ti}</span> ${esc(T.hook || T.title)}</b><i aria-hidden="true">\u203a</i></button>` : ""}`; })() : "";
-    const search = `<div class="qsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input class="field" id="qSearch" type="search" maxlength="80" autocomplete="off" enterkeyhint="search" placeholder="Search notes" value="${esc(state.qQ || "")}" aria-label="Search notes">${qq ? `<button type="button" class="qsx" id="qSearchX" aria-label="Clear search">\u2715</button>` : ""}</div>${qq ? `<p class="qmine">${qMiss ? "No note has all those words. Try fewer." : `${xs.length} note${xs.length === 1 ? "" : "s"}, best match first`}</p>` : ""}`;
+    // V14.2. \u2605 is just what you saved: quotes and studies. (Recall is gone.)
+    const C0 = state.camp; if (!C0 || !C0.library) { if (!(C0 && C0.busy)) setTimeout(() => loadCampfire(), 0); }
+    const studyCard = (T, lead) => { const [tn, ti] = cfTopic(T.topic);
+      return `<article class="qcard sp qfam qclean qstudy${lead ? " lead" : ""}"><button type="button" class="qbody" data-lesson="${T.id}"><span class="qslab">${lead ? "Today's study \u00b7 " : ""}${esc(catName(tn))}</span><b class="qsrc"><span aria-hidden="true">${ti}</span> ${esc(T.hook || T.title)}</b>${T.who ? `<span class="qt">${esc(T.who)}</span>` : ""}</button>
+        <button type="button" class="qstar${T.saved ? " on" : ""}" data-lskeep="${T.id}" aria-pressed="${!!T.saved}" aria-label="${T.saved ? "Saved: tap to unsave" : "Save this study"}">${T.saved ? "\u2605" : "\u2606"}</button></article>`; };
+    const starTop = QF === "saved" ? ((C0 && C0.library) || []).filter((x) => x.saved && (x.kind || "study") === "study").map((x) => studyCard(x, false)).join("") : "";
+    const studyLead = !QF && !qq && !state.qExact && !sel.size && !who && C0 && C0.today ? studyCard(Object.assign({}, ((C0.library || []).find((x) => String(x.id) === String(C0.today.id)) || {}), C0.today), true) : "";
+    // Suggestions while you type: Doers, topics and books whose names match.
+    const sugg = qq && !QX ? (() => { const nq = searchNorm(qq), hit = (name) => { const n0 = searchNorm(name); return n0 && (n0.startsWith(nq) || n0.includes(" " + nq)); }, out = [];
+      const cnt = (f) => all.filter(f).length;
+      [...new Set(all.map((q) => q.w).filter(Boolean))].filter(hit).slice(0, 3).forEach((w) => out.push(["doer", w, w, cnt((q) => q.w === w)]));
+      (topics || []).filter((t) => hit(t.name)).slice(0, 2).forEach((t) => out.push(["topic", t.id, t.name, cnt((q) => String(q.tp) === String(t.id))]));
+      [...new Set(all.map((q) => q.s).filter(Boolean))].filter(hit).slice(0, 2).forEach((b) => out.push(["book", b, b, cnt((q) => q.s === b)]));
+      return out.filter((x) => x[3] > 0).slice(0, 5); })() : [];
+    const search = `<div class="qsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>${QX ? `<button type="button" class="qxchip" id="qExactX" aria-label="Clear ${esc(QX.label)}">${esc(QX.label)} <i aria-hidden="true">\u2715</i></button>` : `<input class="field" id="qSearch" type="search" maxlength="80" autocomplete="off" enterkeyhint="search" placeholder="Search notes, Doers, books" value="${esc(state.qQ || "")}" aria-label="Search notes">${qq ? `<button type="button" class="qsx" id="qSearchX" aria-label="Clear search">\u2715</button>` : ""}`}</div>
+      ${sugg.length ? `<div class="qsugg" role="listbox" aria-label="Suggestions">${sugg.map(([kind, v, label, n]) => `<button type="button" class="qsg" data-qsg="${kind}|${esc(String(v))}|${esc(label)}"><small>${kind === "doer" ? "Doer" : kind === "topic" ? "Topic" : "Book"}</small><b>${esc(label)}</b><em>${n}</em></button>`).join("")}</div>` : ""}${QX ? `<p class="qmine">${xs.length} note${xs.length === 1 ? "" : "s"}</p>` : qq ? `<p class="qmine">${qMiss ? "No note has all those words. Try fewer." : `${xs.length} note${xs.length === 1 ? "" : "s"}, best match first`}</p>` : ""}`;
     return `${search}${state.meId ? `<div class="qwho" role="group" aria-label="Whose insights">${writers.map((q) => { const x = (state.people || []).find((y) => y.id === q.pid) || {};
         return `<button type="button" class="qwp${who === q.pid ? " on" : ""}" data-qwho="${q.pid}" aria-pressed="${who === q.pid}">${avHTML(q.pid, q.a, x.hue, "fsm")}${q.pid === state.meId ? "You" : esc(firstName({ name: q.a }))}</button>`; }).join("")}</div>${who === state.meId ? `<p class="qmine">${mineAll.length} note${mineAll.length === 1 ? "" : "s"} by you \u00b7 ${mineWk} this week</p>` : ""}` : ""}
-      <div class="qchips qtop qtagrow" role="group" aria-label="Tags">${FAM_TAGS.map((f) => tagChip(f, f)).join("")}<button type="button" class="qc qsym" data-qf="saved" aria-pressed="${QF === "saved"}" aria-label="Saved${state.rev && learnLeft().length ? `, ${learnLeft().length} to recall` : ""}">\u2605${state.rev && learnLeft().length ? `<small class="qbadge">${learnLeft().length}</small>` : ""}</button><button type="button" class="qc qsym" data-qf="trash" aria-pressed="${QF === "trash"}" aria-label="Deleted">\u{1F5D1}</button></div>
+      <div class="qchips qtop qtagrow" role="group" aria-label="Tags">${FAM_TAGS.map((f) => tagChip(f, f)).join("")}<button type="button" class="qc qsym" data-qf="saved" aria-pressed="${QF === "saved"}" aria-label="Saved">\u2605</button><button type="button" class="qc qsym" data-qf="trash" aria-pressed="${QF === "trash"}" aria-label="Deleted">\u{1F5D1}</button></div>
       ${(() => { const T = topics.filter((t) => sel.has(t.f)); return T.length ? `<div class="qchips qtprow" role="group" aria-label="Topics">${T.map((t) => tagChip("t:" + t.id, t.name)).join("")}</div>` : ""; })()}
       ${false ? (TS && "t:" + TS.id === selTp[0] ? `<div class="qtpedit"><input class="field" id="tpName" maxlength="30" value="${esc(TS.name)}" aria-label="Topic name"><button type="button" class="linkbtn" id="tpSave">Save</button><button type="button" class="linkbtn gdel" id="tpDel">Delete</button><button type="button" class="linkbtn" id="tpX">Cancel</button></div>`
         : `<p class="qtpown"><button type="button" class="linkbtn" id="tpEd">Rename or delete this topic</button></p>`) : ""}
-      ${starTop}<div class="qlist">${out.join("")}</div>
+      <div class="qlist">${starTop}${studyLead}${out.join("")}</div>
       ${endBlock}
-      <button type="button" class="qfab" id="qFab" aria-label="Add an insight">+</button>${revSheet()}`;
+      <button type="button" class="qfab" id="qFab" aria-label="Add an insight">+</button>`;
   }
   // "Quote. — Author, Source" blocks, a blank line apart.
   function wireQuotes() {
@@ -11288,9 +11126,17 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       const q = familyInsights().find((x) => String(x.id) === el.dataset.qedit); if (!q) return;
       state.qEdit = { id: q.id, t: q.t, tag: tagList(q.p)[0] || "", src: q.s || "", who: q.w || "", url: q.u || "", more: q.m || "", tp: q.tp ? String(q.tp) : null }; render(); document.getElementById("qeText")?.focus(); }));
     { const qs = document.getElementById("qSearch"); if (qs) { let t0 = null;
-      qs.addEventListener("input", () => { clearTimeout(t0); t0 = setTimeout(() => { state.qQ = qs.value; state.qLim = 15; state.qOpen = null; render(); }, 220); });
+      qs.addEventListener("input", () => { clearTimeout(t0); t0 = setTimeout(() => { state.qQ = qs.value; state.qLim = 15; state.qOpen = null; render(); }, 40); });   // V14.2: as you type
       qs.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(t0); state.qQ = qs.value; state.qLim = 15; render(); qs.blur(); } }); } }
     on("qSearchX", "click", () => { state.qQ = ""; state.qLim = 15; render(); });
+    document.querySelectorAll("[data-qsg]").forEach((el) => el.addEventListener("click", () => { const [kind, v, ...rest] = el.dataset.qsg.split("|");
+      state.qExact = { kind, v, label: rest.join("|") }; state.qQ = ""; state.qLim = 15; state.qOpen = null; render(); window.scrollTo(0, 0); }));
+    on("qExactX", "click", () => { state.qExact = null; state.qLim = 15; render(); });
+    // V14.2. \u2606 a study, like any quote.
+    document.querySelectorAll("[data-lskeep]").forEach((el) => el.addEventListener("click", async (e) => { e.stopPropagation(); const id = el.dataset.lskeep;
+      const L = ((state.camp || {}).library) || [], x = L.find((y) => String(y.id) === String(id)), on1 = !(x && x.saved); if (x) x.saved = on1; render();
+      const r = await call("app_lesson_keep", { p_code: state.code, p_person: state.meId, p_id: Number(id), p_on: on1 });
+      if (r.error) { if (x) x.saved = !on1; toast(r.offline ? "No signal. Not saved yet." : r.error, "bad"); render(); } else if (on1) toast("Saved to \u2605.", "ok"); }));
     document.querySelectorAll("[data-qwho]").forEach((el) => el.addEventListener("click", () => { state.qWho = state.qWho === el.dataset.qwho ? "" : el.dataset.qwho; state.qOpen = null; render(); }));
 
     on("qRound", "click", () => { state.qRounds = (state.qRounds || 1) + 1; state.qN = (state.qN || 15) + 15; render(); });
@@ -11304,38 +11150,9 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       state.qOpen = was ? null : k; state.qMenu = null; render();
       // V13.5. Closing a long note puts its top back where it was, so you never lose your place.
       if (was) { const c2 = document.querySelector(`[data-qopen="${k}"]`), c = c2 && c2.closest(".qcard, .evline"); if (c) { const d = c.getBoundingClientRect().top - t0; if (Math.abs(d) > 1) window.scrollBy(0, d); } } }));
-    // V12.5. Recall cards, the review sheet, topics, the endless feed.
-    document.querySelectorAll("[data-flip]").forEach((el) => el.addEventListener("click", () => { state.qFlip = Object.assign({}, state.qFlip, { [el.dataset.flip]: true }); render(); }));
-    document.querySelectorAll('[data-grade$="|feed"], [data-grade$="|sheet"]').forEach((el) => el.addEventListener("click", async () => {
-      const [k, g, where] = el.dataset.grade.split("|"); el.disabled = true;
-      const res = await gradeCard(k, g !== "0", g === "2"); if (!res) { el.disabled = false; return; }
-      if (where === "sheet") { const S = state.revS; if (S) { if (g === "0") S.keys.push(k); S.i++; S.n++; S.flip = false; } render(); return; }
-      state.qFlip = Object.assign({}, state.qFlip, { [k]: false });
-      toast(g === "1" ? `Got it. Back in ${gapWords(Number(res.ivl))}.` : "Again in 10 minutes.", "ok"); render(); }));
-    on("revGo", "click", () => { const ks = [];   // V13.3: Learn reviews your whole \u2605 pile, whatever Insights is filtered to
-      const left0 = learnLeft(), keys = left0.map((q) => q.k); if (!keys.length && !ks.length) return;   // V13.5: today's few
-      left0.filter((c) => c.lid).forEach((c) => loadLs(c.lid).then(() => { if (state.revS) render(); }));   // V13.6
-      state.revS = { keys: keys.length ? keys : ks, i: 0, n: 0, flip: false }; render(); });
-    on("revShow", "click", () => { if (state.revS) { state.revS.flip = true; render(); } });
-    document.querySelectorAll("[data-lntab]").forEach((el) => el.addEventListener("click", () => { state.lnTab = el.dataset.lntab; try { localStorage.setItem("fhd.lntab", state.lnTab); } catch {} render(); }));
-    document.querySelectorAll("[data-lnstep]").forEach((el) => el.addEventListener("click", () => { const C = state.camp || {}, L = (C.library || []).filter((x) => (x.kind || "study") === "study"), T = C.today;
-      const ti = Math.max(0, T ? L.findIndex((x) => String(x.id) === String(T.id)) : L.length - 1), i = Number.isInteger(state.lnIdx) ? state.lnIdx : ti;
-      state.lnIdx = Math.min(ti, Math.max(0, i + Number(el.dataset.lnstep))); render(); window.scrollTo(0, 0); }));
-    on("revMore", "click", () => { state.revMore = (state.revMore || 0) + ((state.rev || {}).cap || 5); render(); document.getElementById("revGo")?.click(); });
-    on("tryChk", "click", async () => { const tr = learnTry(); if (!tr) return; const R = state.rev || (state.rev = {}), on0 = !tr.done;
-      R.tried = on0 ? (R.tried || []).concat([tr.id]) : (R.tried || []).filter((x) => String(x) !== String(tr.id)); render();
-      const r = await call("app_try", { p_code: state.code, p_person: state.meId, p_lesson: Number(tr.id), p_on: on0 });
-      if (r && r.error) { toast(r.offline ? "No signal. Not saved yet." : r.error, "bad"); await loadReviews(); render(); } else if (on0) toast("Nice. That's today's learning put to work.", "ok"); });
-    const revShut = () => { state.revS = null; state.revMore = 0; render(); }; on("revX", "click", revShut);
-    on("revX2", "click", () => { revShut(); document.querySelector(".lntry")?.scrollIntoView({ block: "center", behavior: "smooth" }); });
     on("qKeep", "click", () => { state.qOld = true; render(); });
     const sent = document.getElementById("qSent");
     if (sent && "IntersectionObserver" in window) { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); state.qLim = (state.qLim || 15) + 15; render(); } }, { rootMargin: "600px" }); io.observe(sent); }
-    on("capEd", "click", () => { state.capEdit = true; render(); document.getElementById("capIn")?.focus(); });
-    const capSave = async () => { const n = Math.round(Number((document.getElementById("capIn") || {}).value)); if (!(n >= 1 && n <= 200)) { toast("Pick 1 to 200.", "bad"); return; }
-      const r = await call("app_srs_cap", { p_code: state.code, p_person: state.meId, p_n: n }); if (r.error) { toast(r.offline ? "No signal." : r.error, "bad"); return; }
-      if (state.rev) state.rev.cap = n; state.capEdit = false; toast(`${n} cards a day.`, "ok"); render(); };
-    on("capOk", "click", capSave); document.getElementById("capIn")?.addEventListener("keydown", (e) => { if (e.key === "Enter") capSave(); });
     document.querySelectorAll("[data-qtp]").forEach((el) => el.addEventListener("click", () => { const S0 = qTagSel(), v = "t:" + el.dataset.qtp, was = S0.has(v); [...S0].filter((x) => x.startsWith("t:")).forEach((x) => S0.delete(x)); if (!was) S0.add(v); state.qLim = 15; state.qOld = false; state.tpEdit = null; render(); }));
     on("tpEd", "click", () => { const one = [...qTagSel()].filter((t) => t.startsWith("t:")); const T = one.length === 1 ? topicOf(one[0].slice(2)) : null; if (T) { state.tpEdit = { id: T.id, name: T.name }; render(); document.getElementById("tpName")?.focus(); } });
     on("tpX", "click", () => { state.tpEdit = null; render(); });
@@ -11346,34 +11163,17 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       openModal({ title: `Delete the topic ${T.name}?`, body: "Its insights stay, under their F.", buttons: [{ label: "Delete", kind: "bad", run: async () => {
         const r = await call("app_topic_edit", { p_code: state.code, p_person: state.meId, p_id: T.id, p_name: "", p_delete: true });
         if (r.error) { toast(r.offline ? "No signal." : r.error, "bad"); return; } state.tpEdit = null; qTagSel().delete("t:" + T.id); await loadQuotes(); render(); } }, { label: "Keep", kind: "quiet" }] }); });
-    // V13.2. \u2606 favorites (then pick the words review will hide); \u2605 unfavorites anywhere, with Undo.
-    const qFav = async (k, on, restore) => {
-      const Q = state.quotes || (state.quotes = { saved: [] }), prev = Q.hides && Q.hides[k];
+    // \u2606 saves to \u2605; \u2605 unsaves, with Undo.
+    const qFav = async (k, on) => {
+      const Q = state.quotes || (state.quotes = { saved: [] });
       Q.saved = on ? [k].concat((Q.saved || []).filter((x) => x !== k)) : (Q.saved || []).filter((x) => x !== k);
-      if (!on && Q.hides) delete Q.hides[k];
-      if (on && restore) { Q.hides = Q.hides || {}; if (restore.length) Q.hides[k] = restore; }   // V13.3: Undo puts it back as it was
-      if (!on && state.czPick && state.czPick.k === k) state.czPick = null;
       render();
       const r = await call("app_quote_save", { p_code: state.code, p_person: state.meId, p_key: k, p_on: on });
       if (r && r.error) { toast(r.offline ? "No signal. Not saved yet." : r.error, "bad"); await loadQuotes(); return; }
-      if (on && restore && restore.length) await call("app_quote_hide", { p_code: state.code, p_person: state.meId, p_key: k, p_hide: restore });
-      if (!on) toastUndo("Unsaved. It's out of your review.", () => qFav(k, true, prev || []));
+      if (!on) toastUndo("Unsaved.", () => qFav(k, true));
     };
     document.querySelectorAll("[data-qsave]").forEach((el) => el.addEventListener("click", () => {
       const Q = state.quotes || {}; qFav(el.dataset.qsave, !(Q.saved || []).includes(el.dataset.qsave)); }));
-    document.querySelectorAll("[data-revunfav]").forEach((el) => el.addEventListener("click", () => {
-      const S = state.revS, k = el.dataset.revunfav; if (S) { S.keys = S.keys.filter((x) => x !== k); S.flip = false; } qFav(k, false); }));
-    document.querySelectorAll("[data-czw]").forEach((el) => el.addEventListener("click", () => {
-      const P = state.czPick; if (!P) return; const i = Number(el.dataset.czw);
-      P.sel = P.sel.includes(i) ? P.sel.filter((x) => x !== i) : P.sel.length >= 3 ? P.sel : P.sel.concat([i]); render(); }));
-    const czSave = async (sel) => { const P = state.czPick; if (!P) return; state.czPick = null;
-      const Q = state.quotes || {}; Q.hides = Q.hides || {}; if (sel.length) Q.hides[P.k] = sel; else delete Q.hides[P.k]; render();
-      const r = await call("app_quote_hide", { p_code: state.code, p_person: state.meId, p_key: P.k, p_hide: sel });
-      if (r && r.error) toast(r.offline ? "No signal. Not saved yet." : r.error, "bad"); };
-    on("czDone", "click", () => czSave((state.czPick || {}).sel || []));
-    on("czAuto", "click", () => czSave([]));
-    document.querySelectorAll("[data-czedit]").forEach((el) => el.addEventListener("click", () => {
-      const k = el.dataset.czedit, h = (((state.quotes || {}).hides) || {})[k]; state.czPick = { k, sel: Array.isArray(h) ? h.map(Number) : [] }; render(); }));
     // V13.3. Delete and Remove-for-me act at once, with Undo; Trash keeps them 30 days.
     const qTrashAct = async (id, act, undoAct, msg) => {
       const r = await call("app_note_trash", { p_code: state.code, p_person: state.meId, p_id: Number(id), p_act: act });
@@ -11437,18 +11237,6 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       io.observe(s);
     }
   }
-  function campfireView() {
-    const C = state.camp || {}, seg = state.campSeg === "saved" ? "saved" : "library";
-    // V8.5. Lessons are written with Claude now, so no "+ New lesson" here.
-    // V10.2. Its own tab: Evidence, an essay a day built on studies.
-    const head = `<div class="htabh"><h2>Learn</h2></div>`;
-    if (!C.library) { if (!C.busy) setTimeout(() => loadCampfire(), 0);
-      return `<section class="htab hcamp">${head}${C.err ? `<p class="hint bad">${esc(C.err)}</p>` : `<p class="hint">Loading…</p>`}</section>`; }
-    const T = C.today, L = C.library;
-    if (!L.length) return `<section class="htab hcamp">${head}<div class="cfempty">${sparkSVG(72, "sleepy")}<p>The first lessons are on their way.</p></div></section>`;
-    // V9.7. Today's essay on top; every pillar (and Saved) folded until tapped; ✓ Read on the ones you've read.
-    return evidenceView(C);
-  }
   // Old lessons (one body of text): **bold**, "- " bullets, blank-line paragraphs.
   // V10.3. Evidence opens on today's essay, written out in full. Below it,
   // two quiet lines: Archive (every essay, by pillar) and Saved.
@@ -11477,51 +11265,6 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   async function loadLs(id) { const L = lsCache(); if (L[id] && (L[id].data || L[id].busy)) return L[id];
     L[id] = { busy: true }; const r = await call("app_lesson", { p_code: state.code, p_person: state.meId, p_id: Number(id) });
     L[id] = r && !r.error ? { data: r } : { err: (r && r.offline) ? "No signal." : (r && r.error) || "Couldn't open it." }; return L[id]; }
-  function learnPile() {
-    const Q = state.quotes || {}, saved = new Set(Q.saved || []), L = lsCache(), out = [];
-    (((state.rev || {}).deck) || []).forEach((id) => { const D = L[id] && L[id].data;
-      out.push({ k: "l" + id + "a", kind: "lf", lid: id }); if (!D || D.why) out.push({ k: "l" + id + "b", kind: "lw", lid: id }); });
-    return out.concat(familyInsights().filter((q) => saved.has(q.k)).map((q) => Object.assign({ kind: "ins" }, q)));
-  }
-  const learnLeft = () => { const R = state.rev || {}, room = Math.max(0, (R.cap || 5) - (R.todayN || 0) + (state.revMore || 0)); return dueOf(learnPile(), state.revMore || 0).slice(0, room); };
-  function learnTry() { return null; }
-  function readView(C) {
-    const L = (C.library || []).filter((x) => (x.kind || "study") === "study"), T = C.today; if (!L.length) return `<p class="lnh">The first studies are on their way.</p>`;
-    const ti = Math.max(0, T ? L.findIndex((x) => String(x.id) === String(T.id)) : L.length - 1);
-    const i = Number.isInteger(state.lnIdx) ? Math.min(Math.max(0, state.lnIdx), ti) : ti, x = L[i], E = lsCache()[x.id];
-    if (!E) setTimeout(() => loadLs(x.id).then(() => render()), 0);
-    const D = E && E.data, R = state.rev || {}, inDeck = (R.deck || []).map(String).includes(String(x.id));
-    if (D && R.deck && !inDeck && !readView.adding) { readView.adding = true;   // reading it puts its questions in your deck
-      call("app_deck_add", { p_code: state.code, p_person: state.meId, p_lesson: Number(x.id) }).then((r) => { readView.adding = false;
-        if (r && !r.error) { R.deck = (R.deck || []).concat([x.id]); toast(`${D.why ? 2 : 1} question${D.why ? "s" : ""} added to Recall`, "ok"); render(); } }); }
-    const [, , th] = cfTopic(x.topic);
-    return `<div class="lnread"><div class="lnnav"><button type="button" class="jnav" data-lnstep="-1" aria-label="Earlier study" ${i <= 0 ? "disabled" : ""}>‹</button><span>${i === ti ? "Today's study" : `${ti - i} study${ti - i === 1 ? "" : "s"} back`}</span><button type="button" class="jnav" data-lnstep="1" aria-label="Later study" ${i >= ti ? "disabled" : ""}>›</button></div>
-      <article class="evtoday pf lnart" style="--tc:${th}">${D ? proofCard(D, "ls") : E && E.err ? `<p class="hint bad">${esc(E.err)}</p>` : `<h3 class="lstitle">${esc(x.hook || x.title)}</h3><p class="hint">Opening…</p>`}</article>
-      ${D && inDeck ? `<p class="lnin">✓ Its questions are in your Recall deck</p>` : ""}</div>`;
-  }
-  function recallView() {
-    const R = state.rev || {}, pile = learnPile(), left = learnLeft(), done = R.todayN || 0, stk = R.streak || 0;
-    const anyDue = dueOf(pile, (state.revMore || 0) + (R.cap || 5)).length > 0, mins = Math.max(1, Math.round(left.length * 25 / 60));
-    const dots = Array.from({ length: Math.min(12, done + left.length) }, (_, i) => `<i class="${i < done ? "on" : ""}"></i>`).join("");
-    const nA = pile.filter((c) => c.kind !== "ins").length, nI = pile.length - nA;
-    const cap = state.capEdit ? `<span class="evcap">Cards a day <input class="field qcapin" id="capIn" inputmode="numeric" maxlength="3" value="${R.cap || 5}" aria-label="Cards a day"><button type="button" class="linkbtn" id="capOk">Save</button></span>`
-      : `<button type="button" class="linkbtn evcap" id="capEd" aria-label="Cards a day: ${R.cap || 5}. Change">${R.cap || 5} a day</button>`;
-    return `<section class="lnhero" aria-label="Today's recall">
-      <div class="lnrow"><p class="lntt">${!pile.length ? "Your deck is empty" : left.length ? `${left.length} card${left.length === 1 ? "" : "s"} · ~${mins} min` : "✓ Done for today"}</p><span class="lnstk${stk ? "" : " cold"}" aria-label="${stk}-day learning streak">\u{1F525} ${stk}</span></div>
-      ${pile.length ? `<div class="lndots" aria-label="${done} of ${done + left.length} cards today">${dots}<small>${left.length ? "to recall today" : `${done} recalled`}</small></div>` : `<p class="lnh">Read a study (its questions join here) or ☆ an insight in Insights.</p>`}
-      ${left.length ? `<button type="button" class="btn lngo" id="revGo">Start</button>` : anyDue ? `<button type="button" class="linkbtn lnmore" id="revMore">Recall ${R.cap || 5} more</button>` : ""}
-      <p class="lncap">${pile.length ? `<span class="lndeck">${nA} from studies · ${nI} insight${nI === 1 ? "" : "s"}</span> · ` : ""}${cap}</p></section>`;
-  }
-  function evidenceView(C) {
-    const Q = state.quotes; if (!Q || (!Q.list && !Q.err)) { if (!(Q && Q.busy)) setTimeout(() => loadQuotes(), 0); }
-    if (!state.rev) setTimeout(() => loadReviews().then(() => render()), 0);
-    if (state.lnTab === undefined) { try { state.lnTab = localStorage.getItem("fhd.lntab") || "read"; } catch { state.lnTab = "read"; } }   // V13.6: Learn opens where you left it
-    const tabN = state.lnTab === "recall" ? "recall" : "read", due = learnLeft().length;
-    return `<section class="htab hcamp hev hlearn" aria-label="Learn"><div class="htabh"><h2>Learn</h2></div>
-      <div class="lntabs" role="tablist" aria-label="Read or Recall"><button type="button" role="tab" data-lntab="read" aria-selected="${tabN === "read"}">Read</button><button type="button" role="tab" data-lntab="recall" aria-selected="${tabN === "recall"}">Recall${due ? ` <small>${due}</small>` : ""}</button></div>
-      ${tabN === "read" ? readView(C) : recallView()}
-      ${revSheet()}</section>`;
-  }
   function essayForm() {
     const N = state.essayNew;
     return `<section class="card qform esform"><p class="eyebrow">${N.id ? "Edit essay" : "Add an essay"}</p>
@@ -11656,10 +11399,6 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     if (res && !res.error && x.id) { x.read = true; x.open = true; }
     const T = state.camp && state.camp.today;
     if (res && !res.error && T && String(T.id) === String(id)) { try { localStorage.setItem(campReadKey(), String(T.id)); } catch {} }
-    // V14.1. Reading a study puts its questions in your Recall deck.
-    const R = state.rev; if (res && !res.error && R && !(R.deck || []).map(String).includes(String(id))) {
-      lsCache()[id] = { data: res };
-      call("app_deck_add", { p_code: state.code, p_person: state.meId, p_lesson: Number(id) }).then((r) => { if (r && !r.error) { R.deck = (R.deck || []).concat([Number(id)]); toast(`${res.why ? 2 : 1} question${res.why ? "s" : ""} added to Recall`, "ok"); } }); }
     render();
   }
   function wireCamp() {
@@ -11728,7 +11467,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       const x = ((state.camp && state.camp.library) || []).find((y) => String(y.id) === String(R.id)); if (x) x.saved = on1;
       render();
       const res = await call("app_lesson_keep", { p_code: state.code, p_person: state.meId, p_id: Number(R.id), p_on: on1 });
-      if (!res.error) { loadReviews().then(() => render()); if (on1) toast("Starred: it comes back for review.", "ok"); }
+      if (!res.error) { render(); if (on1) toast("Saved to \u2605 in Insights.", "ok"); }
       if (res.error) { R.data.saved = !on1; if (x) x.saved = !on1; state.msg = res.offline ? "No signal. Not saved yet." : res.error; state.msgKind = "bad"; render(); }
     });
     on("cfNew", "click", () => { state.lessonNew = { topic: "Exercise", title: "", claim: "", explain: "", proof: "", cite: "", url: "", conclusion: "", err: null }; render(); });
@@ -19833,7 +19572,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     if (state.hiit) return "hiit"; if (state.chat) return "chat"; if (state.cam) return "camera"; if (state.noteSheet) return "note-add";
     if (state.person) return state.person === state.meId ? "story-mine" : "stories";
     if (state.rwOpen) return "rewards"; if (state.dialPick) return "habits"; if (state.catProg) return "progress"; if (state.prof) return "journey";
-    if (state.tribesOpen) return "tribes"; if (state.revS) return "review"; if (state.avFull) return "photo"; if (state.qFilter === "trash" && state.view === "board" && homeTab() === "sparks") return "notes-trash"; if (state.tribeSheet) return "tribe-settings";
+    if (state.tribesOpen) return "tribes"; if (state.avFull) return "photo"; if (state.qFilter === "trash" && state.view === "board" && homeTab() === "sparks") return "notes-trash"; if (state.tribeSheet) return "tribe-settings";
     if (state.view === "board") return "tab:" + homeTab();
     if (state.view === "exercise") return "page:" + state.seg;
     return "page:" + state.view;
@@ -20001,8 +19740,8 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     if (state.workFull && state.work && state.work.run) { app.insertAdjacentHTML("beforeend", workFullView()); }
     wireWorkFull();
     if (v !== "session" && v !== "detail") {
-      app.insertAdjacentHTML("beforeend", stdSheet() + dialSheet() + homeSheet() + tribeSheet() + gameSheet() + pastSheet() + shopSheet() + inboxSheet() + streakSheet() + personSheet() + infoSheet() + campSheet() + leagueSheet() + sceneSheet() + hiitView());
-      wireGame(); wirePast(); wireShop(); wireInbox(); wireToday(); wireSocial(); wireCamp(); wireInfo(); wireLeague(); wireScenes(); wireCam(); wireSnaps(); wireHiit();
+      app.insertAdjacentHTML("beforeend", stdSheet() + dialSheet() + homeSheet() + tribeSheet() + gameSheet() + pastSheet() + shopSheet() + inboxSheet() + streakSheet() + personSheet() + infoSheet() + campSheet() + leagueSheet() + hiitView());
+      wireGame(); wirePast(); wireShop(); wireInbox(); wireToday(); wireSocial(); wireCamp(); wireInfo(); wireLeague(); wireCam(); wireSnaps(); wireHiit();
       wireTribeSheet();
       wireStd();
       wireHomeSheet();
@@ -20500,7 +20239,8 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     { const ch = document.querySelector('.mttab[aria-selected="true"]'), row = ch && ch.parentElement;   // keep the chosen chip in view
       if (row) row.scrollLeft = Math.max(0, ch.offsetLeft - row.offsetLeft - (row.clientWidth - ch.offsetWidth) / 2); }
     document.querySelectorAll("[data-mtk]").forEach((el) => el.addEventListener("click", () => mtPick(el.dataset.mtk)));
-    document.querySelectorAll("[data-mtspan]").forEach((el) => el.addEventListener("click", () => { const T = state.meTr || (state.meTr = {}); T.span = el.dataset.mtspan; T.tip = null; render(); }));
+    document.querySelectorAll("[data-mtspan]").forEach((el) => el.addEventListener("click", () => { const T = state.meTr || (state.meTr = {}); T.span = el.dataset.mtspan; T.tip = null; T.off = 0; T.goal = false; render(); }));
+    document.querySelectorAll("[data-mtoff]").forEach((el) => el.addEventListener("click", () => { const T = state.meTr || (state.meTr = {}); T.off = Math.min(0, (T.off || 0) + Number(el.dataset.mtoff)); T.tip = null; T.goal = false; render(); }));   // V14.2
     // V13.6. Tap a point for its day; Edit opens that day of the habit.
     document.querySelectorAll("[data-mttip]").forEach((el) => el.addEventListener("click", (e) => { e.stopPropagation(); const T = state.meTr || (state.meTr = {}), i = Number(el.dataset.mttip); T.tip = T.tip === i ? null : i; T.goal = false; render(); }));
     document.querySelectorAll("[data-mtgoal]").forEach((el) => el.addEventListener("click", (e) => { e.stopPropagation(); const T = state.meTr || (state.meTr = {}); T.goal = !T.goal; T.tip = null; render(); }));   // V14.1: the goal line says your standard
