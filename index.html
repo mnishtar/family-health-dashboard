@@ -4799,7 +4799,47 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 .prjed .nshead { display:flex; align-items:center; justify-content:space-between; margin:0 -18px; padding:12px 18px; } .prjed .nshead .btn { padding:8px 18px; }
 .prjed .jchip { height:34px; padding:0 14px; border:1px solid color-mix(in oklab, var(--ink) 14%, transparent); border-radius:99px; background:none; color:var(--muted); font:inherit; font-size:14px; font-weight:600; cursor:pointer; }
 .prjed .jchip.on { color:var(--ink); border-color:var(--ink); } .prjed .jchip[disabled] { opacity:.75; cursor:default; }
-/*V143CSS*/
+/* V14.4 Insights: either swipe reads; Archive in the open card */
+.qlist .qcard[data-sw="readl"]::after { content:"\2713  Read"; left:auto; right:-86px; color:#2fbf71; }
+.qfbar .qarch { color:var(--muted); }
+.qsym .qarchic { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; vertical-align:-3px; }
+.qstudy.qtint { background:color-mix(in oklab, var(--tc) 13%, var(--surface)); }
+.qstudy.qtint .qslab { color:var(--tc); }
+/* V14.4 Tribe: week jump, All · Week */
+.tbwk { border:none; background:none; color:var(--ink); font:inherit; font-size:14px; font-weight:600; padding:4px 6px; cursor:pointer; text-decoration:underline dotted color-mix(in oklab, var(--ink) 35%, transparent); text-underline-offset:4px; }
+.wkpick { position:fixed; inset:0; z-index:80; display:flex; align-items:flex-end; justify-content:center; background:rgba(0,0,0,.5); }
+.wkpcard { width:100%; max-width:520px; padding:18px 18px calc(18px + env(safe-area-inset-bottom, 0px)); border-radius:22px 22px 0 0; background:var(--surface); display:flex; flex-direction:column; gap:14px; }
+.wkpy { display:flex; align-items:center; justify-content:center; gap:22px; } .wkpy b { font-size:18px; font-variant-numeric:tabular-nums; }
+.wkpm { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; }
+.wkpm button, .wkpw button { height:38px; border:1px solid color-mix(in oklab, var(--ink) 12%, transparent); border-radius:12px; background:none; color:var(--ink-2); font:inherit; font-size:14px; cursor:pointer; }
+.wkpm button[aria-pressed="true"], .wkpw button[aria-pressed="true"] { border-color:var(--ink); color:var(--ink); font-weight:700; }
+.wkpm button[disabled] { opacity:.3; cursor:default; }
+.wkpw { display:flex; flex-direction:column; gap:8px; } .wkpcard > .linkbtn { align-self:center; }
+.apdate { display:flex; align-items:center; gap:12px; }
+.aptg { display:inline-flex; gap:2px; padding:2px; border-radius:10px; background:color-mix(in oklab, var(--ink) 7%, transparent); }
+.aptg button { border:none; background:none; color:var(--muted); font:inherit; font-size:13px; font-weight:600; padding:5px 12px; border-radius:8px; cursor:pointer; }
+.aptg button[aria-pressed="true"] { background:var(--surface); color:var(--ink); }
+.apwk { margin:0 0 12px; } .apwk:last-child { margin-bottom:0; }
+.apwh { margin:0 0 4px; font-size:15px; color:var(--ink-2); } .apwh b { color:var(--ink); font-weight:700; font-variant-numeric:tabular-nums; }
+.apdays { display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:4px; margin:0; }
+.apdays span { display:flex; flex-direction:column; gap:1px; font-size:12.5px; color:var(--ink-2); font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.apdays i { font-style:normal; font-size:10.5px; color:var(--muted); }
+.snrow { display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; }
+.sntn { height:36px; padding:0 14px; border:1px solid rgba(255,255,255,.45); border-radius:99px; background:rgba(0,0,0,.25); color:#fff; font:inherit; font-size:13.5px; font-weight:600; cursor:pointer; }
+.sntn.on { background:#fff; color:#111; border-color:#fff; }
+/* V14.4 Notes: folders, checklists */
+.prjrec { margin:20px 2px 8px; }
+.jotchk.on svg { stroke:#2fbf71; }
+.pchk { list-style:none; margin:6px 0 4px; padding:0; display:flex; flex-direction:column; gap:2px; }
+.pck { display:flex; align-items:flex-start; gap:10px; width:100%; padding:6px 0; border:none; background:none; color:var(--ink); font:inherit; font-size:15.5px; text-align:left; cursor:pointer; }
+.pck i { flex:none; width:20px; height:20px; margin-top:1px; border-radius:6px; border:1.6px solid color-mix(in oklab, var(--ink) 35%, transparent); font-style:normal; font-size:13px; font-weight:800; display:grid; place-items:center; color:#08130d; }
+.pck.on i { background:#2fbf71; border-color:#2fbf71; } .pck.on span { color:var(--muted); text-decoration:line-through; }
+/* V14.4 Train: drag to reorder */
+.exgrip { flex:none; width:30px; height:30px; margin-right:2px; padding:0; border:none; background:none; color:var(--muted); cursor:grab; touch-action:none; display:grid; place-items:center; }
+.exgrip svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; }
+.exblock { transition:transform .18s ease; } .exblock.exdrag { transition:none; position:relative; z-index:5; box-shadow:0 10px 30px rgba(0,0,0,.45); opacity:.97; }
+.ctmore { display:flex; justify-content:space-between; margin:6px 2px 12px; }
+/*V144CSS*/
 </style>
 </head>
 <body>
@@ -4815,7 +4855,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 
   // Bump this when the file changes, so you can tell at a glance which
   // version a phone is actually running after a deploy.
-  const APP_VERSION = "14.3";
+  const APP_VERSION = "14.4";
 
   /* ---------- tiny helpers ---------------------------------------- */
   const app = document.getElementById("app");
@@ -5573,8 +5613,9 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       p_caption: (D.caption || "").trim().slice(0, D.text ? 160 : 80), p_bg: D.text ? D.bg : 0 });
     if (r.error) { D.busy = false; D.err = r.offline ? "No signal. Not shared yet." : r.error; render(); return; }
     // V14.1. One composer: the win is today's story and a lasting post in Notes, in all your tribes.
-    { const cap = (D.caption || "").trim(), med = D.text ? null : await medOf(D.img);
-      const pr = await call("app_post_add", { p_code: state.code, p_person: state.meId, p_kind: D.text ? "update" : "photo", p_title: null, p_body: cap.slice(0, 2000), p_img: D.text ? null : D.img, p_med: med, p_tribes: [state.code] });   // V14.2: shared with this tribe
+    // V14.4. Notes only if you ask ("Also save to Notes"): there it's private, yours to file or share.
+    if (D.toNotes) { const cap = (D.caption || "").trim(), med = D.text ? null : await medOf(D.img);
+      const pr = await call("app_post_add", { p_code: state.code, p_person: state.meId, p_kind: D.text ? "update" : "photo", p_title: null, p_body: cap.slice(0, 2000), p_img: D.text ? null : D.img, p_med: med, p_tribes: [] });   // V14.2: shared with this tribe
       if (pr && pr.error) toast(pr.offline ? "On your story; not in Notes yet (no signal)." : "On your story; " + pr.error, "bad");
       if (state.posts) state.posts.stale = true; }
     D.busy = false; D.done = true;
@@ -5649,7 +5690,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
         <header class="snptop"><button type="button" class="camb" id="sdX" aria-label="Cancel">\u2715</button></header>
         <div class="snpbody"><textarea id="sdCap" maxlength="2000" rows="4" placeholder="What happened today?" aria-label="Your update">${esc(D.caption || "")}</textarea></div>
         <footer class="snpbot"><div class="sdbgs" role="radiogroup" aria-label="Colour">${WIN_BG.map((c, i) => `<button type="button" class="sdbg${D.bg === i ? " on" : ""}" data-sdbg="${i}" style="--wb:${c}" role="radio" aria-checked="${D.bg === i}" aria-label="Colour ${i + 1}"></button>`).join("")}</div>
-          ${D.err ? `<p class="hint bad">${esc(D.err)}</p>` : ""}<button type="button" class="snsend" id="sdGo" ${D.busy ? "disabled" : ""}>${D.busy ? "Sending\u2026" : "Send to Story \u203a"}</button></footer></div>`;
+          ${D.err ? `<p class="hint bad">${esc(D.err)}</p>` : ""}<span class="snrow"><button type="button" class="sntn${D.toNotes ? " on" : ""}" id="sdNotes" aria-pressed="${!!D.toNotes}">${D.toNotes ? "\u2713 " : ""}Also save to Notes</button><button type="button" class="snsend" id="sdGo" ${D.busy ? "disabled" : ""}>${D.busy ? "Sending\u2026" : "Send to Story \u203a"}</button></span></footer></div>`;
     if (false) return `<div class="sheetbg" id="sdBg"></div>
       <div class="stdsheet sdsheet" role="dialog" aria-label="Write a win">
         <div class="wtext big" id="sdPrev" style="--wb:${winBg(D.bg)}"><textarea id="sdCap0" maxlength="160" rows="3" placeholder="What's your win today?" aria-label="Your win">${esc(D.caption || "")}</textarea></div>
@@ -5661,7 +5702,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
         <div class="snblur" style="background-image:url('${esc(D.thumb || D.img)}')" aria-hidden="true"></div><img class="snpimg" src="${esc(D.img)}" alt="Your photo">
         <header class="snptop"><button type="button" class="camb" id="sdX" aria-label="Cancel">\u2715</button><button type="button" class="camb" id="sdCapGo" aria-label="Add a caption">Aa</button></header>
         <div class="snpcap${D.caption || D.capOpen ? " on" : ""}"><input id="sdCap" maxlength="80" autocomplete="off" enterkeyhint="done" placeholder="Add a caption" value="${esc(D.caption || "")}" aria-label="Caption"></div>
-        <footer class="snpbot">${D.err ? `<p class="hint bad">${esc(D.err)}</p>` : ""}<button type="button" class="snsend" id="sdGo" ${D.busy ? "disabled" : ""}>${D.busy ? "Sending\u2026" : "Send to Story \u203a"}</button></footer></div>`;
+        <footer class="snpbot">${D.err ? `<p class="hint bad">${esc(D.err)}</p>` : ""}<span class="snrow"><button type="button" class="sntn${D.toNotes ? " on" : ""}" id="sdNotes" aria-pressed="${!!D.toNotes}">${D.toNotes ? "\u2713 " : ""}Also save to Notes</button><button type="button" class="snsend" id="sdGo" ${D.busy ? "disabled" : ""}>${D.busy ? "Sending\u2026" : "Send to Story \u203a"}</button></span></footer></div>`;
   }
   // V9.5. Stories and nudges. A face that logged today opens a tap-through
   // story (big Next and ✕, no timers, no swipes); a grey face opens a nudge.
@@ -5910,7 +5951,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     on("nsX", "click", nsClose); on("nsBg", "click", nsClose);
     on("nsClear", "click", () => { const D = state.noteSheet; if (!D) return; keep("ns"); D.tag = ""; D.tp = null; D.src = ""; D.who = ""; try { localStorage.removeItem(stKey()); } catch {} render(); document.getElementById("nsText")?.focus(); });
     on("qFab", "click", () => { const st = sticky(); let dr = {}; try { dr = JSON.parse(localStorage.getItem(drKey()) || "{}") || {}; } catch {}
-      state.noteSheet = { t: dr.t || "", more: dr.more || "", tag: st.tag || "", tp: st.tp || null, src: st.src || "", who: st.who || "", open: true, draft: !!(dr.t || dr.more) }; render(); document.getElementById("nsText")?.focus(); });
+      state.noteSheet = { t: dr.t || "", more: dr.more || "", tag: tagList(st.tag).filter((t) => FAM_TAGS.includes(t)).join(","), tp: st.tp || null, src: st.src || "", who: st.who || "", open: true, draft: !!(dr.t || dr.more) }; render(); document.getElementById("nsText")?.focus(); });
     document.querySelectorAll("[data-ntgo]").forEach((el) => el.addEventListener("click", async () => { const px = el.dataset.ntgo, D = box(px); if (!D || D.busy) return; keep(px);
       if (!String(D.t || "").trim()) { D.err = "Write what you learned."; render(); return; }
       if (!tagList(D.tag).length) { D.err = "Pick a tag."; render(); return; }
@@ -6157,7 +6198,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   function shareMenu() {
     return `<div class="sheetbg" id="smBg"></div>
       <div class="stdsheet smsheet" role="dialog" aria-label="Share a win">
-        <p class="smtitle">Share</p><p class="smsub">It goes on your story today and stays in Notes for this tribe.</p>
+        <p class="smtitle">Share</p><p class="smsub">It goes on your story for today.</p>
         <button type="button" class="smcam" id="smCam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><span><b>Take a photo</b><small>Opens your camera</small></span></button>
         <div class="smlist">
           <button type="button" class="smli" id="smPhoto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5L20 17"/></svg><span><b>Choose from library</b><small>A photo or screenshot you already have</small></span><i aria-hidden="true">\u203a</i></button>
@@ -6502,6 +6543,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     on("sdRing", "click", ringFamily);
     const noDraft = () => { state.snapDraft = null; render(); };
     on("sdX", "click", noDraft); on("sdBg", "click", noDraft);
+    on("sdNotes", "click", () => { const D = state.snapDraft; if (!D) return; const c = document.getElementById("sdCap"); if (c) D.caption = c.value; D.toNotes = !D.toNotes; render(); });   // V14.4
     on("teaserGo", "click", () => { const d = document.getElementById("dial-steps"); if (d) d.focus(); else openExercise("steps"); });
     on("dialAdd", "click", () => { state.dialPick = true; state.dialMsg = null; render(); });
     document.querySelectorAll("[data-quest]").forEach((el) => el.addEventListener("click", async () => { el.disabled = true;
@@ -6724,6 +6766,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       case "wins": return ["\u{1F4F7}", `${who} shared ${it.n} wins this week`];
       case "up": return ["\u{1F4C8}", `${who} logged ${it.n} days this week, up from ${it.was}`];
       case "pbday": return ["\u{1F3C6}", `${who} walked ${num(Math.round(it.n))} steps${it.day === "yesterday" ? " yesterday" : ""}, ${mine ? "your" : "their"} best day ever`];   // V13.1
+      case "goalrun": return ["\u{1F3AF}", `${who} hit ${mine ? "your" : "their"} step goal ${it.n} days in a row`];   // V14.4
       case "pbweek": return ["\u{1F3C5}", `${who} had ${mine ? "your" : "a"} best week ever: ${num(Math.round(it.n))} steps`];
       case "jump": return ["\u{1F680}", `${who} walked ${it.n}% more a day last week (${num(Math.round(it.was))} \u2192 ${num(Math.round(it.now))})`];
       default: return null;
@@ -6734,15 +6777,17 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   // tribe's step goal (last week, now, this week's target).
   function spotlight() {
     const G = state.garden; if (!G) return "";
-    const ppl = (G.people || []).filter((x) => x.id === state.meId || x.recent).sort((a, b) => String(a.id).localeCompare(String(b.id)));
     const H = state.chal; if (!H || H.this === undefined) { if (!(H && H.busy)) setTimeout(() => loadChallenge(), 0); }
-    const WS = (state.wsteps && state.wsteps.steps) || null; if (!state.wsteps || Date.now() - (state.wsteps.at || 0) > 45000) setTimeout(() => loadWeekSteps(), 0);
+    // V14.4. A win to celebrate: one person a day (you too), skipping anyone with nothing new:
+    // streak milestones, personal bests, first goal or 10k day, goal days in a row.
+    const SP = state.spot; if (!SP || (!SP.busy && Date.now() - (SP.at || 0) > 60000)) setTimeout(() => loadSpotlight(), 0);
+    const WIN_K = { pbday: 10, pbweek: 9, streak: 8, goalrun: 7, "10k": 6, goal: 5 }, byP = new Map();
+    ((SP && SP.items) || []).filter((it) => WIN_K[it.kind] && it.id).forEach((it) => { const b = byP.get(it.id); if (!b || WIN_K[it.kind] > WIN_K[b.kind]) byP.set(it.id, it); });
     let member = "";
-    if (ppl.length) { const dayN = Math.floor(Date.parse(familyISO() + "T00:00:00Z") / 864e5), x = ppl[dayN % ppl.length], mine = x.id === state.meId, p = (state.people || []).find((q) => q.id === x.id) || {};
-      const wk = WS && WS[x.id] ? Object.values(WS[x.id]).reduce((a0, v) => a0 + (Number(v) || 0), 0) : null;
-      const best = spotBest(x.id), S = soc(x.id);
-      const cheer = mine ? "" : !x.logged ? "" : S.mine ? `<span class="spc sent" aria-label="You cheered ${esc(x.name)}">❤</span>` : `<button type="button" class="spc" data-cheer="${x.id}" aria-label="Cheer ${esc(x.name)}">\u{1F389}</button>`;
-      member = `<li class="spmem"><span class="spmh">Today: ${mine ? "You" : esc(firstName(x))}</span><span class="spmrow">${avHTML(x.id, x.name, p.hue, "")}<span class="spt"><b>\u{1F525} ${x.streak || 0} day${(x.streak || 0) === 1 ? "" : "s"}${wk !== null ? ` · ${num(Math.round(wk))} steps this week` : ""}</b>${best ? `<small>Best: ${esc(best)}</small>` : ""}</span>${cheer}</span></li>`; }
+    if (byP.size) { const ids = [...byP.keys()].sort(), dayN = Math.floor(Date.parse(familyISO() + "T00:00:00Z") / 864e5), it = byP.get(ids[dayN % ids.length]);
+      const x = (G.people || []).find((q) => q.id === it.id) || { id: it.id, name: it.name }, mine = x.id === state.meId, p = (state.people || []).find((q) => q.id === x.id) || {}, L = spotLine(it), S = soc(x.id);
+      const cheer = mine ? "" : S.mine ? `<span class="spc sent" aria-label="You cheered ${esc(x.name)}">❤</span>` : `<button type="button" class="spc" data-cheer="${x.id}" aria-label="Cheer ${esc(x.name)}">\u{1F389}</button>`;
+      if (L) member = `<li class="spmem spwin"><span class="spmh">${L[0]} Win of the day</span><span class="spmrow">${avHTML(x.id, x.name, p.hue, "")}<span class="spt"><b>${L[1]}</b></span>${cheer}</span></li>`; }
     let goal = "";
     if (H && H.this !== undefined) { const now0 = Number(H.this) || 0, last0 = Number(H.last) || 0, left = Number(H.days_left);
       const tgt = last0 > 0 ? Math.max(1000, Math.round(last0 * 1.05 / 1000) * 1000) : null;
@@ -6752,20 +6797,9 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
         ${tgt ? `<div class="sgbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(f * 100)}"><i style="width:${(f * 100).toFixed(1)}%"></i><em style="left:${(lt * 100).toFixed(1)}%" aria-hidden="true"></em></div>
         <p class="sgs"><span>Last week ${num(Math.round(last0))}</span><span>${now0 >= tgt ? "✓ Goal reached" : `${num(Math.round(tgt - now0))} to go${Number.isFinite(left) ? ` · ${left === 0 ? "last day" : left + " day" + (left === 1 ? "" : "s") + " left"}` : ""}`}</span></p>` : `<p class="sgs"><span>Next week's goal: beat this.</span></p>`}</li>`; }
     if (!member && !goal) return "";
-    return `<section class="spot spot2" aria-label="Spotlight"><p class="feedh"><span>Spotlight</span></p><ul class="splist">${member}${goal}</ul></section>`;
+    return `<section class="spot spot2" aria-label="Spotlight"><p class="feedh"><span>Spotlight</span></p><ul class="splist">${goal}${member}</ul></section>`;   // V14.4: the tribe goal first
   }
-  // The member's best habit this week (from the week cards Tribe already loads).
-  function spotBest(id) {
-    const C = state.wkCards || {}, today = familyISO(), dow = dowOf(today), p = (state.people || []).find((q) => q.id === id); if (!p) return "";
-    const days = Array.from({ length: dow }, (_, i) => shiftISO(today, i - (dow - 1)));
-    const ks = (p.id === state.meId ? myDials() : (Array.isArray(p.dials) ? fixDials(p.dials) : ["steps"]) || ["steps"]).map((x) => MERGED[x] || x).filter((x) => DIAL_KEYS.includes(x));
-    let best = null;
-    for (const k of [...new Set(ks)]) { let n = 0;
-      for (const d of days) { const v = d === today ? todayOf(p, k) : C[d] ? cardVal(C[d].m[p.id] || {}, k, p, d) : null;
-        if (v === true || (v !== null && v !== undefined && v !== false && (stdPct(k, Number(v), stdOf(p, k)) || 0) >= 100)) n++; }
-      if (n && (!best || n > best[1])) best = [k, n]; }
-    return best ? `${STD[best[0]].short || STD[best[0]].label} ${best[1]} of ${days.length}` : "";
-  }
+
   // V9.7. The week in one card, all day Sunday; gone at midnight.
   function recapWeek() { return new Date().getDay() === 0 ? mondayOf(todayISO()) : null; }
   async function loadRecap(wk) {
@@ -6941,6 +6975,15 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       const who = id === state.meId ? "You" : firstName(x), day = ["", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"][Number(d)];
       toast(`${who} \u00b7 ${day}: ${v === undefined || v === null ? "not logged" : num(Math.round(Number(v))) + " steps"}${el.classList.contains("met") ? " \u00b7 goal hit \u2713" : ""}`); }));
     document.querySelectorAll("[data-wkoff]").forEach((el) => el.addEventListener("click", () => { state.wkOff = Math.min(0, (state.wkOff || 0) + Number(el.dataset.wkoff)); render(); }));
+    // V14.4. Tap the week to jump: year, month, then the week.
+    on("wkPickOpen", "click", () => { const d = shiftISO(mondayOf(familyISO()), 7 * Math.min(0, state.wkOff || 0)); state.wkPick = { y: Number(d.slice(0, 4)), m: Number(d.slice(5, 7)) - 1 }; render(); });
+    on("wkPickX", "click", () => { state.wkPick = null; render(); });
+    document.querySelectorAll("[data-wkpy]").forEach((el) => el.addEventListener("click", () => { const P = state.wkPick; if (!P) return; const ty = Number(familyISO().slice(0, 4)), tm = Number(familyISO().slice(5, 7)) - 1;
+      P.y = Math.min(ty, P.y + Number(el.dataset.wkpy)); if (P.y === ty) P.m = Math.min(P.m, tm); render(); }));
+    document.querySelectorAll("[data-wkpm]").forEach((el) => el.addEventListener("click", () => { if (state.wkPick) { state.wkPick.m = Number(el.dataset.wkpm); render(); } }));
+    document.querySelectorAll("[data-wkpw]").forEach((el) => el.addEventListener("click", () => { const cur = mondayOf(familyISO());
+      state.wkOff = Math.min(0, Math.round((Date.parse(el.dataset.wkpw + "T00:00:00Z") - Date.parse(cur + "T00:00:00Z")) / (7 * 864e5))); state.wkPick = null; render(); }));
+    document.querySelectorAll("[data-allmode]").forEach((el) => el.addEventListener("click", () => { state.allMode = el.dataset.allmode; render(); }));
     document.querySelectorAll("[data-hreact]").forEach((el) => el.addEventListener("click", () => { state.hreact = state.hreact === el.dataset.hreact ? null : el.dataset.hreact; render(); }));
     document.querySelectorAll("[data-hre]").forEach((el) => el.addEventListener("click", async () => {
       const [id, e] = el.dataset.hre.split("|"), S = soc(id), was = S.mine;
@@ -7220,6 +7263,27 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     const d = new Date(iso + "T00:00:00Z");
     return shiftISO(iso, -((d.getUTCDay() + 6) % 7));
   };
+  // V14.4. Tribe's week: "This week", else "Dec 7 \u2013 13" (the year when it isn't this one); tap it to jump.
+  const WK_MS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function wkLabel(off) {
+    if (!off) return "This week";
+    const a = shiftISO(mondayOf(familyISO()), 7 * off), b = shiftISO(a, 6), y0 = familyISO().slice(0, 4);
+    const md = (d) => `${WK_MS[Number(d.slice(5, 7)) - 1]} ${Number(d.slice(8, 10))}`;
+    return `${md(a)} \u2013 ${a.slice(5, 7) === b.slice(5, 7) ? Number(b.slice(8, 10)) : md(b)}${b.slice(0, 4) !== y0 ? `, ${b.slice(0, 4)}` : ""}`;
+  }
+  function wkPicker() {
+    const P = state.wkPick; if (!P) return "";
+    const today = familyISO(), cur = mondayOf(today), ty = Number(today.slice(0, 4)), tm = Number(today.slice(5, 7)) - 1;
+    const sel = shiftISO(cur, 7 * Math.min(0, state.wkOff || 0));
+    const first = `${P.y}-${String(P.m + 1).padStart(2, "0")}-01`, last = shiftISO(`${P.m === 11 ? P.y + 1 : P.y}-${String(P.m === 11 ? 1 : P.m + 2).padStart(2, "0")}-01`, -1);
+    const weeks = []; for (let d = mondayOf(first); d <= last && d <= cur; d = shiftISO(d, 7)) weeks.push(d);
+    const md = (d) => `${WK_MS[Number(d.slice(5, 7)) - 1]} ${Number(d.slice(8, 10))}`;
+    return `<div class="wkpick" role="dialog" aria-label="Pick a week"><div class="wkpcard">
+      <div class="wkpy"><button type="button" class="jnav" data-wkpy="-1" aria-label="Earlier year">\u2039</button><b>${P.y}</b><button type="button" class="jnav" data-wkpy="1" aria-label="Later year" ${P.y >= ty ? "disabled" : ""}>\u203a</button></div>
+      <div class="wkpm">${WK_MS.map((m0, i) => `<button type="button" data-wkpm="${i}" aria-pressed="${i === P.m}" ${P.y > ty || (P.y === ty && i > tm) ? "disabled" : ""}>${m0}</button>`).join("")}</div>
+      <div class="wkpw">${weeks.map((d) => `<button type="button" data-wkpw="${d}" aria-pressed="${d === sel}">${d === cur ? "This week" : `${md(d)} \u2013 ${d.slice(5, 7) === shiftISO(d, 6).slice(5, 7) ? Number(shiftISO(d, 6).slice(8, 10)) : md(shiftISO(d, 6))}`}</button>`).join("") || `<p class="hint">No weeks yet.</p>`}</div>
+      <button type="button" class="linkbtn" id="wkPickX">Close</button></div></div>`;
+  }
 
   /* ---------- state ------------------------------------------------ */
   const state = {
@@ -9057,6 +9121,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     return `
       <div class="exblock" id="ex-${i}">
         <div class="exhead">
+          <button type="button" class="exgrip" data-exgrip="${i}" aria-label="Drag to reorder ${esc(x.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14"/></svg></button>
           <input class="exname" data-exname="${i}" value="${esc(x.name)}" maxlength="60"
                  aria-label="Exercise name">
           ${picker}
@@ -9233,6 +9298,26 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
         paintEx(+xi);
       }));
 
+    // V14.4. Drag the \u2261 to move an exercise (its sets come with it).
+    const grip = host.querySelector("[data-exgrip]");
+    if (grip) grip.addEventListener("pointerdown", (e) => {
+      e.preventDefault(); const blocks = [...document.querySelectorAll(".exblock")], others = blocks.filter((b) => b !== host);
+      const mids = others.map((b) => { const r = b.getBoundingClientRect(); return r.top + window.scrollY + r.height / 2; });
+      const r0 = host.getBoundingClientRect(), y0 = e.pageY, half = r0.height / 2, top0 = r0.top + window.scrollY;
+      let to = i, lastY = e.clientY, raf = 0, live = true;
+      try { grip.setPointerCapture(e.pointerId); } catch {}
+      host.classList.add("exdrag");
+      const place = (pageY) => { const dy = pageY - y0; host.style.transform = `translateY(${dy}px)`; const mid = top0 + half + dy;
+        to = mids.filter((m) => m < mid).length; others.forEach((b, j) => { b.style.transform = j >= Math.min(i, to) && j < Math.max(i, to) ? `translateY(${to > i ? -r0.height - 12 : r0.height + 12}px)` : ""; }); };
+      const scroll = () => { if (!live) return; const edge = 90; const v = lastY > innerHeight - edge ? 14 : lastY < edge ? -14 : 0;
+        if (v) { window.scrollBy(0, v); place(lastY + window.scrollY); } raf = requestAnimationFrame(scroll); };
+      raf = requestAnimationFrame(scroll);
+      const mv = (ev) => { lastY = ev.clientY; place(ev.pageY); };
+      const up = () => { live = false; cancelAnimationFrame(raf); grip.removeEventListener("pointermove", mv); grip.removeEventListener("pointerup", up); grip.removeEventListener("pointercancel", up);
+        blocks.forEach((b) => { b.style.transform = ""; }); host.classList.remove("exdrag");
+        if (to !== i) { const [m] = a.ex.splice(i, 1); a.ex.splice(to, 0, m); queueSync(); render(); } };
+      grip.addEventListener("pointermove", mv); grip.addEventListener("pointerup", up); grip.addEventListener("pointercancel", up);
+    });
     const del = host.querySelector("[data-delex]");
     if (del) del.addEventListener("click", () => {
       a.ex.splice(i, 1);
@@ -9496,12 +9581,12 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     const rt = routineOf(L.act), reps = rt && rt.kind === "reps" ? Number(L.reps) || 0 : 0, dist = rt ? 0 : Number(L.dist) || 0;
     const day = state.view === "exercise" ? entryDay() : todayISO();
     const res = await call("app_lift_save", {
-      p_code: state.code, p_person: state.meId, p_session: uuid(), p_label: L.act, p_note: null,
+      p_code: state.code, p_person: state.meId, p_session: uuid(), p_label: L.act, p_note: L.label || null,
       p_date: day, p_duration: L.min,
       p_sets: [{ position: 0, set_index: 0, exercise: L.act, kind: !rt && dist ? "distance_time" : "duration",
                  weight: 0, reps, distance: dist, seconds: L.min * 60 }],
       p_finished: true, p_mode: "cardio", p_tz: deviceTZ(), p_claim: true });
-    state.lift.msg = res.error ? (res.offline ? "No signal. Try again in a moment." : res.error) : `${L.act} · ${hm(L.min)} logged.`;
+    state.lift.msg = res.error ? (res.offline ? "No signal. Try again in a moment." : res.error) : `${L.label || L.act} · ${hm(L.min)} logged.`;
     render();
     if (!res.error) { await loadLift(); await loadHistory(); await refresh(); if (rt) await loadExTargets(); render(); }
   }
@@ -10296,6 +10381,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       const name = STD[k].short || STD[k].label;
       // V14.3. Under the name: the period's average (yes/no habits: how many days done).
       const vs = past.map((x) => x.v).filter((v0) => v0 !== null && v0 !== undefined), av = avg(vs);
+      const logged = past.filter((x) => x.pc !== null).length;   // V14.4: (restored; V14.3 dropped it)
       const avgLine = !vs.length ? "" : done ? `done <b>${vs.length}</b> of ${past.length} days` : `avg <b>${esc(unitW(stdWords(k, rnd(av))))}</b>`;
       const gw0 = done ? "done each day" : k === "weight" ? stdWords(k, bioGoal("weight") || Number(std)) : stdWords(k, std);
       const goalWords = unitW(gw0);
@@ -10430,9 +10516,9 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       const k = hab ? "all" : state.tbHab === "all" ? "all" : "steps", off = Math.min(0, state.wkOff || 0);
       const chips = [["steps", "Steps"], ["all", "All"]].map(([x, t]) => `<button type="button" class="tbtab" role="tab" data-tbhab="${x}" aria-selected="${x === k}">${t}</button>`).join("");
       return `<section class="tboard"><div class="tbtabs2" role="tablist" aria-label="Habit">${chips}</div>
-        <div class="tbhead"><span class="tbnav"><button type="button" class="jnav" data-wkoff="-1" aria-label="Earlier week">\u2039</button><span>${off === 0 ? "this week" : off === -1 ? "last week" : `${-off} weeks ago`}</span><button type="button" class="jnav" data-wkoff="1" aria-label="Later week" ${off === 0 ? "disabled" : ""}>\u203a</button></span>
+        <div class="tbhead"><span class="tbnav"><button type="button" class="jnav" data-wkoff="-1" aria-label="Earlier week">\u2039</button><button type="button" class="tbwk" id="wkPickOpen" aria-label="Pick a week">${esc(wkLabel(off))}</button><button type="button" class="jnav" data-wkoff="1" aria-label="Later week" ${off === 0 ? "disabled" : ""}>\u203a</button></span>
           <button type="button" class="hshare" id="waShare" aria-label="Share today on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M6 11v9h12v-9"/></svg></button></div>
-        ${k === "steps" ? weekChart(true) : hab ? `<button type="button" class="linkbtn tbback" data-tbhab="all">\u2039 All</button><p class="tbhabn">${esc(STD[hab].label)}, this week</p>${habitWeek(hab)}` : allGrid(shared, act)}</section>`; };
+        ${k === "steps" ? weekChart(true) : hab ? `<button type="button" class="linkbtn tbback" data-tbhab="all">\u2039 All</button><p class="tbhabn">${esc(STD[hab].label)}, this week</p>${habitWeek(hab)}` : allGrid(shared, act)}${wkPicker()}</section>`; };
     // V14.2. All: a clean card per person, every habit they track with its real
     // number today (how long they trained, how much they slept) and their week's average.
     const allGrid = (ks, ppl) => {
@@ -10455,10 +10541,16 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
         const nums = logged.filter((v) => v !== true).map(Number).filter((v) => Number.isFinite(v));
         const wk = isDone ? `${logged.length} of ${days.length} days` : nums.length ? unitW(hk, stdWords(hk, hk === "steps" ? Math.round(nums.reduce((a0, b0) => a0 + b0, 0) / nums.length) : Math.round(nums.reduce((a0, b0) => a0 + b0, 0) / nums.length * 10) / 10)) : "";
         return `<span class="apu"><span class="apt">${esc(STD[hk].short || STD[hk].label)} <b class="${now === "–" ? "nil" : ""}">${esc(now)}</b></span><small>${esc(wk || " ")}</small></span>`; };
-      // V14.3. A person per block: each habit's number today, its week average in gray beneath. No boxes, no grid.
-      return `<p class="apdate">${isNow ? "Today" : esc(fullDate(lastDay))} <span>· week average beneath</span></p>
+      // V14.4. Week: each habit's average, then its number each day, Monday on.
+      const wkMode = state.allMode === "week", short = (hk, v) => !has(hk, v) ? "\u2013" : v === true ? "\u2713" : hk === "steps" ? (Number(v) >= 1000 ? (Math.round(Number(v) / 100) / 10) + "k" : String(Math.round(Number(v)))) : stdWords(hk, v);
+      const wline = (p, hk) => { const vals = days.map((d) => valOf(p, hk, d)), logged = vals.filter((v) => has(hk, v)), nums = logged.filter((v) => v !== true).map(Number).filter((v) => Number.isFinite(v));
+        const isDone = logged.some((v) => v === true), av = nums.length ? nums.reduce((a0, b0) => a0 + b0, 0) / nums.length : null;
+        const head0 = isDone ? `${logged.length} of ${days.length} days` : av === null ? "" : `avg ${unitW(hk, stdWords(hk, hk === "steps" ? Math.round(av) : Math.round(av * 10) / 10))}`;
+        return `<div class="apwk"><p class="apwh"><span>${esc(STD[hk].short || STD[hk].label)}</span> <b>${esc(head0)}</b></p><p class="apdays">${days.map((d, i) => `<span><i>${WD[(dowOf(d) + 6) % 7]}</i>${esc(short(hk, vals[i]))}</span>`).join("")}</p></div>`; };
+      const tg = `<span class="aptg" role="group" aria-label="Today or week"><button type="button" data-allmode="today" aria-pressed="${!wkMode}">${isNow ? "Today" : esc(shortDay(lastDay))}</button><button type="button" data-allmode="week" aria-pressed="${wkMode}">Week</button></span>`;
+      return `<p class="apdate">${tg}<span>${wkMode ? "" : "week average beneath"}</span></p>
         <div class="aplist">${ppl.map((p) => { const act0 = theirs(p).filter((hk) => days.some((d) => has(hk, valOf(p, hk, d))));
-          return `<article class="apcard"><button type="button" class="apname" data-prof="${p.id}">${p.id === state.meId ? "You" : esc(firstName(p))}</button>${act0.length ? `<div class="apus">${act0.map((hk) => line(p, hk)).join("")}</div>` : `<p class="apnone">Nothing logged ${isNow ? "this week" : "that week"} yet.</p>`}</article>`; }).join("")}</div>`;
+          return `<article class="apcard"><button type="button" class="apname" data-prof="${p.id}">${p.id === state.meId ? "You" : esc(firstName(p))}</button>${act0.length ? (wkMode ? act0.map((hk) => wline(p, hk)).join("") : `<div class="apus">${act0.map((hk) => line(p, hk)).join("")}</div>`) : `<p class="apnone">Nothing logged ${isNow ? "this week" : "that week"} yet.</p>`}</article>`; }).join("")}</div>`;
     };
 
     const head = `
@@ -10926,14 +11018,17 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   const POST_EMO = ["\u{1F525}", "\u{1F44F}", "\u{1F4AA}", "\u{1F389}", "\u2764\ufe0f"];
   function postCard(x, P) {   // P: the project it's in (V14.3)
     const p = (state.people || []).find((q) => q.id === x.pid) || {}, open = state.pOpen === x.id, pick = state.pReact === x.id;
+    if (!P && x.proj) P = Object.assign({}, projOf(x.proj) || { id: x.proj, name: x.folder, sections: [] }, { inRecent: true });   // V14.4: a folder's note in Recent
     const secN = P && x.sec ? ((P.sections || []).find((z) => String(z.id) === String(x.sec)) || {}).name : "";
+    const its = Array.isArray(x.items) ? x.items : null, itDone = its ? its.filter((z) => z.d).length : 0;
+    const items = its ? `<ul class="pchk">${its.map((z, i) => `<li><button type="button" class="pck${z.d ? " on" : ""}" data-pchk="${x.id}|${i}" aria-pressed="${!!z.d}"><i aria-hidden="true">${z.d ? "\u2713" : ""}</i><span>${esc(z.t)}</span></button></li>`).join("")}</ul>` : "";
     const R0 = x.reacts || {}, rx = POST_EMO.filter((e) => R0[e]).map((e) => `<button type="button" class="prx${x.mine_react === e ? " on" : ""}" data-preact="${x.id}|${e}" aria-label="${e} ${R0[e]}">${e}<small>${R0[e]}</small></button>`).join("");
     const reps = x.replies || [], other = x.tribe && state.group && x.tribe !== state.group.name;
     const body = x.kind === "long" ? `<button type="button" class="plong" data-pread="${x.id}"><h3>${esc(x.title)}</h3><p>${esc(x.body)}${x.more ? "\u2026" : ""}</p><span>Read \u203a</span></button>`
       : `${x.med ? `<button type="button" class="pimgb" data-pread="${x.id}" aria-label="Open the photo"><img class="pimg" src="${esc(x.med)}" alt="${esc(x.name)}'s photo" loading="lazy"></button>` : ""}${x.body ? `<p class="pbody">${esc(x.body)}</p>` : ""}`;
     return `<article class="post">
-      <header class="ph">${avHTML(x.pid, x.name, p.hue, "fsm")}<b>${x.mine ? "You" : esc(firstName({ name: x.name }))}</b><small>${chatAgo(x.at)}${P ? (secN ? ` \u00b7 ${esc(secN)}` : "") : ` \u00b7 ${(x.shared || []).length ? esc((x.shared || []).join(", ")) : x.mine ? "private" : esc(x.tribe || "")}`}</small>${x.mine || P ? `<button type="button" class="pdots" data-pdel="${x.id}" aria-label="Delete this note">\u22ef</button>` : ""}</header>
-      ${body}
+      <header class="ph">${avHTML(x.pid, x.name, p.hue, "fsm")}<b>${x.mine ? "You" : esc(firstName({ name: x.name }))}</b><small>${chatAgo(x.at)}${its ? ` \u00b7 ${itDone} of ${its.length}` : ""}${P ? (P.inRecent ? ` \u00b7 ${esc(P.name || "")}${secN ? " \u203a " + esc(secN) : ""}` : secN ? ` \u00b7 ${esc(secN)}` : "") : ` \u00b7 ${(x.shared || []).length ? esc((x.shared || []).join(", ")) : x.mine ? "private" : esc(x.tribe || "")}`}</small>${x.mine || P ? `<button type="button" class="pdots" data-pdel="${x.id}" aria-label="Delete this note">\u22ef</button>` : ""}</header>
+      ${body}${items}
       ${!P && !(x.shared || []).length && x.mine ? (x.body ? `<footer class="pf2 pf2i"><button type="button" class="p2i" data-p2i="${x.id}">\u2192 Insights</button></footer>` : "") : `<footer class="pf2">${rx}<button type="button" class="padd" data-ppick="${x.id}" aria-label="React">${pick ? "\u2715" : "\u263a\ufe0e+"}</button><button type="button" class="pcom" data-pcom="${x.id}" aria-expanded="${open}">\u{1F4AC}${reps.length ? ` ${reps.length}` : ""}</button>${x.mine && x.body ? `<button type="button" class="p2i" data-p2i="${x.id}">\u2192 Insights</button>` : ""}</footer>`}
       ${pick ? `<div class="ppick" role="group" aria-label="Pick a reaction">${POST_EMO.map((e) => `<button type="button" data-preact="${x.id}|${e}" aria-pressed="${x.mine_react === e}">${e}</button>`).join("")}</div>` : ""}
       ${open ? `<div class="qthread pthread">${reps.map((r) => `<p class="qrep"><b>${r.mine ? "You" : esc(firstName({ name: r.by || "" }))}</b> ${esc(r.t)} <small>${chatAgo(r.at)}</small>${r.mine ? ` <button type="button" class="qrx" data-prdel="${r.id}" aria-label="Delete your add-on">\u00d7</button>` : ""}</p>`).join("")}
@@ -10974,9 +11069,9 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     C[id] = { list: more && P0 && P0.list ? P0.list.concat(got) : got, at: Date.now(), end: got.length < 15, err: r && r.error ? (r.offline ? "No signal." : r.error) : null };
   }
   function jotHTML(J, chips, ph) {
-    return `<div class="jot"><textarea class="field jottext" id="jotText" rows="${J.t ? 3 : 2}" maxlength="2000" placeholder="${esc(ph)}" aria-label="Jot a note">${esc(J.t || "")}</textarea>
+    return `<div class="jot${J.check ? " jcheck" : ""}"><textarea class="field jottext" id="jotText" rows="${J.t || J.check ? 3 : 2}" maxlength="2000" placeholder="${esc(J.check ? "One item per line\u2026" : ph)}" aria-label="${J.check ? "Checklist items, one per line" : "Jot a note"}">${esc(J.t || "")}</textarea>
       ${J.img ? `<div class="jotimg"><img src="${esc(J.med || J.img)}" alt="Your photo"><button type="button" class="stx" id="jotImgX" aria-label="Remove the photo">\u2715</button></div>` : ""}
-      <div class="jotbar"><button type="button" class="jotcam" id="jotPhoto" aria-label="Add a photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg></button><input type="file" id="jotFile" accept="image/*" hidden>
+      <div class="jotbar"><button type="button" class="jotcam" id="jotPhoto" aria-label="Add a photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg></button><input type="file" id="jotFile" accept="image/*" hidden><button type="button" class="jotcam jotchk${J.check ? " on" : ""}" id="jotCheck" aria-pressed="${!!J.check}" aria-label="Checklist"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/>${J.check ? `<path d="M8.5 12.2l2.4 2.4 4.8-5"/>` : ""}</svg></button>
         <span class="jotto" role="group" aria-label="Where it goes">${chips}</span>
         <button type="button" class="btn jotgo" id="jotSave" ${J.busy ? "disabled" : ""}>${J.busy ? "\u2026" : "Save"}</button></div></div>`;
   }
@@ -10984,14 +11079,14 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     const E = state.prjEd; if (!E) return "";
     const S = state.projs || {}, P = E.id ? projOf(E.id) : null, ppl = (S.people || []);
     const mainMe = ppl.length ? ppl[0].id : null;
-    return `<div class="prjed" role="dialog" aria-label="${E.id ? "Edit project" : "New project"}"><header class="nshead"><button type="button" class="linkbtn" id="prjEdX">Cancel</button><b>${E.id ? "Project" : "New project"}</b><button type="button" class="btn" id="prjEdGo" ${E.busy ? "disabled" : ""}>${E.busy ? "\u2026" : E.id ? "Save" : "Create"}</button></header>
-      <input class="field prjname" id="prjName" maxlength="60" placeholder="Name, e.g. The Book" value="${esc(E.name || "")}" aria-label="Project name">
-      <p class="prjlab">People</p>
+    return `<div class="prjed" role="dialog" aria-label="${E.id ? "Edit folder" : "New folder"}"><header class="nshead"><button type="button" class="linkbtn" id="prjEdX">Cancel</button><b>${E.id ? "Folder" : "New folder"}</b><button type="button" class="btn" id="prjEdGo" ${E.busy ? "disabled" : ""}>${E.busy ? "\u2026" : E.id ? "Save" : "Create"}</button></header>
+      <input class="field prjname" id="prjName" maxlength="60" placeholder="Name, e.g. Habits or The Book" value="${esc(E.name || "")}" aria-label="Folder name">
+      <p class="prjlab">Shared with</p>
       <div class="prjppl">${ppl.map((x) => { const me0 = x.id === mainMe, on0 = me0 || E.members.includes(x.id);
         return `<button type="button" class="jchip${on0 ? " on" : ""}" data-prjm="${x.id}" aria-pressed="${on0}" ${me0 ? "disabled" : ""}>${me0 ? "You" : esc(x.name)}</button>`; }).join("")}</div>
       ${P ? `<p class="prjlab">Sections</p><div class="prjsecs">${(P.sections || []).map((z) => `<span class="prjsec"><input class="field" data-secname="${z.id}" maxlength="60" value="${esc(z.name)}" aria-label="Section name"><button type="button" class="qrx" data-secdel="${z.id}" aria-label="Delete the section ${esc(z.name)}">\u00d7</button></span>`).join("") || `<p class="hint">None yet. Add one with + Section.</p>`}</div>
-        <button type="button" class="linkbtn gdel prjleave" id="prjLeave">Leave this project</button>` : ""}
-      ${E.err ? `<p class="hint bad">${esc(E.err)}</p>` : `<p class="hint">Everyone in it can add notes, add on, sort sections and invite people.</p>`}</div>`;
+        <button type="button" class="linkbtn gdel prjleave" id="prjLeave">${(P.members || []).length <= 1 ? "Delete this folder" : "Leave this folder"}</button>` : ""}
+      ${E.err ? `<p class="hint bad">${esc(E.err)}</p>` : `<p class="hint">${E.members.length ? "Shared: everyone in it can add notes, add on, sort sections and invite people." : "Just you: private. Tap people to share it."}</p>`}</div>`;
   }
   function projectView() {
     const P = projOf(state.proj.id); if (!P) { state.proj = null; return notesView(); }
@@ -11024,10 +11119,10 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     // V14.3. Private, any of your tribes (several), or one of your projects.
     const priv = !J.to.length && !J.prj;
     const jot = jotHTML(J, `<button type="button" class="jchip${priv ? " on" : ""}" data-jto="" aria-pressed="${priv}">Private</button>${TR.map((t) => `<button type="button" class="jchip${J.to.includes(t.code) ? " on" : ""}" data-jto="${esc(t.code)}" aria-pressed="${J.to.includes(t.code)}">${esc(t.name)}</button>`).join("")}${PL.map((x) => `<button type="button" class="jchip jprj${String(J.prj) === String(x.id) ? " on" : ""}" data-jprj="${x.id}" aria-pressed="${String(J.prj) === String(x.id)}">${esc(x.name)}</button>`).join("")}`, "Jot something\u2026");
-    const projs = `<div class="prjs"><div class="prjh"><span>Projects</span><button type="button" class="linkbtn" id="prjNew">+ New</button></div>${PL.map((x) => `<button type="button" class="prjrow" data-prj="${x.id}"><span><b>${esc(x.name)}</b><small>${(x.members || []).length} ${(x.members || []).length === 1 ? "person" : "people"} \u00b7 ${num(x.n || 0)} note${Number(x.n) === 1 ? "" : "s"}</small></span>${Number(x.new) ? `<i class="prjnew">${num(x.new)} new</i>` : ""}<em aria-hidden="true">\u203a</em></button>`).join("")}</div>`;
+    const projs = `<div class="prjs"><div class="prjh"><span>Folders</span><button type="button" class="linkbtn" id="prjNew">+ New</button></div>${PL.map((x) => `<button type="button" class="prjrow" data-prj="${x.id}"><span><b>${esc(x.name)}</b><small>${(x.members || []).length > 1 ? `Shared \u00b7 ${(x.members || []).length} people \u00b7 ` : ""}${num(x.n || 0)} note${Number(x.n) === 1 ? "" : "s"}</small></span>${Number(x.new) ? `<i class="prjnew">${num(x.new)} new</i>` : ""}<em aria-hidden="true">\u203a</em></button>`).join("")}</div>`;
     return `<section class="htab hnotes" aria-label="Notes"><div class="htabh"><h2>Notes</h2></div>${jot}${projs}
       ${P0 && P0.err && !L.length ? `<p class="hint bad">${esc(P0.err)}</p>` : ""}
-      ${!L.length ? (P0 && P0.list ? `<div class="cfempty"><p>Nothing yet. Jot your first note above.</p></div>` : `<p class="hint">Loading\u2026</p>`) : `<div class="plist">${L.map(postCard).join("")}</div>`}
+      ${!L.length ? (P0 && P0.list ? `<div class="cfempty"><p>Nothing yet. Jot your first note above.</p></div>` : `<p class="hint">Loading\u2026</p>`) : `<p class="prjh prjrec"><span>Recent</span></p><div class="plist">${L.map((x) => postCard(x)).join("")}</div>`}
       ${L.length && !(P0 && P0.end) ? `<div class="qmoresent" id="pSent" aria-hidden="true"></div>` : L.length ? `<div class="qend"><p>\u2713 You're all caught up.</p></div>` : ""}
       ${postReader()}${longSheet()}${projEditor()}</section>`;
   }
@@ -11044,20 +11139,27 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     document.querySelectorAll("[data-jprj]").forEach((el) => el.addEventListener("click", () => { const J = state.jot || (state.jot = { t: "", to: [] }), c = el.dataset.jprj;
       const t = document.getElementById("jotText"); if (t) J.t = t.value; J.to = []; J.prj = String(J.prj) === c ? null : c; render(); }));
     on("jotPhoto", "click", () => document.getElementById("jotFile")?.click());
+    on("jotCheck", "click", () => { const J = curJ(), t = document.getElementById("jotText"); if (t) J.t = t.value; J.check = !J.check; render(); document.getElementById("jotText")?.focus(); });   // V14.4
+    document.querySelectorAll("[data-pchk]").forEach((el) => el.addEventListener("click", async () => { const [id, i] = el.dataset.pchk.split("|"), x = findPost(id); if (!x || !x.items || !x.items[i]) return;
+      const on1 = !x.items[i].d; x.items[i].d = on1; render();
+      const r = await call("app_post_check", { p_code: state.code, p_person: state.meId, p_id: Number(id), p_idx: Number(i), p_done: on1 });
+      if (r.error) { x.items[i].d = !on1; toast(r.offline ? "No signal. Not saved yet." : r.error, "bad"); render(); } }));
     on("jotFile", "change", async (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; const J = curJ();
       const t = document.getElementById("jotText"); if (t) J.t = t.value;
       try { J.img = await shrinkPhoto(f); J.med = await medOf(J.img); render(); } catch (err) { toast((err && err.message) || "Couldn't read that photo.", "bad"); } });
     on("jotImgX", "click", () => { const J = curJ(); if (J) { const t = document.getElementById("jotText"); if (t) J.t = t.value; J.img = null; J.med = null; } render(); });
     on("jotSave", "click", async () => { const J = curJ(); if (!J || J.busy) return; const t = document.getElementById("jotText"); if (t) J.t = t.value;
-      if (!String(J.t || "").trim() && !J.img) { toast("Jot something first.", "bad"); return; }
+      if (!String(J.t || "").trim() && !J.img) { toast(J.check ? "Add an item first." : "Jot something first.", "bad"); return; }
+      const items = J.check ? String(J.t || "").split("\n").map((x) => x.trim()).filter(Boolean) : null;
       if (J.img && !J.med) { toast("That photo is too large. Try another.", "bad"); return; }
       J.busy = true; render();
       const PR = state.proj ? state.proj.id : J.prj || null;
-      const r = await call("app_post_add", { p_code: state.code, p_person: state.meId, p_kind: J.img ? "photo" : "update", p_title: null, p_body: String(J.t || "").trim(), p_img: J.img || null, p_med: J.med || null, p_tribes: PR ? [] : J.to,
-        p_project: PR ? Number(PR) : null, p_section: state.proj && state.proj.sec ? Number(state.proj.sec) : null });
+      const r = await call("app_post_add", { p_code: state.code, p_person: state.meId, p_kind: J.img ? "photo" : "update", p_title: null, p_body: items ? "" : String(J.t || "").trim(), p_img: J.img || null, p_med: J.med || null, p_tribes: PR ? [] : J.to,
+        p_project: PR ? Number(PR) : null, p_section: state.proj && state.proj.sec ? Number(state.proj.sec) : null, p_items: items });
       if (r.error) { J.busy = false; toast(r.offline ? "No signal. Not saved yet." : r.error, "bad"); render(); return; }
       if (PR) { if (state.proj) state.pjot = { t: "", img: null, med: null }; else state.jot = { t: "", img: null, med: null, to: [] };
-        const P = projOf(PR); if (P) P.n = (Number(P.n) || 0) + 1; await loadProjPosts(PR); if (!state.proj) toast(`Saved to ${P ? P.name : "the project"}.`, "ok"); render(); return; }
+        if (state.posts) state.posts.stale = true;
+        const P = projOf(PR); if (P) P.n = (Number(P.n) || 0) + 1; await loadProjPosts(PR); if (!state.proj) toast(`Saved to ${P ? P.name : "the folder"}.`, "ok"); render(); return; }
       const shared = J.to.length; state.jot = { t: "", img: null, med: null, to: [] }; if (state.posts) state.posts.stale = true;
       toast(shared ? `Saved and shared with ${shared === 1 ? "1 tribe" : shared + " tribes"}.` : "Saved. Only you can see it.", "ok"); await loadPosts(); render(); });
     on("pNew", "click", () => { if (myWins() >= 20) { state.longDraft = { title: "", body: "" }; render(); return; } state.shareMenu = true; state.pasteBox = null; render(); });
@@ -11074,7 +11176,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     document.querySelectorAll("[data-preact]").forEach((el) => el.addEventListener("click", () => { const [id, e] = el.dataset.preact.split("|"), x = findPost(id);
       state.pReact = null; go("app_post_react", { p_id: Number(id), p_emoji: x && x.mine_react === e ? null : e }); }));
     document.querySelectorAll("[data-p2i]").forEach((el) => el.addEventListener("click", () => { const x = findPost(el.dataset.p2i); if (!x) return; let st = {}; try { st = JSON.parse(localStorage.getItem("fhd.nsticky." + profileId()) || "{}") || {}; } catch {}
-      state.noteSheet = { t: x.body || "", more: "", tag: st.tag || "", tp: st.tp || null, src: st.src || "", who: st.who || "", open: true }; render(); document.getElementById("nsText")?.focus(); }));
+      state.noteSheet = { t: x.body || "", more: "", tag: tagList(st.tag).filter((t) => FAM_TAGS.includes(t)).join(","), tp: st.tp || null, src: st.src || "", who: st.who || "", open: true }; render(); document.getElementById("nsText")?.focus(); }));
     // V14.3. Projects.
     document.querySelectorAll("[data-prj]").forEach((el) => el.addEventListener("click", async () => { const id = el.dataset.prj, P = projOf(id);
       state.proj = { id, sec: null }; state.secNew = false; state.pOpen = null; if (P) P.new = 0; render(); window.scrollTo(0, 0);
@@ -11096,16 +11198,16 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       if (!E.name.trim()) { E.err = "Name it first."; render(); return; } E.busy = true; E.err = null; render();
       const r = await call("app_project_save", { p_code: state.code, p_person: state.meId, p_id: E.id ? Number(E.id) : null, p_name: E.name, p_members: E.members });
       if (r.error) { E.busy = false; E.err = r.offline ? "No signal. Not saved yet." : r.error; render(); return; }
-      state.prjEd = null; await loadProjects(true); if (!E.id) { state.proj = { id: String(r.id), sec: null }; toast("Project made.", "ok"); } render(); window.scrollTo(0, 0); });
+      state.prjEd = null; await loadProjects(true); if (!E.id) { state.proj = { id: String(r.id), sec: null }; toast("Folder made.", "ok"); } render(); window.scrollTo(0, 0); });
     document.querySelectorAll("[data-secname]").forEach((el) => el.addEventListener("change", async () => { if (!state.proj) return;
       const r = await call("app_project_section", { p_code: state.code, p_person: state.meId, p_project: Number(state.proj.id), p_sec: Number(el.dataset.secname), p_name: el.value, p_delete: false });
       if (r.error) { toast(r.offline ? "No signal." : r.error, "bad"); return; } await loadProjects(true); }));
     document.querySelectorAll("[data-secdel]").forEach((el) => el.addEventListener("click", async () => { if (!state.proj) return;
       const r = await call("app_project_section", { p_code: state.code, p_person: state.meId, p_project: Number(state.proj.id), p_sec: Number(el.dataset.secdel), p_name: null, p_delete: true });
       if (r.error) { toast(r.offline ? "No signal." : r.error, "bad"); return; } if (String(state.proj.sec) === el.dataset.secdel) state.proj.sec = null; await loadProjects(true); render(); }));
-    on("prjLeave", "click", () => { const P = state.proj && projOf(state.proj.id); if (!P) return; openModal({ title: `Leave ${P.name}?`, body: (P.members || []).length <= 1 ? "You're the last one in it, so it ends." : "Its notes stay with the others.", buttons: [
-      { label: "Leave", kind: "bad", run: async () => { const r = await call("app_project_leave", { p_code: state.code, p_person: state.meId, p_id: Number(P.id) });
-        if (r.error) { toast(r.offline ? "No signal." : r.error, "bad"); return; } state.proj = null; state.prjEd = null; await loadProjects(true); render(); } }, { label: "Stay", kind: "quiet" }] }); });
+    on("prjLeave", "click", () => { const P = state.proj && projOf(state.proj.id); if (!P) return; const solo = (P.members || []).length <= 1; openModal({ title: solo ? `Delete ${P.name}?` : `Leave ${P.name}?`, body: solo ? "Its notes go with it." : "Its notes stay with the others.", buttons: [
+      { label: solo ? "Delete" : "Leave", kind: "bad", run: async () => { const r = await call("app_project_leave", { p_code: state.code, p_person: state.meId, p_id: Number(P.id) });
+        if (r.error) { toast(r.offline ? "No signal." : r.error, "bad"); return; } state.proj = null; state.prjEd = null; await loadProjects(true); render(); } }, { label: solo ? "Keep" : "Stay", kind: "quiet" }] }); });
     { const ps = document.getElementById("ppSent"); if (ps && state.proj && "IntersectionObserver" in window) { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); loadProjPosts(state.proj.id, true).then(() => render()); } }, { rootMargin: "600px" }); io.observe(ps); } }
     document.querySelectorAll("[data-pcom]").forEach((el) => el.addEventListener("click", () => { const id = Number(el.dataset.pcom); state.pOpen = state.pOpen === id ? null : id; render(); if (state.pOpen) document.getElementById("pr_" + id)?.focus(); }));
     const prSend = (id) => { const f = document.getElementById("pr_" + id), t = ((f && f.value) || "").trim(); if (!t) return; if (f) f.disabled = true; go("app_post_reply", { p_id: Number(id), p_text: t }); };
@@ -11125,7 +11227,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       ${familyView()}</section>`;
   }
   // V11.1. Inner life, then people, then body and mind, then money and the future, then play.
-  const FAM_TAGS = ["Faith", "Family", "Friends", "Fitness", "Focus", "Finance", "Foresight", "Fun"];
+  const FAM_TAGS = ["Faith", "Family", "Friends", "Fitness", "Focus", "Finance"];   // V14.4: six Fs (Fun and Foresight are gone)
   // V12.1. A note has one or more tags, kept as "Faith,Fitness" in the Fs' order.
   const tagList = (s0) => String(s0 || "").split(",").map((x) => x.trim()).filter(Boolean);
   const tagHas = (s0, t) => tagList(s0).includes(t);
@@ -11169,12 +11271,11 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     // V13.4. The author on top (the Doer, else who wrote it); the words as they
     // were written, line breaks kept, ten lines then \u2026; tap for the rest.
     // \u2606 saves in one tap. Edit holds Delete; anyone else's note has \u22ef.
-    const who = q.w || firstName({ name: q.a || "" }), url = safeUrl(q.u), menu = state.qMenu === key;
+    const who = q.w || firstName({ name: q.a || "" }), url = safeUrl(q.u);
     return `<article class="qcard sp qfam qclean${op ? " open" : ""}" data-qk="${key}" data-qid="${q.id}"><button type="button" class="qbody" data-qopen="${key}" aria-expanded="${op}">
         ${who ? `<b class="qsrc">${esc(who)}</b>` : ""}<span class="qt${op ? "" : " qclamp"}">${esc(String(q.t || "").trim())}</span>${!op && q.r.length ? `<span class="qrc">\u{1F4AC} ${q.r.length} add-on${q.r.length === 1 ? "" : "s"}</span>` : ""}${op ? `<span class="qx">${q.m ? `<span class="qxr"><small>More notes</small><span class="qxm">${esc(q.m)}</span></span>` : ""}<span class="qmeta">${esc([q.s, T && T.name, tagList(q.p)[0], q.w ? (q.own ? "added by you" : "added by " + firstName({ name: q.a || "" })) : ""].filter(Boolean).join(" \u00b7 "))}</span></span>` : ""}</button>
       <button type="button" class="qstar${sv ? " on" : ""}" data-qsave="${q.k}" aria-pressed="${sv}" aria-label="${sv ? "Saved to Learn: tap to unsave" : "Save to Learn for review"}">${sv ? "\u2605" : "\u2606"}</button>
-      ${op ? `<div class="qfbar"><button type="button" class="linkbtn qrd" data-qread="${key}">\u2713 Read</button>${url ? `<a class="linkbtn qlink" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Source \u2197</a>` : ""}${q.own ? `<button type="button" class="linkbtn" data-qedit="${q.id}">Edit</button>`
-        : menu ? `<button type="button" class="linkbtn gdel" data-qhide="${q.id}">Remove for me</button>` : `<button type="button" class="linkbtn qdots" data-qmenu="${key}" aria-label="More">\u22ef</button>`}</div>
+      ${op ? `<div class="qfbar"><button type="button" class="linkbtn qrd" data-qread="${key}">\u2713 Read</button>${url ? `<a class="linkbtn qlink" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Source \u2197</a>` : ""}${q.own ? `<button type="button" class="linkbtn" data-qedit="${q.id}">Edit</button>` : ""}<button type="button" class="linkbtn qarch" data-qhide="${q.id}">Archive</button></div>
       ${qThread(q)}` : ""}</article>`;
   }
   // V13.7. Add on: under an open note, everyone's short replies, oldest first, and a box to add yours.
@@ -11212,7 +11313,8 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     let qMiss = false;
     if (toks.length) { const scored = xs.map((q) => [q, searchScore(q, toks)]).filter(([, sc]) => sc > 0);
       qMiss = !scored.length; xs = scored.sort((a, b) => b[1] - a[1] || Date.parse(b[0].at || 0) - Date.parse(a[0].at || 0)).map(([q]) => q); }
-    const QF = state.qFilter === "saved" || state.qFilter === "trash" ? state.qFilter : "";
+    const QF = ["saved", "trash", "studies"].includes(state.qFilter) ? state.qFilter : "";
+    if (QF === "studies") xs = [];   // V14.4: Studies is its own folder
     if (QF === "saved") { const sv = new Set((Q && Q.saved) || []); xs = xs.filter((q) => sv.has(q.k)); }
     // V13.5. People on top, You always first: tap You to see only your notes, and how many.
     const writers = [{ pid: state.meId, a: (me() || {}).name || "You" }].concat([...new Map(all.filter((q) => q.pid && q.pid !== state.meId).map((q) => [q.pid, q])).values()]);
@@ -11235,6 +11337,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     const tagChip = (v, label) => `<button type="button" class="qc${v.startsWith("t:") ? " qtp" : ""}" ${v.startsWith("t:") ? `data-qtp="${v.slice(2)}"` : `data-qf="${esc(v)}"`} aria-pressed="${sel.has(v)}">${esc(label)}</button>`;
     const endBlock = more ? `<div class="qmoresent" id="qSent" aria-hidden="true"></div>`
       : QF === "trash" ? (TR.length ? `<div class="qend"><p>Archived notes stay here. Deleted ones go after 30 days.</p></div>` : `<div class="cfempty"><p>Nothing archived or deleted.</p></div>`)
+      : QF === "studies" ? ""
       : QF === "saved" && !xs.length ? `<div class="cfempty"><p>\u2606 an insight to save it.</p></div>`
       : !xs.length && (qq || state.qExact) ? ""
       : !xs.length ? `<div class="cfempty"><p>Nothing yet. Tap + to add the first thing you learned.</p></div>`
@@ -11243,9 +11346,10 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     // V14.1. Learning lives behind \u2605: Recall (when cards are due) and today's study, then your saved notes.
     // V14.2. \u2605 is just what you saved: quotes and studies. (Recall is gone.)
     const C0 = state.camp; if (!C0 || !C0.library) { if (!(C0 && C0.busy)) setTimeout(() => loadCampfire(), 0); }
-    const studyCard = (T, lead) => { const [tn, ti] = cfTopic(T.topic);
-      return `<article class="qcard sp qfam qclean qstudy${lead ? " lead" : ""}"><button type="button" class="qbody" data-lesson="${T.id}"><span class="qslab">${lead ? "Today's study \u00b7 " : ""}${esc(catName(tn))}</span><b class="qsrc"><span aria-hidden="true">${ti}</span> ${esc(T.hook || T.title)}</b>${T.who ? `<span class="qt">${esc(T.who)}</span>` : ""}</button>
+    const studyCard = (T, lead) => { const [tn, ti, th] = cfTopic(T.topic);   // V14.4: tinted by its category
+      return `<article class="qcard sp qfam qclean qstudy qtint${lead ? " lead" : ""}" style="--tc:${th}"><button type="button" class="qbody" data-lesson="${T.id}"><span class="qslab">${lead ? "Today's study \u00b7 " : ""}${esc(catName(tn))}</span><b class="qsrc"><span aria-hidden="true">${ti}</span> ${esc(T.hook || T.title)}</b>${T.who ? `<span class="qt">${esc(T.who)}</span>` : ""}</button>
         <button type="button" class="qstar${T.saved ? " on" : ""}" data-lskeep="${T.id}" aria-pressed="${!!T.saved}" aria-label="${T.saved ? "Saved: tap to unsave" : "Save this study"}">${T.saved ? "\u2605" : "\u2606"}</button></article>`; };
+    const studAll = QF === "studies" ? ((C0 && C0.library) || []).filter((x) => (x.kind || "study") === "study").slice().sort((a, b) => Number(b.id) - Number(a.id)).map((x) => studyCard(x, false)).join("") : "";
     const starTop = QF === "saved" ? ((C0 && C0.library) || []).filter((x) => x.saved && (x.kind || "study") === "study").map((x) => studyCard(x, false)).join("") : "";
     const studyLead = !QF && !qq && !state.qExact && !sel.size && !who && C0 && C0.today ? studyCard(Object.assign({}, ((C0.library || []).find((x) => String(x.id) === String(C0.today.id)) || {}), C0.today), true) : "";
     // Suggestions while you type: Doers, topics and books whose names match.
@@ -11259,11 +11363,11 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       ${sugg.length ? `<div class="qsugg" role="listbox" aria-label="Suggestions">${sugg.map(([kind, v, label, n]) => `<button type="button" class="qsg" data-qsg="${kind}|${esc(String(v))}|${esc(label)}"><small>${kind === "doer" ? "Doer" : kind === "topic" ? "Topic" : "Book"}</small><b>${esc(label)}</b><em>${n}</em></button>`).join("")}</div>` : ""}${QX ? `<p class="qmine">${xs.length} note${xs.length === 1 ? "" : "s"}</p>` : qq ? `<p class="qmine">${qMiss ? "No note has all those words. Try fewer." : `${xs.length} note${xs.length === 1 ? "" : "s"}, best match first`}</p>` : ""}`;
     return `${search}${state.meId ? `<div class="qwho" role="group" aria-label="Whose insights">${writers.map((q) => { const x = (state.people || []).find((y) => y.id === q.pid) || {};
         return `<button type="button" class="qwp${who === q.pid ? " on" : ""}" data-qwho="${q.pid}" aria-pressed="${who === q.pid}">${avHTML(q.pid, q.a, x.hue, "fsm")}${q.pid === state.meId ? "You" : esc(firstName({ name: q.a }))}</button>`; }).join("")}</div>${who === state.meId ? `<p class="qmine">${mineAll.length} note${mineAll.length === 1 ? "" : "s"} by you \u00b7 ${mineWk} this week</p>` : ""}` : ""}
-      <div class="qchips qtop qtagrow" role="group" aria-label="Tags">${FAM_TAGS.map((f) => tagChip(f, f)).join("")}<button type="button" class="qc qsym" data-qf="saved" aria-pressed="${QF === "saved"}" aria-label="Saved">\u2605</button><button type="button" class="qc qsym" data-qf="trash" aria-pressed="${QF === "trash"}" aria-label="Deleted">\u{1F5D1}</button></div>
+      <div class="qchips qtop qtagrow" role="group" aria-label="Tags">${FAM_TAGS.map((f) => tagChip(f, f)).join("")}<button type="button" class="qc" data-qf="studies" aria-pressed="${QF === "studies"}">Studies</button><button type="button" class="qc qsym" data-qf="saved" aria-pressed="${QF === "saved"}" aria-label="Saved">\u2605</button><button type="button" class="qc qsym" data-qf="trash" aria-pressed="${QF === "trash"}" aria-label="Archive"><svg class="qarchic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5v10a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-10M10 12.5h4"/></svg></button></div>
       ${(() => { const T = topics.filter((t) => sel.has(t.f)); return T.length ? `<div class="qchips qtprow" role="group" aria-label="Topics">${T.map((t) => tagChip("t:" + t.id, t.name)).join("")}</div>` : ""; })()}
       ${false ? (TS && "t:" + TS.id === selTp[0] ? `<div class="qtpedit"><input class="field" id="tpName" maxlength="30" value="${esc(TS.name)}" aria-label="Topic name"><button type="button" class="linkbtn" id="tpSave">Save</button><button type="button" class="linkbtn gdel" id="tpDel">Delete</button><button type="button" class="linkbtn" id="tpX">Cancel</button></div>`
         : `<p class="qtpown"><button type="button" class="linkbtn" id="tpEd">Rename or delete this topic</button></p>`) : ""}
-      ${progress}<div class="qlist">${starTop}${studyLead}${out.join("")}</div>
+      ${progress}<div class="qlist">${studAll}${starTop}${studyLead}${out.join("")}</div>
       ${endBlock}
       <button type="button" class="qfab" id="qFab" aria-label="Add an insight">+</button>`;
   }
@@ -11293,7 +11397,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     on("qShuf", "click", () => { state.qShuffle = !state.qShuffle; state.qN = 15; render(); });
     // V12.7. Tags and topics: pick one or more; \u2605 Favorites is its own switch.
     document.querySelectorAll("[data-qf]").forEach((el) => el.addEventListener("click", () => { const v = el.dataset.qf;
-      if (v === "saved" || v === "trash") state.qFilter = state.qFilter === v ? "" : v; else { const S0 = qTagSel();
+      if (v === "saved" || v === "trash" || v === "studies") state.qFilter = state.qFilter === v ? "" : v; else { const S0 = qTagSel();
         const was = S0.has(v); S0.clear(); if (!was) S0.add(v); }   // V13.6: a tag shows all its topics; one tag at a time
       state.qOpen = null; state.qLim = 15; state.qOld = false; state.tpEdit = null; render(); }));
     document.querySelectorAll("[data-qopen]").forEach((el) => el.addEventListener("click", () => { const k = el.dataset.qopen, was = state.qOpen === k, card = el.closest(".qcard, .evline"), t0 = card ? card.getBoundingClientRect().top : 0;
@@ -11335,7 +11439,6 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       const id = Number(el.dataset.qdel), r = await call("app_quote_delete", { p_code: state.code, p_person: state.meId, p_id: id });
       if (r.error) { toast(r.offline ? "No signal. Not deleted." : r.error, "bad"); return; }
       state.qOpen = null; state.qEdit = null; await loadQuotes(); render(); toastUndo("Deleted. It's in the bin for 30 days.", () => qTrashAct(id, "restore", null, "")); }));
-    document.querySelectorAll("[data-qhide]").forEach((el) => el.addEventListener("click", () => qTrashAct(el.dataset.qhide, "hide", "show", "Archived.")));
     // V14.3. Swipe a card: right = read (it comes back for review later), left = archive. Undo after each.
     const qReadAct = async (k) => { const Q = state.quotes || {}, RD = Q.reads || (Q.reads = {}), had = RD[k], nowS = Math.floor((Date.now() + (Q.skew || 0)) / 1000);
       RD[k] = had && had[1] > nowS ? had : [nowS, nowS + 7 * 86400, had ? had[2] : 0]; render();
@@ -11352,13 +11455,14 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       c.addEventListener("touchmove", (e) => { if (x0 === null) return; const t = e.touches[0], ddx = t.clientX - x0, ddy = t.clientY - y0;
         if (!mode) { if (Math.abs(ddx) > 12 && Math.abs(ddx) > Math.abs(ddy) * 1.4) mode = "x"; else if (Math.abs(ddy) > 12) { mode = "y"; return; } else return; }
         if (mode !== "x") return; e.preventDefault(); e.stopPropagation(); dx = ddx;
-        c.style.transition = "none"; c.style.transform = `translateX(${dx}px)`; c.dataset.sw = dx > 0 ? "read" : "arch"; c.style.setProperty("--swo", String(Math.min(1, Math.abs(dx) / 96))); }, { passive: false });
+        c.style.transition = "none"; c.style.transform = `translateX(${dx}px)`; c.dataset.sw = dx > 0 ? "read" : "readl"; c.style.setProperty("--swo", String(Math.min(1, Math.abs(dx) / 96))); }, { passive: false });
       const end = () => { if (x0 === null) return; x0 = null; if (mode !== "x") return;
         const go = Math.abs(dx) >= 96, dir = dx > 0 ? 1 : -1; c.style.transition = "transform .22s ease, opacity .22s ease";
         if (!go) { c.style.transform = ""; delete c.dataset.sw; return; }
         c.style.transform = `translateX(${dir * innerWidth}px)`; c.style.opacity = "0";
-        setTimeout(() => { if (dir > 0) qReadAct(c.dataset.qk); else qArchive(c.dataset.qid); }, 200); };
+        setTimeout(() => qReadAct(c.dataset.qk), 200); };   // V14.4: either way = read; Archive is a button in the open card
       c.addEventListener("touchend", end, { passive: true }); c.addEventListener("touchcancel", end, { passive: true }); });
+    document.querySelectorAll("[data-qhide]").forEach((el) => el.addEventListener("click", () => { state.qOpen = null; qArchive(el.dataset.qhide); }));
     document.querySelectorAll("[data-qread]").forEach((el) => el.addEventListener("click", () => { state.qOpen = null; qReadAct(el.dataset.qread); }));
     // V13.7. Add on: send with \u2191 or Return; your own can be deleted.
     const qrSend = async (id) => { const f = document.getElementById("qr_" + id); const t = ((f && f.value) || "").trim(); if (!t) return;
@@ -11371,7 +11475,6 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     document.querySelectorAll("[data-qrdel]").forEach((el) => el.addEventListener("click", async () => {
       const r = await call("app_note_reply_delete", { p_code: state.code, p_person: state.meId, p_id: Number(el.dataset.qrdel) });
       if (r.error) { toast(r.offline ? "No signal." : r.error, "bad"); return; } await loadQuotes(); render(); }));
-    document.querySelectorAll("[data-qmenu]").forEach((el) => el.addEventListener("click", () => { state.qMenu = el.dataset.qmenu; render(); }));
     document.querySelectorAll("[data-ntr]").forEach((el) => el.addEventListener("click", async () => { const [id, act] = el.dataset.ntr.split("|");
       const go = async () => { const r = await call("app_note_trash", { p_code: state.code, p_person: state.meId, p_id: Number(id), p_act: act });
         if (r.error) { toast(r.offline ? "No signal." : r.error, "bad"); return; } await loadQuotes(); render(); toast(act === "purge" ? "Deleted for good." : act === "forget" ? "Cleared." : "Back in Insights.", "ok"); };
@@ -13399,6 +13502,10 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   const hiitKey = () => "fhd.hiit." + profileId();
   const hiitOwn = () => { try { const x = JSON.parse(localStorage.getItem(hiitKey()) || "[]"); return Array.isArray(x) ? x : []; } catch { return []; } };
   const hiitAll = () => HIIT_BASE.concat(hiitOwn());
+  // V14.4. Hide any timer you don't use (built-in or yours); "Show hidden" brings them back.
+  const hiitHideKey = () => "fhd.hiithide." + profileId();
+  const hiitHidden = () => { try { const x = JSON.parse(localStorage.getItem(hiitHideKey()) || "[]"); return Array.isArray(x) ? x : []; } catch { return []; } };
+  const hiitShown = () => { const H0 = new Set(hiitHidden()); return hiitAll().filter((P) => !H0.has(P.id)); };
   const hiitOf = (id) => hiitAll().find((x) => x.id === id) || null;
   function hiitPhases(P) {
     const out = []; if (P.warm > 0) out.push({ k: "warm", t: P.warm, l: "Warm up" });
@@ -13444,7 +13551,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
         <div class="hiflds">${f("work", "Hard", "sec")}${f("rest", "Easy", "sec")}${f("rounds", "Rounds", "")}${f("warm", "Warm-up", "min")}${f("cool", "Cool-down", "min")}</div>
         ${E.saving ? `<div class="hisave"><input class="field" id="hiSaveName" maxlength="24" placeholder="Name it, e.g. Hill sprints" value="${esc(E.name || "")}" aria-label="Routine name"><button type="button" class="btn" id="hiSaveGo">Save</button></div>` : ""}
         ${E.err ? `<p class="hint bad">${esc(E.err)}</p>` : ""}
-        <p class="himore">${own ? `${changed ? `<button type="button" class="linkbtn" id="hiUpd">Save changes</button> \u00b7 ` : ""}<button type="button" class="linkbtn gdel" id="hiDel">Delete</button>` : `<button type="button" class="linkbtn" id="hiSaveAs">Save as my routine</button>${changed ? ` \u00b7 <button type="button" class="linkbtn" id="hiReset">Reset</button>` : ""}`}</p>
+        <p class="himore">${own ? `${changed ? `<button type="button" class="linkbtn" id="hiUpd">Save changes</button> \u00b7 ` : ""}<button type="button" class="linkbtn" id="hiHide">Hide</button> \u00b7 <button type="button" class="linkbtn gdel" id="hiDel">Delete</button>` : `<button type="button" class="linkbtn" id="hiSaveAs">Save as my routine</button>${changed ? ` \u00b7 <button type="button" class="linkbtn" id="hiReset">Reset</button>` : ""} \u00b7 <button type="button" class="linkbtn" id="hiHide">Hide</button>`}</p>
         <div class="stdbtns"><button type="button" class="btn-quiet" id="hiX">Cancel</button><button type="button" class="btn" id="hiGo">Start</button></div></div>`; }
     if (!H) return "";
     const C = hiitNow(), ph = C.ph, nx = ph ? H.phases[C.i + 1] : null, works = H.phases.filter((x) => x.k === "work").length;
@@ -13509,6 +13616,9 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       if (H.pausedAt) { H.pausedMs += Date.now() - H.pausedAt; H.pausedAt = null; }
       H.startedAt -= C.left * 1000; H.skipped = (H.skipped || 0) + C.left; hiitSchedule(); render(); });
     on("hiNew", "click", () => { state.hiitPick = null; state.hiitNew = { name: "", work: 30, rest: 30, rounds: 6, warm: 5, cool: 5 }; render(); document.getElementById("hiName")?.focus(); });
+    on("hiHide", "click", () => { const id = state.hiitPick, nm = (hiitOf(id) || {}).name || "It"; try { localStorage.setItem(hiitHideKey(), JSON.stringify([...new Set(hiitHidden().concat([id]))])); } catch {} shut();
+      toastUndo(`${nm} is hidden.`, () => { try { localStorage.setItem(hiitHideKey(), JSON.stringify(hiitHidden().filter((x) => x !== id))); } catch {} render(); }); });
+    on("hiShowHidden", "click", () => { try { localStorage.removeItem(hiitHideKey()); } catch {} render(); });
     on("hiDel", "click", () => { const id = state.hiitPick; try { localStorage.setItem(hiitKey(), JSON.stringify(hiitOwn().filter((x) => x.id !== id))); } catch {} shut(); });
     on("hiNewGo", "click", () => { const v = (id) => Number((document.getElementById(id) || {}).value), N = state.hiitNew, name = ((document.getElementById("hiName") || {}).value || "").trim();
       const P = { id: "own" + Date.now(), name, work: Math.round(v("hiWork")), rest: Math.round(v("hiRest")), rounds: Math.round(v("hiRounds")), warm: Math.round(v("hiWarm") * 60), cool: Math.round(v("hiCool") * 60) };
@@ -13619,6 +13729,9 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
             <span class="cqin"><input id="cqDist" inputmode="decimal" autocomplete="off" placeholder="0"
               value="${esc(q.dist || "")}" aria-label="Distance in ${esc(units.d)}">
             <button type="button" class="unitchip" id="cqUnit" aria-label="Distance unit, now ${esc(units.d)}">${esc(units.d)}</button></span></label>`; })()}
+          <label class="cqf"><span>Name <small>optional</small></span>
+            <span class="cqin"><input id="cqLabel" maxlength="60" autocomplete="off" list="cqLabels" placeholder="e.g. Saturday long run" value="${esc(q.label || "")}" aria-label="Name this session, optional"></span></label>
+          <datalist id="cqLabels">${[...new Set((state.lift.sessions || []).filter((x) => (x.mode || "cardio") === "cardio" && x.note).map((x) => x.note))].slice(0, 30).map((n0) => `<option value="${esc(n0)}"></option>`).join("")}</datalist>
         </div>
         ${q.err ? `<p class="hint bad" id="cqHint">${esc(q.err)}</p>` : ""}
         <div class="stdbtns">
@@ -13674,6 +13787,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       q.dist = (document.getElementById("cqDist") || {}).value || "";
       q.min = (document.getElementById("cqMin") || {}).value || "";
       q.reps = (document.getElementById("cqReps") || {}).value || "";
+      q.label = (document.getElementById("cqLabel") || {}).value || "";   // V14.4
     };
     document.querySelectorAll("[data-cqa]").forEach((el) => {
       if (el.dataset.w) return; el.dataset.w = "1";
@@ -13755,14 +13869,14 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
         const onPage = state.view === "exercise";
         const day = onPage ? entryDay() : (m.their_date || todayISO());
         const res = await call("app_lift_save", {
-          p_code: state.code, p_person: state.meId, p_session: uuid(), p_label: name, p_note: null,
+          p_code: state.code, p_person: state.meId, p_session: uuid(), p_label: name, p_note: String(q.label || "").trim().slice(0, 60) || null,   // V14.4: your name for it
           p_date: day, p_duration: min,
           p_sets: [{ position: 0, set_index: 0, exercise: name, kind: !rt && dist ? "distance_time" : "duration",
                      weight: 0, reps, distance: rt ? 0 : dist, seconds: min * 60 }],
           p_finished: true, p_mode: "cardio", p_tz: deviceTZ(), p_claim: true });
         if (res.error) { q.err = res.offline ? "No signal. Try again in a moment." : res.error; render(); return; }
         rememberCardio(name);
-        try { localStorage.setItem(cqLastKey(), JSON.stringify({ act: name, min, reps, dist: rt ? 0 : dist })); } catch {}
+        try { localStorage.setItem(cqLastKey(), JSON.stringify({ act: name, min, reps, dist: rt ? 0 : dist, label: String(q.label || "").trim().slice(0, 60) || null })); } catch {}
         state.homeSheet = null;
         const said = `${name}${reps ? " · " + num(reps) + " reps" : !rt && dist ? " · " + distWords(dist) : ""} · ${hm(min)} logged.`;
         if (rt) loadExTargets().then(() => render());
@@ -13907,15 +14021,16 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
                  style="color:${met.color}" value="${has ? Math.round(shown) : ""}" placeholder="0" data-raw="${has ? Math.round(shown) : ""}"
                  aria-label="Cardio minutes on ${isToday ? "today" : esc(fullDate(iso))}, tap to type"><small>min</small></span>
           <button type="button" class="of" data-edit="goal" data-metric="train">${target(m, "train") ? `with lifting, of <b>${hm(target(m, "train"))}</b>` : "set a train target"}</button></div>
-        ${L && L.act && L.min ? `<button type="button" class="crep" id="cqRepeat" aria-label="Log ${esc(L.act)} ${hm(L.min)} again">↻ ${esc(L.act)} ${hm(L.min)}${L.reps ? ` · ${num(L.reps)} reps` : ""}</button>` : ""}
+        ${L && L.act && L.min ? `<button type="button" class="crep" id="cqRepeat" aria-label="Log ${esc(L.label || L.act)} ${hm(L.min)} again">↻ ${esc(L.label || L.act)} ${hm(L.min)}${L.reps ? ` · ${num(L.reps)} reps` : ""}</button>` : ""}
         <p class="cgrp">Timers</p>
-        <div class="ctiles c2">${hiitAll().map((P) => `<button type="button" class="ctile ct2" data-hiit="${esc(P.id)}" aria-label="${esc(P.name)}, timer"><span class="cic" aria-hidden="true">${CICON.timer}</span><b>${esc(P.name)}</b><span>${Math.round(hiitTotal(P) / 60)} min</span></button>`).join("")}</div>
+        <div class="ctiles c2">${hiitShown().map((P) => `<button type="button" class="ctile ct2" data-hiit="${esc(P.id)}" aria-label="${esc(P.name)}, timer"><span class="cic" aria-hidden="true">${CICON.timer}</span><b>${esc(P.name)}</b><span>${Math.round(hiitTotal(P) / 60)} min</span></button>`).join("")}</div>
+        <p class="ctmore"><button type="button" class="linkbtn cadd" id="hiNew">+ New timer</button>${hiitHidden().filter((id) => hiitAll().some((P) => P.id === id)).length ? `<button type="button" class="linkbtn" id="hiShowHidden">Show hidden (${hiitHidden().filter((id) => hiitAll().some((P) => P.id === id)).length})</button>` : ""}</p>
         <p class="cgrp">Log minutes</p>
         <div class="ctiles c2">${cardioActs().map(tile).join("")}</div>
         <button type="button" class="linkbtn cadd" id="cqNew" aria-label="Add an activity">+ Add</button>
         ${acts.length || extra ? `<ul class="sesslist cacts">${acts.map((x) => `
           <li><span>${hm(x.duration_min)}</span>
-            <em><b>${esc(x.label || "Cardio")}</b>${Number(x.distance) > 0 ? ` · ${esc(distWords(x.distance))}` : ""}${(() => {
+            <em><b>${esc(x.note || x.label || "Cardio")}</b>${x.note && x.label ? ` \u00b7 ${esc(x.label)}` : ""}${Number(x.distance) > 0 ? ` · ${esc(distWords(x.distance))}` : ""}${(() => {
               const r = Number(((x.exercises || [])[0] || {}).top_reps) || 0; return r ? ` · ${num(r)} reps` : ""; })()}</em>
             <button type="button" data-cdel="${x.id}" aria-label="Delete ${esc(x.label || "this activity")}">&times;</button></li>`).join("")}${extra ? `
           <li><span>${hm(extra)}</span><em>Typed</em>
