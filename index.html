@@ -4981,7 +4981,62 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 .pedit .ebc:has(.ebck.on) .ec { color:var(--muted); text-decoration:line-through; }
 .pebar .pedone { background:#c9a45c; color:#1a1408; border-radius:99px; height:36px; }
 .pgthread { margin-top:28px; padding-top:6px; border-top:1px solid color-mix(in oklab, var(--ink) 7%, transparent); }
-/*V146CSS*/
+/* V14.7 Attention: blocks move only in Edit */
+.mgedit .mgrid button { pointer-events:none; }
+.mgedit .mtile { animation:mwig .9s ease-in-out infinite alternate; }
+.mgedit .mcol li:nth-child(2n) .mtile { animation-delay:-.45s; }
+@keyframes mwig { from { transform:rotate(-.6deg); } to { transform:rotate(.6deg); } }
+.mgedit .mtile.dragging, .mgedit .dragging .mtile { animation:none; }
+/* V14.7 Cardio tiles = Lift tiles */
+.ctiles2 { margin:6px 0 14px; } .tile.ctl.on { box-shadow:inset 0 0 0 1.5px color-mix(in oklab, #4a8fe0 60%, transparent); }
+.ccard .tile { min-height:64px; padding:10px 12px; border-radius:14px; display:flex; flex-direction:column; gap:2px; color:var(--ink); font:inherit; cursor:pointer; }
+.ccard .tile b { font-size:15px; } .ccard .tile .ex { font-size:12.5px; color:var(--ink-2); } .ccard .tile .ago { font-size:12px; color:var(--muted); }
+.ccard .tile.tnew { display:grid; place-items:center; font-size:24px; color:var(--muted); background:none; border:1.5px dashed var(--line-strong); }
+/* V14.7 Tribe · All: a habit's week, and a way back to today */
+.axt .axhb { border:none; background:none; color:inherit; font:inherit; padding:0; cursor:pointer; text-decoration:underline dotted color-mix(in oklab, var(--ink) 35%, transparent); text-underline-offset:4px; }
+.axweek th, .axweek td { padding:10px 5px; font-size:13px; text-align:center; } .axweek tbody th { text-align:left; }
+.axweek td.axwk { font-weight:700; color:var(--ink); white-space:nowrap; padding-left:10px; text-align:right; }
+.axweek td.now, .axweek th.now { background:color-mix(in oklab, var(--ink) 6%, transparent); }
+.axweek tbody th button { border:none; background:none; color:inherit; font:inherit; padding:0; cursor:pointer; }
+.tbtoday { margin-left:8px; height:28px; padding:0 12px; border:1px solid color-mix(in oklab, var(--ink) 20%, transparent); border-radius:99px; background:none; color:var(--ink); font:inherit; font-size:12.5px; font-weight:600; cursor:pointer; }
+.axweek th, .axweek td { padding:10px 3px; font-size:12.5px; } .axweek td.axwk b, .axweek td.axwk small { display:block; } .axweek td.axwk small { font-weight:500; color:var(--muted); font-size:11.5px; }
+.tboard .tbback { margin:8px 0 0; } 
+/* V14.7 Tribe flame, Move Now, Wrapped */
+.tflame { display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin:10px 2px 4px; font-size:14px; }
+.tflame .tfn { font-weight:700; color:var(--ink); } .tflame .tfw { color:var(--muted); font-size:13px; text-align:right; }
+.tflame.cold .tfn { color:var(--ink-2); font-weight:600; } .tflame.lit .tfw { color:#5fbf7f; }
+.spot2 .tflame { margin:2px 2px 10px; }
+.mvnow { margin:10px 0 6px; padding:14px 16px; border-radius:16px; background:color-mix(in oklab, #e0b04a 12%, var(--surface)); border:1px solid color-mix(in oklab, #e0b04a 35%, transparent); }
+.mvnow .mvh { margin:0; font-weight:700; font-size:14px; letter-spacing:.02em; display:flex; justify-content:space-between; align-items:baseline; }
+.mvnow .mvh small { font-weight:500; color:var(--muted); font-size:12.5px; }
+.mvnow .mvm { margin:6px 0 2px; font-size:20px; font-weight:700; color:var(--ink); } .mvnow .mvw { margin:2px 0 0; font-size:13px; color:var(--muted); }
+.mvnow .mvgo { margin-top:10px; width:100%; }
+.mvnow.did { display:flex; gap:8px; align-items:baseline; padding:10px 14px; background:none; } .mvnow.did span { color:var(--muted); font-size:13.5px; }
+.face .fmv { position:absolute; left:-2px; top:-2px; font-style:normal; font-size:13px; line-height:1; filter:drop-shadow(0 1px 1px rgba(0,0,0,.5)); }
+.wrapped { margin:0 0 12px; padding:16px; border-radius:18px; background:linear-gradient(160deg, color-mix(in oklab, #5fbf7f 18%, var(--surface)), var(--surface)); border:1px solid color-mix(in oklab, #5fbf7f 30%, transparent); }
+.wrapped .wrh { margin:0; font-size:13px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-2); display:flex; justify-content:space-between; gap:8px; }
+.wrapped .wrh small { text-transform:none; letter-spacing:0; font-weight:500; color:var(--muted); }
+.wrapped .wrbig { margin:10px 0 12px; font-size:15px; color:var(--ink-2); } .wrapped .wrbig b { font-size:32px; color:var(--ink); margin-right:6px; font-variant-numeric:tabular-nums; }
+.wrapped .wrstats { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:10px 14px; }
+.wrapped .wrstats li { display:flex; flex-direction:column; } .wrapped .wrstats span { font-size:12px; color:var(--muted); }
+.wrapped .wrstats b { font-size:16px; color:var(--ink); } .wrapped .wrstats em { font-style:normal; font-size:12.5px; color:var(--ink-2); }
+.wrapped .wrend { margin:12px 0 0; font-size:13.5px; color:var(--ink-2); font-style:italic; }
+/* V14.7 Insights: icons right of the search bar; the active one filled gold and underlined */
+.qsrow { display:flex; align-items:center; gap:6px; margin:2px 0 10px; } .qsrow .qsearch { flex:1 1 auto; min-width:0; margin:0; }
+.qicons2 { display:flex; gap:0; flex:none; }
+.qsym2 { position:relative; width:38px; height:42px; display:grid; place-items:center; border:none; background:none; color:var(--muted); cursor:pointer; padding:0; }
+.qsym2 svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.qsym2 svg .qfill { fill:none; }
+.qsym2[aria-pressed="true"] { color:#e0b04a; } .qsym2[aria-pressed="true"] svg .qfill { fill:#e0b04a; }
+.qsym2[aria-pressed="true"]::after { content:""; position:absolute; left:9px; right:9px; bottom:2px; height:2.5px; border-radius:2px; background:#e0b04a; }
+.qsym2 .qbadge { top:3px; right:0; }
+.qrevst { margin:14px 2px 6px; }
+/* V14.7 Notes: search view, Notes › sheet */
+.nsearch { margin:4px 0 12px; }
+.nlib .prjrow em { font-style:normal; font-size:20px; color:var(--muted); }
+.nlib .ndrow { cursor:default; } .nlib .ndrow .linkbtn { flex:none; }
+.wrap > .tflame { margin:-22px 4px -20px; font-size:13px; line-height:17px; } .wrap > .tflame .tfw { font-size:12.5px; } .wrap > .mvnow { margin:-8px 0 -6px; }
+/*V147CSS*/
 </style>
 </head>
 <body>
@@ -4997,7 +5052,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 
   // Bump this when the file changes, so you can tell at a glance which
   // version a phone is actually running after a deploy.
-  const APP_VERSION = "14.6";
+  const APP_VERSION = "14.7";
 
   /* ---------- tiny helpers ---------------------------------------- */
   const app = document.getElementById("app");
@@ -6696,9 +6751,15 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       toast(`+${r.points} points.`, "ok"); if (state.garden && r.bank != null) state.garden.bank = r.bank; await loadQuests(true); render(); }));
     on("allNums", "click", () => { state.allNums = !state.allNums; render(); });
     document.querySelectorAll("[data-tbmode]").forEach((el) => el.addEventListener("click", () => { state.tbMode = el.dataset.tbmode; render(); }));
-    document.querySelectorAll("[data-tbhab]").forEach((el) => el.addEventListener("click", () => { state.tbHab = el.dataset.tbhab; render(); }));
+    document.querySelectorAll("[data-tbhab]").forEach((el) => el.addEventListener("click", () => { state.tbHab = el.dataset.tbhab; state.axHab = null; render(); }));
+    document.querySelectorAll("[data-axhab]").forEach((el) => el.addEventListener("click", () => { state.axHab = el.dataset.axhab || null;
+      if (state.axHab) { const t0 = familyISO(), d0 = state.allDay && state.allDay < t0 ? state.allDay : t0;   // V14.7: the week of the day you were on
+        state.wkOff = Math.round((Date.parse(mondayOf(d0) + "T00:00:00Z") - Date.parse(mondayOf(t0) + "T00:00:00Z")) / (7 * 864e5)); }
+      render(); }));
+    document.querySelectorAll("[data-gotoday]").forEach((el) => el.addEventListener("click", () => { state.allDay = null; state.wkOff = 0; render(); }));
     document.querySelectorAll("[data-alltip]").forEach((el) => el.addEventListener("click", () => toast(el.dataset.alltip, "ok")));   // V13.6: a day's breakdown
     on("recapShare", "click", shareRecap);
+    on("mvDone", "click", async (e) => { e.currentTarget.disabled = true; await loadMoveNow(true); toast("\u26A1 Moved. Nice.", "ok"); });
     on("myWeekShare", "click", shareMyWeek);
     document.querySelectorAll("[data-jseg]").forEach((el) => el.addEventListener("click", () => { state.jSeg = el.dataset.jseg; render(); }));
     document.querySelectorAll("[data-jh]").forEach((el) => el.addEventListener("click", () => { state.jHabit = el.dataset.jh; render(); }));
@@ -6940,10 +7001,89 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
         <p class="sgn"><b>${num(Math.round(now0))}</b>${tgt ? ` of ${num(tgt)} steps` : " steps so far"}</p>
         ${tgt ? `<div class="sgbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(f * 100)}"><i style="width:${(f * 100).toFixed(1)}%"></i><em style="left:${(lt * 100).toFixed(1)}%" aria-hidden="true"></em></div>
         <p class="sgs"><span>Last week ${num(Math.round(last0))}</span><span>${now0 >= tgt ? "✓ Goal reached" : `${num(Math.round(tgt - now0))} to go${Number.isFinite(left) ? ` · ${left === 0 ? "last day" : left + " day" + (left === 1 ? "" : "s") + " left"}` : ""}`}</span></p>` : `<p class="sgs"><span>Next week's goal: beat this.</span></p>`}</li>`; }
-    if (!member && !goal) return "";
-    return `<section class="spot spot2" aria-label="Spotlight"><p class="feedh"><span>Spotlight</span></p><ul class="splist">${goal}${member}</ul></section>`;   // V14.4: the tribe goal first
+    const fl = flameLine(), wr = wrappedCard();   // V14.7
+    if (!member && !goal && !fl && !wr) return "";
+    return `<section class="spot spot2" aria-label="Spotlight"><p class="feedh"><span>Spotlight</span></p>${fl}${wr}<ul class="splist">${goal}${member}</ul></section>`;   // V14.4: the tribe goal first
   }
 
+  // V14.7. The tribe flame: days in a row everyone logged steps, and who today is still waiting on.
+  async function loadFlame(force) {
+    const F = state.flame; if (!state.meId || (F && F.busy) || (!force && F && Date.now() - (F.at || 0) < 60000)) return;
+    state.flame = Object.assign({}, F || {}, { busy: true });
+    const r = await call("app_tribe_flame", { p_code: state.code, p_person: state.meId });
+    state.flame = r && !r.error ? Object.assign(r, { at: Date.now() }) : { at: Date.now(), err: true };
+    if (state.view === "board") render();
+  }
+  function flameLine() {
+    const F = state.flame; if (!F || F.at === undefined || Date.now() - F.at > 60000) setTimeout(() => loadFlame(), 0);
+    if (!F || F.n === undefined) return !(F && F.err) && (state.people || []).length >= 2 ? `<p class="tflame twait" aria-hidden="true"><span class="tfn">&nbsp;</span></p>` : "";   // hold its place: the dial never jumps
+    if (F.err || Number(F.of) < 2) return "";
+    const n = Number(F.n) || 0, myN = String((me() || {}).name || "").trim(), W = (F.waiting || []).map((x) => String(x) === myN ? "you" : String(x).split(/\s+/)[0]);
+    const wait = F.today ? "Everyone's in today" : W.length ? `Waiting on ${andList(W)}` : "";
+    return `<p class="tflame${n ? "" : " cold"}${F.today ? " lit" : ""}" role="status"><span class="tfn">\u{1F525} ${n ? `${n}-day tribe streak` : "Light the tribe flame"}</span>${wait ? `<span class="tfw">${esc(wait)}</span>` : ""}</p>`;
+  }
+  // V14.7. Move Now: a surprise two minutes once a day, the same moment for the whole tribe.
+  // The time comes from the tribe and the day, so every phone agrees without a server clock.
+  const MOVES = ["10 squats", "20 jumping jacks", "A 1-minute plank", "A 2-minute walk", "10 push-ups (knees are fine)", "15 lunges", "30 seconds of high knees, twice",
+    "20 calf raises", "A 1-minute wall sit", "10 burpees, slowly", "Stairs: up and down twice", "Dance to one song"];
+  const mvHash = (str) => { let h = 2166136261; for (const c of str) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+  function moveNowSlot() {
+    const day = familyISO(), h = mvHash(String(state.code || "").toUpperCase() + "|" + day);
+    const start = 9 * 60 + (h % (11 * 60 - 15)), move = MOVES[Math.floor(h / 997) % MOVES.length];   // 9:00 to 19:45 start, 15 minutes long
+    let now = nowMin();
+    try { const tz = state.group && state.group.timezone; if (tz) { const P = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date()).map((x) => [x.type, x.value])); now = Number(P.hour) * 60 + Number(P.minute); } } catch {}
+    try { const t = localStorage.getItem("fhd.t.mvnow"); if (t) now = Number(t) < 0 ? start - Number(t) - 1 : Number(t); } catch {}   // tests: pin the clock (a negative pins it inside the window)
+    return { day, start, end: start + 15, move, now, open: now >= start && now < start + 15, past: now >= start + 15 };
+  }
+  async function loadMoveNow(done) {
+    const M = state.mv; if (!state.meId || (!done && M && (M.busy || Date.now() - (M.at || 0) < 30000))) return;
+    state.mv = Object.assign({}, M || {}, { busy: true });
+    const r = await call("app_move_now", { p_code: state.code, p_person: state.meId, p_done: done ? true : null });
+    state.mv = r && !r.error ? Object.assign(r, { at: Date.now() }) : Object.assign({}, M || {}, { busy: false, at: Date.now(), err: r && r.error });
+    if (state.view === "board") render();
+  }
+  const mvDid = (id) => { const M = state.mv; return !!(M && M.day === familyISO() && (M.done || []).some((x) => x.id === id)); };
+  function moveNowCard() {
+    const S = moveNowSlot(), M = state.mv;
+    if (!S.open && !S.past) { const ms = (S.start - S.now) * 60000;   // wake the screen when it starts
+      if (ms > 0 && ms < 864e5 && moveNowCard.armed !== S.day) { moveNowCard.armed = S.day; setTimeout(() => { if (state.view === "board") render(); }, ms + 500); }
+      return ""; }
+    if (!M || M.day !== S.day || Date.now() - (M.at || 0) > 30000) setTimeout(() => loadMoveNow(), 0);
+    const did = (M && M.day === S.day ? M.done || [] : []), mine = mvDid(state.meId), others = did.filter((x) => x.id !== state.meId).map(firstName);
+    if (S.past && !mine) return "";
+    const clock = (m) => { const h = Math.floor(m / 60) % 24, mm = m % 60; return `${h % 12 || 12}:${String(mm).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`; };
+    if (mine) return S.past ? "" : `<section class="mvnow did" aria-label="Move Now"><b>\u26A1 You moved.</b><span>${others.length ? `${esc(andList(others))} too.` : "First one in."}</span></section>`;
+    return `<section class="mvnow" aria-label="Move Now"><p class="mvh">\u26A1 Move Now <small>until ${clock(S.end)}</small></p>
+      <p class="mvm">${esc(S.move)}</p>${others.length ? `<p class="mvw">${esc(andList(others))} already did.</p>` : ""}
+      <button type="button" class="btn mvgo" id="mvDone">Done</button></section>`;
+  }
+  // V14.7. Wrapped: Sunday's celebration of the tribe's week. Nothing to share, nothing to sell.
+  async function loadWrapped() {
+    const W = state.wrap, wk = mondayOf(familyISO()); if (!state.meId || (W && (W.busy || (W.week === wk && Date.now() - (W.at || 0) < 300000)))) return;
+    state.wrap = { busy: true, week: wk };
+    const r = await call("app_tribe_wrapped", { p_code: state.code, p_person: state.meId, p_week: wk });
+    state.wrap = r && !r.error ? Object.assign(r, { at: Date.now() }) : { week: wk, at: Date.now(), err: true };
+    if (state.view === "board" && homeTab() === "tribe") render();
+  }
+  const isSunday = () => { try { if (localStorage.getItem("fhd.t.sunday")) return true; } catch {} return new Date(familyISO() + "T12:00:00Z").getUTCDay() === 0; };
+  function wrappedCard() {
+    if (!isSunday()) return "";
+    const W = state.wrap; if (!W || W.week !== mondayOf(familyISO()) || (!W.busy && Date.now() - (W.at || 0) > 300000)) setTimeout(() => loadWrapped(), 0);
+    if (!W || W.busy || W.err || !(W.people || []).length) return "";
+    const md = (iso) => shortDay(iso).replace(/^[A-Za-z]+, /, ""), P = W.people || [];
+    const top = P[0], most = P.slice().sort((a, b) => Number(b.days) - Number(a.days))[0];
+    const nm = (x) => x.id === state.meId ? "You" : firstName(x);
+    return `<section class="wrapped" aria-label="Your tribe's week, wrapped">
+      <p class="wrh">\u{1F389} ${esc(W.tribe || "Your tribe")}, wrapped <small>${esc(md(W.week))} \u2013 ${esc(md(shiftISO(W.week, 6)))}</small></p>
+      <p class="wrbig"><b>${num(Math.round(Number(W.total) || 0))}</b> steps together</p>
+      <ul class="wrstats">
+        ${W.best ? `<li><span>Best day</span><b>${esc(shortDay(W.best.day).split(",")[0])}</b><em>${num(Math.round(Number(W.best.n)))}</em></li>` : ""}
+        <li><span>\u{1F525} Everyone logged</span><b>${Number(W.full) || 0} of 7</b><em>days</em></li>
+        ${top ? `<li><span>Most steps</span><b>${esc(nm(top))}</b><em>${num(Math.round(Number(top.steps)))}</em></li>` : ""}
+        ${most ? `<li><span>Most days</span><b>${esc(nm(most))}</b><em>${most.days} of 7</em></li>` : ""}
+      </ul>
+      <p class="wrend">${Number(W.full) >= 7 ? "Seven for seven. That's a tribe." : "Same time next week."}</p></section>`;
+  }
   // V9.7. The week in one card, all day Sunday; gone at midnight.
   function recapWeek() { return new Date().getDay() === 0 ? mondayOf(todayISO()) : null; }
   async function loadRecap(wk) {
@@ -7071,7 +7211,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       return `<span class="facew" role="listitem"><button type="button" class="face${st}${mine ? " me" : ""}${ws.length ? " haswin" : ""}" data-pnudge="${x.id}"
         style="--hc:hsl(${p.hue || 200} 62% 48%)" aria-label="${say}${sk ? `, ${sk}-day streak` : ""}">
         ${(() => { const pf = photoOf(x.id), im = pf || (th && th.thumb);   // V13.4: your profile photo first
-          return `<span class="fav${im ? " pic" : ""}"${im ? ` style="background-image:url('${esc(im)}')"` : tw ? ` style="background:${winBg(tw.bg)}"` : ""}>${im ? "" : esc(ini)}</span>`; })()}${goal ? `<i class="fgoal" aria-hidden="true">\u2713</i>` : ""}${partners.has(x.id) ? `<i class="fpart" title="Your clan partner this week" aria-hidden="true">\u{1F91D}</i>` : ""}
+          return `<span class="fav${im ? " pic" : ""}"${im ? ` style="background-image:url('${esc(im)}')"` : tw ? ` style="background:${winBg(tw.bg)}"` : ""}>${im ? "" : esc(ini)}</span>`; })()}${goal ? `<i class="fgoal" aria-hidden="true">\u2713</i>` : ""}${mvDid(x.id) ? `<i class="fmv" aria-label="Moved today">\u26A1</i>` : ""}${partners.has(x.id) ? `<i class="fpart" title="Your clan partner this week" aria-hidden="true">\u{1F91D}</i>` : ""}
         <small>${mine ? "You" : esc(x.name.split(/\s+/)[0])}</small>${lap ? `<em class="flapse">${lap.missed} days</em>` : `<em class="${mine && !myS.today ? "cold" : ""}">${sk ? `\u{1F525}${sk}` : " "}</em>`}</button>${ch}</span>`; }).join("")}</div>
 </div>`;
   }
@@ -10187,7 +10327,6 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
         ${healthBlock()}
         <div class="evrows trjour"><div class="evsec${state.trJour ? " on" : ""}"><button type="button" class="evrow" id="trJour" aria-expanded="${!!state.trJour}"><b>The tribe's journey</b><small>months and milestones</small><i aria-hidden="true">\u203a</i></button>
           ${state.trJour ? `<div class="trjbody">${journeyTribeBody()}</div>` : ""}</div></div>
-        ${recapCard()}
         <p class="dpg">Settings</p>
         <label class="tlab" for="tsName">Tribe name</label>
         <input class="field" id="tsName" maxlength="60" value="${esc(T.name)}">
@@ -10652,6 +10791,28 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
         <div class="wkhead" aria-hidden="true"><span></span><span class="wkd">${WD.map((d, i) => `<b class="${days[i] === today ? "now" : ""}">${d}</b>`).join("")}</span><span></span></div>
         <ul class="wklist">${rows}</ul></section>`;
     };
+    // V14.7. A habit's week, numbers not dots: who logged it which day, and the week's count and total.
+    const habWeekT = (k) => {
+      const today = familyISO(), off = Math.min(0, state.wkOff || 0), mon = shiftISO(mondayOf(today), 7 * off);
+      const days = [0, 1, 2, 3, 4, 5, 6].map((i) => shiftISO(mon, i));
+      const C = state.wkCards || (state.wkCards = {});
+      const need = days.filter((d) => d < today && (!C[d] || Date.now() - C[d].at > 120000));
+      if (need.length && !habWeekT.busy) { habWeekT.busy = true;
+        Promise.all(need.map((d) => call("app_board", { p_code: state.code, p_day: d }).then((r) => {
+          C[d] = { at: Date.now(), m: r && !r.error && r.people ? Object.fromEntries(r.people.map((x) => [x.id, x.board || {}])) : {} }; })))
+          .catch(() => {}).finally(() => { habWeekT.busy = false; if (state.view === "board" && homeTab() === "tribe") render(); }); }
+      const has0 = (v) => v !== null && v !== undefined && v !== false && !(k === "tasks" && !v);
+      const vOf = (p, d) => d > today ? undefined : d === today ? todayOf(p, k) : C[d] ? cardVal(C[d].m[p.id] || {}, k, p, d) : undefined;
+      const short = (v) => v === true ? "\u2713" : k === "steps" ? (Number(v) >= 1000 ? (Math.round(Number(v) / 100) / 10) + "k" : String(Math.round(Number(v)))) : stdWords(k, v);
+      const sum = k === "steps" || k === "tasks" || (STD[k].kind === "min" && k !== "dur");   // totals that add up; the rest average
+      const past = days.filter((d) => d <= today).length;
+      const ppl = ordered.filter((p) => tracks(p, k));
+      const row = (p) => { const vs = days.map((d) => vOf(p, d)), got = vs.filter(has0), nums = got.filter((v) => v !== true).map(Number).filter(Number.isFinite);
+        const tot = nums.reduce((a0, b0) => a0 + b0, 0);
+        const fig = !nums.length ? "" : sum ? (k === "steps" ? short(tot) : stdWords(k, Math.round(tot))) : "avg " + short(Math.round(tot / nums.length * 10) / 10);
+        return `<tr><th><button type="button" data-prof="${p.id}">${p.id === state.meId ? "You" : esc(firstName(p))}</button></th>${vs.map((v, i) => `<td class="${has0(v) ? "" : "nil"}${days[i] === today ? " now" : ""}">${has0(v) ? esc(short(v)) : days[i] > today ? "" : "\u2013"}</td>`).join("")}<td class="axwk"><b>${got.length}/${past}</b>${fig ? `<small>${esc(fig)}</small>` : ""}</td></tr>`; };
+      return `<div class="axwrap"><table class="axt axweek"><thead><tr><th></th>${["M", "T", "W", "T", "F", "S", "S"].map((d, i) => `<th class="${days[i] === today ? "now" : ""}">${d}</th>`).join("")}<th>Week</th></tr></thead><tbody>${ppl.map(row).join("") || `<tr><td class="nil" colspan="9">Nobody tracks this yet.</td></tr>`}</tbody></table></div>`;
+    };
     const tribeBoard = () => {
       // V14.1. Two tabs: Steps (the family's game) and All: one grid, a row per person,
       // a column per habit two or more of you track, each cell this week's days at goal.
@@ -10660,13 +10821,15 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       const shared = ["steps"].concat(DIAL_KEYS.filter((x) => x !== "steps" && act.filter((p) => tracks(p, x)).length >= 2));
       const hab = state.tbHab && state.tbHab !== "steps" && state.tbHab !== "all" && shared.includes(state.tbHab) ? state.tbHab : null;
       const k = hab ? "all" : state.tbHab === "all" ? "all" : "steps", off = Math.min(0, state.wkOff || 0);
+      const axH = k === "all" && !hab && state.axHab && STD[state.axHab] ? state.axHab : null;   // V14.7
       const chips = [["steps", "Steps"], ["all", "All"]].map(([x, t]) => `<button type="button" class="tbtab" role="tab" data-tbhab="${x}" aria-selected="${x === k}">${t}</button>`).join("");
       return `<section class="tboard"><div class="tbtabs2" role="tablist" aria-label="Habit">${chips}</div>
-        <div class="tbhead">${k === "all" && !hab ? (() => { const t0 = familyISO(), d0 = state.allDay && state.allDay < t0 ? state.allDay : t0;   // V14.6: All is one day
-            return `<span class="tbnav"><button type="button" class="jnav" data-allday="-1" aria-label="Day before">\u2039</button><label class="tbwk tbday">${d0 === t0 ? "Today" : d0 === shiftISO(t0, -1) ? "Yesterday" : esc(fullDate(d0))}<input type="date" id="allDayPick" max="${t0}" value="${d0}" aria-label="Pick a day"></label><button type="button" class="jnav" data-allday="1" aria-label="Day after" ${d0 >= t0 ? "disabled" : ""}>\u203a</button></span>`; })()
-          : `<span class="tbnav"><button type="button" class="jnav" data-wkoff="-1" aria-label="Earlier week">\u2039</button><button type="button" class="tbwk" id="wkPickOpen" aria-label="Pick a week">${esc(wkLabel(off))}</button><button type="button" class="jnav" data-wkoff="1" aria-label="Later week" ${off === 0 ? "disabled" : ""}>\u203a</button></span>`}
+        <div class="tbhead">${k === "all" && !hab && !axH ? (() => { const t0 = familyISO(), d0 = state.allDay && state.allDay < t0 ? state.allDay : t0;   // V14.6: All is one day
+            return `<span class="tbnav"><button type="button" class="jnav" data-allday="-1" aria-label="Day before">\u2039</button><label class="tbwk tbday">${d0 === t0 ? "Today" : d0 === shiftISO(t0, -1) ? "Yesterday" : esc(fullDate(d0))}<input type="date" id="allDayPick" max="${t0}" value="${d0}" aria-label="Pick a day"></label><button type="button" class="jnav" data-allday="1" aria-label="Day after" ${d0 >= t0 ? "disabled" : ""}>\u203a</button>${d0 < t0 ? `<button type="button" class="tbtoday" data-gotoday="1">Today</button>` : ""}</span>`; })()
+          : `<span class="tbnav"><button type="button" class="jnav" data-wkoff="-1" aria-label="Earlier week">\u2039</button><button type="button" class="tbwk" id="wkPickOpen" aria-label="Pick a week">${esc(wkLabel(off))}</button><button type="button" class="jnav" data-wkoff="1" aria-label="Later week" ${off === 0 ? "disabled" : ""}>\u203a</button>${off < 0 ? `<button type="button" class="tbtoday" data-gotoday="1">This week</button>` : ""}</span>`}
           <button type="button" class="hshare" id="waShare" aria-label="Share today on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M6 11v9h12v-9"/></svg></button></div>
-        ${k === "steps" ? weekChart(true) : hab ? `<button type="button" class="linkbtn tbback" data-tbhab="all">\u2039 All</button><p class="tbhabn">${esc(STD[hab].label)}, this week</p>${habitWeek(hab)}` : allGrid(shared, act)}${wkPicker()}</section>`; };
+        ${k === "steps" ? weekChart(true) : hab ? `<button type="button" class="linkbtn tbback" data-tbhab="all">\u2039 All</button><p class="tbhabn">${esc(STD[hab].label)}, ${off ? "that week" : "this week"}</p>${habWeekT(hab)}`
+          : axH ? `<button type="button" class="linkbtn tbback" data-axhab="">\u2039 All</button><p class="tbhabn">${esc(STD[axH].label)}, ${off ? "that week" : "this week"}</p>${habWeekT(axH)}` : allGrid(shared, act)}${wkPicker()}</section>`; };
     // V14.2. All: a clean card per person, every habit they track with its real
     // number today (how long they trained, how much they slept) and their week's average.
     const allGrid = (ks, ppl) => {
@@ -10697,7 +10860,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
         .sort((x, y) => (x === "steps" ? -1 : y === "steps" ? 1 : DIAL_KEYS.indexOf(x) - DIAL_KEYS.indexOf(y)));
       if (!rows.length) return day !== today && !C[day] ? `<p class="hint">Loading\u2026</p>` : `<p class="hint axnone">Nothing logged ${day === today ? "yet today" : "that day"}.</p>`;
       return `<div class="axwrap"><table class="axt"><thead><tr><th></th>${ppl.map((p) => `<th><button type="button" data-prof="${p.id}">${p.id === state.meId ? "You" : esc(firstName(p))}</button></th>`).join("")}</tr></thead>
-        <tbody>${rows.map((hk) => `<tr><th>${esc(STD[hk].short || STD[hk].label)}</th>${ppl.map((p) => { const v = cell(p, hk); return `<td${v ? "" : ' class="nil"'}>${v ? esc(v) : "\u2013"}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`;
+        <tbody>${rows.map((hk) => `<tr><th><button type="button" class="axhb" data-axhab="${hk}" aria-label="${esc(STD[hk].label)}: the week">${esc(STD[hk].short || STD[hk].label)}</button></th>${ppl.map((p) => { const v = cell(p, hk); return `<td${v ? "" : ' class="nil"'}>${v ? esc(v) : "\u2013"}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`;
     };
 
     const head = `
@@ -10752,13 +10915,15 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     // once you've logged. No scrolling to log.
     else body = `
       ${facesRow()}
+      ${flameLine()}
+      ${moveNowCard()}
       ${copyBanner()}
       ${teaser()}
       ${ydayCard()}
       ${editRowHTML()}
       ${homeDials(m)}
       <button type="button" class="dadd" id="dialAdd">+ Add a dial</button>
-      ${ckFeed()}${welcomeBack()}${(setTimeout(() => loadCheckin(), 0), "")}`;
+      ${welcomeBack()}${(setTimeout(() => loadCheckin(), 0), "")}`;
 
     return `${head}
       ${body}
@@ -11163,12 +11328,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     state.posts = { list: more && P0 && P0.list ? P0.list.concat(got) : got, at: Date.now(), end: got.length < 15, err: r && r.error ? (r.offline ? "No signal." : r.error) : null };
     if (state.view === "board" && homeTab() === "notes") render();
   }
-  // V14.6. Check in: the tribe's feed lives under the dial (stories, wins, shared notes).
-  function ckFeed() {
-    const F = state.feed; if (!F || (!F.list && !F.busy) || F.stale || Date.now() - (F.at || 0) > 60000) { if (!(F && F.busy)) setTimeout(() => loadFeed().then(() => { if (homeTab() === "today") render(); }), 0); }
-    const L = (F && F.list) || [];
-    return `<section class="ckfeed" aria-label="Your tribe's feed">${L.length ? `<div class="plist">${L.map((x) => postCard(x)).join("")}</div>${!F.end ? `<div class="qmoresent" id="fSent" aria-hidden="true"></div>` : ""}` : F && F.list ? `<p class="hint ckfnone">Notes your tribe shares show here.</p>` : ""}${postReader()}</section>`;
-  }
+
   // V14.5. Feed: what's shared with your tribes; Calendar: one day of yours; the month and Dashboard numbers.
   async function loadFeed(more) {
     const F = state.feed; if (!state.meId || (F && F.busy)) return;
@@ -11286,7 +11446,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       ${PEN}${pageEditor()}${postReader()}${projEditor()}</section>`;
   }
   // V14.5. Notes: five views at the top (List, Feed, Folders, Calendar, Dashboard), a pencil at the bottom right.
-  const NV = [["list", "List", `<path d="M5 7h14M5 12h14M5 17h9"/>`],
+  const NV = [["list", "List", `<path d="M5 7h14M5 12h14M5 17h9"/>`], ["search", "Search", `<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>`],
     ["folders", "Folders", `<path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>`], ["cal", "Calendar", `<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>`],
     ["dash", "Dashboard", `<rect x="4" y="4" width="7" height="7" rx="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.8"/>`]];
   const nView = () => { if (!state.nView) { try { state.nView = localStorage.getItem("fhd.nview") || "list"; } catch { state.nView = "list"; } } return NV.some(([k]) => k === state.nView) ? state.nView : "list"; };
@@ -11341,7 +11501,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     const menu = !M ? "" : M === "share" ? `<div class="pmenu"><p class="nday">Share with</p><div class="pmchips">${TR.map((t) => `<button type="button" class="jchip${(P.tribes || []).includes(t.code) ? " on" : ""}" data-pshare="${esc(t.code)}" aria-pressed="${(P.tribes || []).includes(t.code)}">${esc(t.name)}</button>`).join("")}</div><p class="hint">${(P.tribes || []).length ? "It shows in Check in for them, with reactions and add-ons." : "Private: only you."}</p><button type="button" class="linkbtn" data-pmenu="">Done</button></div>`
       : M === "move" ? `<div class="pmenu"><p class="nday">Move to</p><button type="button" class="prjrow" data-pmove=""><span><b>No folder</b></span>${!P.proj ? "\u2713" : ""}</button>${PL.map((x) => `<button type="button" class="prjrow" data-pmove="${x.id}"><span><b>${esc(x.name)}</b></span>${String(P.proj) === String(x.id) ? "\u2713" : ""}</button>`).join("")}<button type="button" class="linkbtn" data-pmenu="">Cancel</button></div>`
       : M === "versions" ? `<div class="pmenu"><p class="nday">Earlier versions</p>${!state.pVers ? `<p class="hint">Loading\u2026</p>` : !state.pVers.length ? `<p class="hint">None yet. A version is kept when you come back to a page after ten minutes.</p>` : state.pVers.map((v) => `<button type="button" class="prjrow" data-pver="${v.id}"><span><b>${esc(v.title || "Untitled")}</b><small>${esc(chatAgo(v.at))} \u00b7 ${num(v.words)} words${v.by ? ` \u00b7 ${esc(v.by)}` : ""}</small></span><em aria-hidden="true">Restore</em></button>`).join("")}<button type="button" class="linkbtn" data-pmenu="">Close</button></div>`
-      : `<div class="pmenu pmlist">${P.mine !== false ? `<button type="button" data-pact="pin">${P.pinned ? "Unpin" : "Pin to top"}</button><button type="button" data-pmenu="share">Share with\u2026</button><button type="button" data-pmenu="move">Move to folder\u2026</button>` : `<button type="button" data-pact="pin">${P.pinned ? "Unpin" : "Pin to top"}</button>`}<button type="button" data-pact="ins">\u2192 Insights</button><button type="button" data-pact="copy">Copy as Markdown</button><button type="button" data-pmenu="versions">Version history</button>${P.id ? `<button type="button" class="gdel" data-pact="del">Delete</button>` : ""}<button type="button" data-pmenu="">Cancel</button></div>`;
+      : `<div class="pmenu pmlist">${P.mine !== false ? `<button type="button" data-pact="pin">${P.pinned ? "Unpin" : "Pin to top"}</button><button type="button" data-pact="story">Share to story</button><button type="button" data-pmenu="move">Move to folder\u2026</button>` : `<button type="button" data-pact="pin">${P.pinned ? "Unpin" : "Pin to top"}</button>`}<button type="button" data-pact="ins">\u2192 Insights</button><button type="button" data-pact="copy">Copy as Markdown</button><button type="button" data-pmenu="versions">Version history</button>${P.id ? `<button type="button" class="gdel" data-pact="del">Delete</button>` : ""}<button type="button" data-pmenu="">Cancel</button></div>`;
     return `<div class="pedit" role="dialog" aria-label="${esc(P.title || "New note")}"><header class="peh"><button type="button" class="linkbtn" id="pBack">\u2039 ${esc(P.folder || "Notes")}</button><span class="pesv">${P.saving ? "Saving\u2026" : ""}</span>${P.id || !ro ? `<button type="button" class="pdots" id="pMenu" aria-label="More">\u22ef</button>` : "<span></span>"}</header>
       <div class="pebody"><textarea class="pet" id="pTitle" rows="1" maxlength="140" placeholder="Title" ${ro ? "readonly" : ""} aria-label="Title">${esc(P.title || "")}</textarea>
         <p class="pewc">${num(w)} word${w === 1 ? "" : "s"} \u00b7 ${Math.max(1, Math.ceil(w / 230))} min${(P.tribes || []).length ? " \u00b7 Shared" : ""}${P.folder ? ` \u00b7 ${esc(P.folder)}` : ""}</p>
@@ -11377,6 +11537,10 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       const L = (F && F.list) || [];
       body = !L.length ? (F && F.list ? `<div class="cfempty nempty"><p>Nothing shared yet.</p><small>Notes shared with your tribes show here.</small></div>` : `<p class="hint">Loading\u2026</p>`)
         : `<div class="plist">${L.map((x) => postCard(x)).join("")}</div>${!F.end ? `<div class="qmoresent" id="fSent" aria-hidden="true"></div>` : ""}`; }
+    else if (v === "search") {   // V14.7: every page you can open, by title and full text
+      const S = state.nsr || {}, q0 = String(state.nq || "");
+      body = `<div class="qsearch nsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input class="field" id="nSearch" type="search" maxlength="120" autocomplete="off" enterkeyhint="search" placeholder="Search your notes" value="${esc(q0)}" aria-label="Search your notes"></div>
+        ${!q0.trim() ? `<p class="nnone">Titles and every word inside.</p>` : S.q !== q0.trim() || S.busy ? `<p class="hint">Searching\u2026</p>` : (S.list || []).length ? `<div class="pgrp">${S.list.map((x) => pageRow(x, { folder: true })).join("")}</div>` : `<p class="nnone">No notes with \u201c${esc(q0.trim())}\u201d.</p>`}`; }
     else if (v === "folders") {
       body = `<div class="nfold">${PL.map((x) => { const sh = (x.members || []).length > 1;
         return `<button type="button" class="nftile" data-prj="${x.id}"><b>${esc(x.name)}</b><small>${num(x.n || 0)}${sh ? ` \u00b7 ${(x.members || []).length} people` : ""}</small>${Number(x.new) ? `<i class="nfnew" aria-label="${num(x.new)} new">${num(x.new)}</i>` : ""}</button>`; }).join("")}<button type="button" class="nftile nfplus" id="prjNew" aria-label="New folder">+</button></div>`; }
@@ -11396,7 +11560,25 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
         ${newF.length ? `<p class="nday">New in folders</p>${newF.map((x) => `<button type="button" class="prjrow" data-prj="${x.id}"><span><b>${esc(x.name)}</b></span><i class="prjnew">${num(x.new)} new</i><em aria-hidden="true">\u203a</em></button>`).join("")}` : ""}
         ${O.length ? `<p class="nday">To do</p><ul class="pchk ndo">${O.map((z) => `<li><button type="button" class="pck" data-dchk="${z.id}|${z.i}"><i aria-hidden="true"></i><span>${esc(z.t)}${z.folder ? ` <small>${esc(z.folder)}</small>` : ""}</span></button></li>`).join("")}</ul>` : ""}
         ${!O.length && !newF.length && C ? `<p class="nnone">All clear.</p>` : ""}</div>`; }
-    return `<section class="htab hnotes" aria-label="Notes"><div class="htabh"><h2>Notes</h2></div>${sw}${body}${PEN}${pageEditor()}${postReader()}${projEditor()}</section>`;
+    return `<section class="htab hnotes" aria-label="Notes"><div class="htabh"><button type="button" class="htabt" id="nLibOpen" aria-label="Recently deleted and templates"><h2>Notes</h2></button></div>${sw}${body}${PEN}${notesLib()}${pageEditor()}${postReader()}${projEditor()}</section>`;
+  }
+  // V14.7. Notes \u203a: Recently Deleted (back within 30 days) and three templates.
+  const NTPL = {
+    refl: ["Reflection", () => ({ title: `Reflection \u00b7 ${fullDate(familyISO())}`, doc: [{ t: "h", x: "Win" }, { t: "p", x: "" }, { t: "h", x: "Loss" }, { t: "p", x: "" }, { t: "h", x: "What worked" }, { t: "p", x: "" }, { t: "h", x: "What didn't" }, { t: "p", x: "" }] }), "Win \u00b7 Loss \u00b7 What worked \u00b7 What didn't"],
+    essay: ["Essay", () => ({ title: "", doc: [{ t: "h", x: "Big idea" }, { t: "p", x: "" }, { t: "h", x: "Problem" }, { t: "p", x: "" }, { t: "h", x: "The shift" }, { t: "p", x: "" }, { t: "g", x: "Outline", b: "" }, { t: "h", x: "Draft" }, { t: "p", x: "" }] }), "Big idea \u00b7 Problem \u00b7 The shift \u00b7 Outline \u00b7 Draft"],
+    book: ["Book notes", () => ({ title: "", doc: [{ t: "h", x: "Book" }, { t: "p", x: "" }, { t: "h", x: "Author" }, { t: "p", x: "" }, { t: "h", x: "Big ideas" }, { t: "p", x: "" }, { t: "h", x: "Quotes" }, { t: "p", x: "" }, { t: "h", x: "What I'll do" }, { t: "c", x: "", d: false }] }), "Book \u00b7 Author \u00b7 Big ideas \u00b7 Quotes \u00b7 What I'll do"] };
+  async function loadNDel() {
+    state.ndel = { busy: true }; const r = await call("app_notes_deleted", { p_code: state.code, p_person: state.meId });
+    state.ndel = { list: r && !r.error ? r.list || r.posts || [] : [], err: r && r.error ? (r.offline ? "No signal." : r.error) : null }; render();
+  }
+  function notesLib() {
+    if (!state.nLib) return "";
+    const D = state.ndel; if (!D) setTimeout(loadNDel, 0);
+    const left = (at) => { const d = 30 - Math.floor((Date.now() - Date.parse(at)) / 864e5); return d <= 1 ? "goes tomorrow" : `${d} days left`; };
+    return `<div class="qlib nlib" role="dialog" aria-label="Notes"><header class="nshead qlibh"><span></span><b>Notes</b><button type="button" class="linkbtn" id="nLibX">Done</button></header>
+      <div class="qlibb"><p class="nday">Templates</p>${Object.entries(NTPL).map(([k, [n0, , sub]]) => `<button type="button" class="prjrow" data-ntpl="${k}"><span><b>${n0}</b><small>${sub}</small></span><em aria-hidden="true">+</em></button>`).join("")}
+        <p class="nday">Recently deleted</p>${!D || D.busy ? `<p class="hint">Loading\u2026</p>` : D.err ? `<p class="hint">${esc(D.err)}</p>` : !D.list.length ? `<p class="nnone">Nothing deleted in the last 30 days.</p>`
+          : D.list.map((x) => `<div class="prjrow ndrow"><span><b>${esc(x.title || "Untitled")}</b><small>${esc(left(x.at))}${x.folder ? ` \u00b7 ${esc(x.folder)}` : ""}</small></span><button type="button" class="linkbtn" data-nundel="${x.id}">Restore</button></div>`).join("")}</div></div>`;
   }
   // ---------- V14.6: the page editor ----------
   async function openPage(id) {
@@ -11496,6 +11678,12 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       if (a === "ins") { const tx = [P.title].concat((P.doc || []).filter((b) => b.t !== "i").map((b) => b.x || "")).filter((l) => String(l).trim()).join("\n");
         let st = {}; try { st = JSON.parse(localStorage.getItem("fhd.nsticky." + profileId()) || "{}") || {}; } catch {}
         state.pMenu = null; state.noteSheet = { t: tx.slice(0, 12000), more: "", tag: tagList(st.tag).filter((t) => FAM_TAGS.includes(t)).join(","), tp: st.tp || null, src: st.src || "", who: st.who || "", open: true }; render(); return; }
+      // V14.7. Share to story: the title and first lines as today's text story, yours to edit before it goes.
+      if (a === "story") { const lines = [P.title].concat((P.doc || []).filter((b) => b.t === "p" || b.t === "c").map((b) => b.x || "")).map((l) => String(l).trim()).filter(Boolean);
+        if (!lines.length) { toast("Write something first.", "bad"); return; }
+        let cap = lines.join("\n"); if (cap.length > 160) cap = cap.slice(0, 157).replace(/\s+\S*$/, "") + "\u2026";
+        await pageSave(); state.pMenu = null; state.page = null; notesStale(); writeWin(); if (state.snapDraft) { state.snapDraft.caption = cap; render(); }
+        return; }
       if (a === "copy") { const md = pageMarkdown(P); try { await navigator.clipboard.writeText(md); toast("Copied as Markdown.", "ok"); } catch { toast("Couldn't copy here.", "bad"); } state.pMenu = null; render(); return; }
       if (a === "pin") { if (!(await needId())) return; const on1 = !P.pinned; const r = await call("app_note_set", { p_code: state.code, p_person: state.meId, p_id: P.id, p_pin: on1 });
         if (r.error) { toast(r.offline ? "No signal." : r.error, "bad"); return; } P.pinned = on1; state.pMenu = null; notesStale(); toast(on1 ? "Pinned." : "Unpinned.", "ok"); render(); return; }
@@ -11526,6 +11714,23 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       state.page = { id: null, title: "", doc: [{ t: "p", x: "" }], proj: P0 ? String(P0.id) : null, sec: state.proj && state.proj.sec ? state.proj.sec : null, folder: P0 ? P0.name : null, mine: true, edit: true, tribes: [], pinned: false };
       state.pMenu = null; render(); document.getElementById("pTitle")?.focus(); });   // in the tap itself, so the keyboard comes up
     document.querySelectorAll("[data-page]").forEach((el) => el.addEventListener("click", () => openPage(el.dataset.page)));
+    // V14.7. Notes \u203a, templates, restore, and search.
+    on("nLibOpen", "click", () => { state.nLib = true; state.ndel = null; render(); });
+    on("nLibX", "click", () => { state.nLib = false; render(); });
+    document.querySelectorAll("[data-ntpl]").forEach((el) => el.addEventListener("click", () => { const T = NTPL[el.dataset.ntpl]; if (!T) return; const t0 = T[1]();
+      state.nLib = false; state.page = { id: null, title: t0.title, doc: t0.doc, proj: null, sec: null, folder: null, mine: true, edit: true, tribes: [], pinned: false, dirty: !!t0.title }; state.pMenu = null; render();
+      if (t0.title) { pageSave(); document.getElementById("pb_1")?.focus(); } else document.getElementById("pTitle")?.focus(); }));
+    document.querySelectorAll("[data-nundel]").forEach((el) => el.addEventListener("click", async () => { el.disabled = true;
+      const r = await call("app_note_undelete", { p_code: state.code, p_person: state.meId, p_id: Number(el.dataset.nundel) });
+      if (r.error) { el.disabled = false; toast(r.offline ? "No signal." : r.error, "bad"); return; }
+      notesStale(); toast("Restored.", "ok"); await loadNDel(); loadPosts(); }));
+    { const f = document.getElementById("nSearch"); if (f) { let t0 = null;
+      const go = () => { const q0 = f.value.trim(); state.nq = f.value; if (!q0) { render(); return; }
+        state.nsr = { q: q0, busy: true };
+        call("app_notes_search", { p_code: state.code, p_person: state.meId, p_q: q0 }).then((r) => { if (!state.nsr || state.nsr.q !== q0) return;
+          state.nsr = { q: q0, list: r && !r.error ? r.posts || [] : [] }; render(); }); };
+      f.addEventListener("input", () => { clearTimeout(t0); state.nq = f.value; t0 = setTimeout(go, 220); });
+      f.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(t0); go(); f.blur(); } }); } }
     wirePage();
     on("nCompX", "click", () => { const t = document.getElementById("jotText"); if (t) curJ().t = t.value; state.ncomp = false; render(); });
     document.querySelectorAll("[data-nday]").forEach((el) => el.addEventListener("click", () => { state.nDay = el.dataset.nday; render(); }));
@@ -11627,7 +11832,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     if (sent && "IntersectionObserver" in window) { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); loadPosts(true); } }, { rootMargin: "600px" }); io.observe(sent); }
   }
   function sparksView() {
-    return `<section class="htab hcamp hquotes" aria-label="Insights"><div class="htabh"><button type="button" class="htabt" id="qLibOpen" aria-label="Library: studies, writers, archived"><h2>Insights</h2></button></div>
+    return `<section class="htab hcamp hquotes" aria-label="Insights"><div class="htabh"><button type="button" class="htabt" id="qLibOpen" aria-label="Library: writers and archived"><h2>Insights</h2></button></div>
       ${familyView()}</section>`;
   }
   // V11.1. Inner life, then people, then body and mind, then money and the future, then play.
@@ -11730,16 +11935,20 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     const RD = (Q && Q.reads) || {}, nowS = (Date.now() + ((Q && Q.skew) || 0)) / 1000, cut = Date.now() - 14 * 864e5;
     // V14.5. Swipe right = Easy, left = Hard. Review holds what's due: Hard first, then oldest-read,
     // grouped by topic (a note without one goes under its tag), one group at a time if you like.
+    const C0 = state.camp; if (!C0 || !C0.library) { if (!(C0 && C0.busy)) setTimeout(() => loadCampfire(), 0); }
+    const studL = ((C0 && C0.library) || []).filter((x) => (x.kind || "study") === "study");
+    const studUnread = studL.filter((x) => !RD["l" + x.id]).sort((a, b) => Number(b.id) - Number(a.id));
+    const studDue = studL.filter((x) => RD["l" + x.id] && RD["l" + x.id][1] <= nowS).sort((a, b) => (RD["l" + b.id][3] || 0) - (RD["l" + a.id][3] || 0) || RD["l" + a.id][0] - RD["l" + b.id][0]);
     const dueAll = all.filter((q) => RD[q.k] && RD[q.k][1] <= nowS).sort((a, b) => (RD[b.k][3] || 0) - (RD[a.k][3] || 0) || RD[a.k][0] - RD[b.k][0]);
     const revKey = (q) => { const T0 = topicOf(q.tp); return T0 ? "t:" + T0.id : "f:" + (tagList(q.p)[0] || "Other"); };
     const revName = (g) => g.startsWith("t:") ? ((topicOf(g.slice(2)) || {}).name || "Topic") : g.slice(2);
     const revGroups = [...dueAll.reduce((m0, q) => m0.set(revKey(q), (m0.get(revKey(q)) || 0) + 1), new Map())].sort((a, b) => b[1] - a[1] || revName(a[0]).localeCompare(revName(b[0])));
-    if (QF === "review") { const g0 = state.qRevG && revGroups.some(([g]) => g === state.qRevG) ? state.qRevG : ""; xs = g0 ? dueAll.filter((q) => revKey(q) === g0) : dueAll; }
+    if (QF === "review") { const g0 = state.qRevG && revGroups.some(([g]) => g === state.qRevG) ? state.qRevG : ""; xs = state.qRevG === "s:" ? [] : g0 ? dueAll.filter((q) => revKey(q) === g0) : dueAll; }
     const browse = !toks.length && !QF, unread = xs.filter((q) => !RD[q.k]), readN = xs.length - unread.length;
     const fresh = unread.filter((q) => Date.parse(q.at || 0) > cut).sort((a, b) => Date.parse(b.at || 0) - Date.parse(a.at || 0));
     const seq = !browse ? xs : fresh.concat(seedShuffle(unread.filter((q) => !fresh.includes(q)), qSeed()));
     const progress = QF === "trash" || QF === "review" || QF === "studies" || !xs.length ? "" : `<p class="qprog" aria-live="polite"><b>${num(readN)}</b> of ${num(xs.length)} read</p>`;
-    const revHead = QF !== "review" ? "" : `<div class="qrevg" role="group" aria-label="Review by topic"><button type="button" class="qc" data-qrevg="" aria-pressed="${!state.qRevG || !revGroups.some(([g]) => g === state.qRevG)}">All <small>${num(dueAll.length)}</small></button>${revGroups.map(([g, n0]) => `<button type="button" class="qc" data-qrevg="${esc(g)}" aria-pressed="${state.qRevG === g}">${esc(revName(g))} <small>${num(n0)}</small></button>`).join("")}</div>`;
+    const revHead = QF !== "review" ? "" : `<div class="qrevg" role="group" aria-label="Review by topic"><button type="button" class="qc" data-qrevg="" aria-pressed="${!state.qRevG || (state.qRevG !== "s:" && !revGroups.some(([g]) => g === state.qRevG))}">All <small>${num(dueAll.length + studDue.length)}</small></button>${studDue.length ? `<button type="button" class="qc" data-qrevg="s:" aria-pressed="${state.qRevG === "s:"}">Studies <small>${num(studDue.length)}</small></button>` : ""}${revGroups.map(([g, n0]) => `<button type="button" class="qc" data-qrevg="${esc(g)}" aria-pressed="${state.qRevG === g}">${esc(revName(g))} <small>${num(n0)}</small></button>`).join("")}</div>`;
     const TR = (Q && Q.trash) || [];
     const lim = state.qLim || 15, all2 = QF === "trash" ? TR.map(trashCard) : seq.map(insightCard);
     const out = all2.slice(0, lim), more = all2.length > lim;
@@ -11747,8 +11956,8 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     const tagChip = (v, label) => `<button type="button" class="qc${v.startsWith("t:") ? " qtp" : ""}" ${v.startsWith("t:") ? `data-qtp="${v.slice(2)}"` : `data-qf="${esc(v)}"`} aria-pressed="${sel.has(v)}">${esc(label)}</button>`;
     const endBlock = more ? `<div class="qmoresent" id="qSent" aria-hidden="true"></div>`
       : QF === "trash" ? (TR.length ? `<div class="qend"><p>Archived notes stay here. Deleted ones go after 30 days.</p></div>` : `<div class="cfempty"><p>Nothing archived or deleted.</p></div>`)
-      : QF === "studies" ? ""
-      : QF === "review" ? `${!xs.length ? `<div class="cfempty"><p>Nothing to review. Swipe notes in Insights and they come back here.</p></div>` : ""}${TR.length ? `<p class="qarchl"><button type="button" class="linkbtn" data-qf="trash">Archived (${num(TR.length)})</button></p>` : ""}`
+      : QF === "studies" ? (studUnread.length ? "" : `<div class="qend qdone"><p>\u2713 You've read all ${num(studL.length)} studies. They come back in Review.</p></div>`)
+      : QF === "review" ? `${!xs.length && !studDue.length ? `<div class="cfempty"><p>Nothing to review. Swipe notes in Insights and they come back here.</p></div>` : ""}${TR.length ? `<p class="qarchl"><button type="button" class="linkbtn" data-qf="trash">Archived (${num(TR.length)})</button></p>` : ""}`
       : QF === "saved" && !xs.length ? `<div class="cfempty"><p>\u2606 an insight to save it.</p></div>`
       : !xs.length && (qq || state.qExact) ? ""
       : !xs.length ? `<div class="cfempty"><p>Nothing yet. Tap + to add the first thing you learned.</p></div>`
@@ -11756,11 +11965,13 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       : `<div class="qend"><p>\u2713 That's all of them.</p></div>`;
     // V14.1. Learning lives behind \u2605: Recall (when cards are due) and today's study, then your saved notes.
     // V14.2. \u2605 is just what you saved: quotes and studies. (Recall is gone.)
-    const C0 = state.camp; if (!C0 || !C0.library) { if (!(C0 && C0.busy)) setTimeout(() => loadCampfire(), 0); }
     const studyCard = (T, lead) => { const [tn, ti, th] = cfTopic(T.topic);   // V14.4: tinted by its category
-      return `<article class="qcard sp qfam qclean qstudy qtint${lead ? " lead" : ""}" style="--tc:${th}"><button type="button" class="qbody" data-lesson="${T.id}"><span class="qslab">${lead ? "Today's study \u00b7 " : ""}${esc(catName(tn))}</span><b class="qsrc"><span aria-hidden="true">${ti}</span> ${esc(T.hook || T.title)}</b>${T.who ? `<span class="qt">${esc(T.who)}</span>` : ""}</button>
+      return `<article class="qcard sp qfam qclean qstudy qtint${lead ? " lead" : ""}" style="--tc:${th}" data-qk="l${T.id}"><button type="button" class="qbody" data-lesson="${T.id}"><span class="qslab">${lead ? "Today's study \u00b7 " : ""}${esc(catName(tn))}</span><b class="qsrc"><span aria-hidden="true">${ti}</span> ${esc(T.hook || T.title)}</b>${T.who ? `<span class="qt">${esc(T.who)}</span>` : ""}</button>
         <button type="button" class="qstar${T.saved ? " on" : ""}" data-lskeep="${T.id}" aria-pressed="${!!T.saved}" aria-label="${T.saved ? "Saved: tap to unsave" : "Save this study"}">${T.saved ? "\u2605" : "\u2606"}</button></article>`; };
-    const studAll = QF === "studies" ? ((C0 && C0.library) || []).filter((x) => (x.kind || "study") === "study").slice().sort((a, b) => Number(b.id) - Number(a.id)).map((x) => studyCard(x, false)).join("") : "";
+    // V14.7. Studies: swiped like any card. Unread first (newest on top); a read study comes back in Review.
+    const studAll = QF === "studies" ? studUnread.map((x) => studyCard(x, false)).join("") : "";
+    const revG0 = QF === "review" && state.qRevG && (state.qRevG === "s:" || revGroups.some(([g]) => g === state.qRevG)) ? state.qRevG : "";
+    const studRev = QF === "review" && studDue.length && (!revG0 || revG0 === "s:") ? `${revG0 ? "" : `<p class="qlibcat qrevst">Studies <small>${studDue.length}</small></p>`}${studDue.map((x) => studyCard(x, false)).join("")}` : "";
     const starTop = QF === "saved" ? ((C0 && C0.library) || []).filter((x) => x.saved && (x.kind || "study") === "study").map((x) => studyCard(x, false)).join("") : "";
     const studyLead = !QF && !qq && !state.qExact && !sel.size && !who && C0 && C0.today ? studyCard(Object.assign({}, ((C0.library || []).find((x) => String(x.id) === String(C0.today.id)) || {}), C0.today), true) : "";
     // Suggestions while you type: Doers, topics and books whose names match.
@@ -11770,25 +11981,30 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       (topics || []).filter((t) => hit(t.name)).slice(0, 2).forEach((t) => out.push(["topic", t.id, t.name, cnt((q) => String(q.tp) === String(t.id))]));
       [...new Set(all.map((q) => q.s).filter(Boolean))].filter(hit).slice(0, 2).forEach((b) => out.push(["book", b, b, cnt((q) => q.s === b)]));
       return out.filter((x) => x[3] > 0).slice(0, 5); })() : [];
-    const search = `<div class="qsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>${QX ? `<button type="button" class="qxchip" id="qExactX" aria-label="Clear ${esc(QX.label)}">${esc(QX.label)} <i aria-hidden="true">\u2715</i></button>` : `<input class="field" id="qSearch" type="search" maxlength="80" autocomplete="off" enterkeyhint="search" placeholder="Search notes, Doers, books" value="${esc(state.qQ || "")}" aria-label="Search notes">${qq ? `<button type="button" class="qsx" id="qSearchX" aria-label="Clear search">\u2715</button>` : ""}`}</div>
+    const search = `<div class="qsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>${QX ? `<button type="button" class="qxchip" id="qExactX" aria-label="Clear ${esc(QX.label)}">${esc(QX.label)} <i aria-hidden="true">\u2715</i></button>` : `<input class="field" id="qSearch" type="search" maxlength="80" autocomplete="off" enterkeyhint="search" placeholder="Search insights" value="${esc(state.qQ || "")}" aria-label="Search notes">${qq ? `<button type="button" class="qsx" id="qSearchX" aria-label="Clear search">\u2715</button>` : ""}`}</div>
       ${sugg.length ? `<div class="qsugg" role="listbox" aria-label="Suggestions">${sugg.map(([kind, v, label, n]) => `<button type="button" class="qsg" data-qsg="${kind}|${esc(String(v))}|${esc(label)}"><small>${kind === "doer" ? "Doer" : kind === "topic" ? "Topic" : "Book"}</small><b>${esc(label)}</b><em>${n}</em></button>`).join("")}</div>` : ""}${QX ? `<p class="qmine">${xs.length} note${xs.length === 1 ? "" : "s"}</p>` : qq ? `<p class="qmine">${qMiss ? "No note has all those words. Try fewer." : `${xs.length} note${xs.length === 1 ? "" : "s"}, best match first`}</p>` : ""}`;
     // V14.6. Insights \u203a opens the Library: every study, who wrote what, and what you archived.
     const whoChip = who ? (() => { const w0 = writers.find((q) => q.pid === who); return w0 ? `<button type="button" class="qxchip qwhochip" data-qwho="${who}" aria-label="Clear ${esc(w0.a)}">${who === state.meId ? "You" : esc(firstName({ name: w0.a }))} <i aria-hidden="true">\u2715</i></button>` : ""; })() : "";
-    const lib = !state.qLib ? "" : (() => { const L0 = ((C0 && C0.library) || []).filter((x) => (x.kind || "study") === "study").slice().sort((a, b) => Number(b.id) - Number(a.id));
-      const byCat = [...L0.reduce((m0, x) => { const c0 = cfTopic(x.topic)[0]; return m0.set(c0, (m0.get(c0) || []).concat([x])); }, new Map())];
+    const lib = !state.qLib ? "" : (() => {   // V14.7: writers and what you archived; studies have their own icon
       return `<div class="qlib" role="dialog" aria-label="Library"><header class="nshead qlibh"><span></span><b>Library</b><button type="button" class="linkbtn" id="qLibX">Done</button></header>
         <div class="qlibb"><p class="nday">Writers</p><div class="qwho" role="group" aria-label="Whose insights">${writers.map((q) => { const x = (state.people || []).find((y) => y.id === q.pid) || {};
           return `<button type="button" class="qwp${who === q.pid ? " on" : ""}" data-qwho="${q.pid}" aria-pressed="${who === q.pid}">${avHTML(q.pid, q.a, x.hue, "fsm")}${q.pid === state.meId ? "You" : esc(firstName({ name: q.a }))}</button>`; }).join("")}</div>
           <p class="qmine">${mineAll.length} note${mineAll.length === 1 ? "" : "s"} by you \u00b7 ${mineWk} this week</p>
           <p class="nday">Archived</p><button type="button" class="prjrow" data-qf="trash"><span><b>Archived</b><small>${num(TR.length)} note${TR.length === 1 ? "" : "s"}</small></span><em aria-hidden="true">\u203a</em></button>
-          <p class="nday">Studies</p>${byCat.length ? byCat.map(([c0, xs0]) => `<p class="qlibcat" style="--tc:${cfTopic(c0)[2]}">${esc(catName(c0))} <small>${xs0.length}</small></p><div class="qlist">${xs0.map((x) => studyCard(x, false)).join("")}</div>`).join("") : `<p class="hint">The first studies are on their way.</p>`}</div></div>`; })();
-    return `${search}${whoChip ? `<div class="qwhorow">${whoChip}</div>` : ""}
+</div></div>`; })();
+    // V14.7. Three line icons beside the search: Studies, Review (with what's due), Saved. The one you're in is filled and underlined.
+    const dueN = dueAll.length + studDue.length;
+    const icons = `<div class="qicons2" role="group" aria-label="Studies, review and saved">
+      <button type="button" class="qsym2" data-qf="studies" aria-pressed="${QF === "studies"}" aria-label="Studies${studUnread.length ? `, ${studUnread.length} new` : ""}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6.2L4.8 18.4A1.8 1.8 0 0 0 6.4 21h11.2a1.8 1.8 0 0 0 1.6-2.6L14 9.2V3"/><path class="qfill" d="M7.2 15h9.6l2.4 3.4a1.8 1.8 0 0 1-1.6 2.6H6.4a1.8 1.8 0 0 1-1.6-2.6z"/></svg></button>
+      <button type="button" class="qsym2" data-qf="review" aria-pressed="${QF === "review"}" aria-label="Review${dueN ? `, ${dueN} due` : ""}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="qfill" x="4" y="8" width="13" height="13" rx="2.2"/><path d="M8 5.5h9.8A2.2 2.2 0 0 1 20 7.7V17"/></svg>${dueN ? `<i class="qbadge">${dueN > 99 ? "99+" : dueN}</i>` : ""}</button>
+      <button type="button" class="qsym2" data-qf="saved" aria-pressed="${QF === "saved"}" aria-label="Saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="qfill" d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.6L12 16.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></svg></button></div>`;
+    return `<div class="qsrow">${search}${icons}</div>${whoChip ? `<div class="qwhorow">${whoChip}</div>` : ""}
       <div class="qtagrow2"><div class="qchips qtop qtagrow" role="group" aria-label="Tags">${FAM_TAGS.map((f) => tagChip(f, f)).join("")}</div>
-        <div class="qicons" role="group" aria-label="Studies, review and saved"><button type="button" class="qc qsym" data-qf="review" aria-pressed="${QF === "review"}" aria-label="Review${dueAll.length ? `, ${dueAll.length} due` : ""}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v3.7h-3.7"/></svg>${dueAll.length ? `<i class="qbadge">${dueAll.length > 99 ? "99+" : dueAll.length}</i>` : ""}</button><button type="button" class="qc qsym" data-qf="saved" aria-pressed="${QF === "saved"}" aria-label="Saved">\u2605</button></div></div>
+</div>
       ${(() => { const T = topics.filter((t) => sel.has(t.f)); return T.length ? `<div class="qchips qtprow" role="group" aria-label="Topics">${T.map((t) => tagChip("t:" + t.id, t.name)).join("")}</div>` : ""; })()}
       ${false ? (TS && "t:" + TS.id === selTp[0] ? `<div class="qtpedit"><input class="field" id="tpName" maxlength="30" value="${esc(TS.name)}" aria-label="Topic name"><button type="button" class="linkbtn" id="tpSave">Save</button><button type="button" class="linkbtn gdel" id="tpDel">Delete</button><button type="button" class="linkbtn" id="tpX">Cancel</button></div>`
         : `<p class="qtpown"><button type="button" class="linkbtn" id="tpEd">Rename or delete this topic</button></p>`) : ""}
-      ${QF === "trash" ? `<p class="qarchh"><button type="button" class="linkbtn" data-qf="trash">\u2039 Archived</button></p>` : ""}${revHead}${progress}<div class="qlist">${studAll}${starTop}${studyLead}${out.join("")}</div>
+      ${QF === "trash" ? `<p class="qarchh"><button type="button" class="linkbtn" data-qf="trash">\u2039 Archived</button></p>` : ""}${revHead}${progress}<div class="qlist">${studAll}${starTop}${studyLead}${out.join("")}${studRev}</div>
       ${endBlock}
       <button type="button" class="qfab" id="qFab" aria-label="Add an insight">+</button>${lib}`;
   }
@@ -11875,7 +12091,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       if (r.error) { Q.list = was; toast(r.offline ? "No signal." : r.error, "bad"); render(); return; }
       loadQuotes().then(() => render()); toastUndo("Archived.", () => qTrashAct(id, "show", null, "")); };
     document.querySelectorAll(".qlist .qcard[data-qk]").forEach((c) => { let x0 = null, y0 = 0, dx = 0, mode = "";
-      c.addEventListener("touchstart", (e) => { if (state.qEdit || c.classList.contains("open")) { x0 = null; return; } const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; dx = 0; mode = ""; }, { passive: true });
+      c.addEventListener("touchstart", (e) => { if (state.qEdit || e.target.closest("input, textarea, select")) { x0 = null; return; } /* V14.7: an open card swipes too */ const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; dx = 0; mode = ""; }, { passive: true });
       c.addEventListener("touchmove", (e) => { if (x0 === null) return; const t = e.touches[0], ddx = t.clientX - x0, ddy = t.clientY - y0;
         if (!mode) { if (Math.abs(ddx) > 12 && Math.abs(ddx) > Math.abs(ddy) * 1.4) mode = "x"; else if (Math.abs(ddy) > 12) { mode = "y"; return; } else return; }
         if (mode !== "x") return; e.preventDefault(); e.stopPropagation(); dx = ddx;
@@ -14432,13 +14648,18 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     const extra = state.lift.loaded && shown > sum ? shown - sum : 0;
     const by = (n) => acts.filter((x) => (x.label || "").toLowerCase() === n.toLowerCase()).reduce((a, x) => a + Number(x.duration_min || 0), 0);
     const today = (state.ext && state.ext.today) || todayISO();
+    // V14.7. Cardio's tiles are Lift's: the name, one line (a timer's plan, an activity's last session), and when.
+    const lastOf = (n) => (state.lift.sessions || []).find((x) => (x.label || "").toLowerCase() === String(n).toLowerCase()) || null;
     const tile = (n) => {
-      const t = routineOf(n), mins = by(n);
-      const prog = t && t.t > 0 ? Math.min(100, Math.round(Number((t.days || {})[today] || 0) / t.t * 100)) : null;
-      return `<button type="button" class="ctile ct2${mins ? " on" : ""}" data-cqgo="${esc(n)}" aria-label="${esc(n)}${mins ? ", " + hm(mins) + " today" : ""}. Log">
-          <span class="cic" aria-hidden="true">${cIcon(n)}</span><b>${esc(n)}</b><span>${mins ? hm(mins) : t && t.t > 0 ? `${rFmt(t, Number((t.days || {})[today] || 0))} / ${rFmt(t, t.t)}${t.kind === "time" ? "" : ""}` : "–"}</span>
-          ${prog !== null ? `<i class="cbar"><i style="width:${prog}%"></i></i>` : ""}</button>`;
+      const t = routineOf(n), mins = by(n), L0 = lastOf(n);
+      const line = mins ? `Today ${hm(mins)}` : t && t.t > 0 ? `${rFmt(t, Number((t.days || {})[today] || 0))} / ${rFmt(t, t.t)} today`
+        : L0 ? `${hm(L0.duration_min)}${Number(L0.distance) > 0 ? ` \u00b7 ${distWords(L0.distance)}` : ""}` : "";
+      return `<button type="button" class="tile ctl${mins ? " on" : ""}" data-cqgo="${esc(n)}" aria-label="${esc(n)}${mins ? ", " + hm(mins) + " today" : ""}. Log">
+          <b>${esc(n)}</b><span class="ex">${esc(line)}</span><span class="ago">${L0 ? esc(agoWords(L0.entry_date)) : "not done yet"}</span></button>`;
     };
+    const tsec = (n) => n >= 60 && n % 60 === 0 ? `${n / 60} min` : n >= 60 ? `${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}` : `${n}s`;
+    const tTile = (P) => { const L0 = lastOf(P.name);
+      return `<button type="button" class="tile ctl" data-hiit="${esc(P.id)}" aria-label="${esc(P.name)}, timer"><b>${esc(P.name)}</b><span class="ex">${tsec(P.work)} on \u00b7 ${tsec(P.rest)} off \u00b7 ${P.rounds}</span><span class="ago">${L0 ? esc(agoWords(L0.entry_date)) : "not done yet"}</span></button>`; };
     const L = cqLast();
     return `
       <section class="card ccard">
@@ -14449,9 +14670,9 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
           <button type="button" class="of" data-edit="goal" data-metric="train">${target(m, "train") ? `with lifting, of <b>${hm(target(m, "train"))}</b>` : "set a train target"}</button></div>
         ${L && L.act && L.min ? `<button type="button" class="crep" id="cqRepeat" aria-label="Log ${esc(L.label || L.act)} ${hm(L.min)} again">↻ ${esc(L.label || L.act)} ${hm(L.min)}${L.reps ? ` · ${num(L.reps)} reps` : ""}</button>` : ""}
         <p class="cgrp">Timers</p>
-        <div class="ctiles c2">${hiitShown().map((P) => `<button type="button" class="ctile ct2" data-hiit="${esc(P.id)}" aria-label="${esc(P.name)}, timer"><span class="cic" aria-hidden="true">${CICON.timer}</span><b>${esc(P.name)}</b><span>${Math.round(hiitTotal(P) / 60)} min</span></button>`).join("")}<button type="button" class="ctile ct2 cplus" id="hiNew" aria-label="New timer">+</button></div>
+        <div class="tiles ctiles2">${hiitShown().map(tTile).join("")}<button type="button" class="tile tnew" id="hiNew" aria-label="New timer">+</button></div>
         <p class="cgrp">Activities</p>
-        <div class="ctiles c2">${cardioActs().map(tile).join("")}<button type="button" class="ctile ct2 cplus" id="cqNew" aria-label="Add an activity">+</button></div>
+        <div class="tiles ctiles2">${cardioActs().map(tile).join("")}<button type="button" class="tile tnew" id="cqNew" aria-label="Add an activity">+</button></div>
         ${acts.length || extra ? `<ul class="sesslist cacts">${acts.map((x) => `
           <li><span>${hm(x.duration_min)}</span>
             <em><b>${esc(x.note || x.label || "Cardio")}</b>${x.note && x.label ? ` \u00b7 ${esc(x.label)}` : ""}${Number(x.distance) > 0 ? ` · ${esc(distWords(x.distance))}` : ""}${(() => {
@@ -19316,7 +19537,8 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     const m = me() || {};
     // V5.4. Your order, not the clock's: blocks sit where you put them.
     const sched = (state.med.schedule || []).slice();
-    if (state.medEdit) return schedEditor();
+    const editing = !!state.medEdit;   // V14.7: blocks move only in Edit my ideal day
+    if (editing && !sched.length) return schedEditor();
     if (!sched.length) return `
       <section class="card mempty">
         ${medNav("day")}
@@ -19354,6 +19576,12 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
           </div>
         </li>`;
     };
+    if (editing) return `
+      <section class="card mgedit">
+        ${(() => { const C = attnCols(sched), byId = new Map(sched.map((b) => [b.id, b]));
+          const one = (id) => id === "rise" || id === "rest" ? sleepTile(id) : byId.has(id) ? tile(byId.get(id)) : "";
+          return `<div class="mgrid" id="mGrid"><ul class="mcol" data-col="L">${C.L.map(one).join("")}</ul><ul class="mcol" data-col="R">${C.R.map(one).join("")}</ul></div>`; })()}
+      </section>${schedEditor()}`;
     return `
       <section class="card mattn">
         ${medNav("day")}
@@ -19368,7 +19596,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
         ${(() => { const C = attnCols(sched), byId = new Map(sched.map((b) => [b.id, b]));
           const one = (id) => id === "rise" || id === "rest" ? sleepTile(id) : byId.has(id) ? tile(byId.get(id)) : "";
           return `<div class="mgrid" id="mGrid"><ul class="mcol" data-col="L">${C.L.map(one).join("")}</ul><ul class="mcol" data-col="R">${C.R.map(one).join("")}</ul></div>`; })()}
-        <p class="hint mhint">✓ done · <b>+</b> done well · <span class="mhclk">${I_CLK}</span> on time · in full: 1 point each. Rest is last night\u2019s bedtime. Did less or more? Tap the length. Hold a block to move it.</p>
+        <p class="hint mhint">✓ done · <b>+</b> done well · <span class="mhclk">${I_CLK}</span> on time · in full: 1 point each. Rest is last night\u2019s bedtime. Did less or more? Tap the length.</p>
         <button type="button" class="linkbtn" id="mEditDay">Edit my ideal day</button>
       </section>`;
   }
@@ -19387,7 +19615,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     return `
       <section class="card msched">
         <p class="eyebrow">Your ideal day</p>
-        <p class="hint" style="margin-top:2px">Each block: what, how long, and the time it should be done by. Drag blocks on the Attention page to set their order.</p>
+        <p class="hint" style="margin-top:2px">Each block: what, how long, and the time it should be done by. Hold a block above to move it.</p>
         <ul class="medlist">${D.list.map(row).join("")}</ul>
         <button type="button" class="linkbtn" id="mAddBlk">+ Add a block</button>
         ${D.err ? `<p class="hint bad">${esc(D.err)}</p>` : ""}
@@ -19926,7 +20154,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     // The grid reorders as you pass over other blocks; letting go saves
     // the new order of your ideal day. Rise and Rest stay first and last.
     const grid = document.getElementById("mGrid");
-    if (grid && entryDay() === todayISO()) {
+    if (grid && state.medEdit) {   // V14.7: only while editing your ideal day
       lockTouch(grid);
       let drag = null, hold = null, sx = 0, sy = 0, pid = null, lx = 0, ly = 0, raf = 0;
       const stopScroll = (e) => { if (drag) e.preventDefault(); };
