@@ -5001,18 +5001,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 .tbtoday { margin-left:8px; height:28px; padding:0 12px; border:1px solid color-mix(in oklab, var(--ink) 20%, transparent); border-radius:99px; background:none; color:var(--ink); font:inherit; font-size:12.5px; font-weight:600; cursor:pointer; }
 .axweek th, .axweek td { padding:10px 3px; font-size:12.5px; } .axweek td.axwk b, .axweek td.axwk small { display:block; } .axweek td.axwk small { font-weight:500; color:var(--muted); font-size:11.5px; }
 .tboard .tbback { margin:8px 0 0; } 
-/* V14.7 Tribe flame, Move Now, Wrapped */
-.tflame { display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin:10px 2px 4px; font-size:14px; }
-.tflame .tfn { font-weight:700; color:var(--ink); } .tflame .tfw { color:var(--muted); font-size:13px; text-align:right; }
-.tflame.cold .tfn { color:var(--ink-2); font-weight:600; } .tflame.lit .tfw { color:#5fbf7f; }
-.spot2 .tflame { margin:2px 2px 10px; }
-.mvnow { margin:10px 0 6px; padding:14px 16px; border-radius:16px; background:color-mix(in oklab, #e0b04a 12%, var(--surface)); border:1px solid color-mix(in oklab, #e0b04a 35%, transparent); }
-.mvnow .mvh { margin:0; font-weight:700; font-size:14px; letter-spacing:.02em; display:flex; justify-content:space-between; align-items:baseline; }
-.mvnow .mvh small { font-weight:500; color:var(--muted); font-size:12.5px; }
-.mvnow .mvm { margin:6px 0 2px; font-size:20px; font-weight:700; color:var(--ink); } .mvnow .mvw { margin:2px 0 0; font-size:13px; color:var(--muted); }
-.mvnow .mvgo { margin-top:10px; width:100%; }
-.mvnow.did { display:flex; gap:8px; align-items:baseline; padding:10px 14px; background:none; } .mvnow.did span { color:var(--muted); font-size:13.5px; }
-.face .fmv { position:absolute; left:-2px; top:-2px; font-style:normal; font-size:13px; line-height:1; filter:drop-shadow(0 1px 1px rgba(0,0,0,.5)); }
+/* V14.7 Wrapped */
 .wrapped { margin:0 0 12px; padding:16px; border-radius:18px; background:linear-gradient(160deg, color-mix(in oklab, #5fbf7f 18%, var(--surface)), var(--surface)); border:1px solid color-mix(in oklab, #5fbf7f 30%, transparent); }
 .wrapped .wrh { margin:0; font-size:13px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-2); display:flex; justify-content:space-between; gap:8px; }
 .wrapped .wrh small { text-transform:none; letter-spacing:0; font-weight:500; color:var(--muted); }
@@ -5035,8 +5024,59 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 .nsearch { margin:4px 0 12px; }
 .nlib .prjrow em { font-style:normal; font-size:20px; color:var(--muted); }
 .nlib .ndrow { cursor:default; } .nlib .ndrow .linkbtn { flex:none; }
-.wrap > .tflame { margin:-22px 4px -20px; font-size:13px; line-height:17px; } .wrap > .tflame .tfw { font-size:12.5px; } .wrap > .mvnow { margin:-8px 0 -6px; }
-/*V147CSS*/
+/* V15.1 Insights: icons read on gold; studies by category */
+.qsym2[aria-pressed="true"] svg path:not(.qfill) { stroke:var(--ground, #141617); }
+.qstcat { margin:16px 2px 8px; } .qstcat:first-child { margin-top:4px; }
+/* V15.1 Food */
+.fdtop { padding:18px 18px 16px; }
+.fdhead { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.fdleft { display:flex; flex-direction:column; } .fdbig { font-size:44px; line-height:1; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; letter-spacing:-.02em; }
+.fdbig.over { color:#e0604a; } .fdleft span { margin-top:6px; color:var(--ink-2); font-size:14px; }
+.fdring .fdtrack { fill:none; stroke:color-mix(in oklab, var(--ink) 10%, transparent); stroke-width:7; } .fdring .fdarc { fill:none; stroke-width:7; stroke-linecap:round; }
+.fdring .fdrt { fill:var(--ink-2); font-size:15px; font-weight:700; text-anchor:middle; }
+.fdeq { display:flex; flex-wrap:wrap; gap:4px 12px; width:100%; margin:12px 0 0; padding:9px 0 0; border:none; border-top:1px solid var(--line); background:none; color:var(--muted); font:inherit; font-size:13px; text-align:left; cursor:pointer; }
+.fdeq b { color:var(--ink); font-weight:600; }
+.fdburn { margin:8px 0 0; padding:10px 12px; border-radius:12px; background:color-mix(in oklab, var(--ink) 5%, transparent); }
+.fdburn p { display:flex; justify-content:space-between; margin:0 0 4px; font-size:13.5px; color:var(--ink-2); } .fdburn p b { color:var(--ink); }
+.fdburn small { display:block; color:var(--muted); font-size:11.5px; line-height:1.4; margin-top:4px; }
+.fdset { margin:10px 0 0; }
+.fdmacs { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:14px 0 4px; }
+.fdm { display:grid; grid-template-columns:54px 1fr; align-items:center; column-gap:6px; padding:8px; border-radius:14px; background:color-mix(in oklab, var(--ink) 4%, transparent); }
+.fdm span { font-size:14px; } .fdm span b { color:var(--ink); } .fdm span small { color:var(--muted); font-size:11px; }
+.fdm em { grid-column:1 / -1; font-style:normal; font-size:11.5px; color:var(--muted); margin-top:2px; }
+.fdacts { display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:8px; margin-top:12px; } .fdacts .btn, .fdacts .btn-quiet { width:100%; margin:0; padding:0 8px; height:42px; }
+.fdacts small { color:var(--muted); }
+.fdtyped { margin:10px 0 0; font-size:12.5px; color:var(--muted); line-height:1.45; }
+.fdmeals { display:flex; flex-direction:column; gap:8px; margin:12px 0 18px; } .fdnone { text-align:center; padding:6px 0; }
+.fdcard { border:1px solid var(--line); border-radius:16px; background:var(--surface); overflow:hidden; }
+.fdcb { display:grid; grid-template-columns:1fr auto; gap:4px 12px; width:100%; padding:12px 14px; border:none; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; }
+.fdcb:disabled { cursor:default; opacity:1; }
+.fdcn b { display:block; font-size:15px; color:var(--ink); } .fdcn small { color:var(--muted); font-size:12px; }
+.fdck { text-align:right; } .fdck b { font-size:18px; color:var(--ink); font-variant-numeric:tabular-nums; } .fdck small { display:block; font-size:11px; color:var(--muted); }
+.fdcm { grid-column:1 / -1; display:flex; gap:12px; font-size:12px; } .fdcm i { font-style:normal; color:var(--ink-2); }
+.fdcm .mp::before, .fdcm .mc::before, .fdcm .mf::before { content:""; display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:5px; vertical-align:1px; }
+.fdcm .mp::before { background:#e07a5f; } .fdcm .mc::before { background:#e0b04a; } .fdcm .mf::before { background:#5b8def; }
+.fdedit { padding:0 14px 12px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; border-top:1px solid var(--line); padding-top:10px; }
+.fdqty { display:flex; align-items:center; gap:8px; } .fdqty b { min-width:34px; text-align:center; font-variant-numeric:tabular-nums; }
+.fdunit { height:36px; padding:0 8px; font-size:14px; max-width:180px; margin:0; } .fdu { color:var(--muted); font-size:13px; }
+.fdbtns { display:flex; gap:14px; }
+.fdgoals { margin:6px 2px 8px; }
+.fdsheet { max-height:86vh; overflow:auto; } .fdsh { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+.fqrow { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:10px 0; } .fqrow label span { display:block; font-size:12px; color:var(--muted); margin-bottom:3px; } .fqrow .field { margin:0; }
+.fsres { display:flex; flex-direction:column; margin-top:6px; }
+.fsr { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:11px 2px; border:none; border-bottom:1px solid var(--line); background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; }
+.fsr b { display:block; font-size:14.5px; color:var(--ink); font-weight:600; } .fsr small { color:var(--muted); font-size:12px; } .fsr em { font-style:normal; white-space:nowrap; font-weight:700; color:var(--ink); } .fsr em small { font-weight:400; }
+.fsnote { margin-top:10px; } .fspn { margin:10px 0; } .fspn b { display:block; font-size:17px; } .fspn small { color:var(--muted); }
+.fspick .field { margin:0; } .fspick #fsQty { width:90px; text-align:center; }
+.fstot { margin:12px 0; font-size:15px; color:var(--ink-2); } .fstot b { font-size:26px; color:var(--ink); } .fstot span { display:block; font-size:13px; color:var(--muted); margin-top:2px; }
+.fdsv { display:flex; flex-direction:column; } .fdsvr { display:flex; align-items:center; border-bottom:1px solid var(--line); }
+.fdsvb { flex:1; padding:11px 2px; border:none; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; } .fdsvb b { display:block; } .fdsvb small { color:var(--muted); font-size:12px; }
+.copt.low { opacity:.4; }
+.pffood { margin:14px 0 4px; } .pffs { margin:0 0 8px; font-size:14px; color:var(--ink-2); } .pffs b { color:var(--ink); font-size:18px; } .pffs span { display:block; color:var(--muted); font-size:12.5px; }
+.pffood .fdmeals { margin:8px 0; } .pfbody { color:var(--muted); font-size:12.5px; margin:6px 0 0; }
+.fdm { display:flex; flex-direction:column; align-items:center; text-align:center; gap:4px; padding:10px 4px 8px; min-width:0; }
+.fdm em { margin:0; }
+/*V151CSS*/
 </style>
 </head>
 <body>
@@ -5052,7 +5092,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 
   // Bump this when the file changes, so you can tell at a glance which
   // version a phone is actually running after a deploy.
-  const APP_VERSION = "14.7";
+  const APP_VERSION = "15.1";
 
   /* ---------- tiny helpers ---------------------------------------- */
   const app = document.getElementById("app");
@@ -5362,7 +5402,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     // the latest weigh-in, its standard a goal weight. Calories has a
     // standard of its own but is not a dial or a cell.
     dd:      { label:"Longevity",  kind:"count", def:25,   key:"dd_items",   unit:"boxes" },
-    macros:  { label:"Macros",    kind:"count", def:60,   key:"protein_g",  unit:"g" },
+    macros:  { label:"Food",      kind:"count", def:60,   key:"protein_g",  unit:"g" },   // V15.1: Macros is Food
     weight:  { label:"Biomarkers",     kind:"weight", def:0,   key:"weight_lb",  unit:"lb" },
     kcal:    { label:"Calories",   kind:"count", def:2000, key:"kcal",       unit:"kcal", hidden:true },
     // V5.1. Meditation. Reflection is done or not; Prayers is a standard
@@ -6552,7 +6592,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       // Their Check in dials, Steps first; their own habits stay theirs.
       let ks = fixDials(Array.isArray(pp.pins) && pp.pins.length ? pp.pins : Array.isArray(pp.dials) ? pp.dials : ["steps"]) || ["steps"];
       ks = ["steps"].concat(ks.filter((k) => k !== "steps" && STD[k] && !isCustom(k)));
-      body = journeyMe(ks, { votes: D.votes || {}, person: pp, today: D.today });
+      body = journeyMe(ks, { votes: D.votes || {}, person: pp, today: D.today }) + profFood(P.id);
       if (!mine && !D.share && ks.some((k) => k === "macros" || k === "weight")) body += `<p class="hint pfpriv">Macros and Biomarkers show the days ${esc(firstName({ name }))} logged; the numbers stay private unless they share them.</p>`;
     }
     const S0 = soc(P.id);
@@ -6565,6 +6605,20 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
         ${mine ? "" : `<div class="pfacts"><button type="button" class="btn" id="pfMsg">Message ${esc(firstName({ name }))}</button>
 </div>`}
       </div>${avFullView()}`;
+  }
+  // V15.1. Their food today and their body numbers: the tribe sees everything.
+  function profFood(id) {
+    const C = state.pfood || (state.pfood = {}), F = C[id];
+    if (!F || (!F.busy && Date.now() - (F.at || 0) > 30000)) { C[id] = Object.assign({}, F || {}, { busy: true });
+      call("app_food_day", { p_code: state.code, p_person: state.meId, p_whom: id }).then((r) => { C[id] = r && !r.error ? Object.assign(r, { at: Date.now() }) : { at: Date.now(), err: true }; if (state.prof && state.prof.id === id) render(); }); }
+    if (!F || !F.items) return "";
+    const [k, p0, c0, f0] = fdSum(F.items), b = F.body || {}, B = F.burned || {};
+    const bodyLine = [b.age ? `${b.age} y` : "", Number(b.h_cm) > 0 ? (b.units === "metric" ? `${Math.round(b.h_cm)} cm` : `${Math.floor(b.h_cm / 2.54 / 12)}\u2032${Math.round(b.h_cm / 2.54 % 12)}\u2033`) : "",
+      Number(b.w_kg) > 0 ? (b.units === "metric" ? `${fdG(b.w_kg)} kg` : `${Math.round(b.w_kg / LB_KG)} lb`) : "", b.plan ? ({ lose: "losing", keep: "keeping", gain: "gaining" })[b.plan] + (b.pace && b.plan !== "keep" ? (b.units === "metric" ? ` ${{ 0.5: "0.25", 1: "0.45", 1.5: "0.7" }[Number(b.pace)]} kg/wk` : ` ${b.pace} lb/wk`) : "") : ""].filter(Boolean).join(" \u00b7 ");
+    return `<section class="pffood"><p class="nday">Food today</p>
+      ${F.items.length ? `<p class="pffs"><b>${fdN(k)}</b> kcal eaten \u00b7 ${fdN(B.total)} burned <span>P ${fdG(p0)}g \u00b7 C ${fdG(c0)}g \u00b7 F ${fdG(f0)}g</span></p>
+        <div class="fdmeals">${F.items.slice().reverse().map((x) => fdCard(x, false, false)).join("")}</div>` : `<p class="nnone">Nothing logged yet.</p>`}
+      ${bodyLine ? `<p class="pfbody">${esc(bodyLine)}</p>` : ""}</section>`;
   }
   function storyEnd() {
     const T = (state.camp || {}).today;
@@ -6759,7 +6813,6 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     document.querySelectorAll("[data-gotoday]").forEach((el) => el.addEventListener("click", () => { state.allDay = null; state.wkOff = 0; render(); }));
     document.querySelectorAll("[data-alltip]").forEach((el) => el.addEventListener("click", () => toast(el.dataset.alltip, "ok")));   // V13.6: a day's breakdown
     on("recapShare", "click", shareRecap);
-    on("mvDone", "click", async (e) => { e.currentTarget.disabled = true; await loadMoveNow(true); toast("\u26A1 Moved. Nice.", "ok"); });
     on("myWeekShare", "click", shareMyWeek);
     document.querySelectorAll("[data-jseg]").forEach((el) => el.addEventListener("click", () => { state.jSeg = el.dataset.jseg; render(); }));
     document.querySelectorAll("[data-jh]").forEach((el) => el.addEventListener("click", () => { state.jHabit = el.dataset.jh; render(); }));
@@ -7001,62 +7054,11 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
         <p class="sgn"><b>${num(Math.round(now0))}</b>${tgt ? ` of ${num(tgt)} steps` : " steps so far"}</p>
         ${tgt ? `<div class="sgbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(f * 100)}"><i style="width:${(f * 100).toFixed(1)}%"></i><em style="left:${(lt * 100).toFixed(1)}%" aria-hidden="true"></em></div>
         <p class="sgs"><span>Last week ${num(Math.round(last0))}</span><span>${now0 >= tgt ? "✓ Goal reached" : `${num(Math.round(tgt - now0))} to go${Number.isFinite(left) ? ` · ${left === 0 ? "last day" : left + " day" + (left === 1 ? "" : "s") + " left"}` : ""}`}</span></p>` : `<p class="sgs"><span>Next week's goal: beat this.</span></p>`}</li>`; }
-    const fl = flameLine(), wr = wrappedCard();   // V14.7
-    if (!member && !goal && !fl && !wr) return "";
-    return `<section class="spot spot2" aria-label="Spotlight"><p class="feedh"><span>Spotlight</span></p>${fl}${wr}<ul class="splist">${goal}${member}</ul></section>`;   // V14.4: the tribe goal first
+    const wr = wrappedCard();   // V14.7 (V15.1: the flame is gone)
+    if (!member && !goal && !wr) return "";
+    return `<section class="spot spot2" aria-label="Spotlight"><p class="feedh"><span>Spotlight</span></p>${wr}<ul class="splist">${goal}${member}</ul></section>`;   // V14.4: the tribe goal first
   }
 
-  // V14.7. The tribe flame: days in a row everyone logged steps, and who today is still waiting on.
-  async function loadFlame(force) {
-    const F = state.flame; if (!state.meId || (F && F.busy) || (!force && F && Date.now() - (F.at || 0) < 60000)) return;
-    state.flame = Object.assign({}, F || {}, { busy: true });
-    const r = await call("app_tribe_flame", { p_code: state.code, p_person: state.meId });
-    state.flame = r && !r.error ? Object.assign(r, { at: Date.now() }) : { at: Date.now(), err: true };
-    if (state.view === "board") render();
-  }
-  function flameLine() {
-    const F = state.flame; if (!F || F.at === undefined || Date.now() - F.at > 60000) setTimeout(() => loadFlame(), 0);
-    if (!F || F.n === undefined) return !(F && F.err) && (state.people || []).length >= 2 ? `<p class="tflame twait" aria-hidden="true"><span class="tfn">&nbsp;</span></p>` : "";   // hold its place: the dial never jumps
-    if (F.err || Number(F.of) < 2) return "";
-    const n = Number(F.n) || 0, myN = String((me() || {}).name || "").trim(), W = (F.waiting || []).map((x) => String(x) === myN ? "you" : String(x).split(/\s+/)[0]);
-    const wait = F.today ? "Everyone's in today" : W.length ? `Waiting on ${andList(W)}` : "";
-    return `<p class="tflame${n ? "" : " cold"}${F.today ? " lit" : ""}" role="status"><span class="tfn">\u{1F525} ${n ? `${n}-day tribe streak` : "Light the tribe flame"}</span>${wait ? `<span class="tfw">${esc(wait)}</span>` : ""}</p>`;
-  }
-  // V14.7. Move Now: a surprise two minutes once a day, the same moment for the whole tribe.
-  // The time comes from the tribe and the day, so every phone agrees without a server clock.
-  const MOVES = ["10 squats", "20 jumping jacks", "A 1-minute plank", "A 2-minute walk", "10 push-ups (knees are fine)", "15 lunges", "30 seconds of high knees, twice",
-    "20 calf raises", "A 1-minute wall sit", "10 burpees, slowly", "Stairs: up and down twice", "Dance to one song"];
-  const mvHash = (str) => { let h = 2166136261; for (const c of str) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
-  function moveNowSlot() {
-    const day = familyISO(), h = mvHash(String(state.code || "").toUpperCase() + "|" + day);
-    const start = 9 * 60 + (h % (11 * 60 - 15)), move = MOVES[Math.floor(h / 997) % MOVES.length];   // 9:00 to 19:45 start, 15 minutes long
-    let now = nowMin();
-    try { const tz = state.group && state.group.timezone; if (tz) { const P = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date()).map((x) => [x.type, x.value])); now = Number(P.hour) * 60 + Number(P.minute); } } catch {}
-    try { const t = localStorage.getItem("fhd.t.mvnow"); if (t) now = Number(t) < 0 ? start - Number(t) - 1 : Number(t); } catch {}   // tests: pin the clock (a negative pins it inside the window)
-    return { day, start, end: start + 15, move, now, open: now >= start && now < start + 15, past: now >= start + 15 };
-  }
-  async function loadMoveNow(done) {
-    const M = state.mv; if (!state.meId || (!done && M && (M.busy || Date.now() - (M.at || 0) < 30000))) return;
-    state.mv = Object.assign({}, M || {}, { busy: true });
-    const r = await call("app_move_now", { p_code: state.code, p_person: state.meId, p_done: done ? true : null });
-    state.mv = r && !r.error ? Object.assign(r, { at: Date.now() }) : Object.assign({}, M || {}, { busy: false, at: Date.now(), err: r && r.error });
-    if (state.view === "board") render();
-  }
-  const mvDid = (id) => { const M = state.mv; return !!(M && M.day === familyISO() && (M.done || []).some((x) => x.id === id)); };
-  function moveNowCard() {
-    const S = moveNowSlot(), M = state.mv;
-    if (!S.open && !S.past) { const ms = (S.start - S.now) * 60000;   // wake the screen when it starts
-      if (ms > 0 && ms < 864e5 && moveNowCard.armed !== S.day) { moveNowCard.armed = S.day; setTimeout(() => { if (state.view === "board") render(); }, ms + 500); }
-      return ""; }
-    if (!M || M.day !== S.day || Date.now() - (M.at || 0) > 30000) setTimeout(() => loadMoveNow(), 0);
-    const did = (M && M.day === S.day ? M.done || [] : []), mine = mvDid(state.meId), others = did.filter((x) => x.id !== state.meId).map(firstName);
-    if (S.past && !mine) return "";
-    const clock = (m) => { const h = Math.floor(m / 60) % 24, mm = m % 60; return `${h % 12 || 12}:${String(mm).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`; };
-    if (mine) return S.past ? "" : `<section class="mvnow did" aria-label="Move Now"><b>\u26A1 You moved.</b><span>${others.length ? `${esc(andList(others))} too.` : "First one in."}</span></section>`;
-    return `<section class="mvnow" aria-label="Move Now"><p class="mvh">\u26A1 Move Now <small>until ${clock(S.end)}</small></p>
-      <p class="mvm">${esc(S.move)}</p>${others.length ? `<p class="mvw">${esc(andList(others))} already did.</p>` : ""}
-      <button type="button" class="btn mvgo" id="mvDone">Done</button></section>`;
-  }
   // V14.7. Wrapped: Sunday's celebration of the tribe's week. Nothing to share, nothing to sell.
   async function loadWrapped() {
     const W = state.wrap, wk = mondayOf(familyISO()); if (!state.meId || (W && (W.busy || (W.week === wk && Date.now() - (W.at || 0) < 300000)))) return;
@@ -7211,7 +7213,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       return `<span class="facew" role="listitem"><button type="button" class="face${st}${mine ? " me" : ""}${ws.length ? " haswin" : ""}" data-pnudge="${x.id}"
         style="--hc:hsl(${p.hue || 200} 62% 48%)" aria-label="${say}${sk ? `, ${sk}-day streak` : ""}">
         ${(() => { const pf = photoOf(x.id), im = pf || (th && th.thumb);   // V13.4: your profile photo first
-          return `<span class="fav${im ? " pic" : ""}"${im ? ` style="background-image:url('${esc(im)}')"` : tw ? ` style="background:${winBg(tw.bg)}"` : ""}>${im ? "" : esc(ini)}</span>`; })()}${goal ? `<i class="fgoal" aria-hidden="true">\u2713</i>` : ""}${mvDid(x.id) ? `<i class="fmv" aria-label="Moved today">\u26A1</i>` : ""}${partners.has(x.id) ? `<i class="fpart" title="Your clan partner this week" aria-hidden="true">\u{1F91D}</i>` : ""}
+          return `<span class="fav${im ? " pic" : ""}"${im ? ` style="background-image:url('${esc(im)}')"` : tw ? ` style="background:${winBg(tw.bg)}"` : ""}>${im ? "" : esc(ini)}</span>`; })()}${goal ? `<i class="fgoal" aria-hidden="true">\u2713</i>` : ""}${partners.has(x.id) ? `<i class="fpart" title="Your clan partner this week" aria-hidden="true">\u{1F91D}</i>` : ""}
         <small>${mine ? "You" : esc(x.name.split(/\s+/)[0])}</small>${lap ? `<em class="flapse">${lap.missed} days</em>` : `<em class="${mine && !myS.today ? "cold" : ""}">${sk ? `\u{1F525}${sk}` : " "}</em>`}</button>${ch}</span>`; }).join("")}</div>
 </div>`;
   }
@@ -10915,8 +10917,6 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     // once you've logged. No scrolling to log.
     else body = `
       ${facesRow()}
-      ${flameLine()}
-      ${moveNowCard()}
       ${copyBanner()}
       ${teaser()}
       ${ydayCard()}
@@ -11446,9 +11446,9 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       ${PEN}${pageEditor()}${postReader()}${projEditor()}</section>`;
   }
   // V14.5. Notes: five views at the top (List, Feed, Folders, Calendar, Dashboard), a pencil at the bottom right.
-  const NV = [["list", "List", `<path d="M5 7h14M5 12h14M5 17h9"/>`], ["search", "Search", `<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>`],
+  const NV = [["list", "List", `<path d="M5 7h14M5 12h14M5 17h9"/>`],
     ["folders", "Folders", `<path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>`], ["cal", "Calendar", `<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>`],
-    ["dash", "Dashboard", `<rect x="4" y="4" width="7" height="7" rx="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.8"/>`]];
+    ["dash", "Dashboard", `<rect x="4" y="4" width="7" height="7" rx="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.8"/>`], ["search", "Search", `<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>`]];
   const nView = () => { if (!state.nView) { try { state.nView = localStorage.getItem("fhd.nview") || "list"; } catch { state.nView = "list"; } } return NV.some(([k]) => k === state.nView) ? state.nView : "list"; };
   const PEN = `<button type="button" class="nfab" id="nPen" aria-label="New note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5.5l3 3M5 19l1-4L16.2 4.8a1.6 1.6 0 0 1 2.3 0l.7.7a1.6 1.6 0 0 1 0 2.3L9 18z"/></svg></button>`;
   const dayHead = (iso) => { const t = familyISO(); return iso === t ? "Today" : iso === shiftISO(t, -1) ? "Yesterday" : fullDate(iso); };
@@ -11969,11 +11969,13 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       return `<article class="qcard sp qfam qclean qstudy qtint${lead ? " lead" : ""}" style="--tc:${th}" data-qk="l${T.id}"><button type="button" class="qbody" data-lesson="${T.id}"><span class="qslab">${lead ? "Today's study \u00b7 " : ""}${esc(catName(tn))}</span><b class="qsrc"><span aria-hidden="true">${ti}</span> ${esc(T.hook || T.title)}</b>${T.who ? `<span class="qt">${esc(T.who)}</span>` : ""}</button>
         <button type="button" class="qstar${T.saved ? " on" : ""}" data-lskeep="${T.id}" aria-pressed="${!!T.saved}" aria-label="${T.saved ? "Saved: tap to unsave" : "Save this study"}">${T.saved ? "\u2605" : "\u2606"}</button></article>`; };
     // V14.7. Studies: swiped like any card. Unread first (newest on top); a read study comes back in Review.
-    const studAll = QF === "studies" ? studUnread.map((x) => studyCard(x, false)).join("") : "";
+    // V15.1. Studies by category: a tinted header each, its unread studies under it.
+    const studAll = QF !== "studies" ? "" : [...studUnread.reduce((m0, x) => { const c0 = cfTopic(x.topic)[0]; return m0.set(c0, (m0.get(c0) || []).concat([x])); }, new Map())]
+      .map(([c0, xs0]) => `<p class="qlibcat qstcat" style="--tc:${cfTopic(c0)[2]}">${esc(catName(c0))} <small>${xs0.length}</small></p>${xs0.map((x) => studyCard(x, false)).join("")}`).join("");
     const revG0 = QF === "review" && state.qRevG && (state.qRevG === "s:" || revGroups.some(([g]) => g === state.qRevG)) ? state.qRevG : "";
     const studRev = QF === "review" && studDue.length && (!revG0 || revG0 === "s:") ? `${revG0 ? "" : `<p class="qlibcat qrevst">Studies <small>${studDue.length}</small></p>`}${studDue.map((x) => studyCard(x, false)).join("")}` : "";
     const starTop = QF === "saved" ? ((C0 && C0.library) || []).filter((x) => x.saved && (x.kind || "study") === "study").map((x) => studyCard(x, false)).join("") : "";
-    const studyLead = !QF && !qq && !state.qExact && !sel.size && !who && C0 && C0.today ? studyCard(Object.assign({}, ((C0.library || []).find((x) => String(x.id) === String(C0.today.id)) || {}), C0.today), true) : "";
+    const studyLead = !QF && !qq && !state.qExact && !sel.size && !who && C0 && C0.today && !RD["l" + C0.today.id] ? studyCard(Object.assign({}, ((C0.library || []).find((x) => String(x.id) === String(C0.today.id)) || {}), C0.today), true) : "";
     // Suggestions while you type: Doers, topics and books whose names match.
     const sugg = qq && !QX ? (() => { const nq = searchNorm(qq), hit = (name) => { const n0 = searchNorm(name); return n0 && (n0.startsWith(nq) || n0.includes(" " + nq)); }, out = [];
       const cnt = (f) => all.filter(f).length;
@@ -11995,8 +11997,8 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     // V14.7. Three line icons beside the search: Studies, Review (with what's due), Saved. The one you're in is filled and underlined.
     const dueN = dueAll.length + studDue.length;
     const icons = `<div class="qicons2" role="group" aria-label="Studies, review and saved">
-      <button type="button" class="qsym2" data-qf="studies" aria-pressed="${QF === "studies"}" aria-label="Studies${studUnread.length ? `, ${studUnread.length} new` : ""}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6.2L4.8 18.4A1.8 1.8 0 0 0 6.4 21h11.2a1.8 1.8 0 0 0 1.6-2.6L14 9.2V3"/><path class="qfill" d="M7.2 15h9.6l2.4 3.4a1.8 1.8 0 0 1-1.6 2.6H6.4a1.8 1.8 0 0 1-1.6-2.6z"/></svg></button>
-      <button type="button" class="qsym2" data-qf="review" aria-pressed="${QF === "review"}" aria-label="Review${dueN ? `, ${dueN} due` : ""}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="qfill" x="4" y="8" width="13" height="13" rx="2.2"/><path d="M8 5.5h9.8A2.2 2.2 0 0 1 20 7.7V17"/></svg>${dueN ? `<i class="qbadge">${dueN > 99 ? "99+" : dueN}</i>` : ""}</button>
+      <button type="button" class="qsym2" data-qf="studies" aria-pressed="${QF === "studies"}" aria-label="Studies${studUnread.length ? `, ${studUnread.length} new` : ""}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="qfill" d="M12 6.5C10.2 5 7.6 4.4 4 4.6v13c3.6-.2 6.2.4 8 1.9 1.8-1.5 4.4-2.1 8-1.9v-13c-3.6-.2-6.2.4-8 1.9z"/><path d="M12 6.5v13"/></svg></button>
+      <button type="button" class="qsym2" data-qf="review" aria-pressed="${QF === "review"}" aria-label="Review${dueN ? `, ${dueN} due` : ""}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="qfill" x="5" y="3.5" width="14" height="17" rx="2.4"/><path d="M9 10.2a3.2 3.2 0 1 1 1.1 2.4M9 13.6v-3h3"/></svg>${dueN ? `<i class="qbadge">${dueN > 99 ? "99+" : dueN}</i>` : ""}</button>
       <button type="button" class="qsym2" data-qf="saved" aria-pressed="${QF === "saved"}" aria-label="Saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="qfill" d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.6L12 16.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></svg></button></div>`;
     return `<div class="qsrow">${search}${icons}</div>${whoChip ? `<div class="qwhorow">${whoChip}</div>` : ""}
       <div class="qtagrow2"><div class="qchips qtop qtagrow" role="group" aria-label="Tags">${FAM_TAGS.map((f) => tagChip(f, f)).join("")}</div>
@@ -15051,6 +15053,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     if (res.error) { D.msg = res.offline ? "No signal. Not saved yet." : res.error; D.msgFor = field; }
     else if (D.msgFor === field) D.msg = null;
     await refresh();
+    if (D.page === "macros") await loadFood(day, true);   // V15.1: a typed total shows on the Food card
     if (!isToday) await loadDietDay();
     if (state.view === "diet") render();
   }
@@ -15097,15 +15100,32 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   ];
   const LB_KG = 0.45359237;
   const bodyKey = () => "fhd.body." + (state.meId || "anon");
+  // V15.1. Your body numbers live in your account (your tribe can see them); this phone keeps a copy.
+  // The account holds metric; the form shows feet, inches and pounds, or cm and kg.
+  const bodyFromAcct = (a) => { if (!a || typeof a !== "object") return {}; const o = {};
+    if (a.sex) o.sex = a.sex; if (a.age) o.age = String(a.age); if (a.units) o.units = a.units; if (a.plan) o.plan = a.plan; if (a.pace) o.pace = String(a.pace);
+    if (Number(a.h_cm) > 0) { const inch = Number(a.h_cm) / 2.54; o.ft = String(Math.floor(inch / 12)); o.inch = String(Math.round(inch % 12)); o.cm = String(Math.round(Number(a.h_cm))); if (o.inch === "12") { o.ft = String(+o.ft + 1); o.inch = "0"; } }
+    if (Number(a.w_kg) > 0) { o.lb = String(Math.round(Number(a.w_kg) / LB_KG)); o.kg = String(Math.round(Number(a.w_kg) * 10) / 10); }
+    return o; };
+  const bodyToAcct = (b) => { const inch = Number(b.ft) * 12 + Number(b.inch || 0), o = { sex: b.sex, age: b.age, units: b.units === "metric" ? "metric" : "us", plan: b.plan, pace: b.pace };
+    if (b.units === "metric") { if (Number(b.cm) > 0) o.h_cm = String(Number(b.cm)); if (Number(b.kg) > 0) o.w_kg = String(Number(b.kg)); }
+    else { if (inch > 0) o.h_cm = String(Math.round(inch * 2.54 * 10) / 10); if (Number(b.lb) > 0) o.w_kg = String(Math.round(Number(b.lb) * LB_KG * 10) / 10); }
+    return o; };
   function getBody() {
     let b = {};
     try { b = JSON.parse(localStorage.getItem(bodyKey()) || "{}") || {}; } catch {}
-    b = Object.assign({ sex: "", age: "", ft: "", inch: "", lb: "", act: 2 }, b);
+    b = Object.assign({ sex: "", age: "", ft: "", inch: "", lb: "", cm: "", kg: "", units: "us", plan: "", pace: "" }, b, bodyFromAcct(state.myBody));
     const m = me() || {};
     if (!b.lb && Number(m.weight) > 0) b.lb = String(Math.round(Number(m.weight)));
     return b;
   }
-  function putBody(b) { try { localStorage.setItem(bodyKey(), JSON.stringify(b)); } catch {} }
+  function putBody(b) {
+    // metric fields drive the US ones (and back), so the maths has one set of numbers
+    if (b.units === "metric") { const inch = Number(b.cm) / 2.54; if (inch > 0) { b.ft = String(Math.floor(inch / 12)); b.inch = String(Math.round(inch % 12)); } if (Number(b.kg) > 0) b.lb = String(Math.round(Number(b.kg) / LB_KG)); }
+    try { localStorage.setItem(bodyKey(), JSON.stringify(b)); } catch {}
+    const A = bodyToAcct(b); state.myBody = Object.assign({}, A, { h_cm: Number(A.h_cm) || undefined, w_kg: Number(A.w_kg) || undefined });
+    clearTimeout(putBody.t); putBody.t = setTimeout(() => call("app_body_set", { p_code: state.code, p_person: state.meId, p_body: A }), 600);
+  }
   const round5 = (x) => Math.round(x / 5) * 5;
   const round50 = (x) => Math.round(x / 50) * 50;
   function proteinOptions(b) {
@@ -15123,12 +15143,16 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
         || !(inch >= 48 && inch <= 96)) return null;
     const kg = lb * LB_KG, cm = inch * 2.54;
     const bmr = 10 * kg + 6.25 * cm - 5 * age + (b.sex === "m" ? 5 : -161);
-    const tdee = bmr * (ACTIVITY[b.act] || ACTIVITY[2]).f;
+    // V15.1. Set for a sitting day (x 1.2): Food adds back what your steps and workouts burn.
+    const tdee = bmr * 1.2, kgw = b.units === "metric";
     const floor = b.sex === "m" ? 1500 : 1200;
+    const pace = (lb) => kgw ? `${{ 0.5: "0.25", 1: "0.45", 1.5: "0.7" }[lb]} kg a week` : `${lb} lb a week`;
     return { bmr: Math.round(bmr), floor, list: [
-      { v: round50(tdee - 500), t: "Lose fat",     d: "500 under, about 1 lb a week" },
-      { v: round50(tdee),       t: "Maintain",     d: "what your day burns" },
-      { v: round50(tdee + 250), t: "Build muscle", d: "250 over, a lean gain" },
+      { v: round50(tdee - 750), t: "Lose", d: pace(1.5), plan: "lose", pace: "1.5" },
+      { v: round50(tdee - 500), t: "Lose", d: pace(1), plan: "lose", pace: "1" },
+      { v: round50(tdee - 250), t: "Lose", d: pace(0.5), plan: "lose", pace: "0.5" },
+      { v: round50(tdee),       t: "Keep", d: "your weight steady", plan: "keep", pace: "" },
+      { v: round50(tdee + 250), t: "Gain", d: pace(0.5), plan: "gain", pace: "0.5" },
     ] };
   }
   const calcStd = (which) => (which === "protein" ? "macros" : which);
@@ -15155,27 +15179,28 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
         ${which === "kcal" ? `<div class="cbrow"><div class="cbf cbsex"><span>Body</span><div class="range" role="group" aria-label="Body">
             <button type="button" data-csex="m" aria-pressed="${b.sex === "m"}">Male</button>
             <button type="button" data-csex="f" aria-pressed="${b.sex === "f"}">Female</button></div></div></div>
-          <div class="cbrow">${field("cAge", b.age, "35", "Age", 1)}${field("cFt", b.ft, "5", "Feet", 1)}${field("cIn", b.inch, "10", "Inches", 1)}${field("cLb", b.lb, "170", "Pounds", 1.2)}</div>
-          <div class="cbrow"><label class="cbf"><span>Activity</span>
-            <select class="field" id="cAct">${ACTIVITY.map((a, i) =>
-              `<option value="${i}"${Number(b.act) === i ? " selected" : ""}>${esc(a.t)}</option>`).join("")}</select></label></div>`
+          <div class="cbrow"><div class="cbf cbsex"><span>Units</span><div class="range" role="group" aria-label="Units">
+            <button type="button" data-cunits="us" aria-pressed="${b.units !== "metric"}">ft, lb</button>
+            <button type="button" data-cunits="metric" aria-pressed="${b.units === "metric"}">cm, kg</button></div></div></div>
+          <div class="cbrow">${field("cAge", b.age, "35", "Age", 1)}${b.units === "metric" ? field("cCm", b.cm, "178", "cm", 1.2) + field("cKg", b.kg, "77", "kg", 1.2)
+            : field("cFt", b.ft, "5", "Feet", 1) + field("cIn", b.inch, "10", "Inches", 1) + field("cLb", b.lb, "170", "Pounds", 1.2)}</div>`
           : mac ? "" : `<div class="cbrow">${field("cLb", b.lb, "170", "Your weight, pounds", 1)}</div>`}
         <div class="copts" id="cOpts">${opts ? opts.map((o) => `
-          <button type="button" class="copt${Math.round(cur) === o.v ? " on" : ""}" data-cset="${o.v}" data-cfor="${which}">
+          <button type="button" class="copt${Math.round(cur) === o.v ? " on" : ""}${which === "kcal" && k && o.v < k.floor ? " low" : ""}" data-cset="${o.v}" data-cfor="${which}"${o.plan ? ` data-cplan="${o.plan}|${o.pace}"` : ""}>
             <span><b>${esc(o.t)}</b><small>${esc(o.d)}</small></span>
             <em>${num(o.v)}<small>${which === "kcal" ? "kcal" : "g"}</small></em></button>`).join("")
           : `<p class="hint">${which === "protein" ? "Type your weight to see your target."
               : "Fill in all five to see your three targets."}</p>`}</div>
-        ${k && k.list[0].v < k.floor ? `<p class="hint bad">Lose fat comes out under ${num(k.floor)} kcal. Below that, ask a clinician first.</p>` : ""}
+        ${k && k.list[0].v < k.floor ? `<p class="hint bad">Anything under ${num(k.floor)} kcal is greyed out: below that, ask a clinician first.</p>` : ""}
         <p class="cnote">${mac ? `From your calorie standard, ${num(kc)} kcal. ${which === "fiber" ? "14 g per 1,000 kcal is the Dietary Guidelines' amount." : "The range is the Institute of Medicine's (2005)."} Change Calories and this changes too.`
           : which === "protein"
           ? "Protein: 0.8 g/kg is the RDA; 1.6 g/kg is where muscle gains level off (Morton 2018)."
-          : `Mifflin-St Jeor × your activity. Resting: ${k ? num(k.bmr) + " kcal" : "–"}. An estimate: adjust by what Weight does over 2–3 weeks.`}
-          Your body numbers stay on this phone.</p>
+          : `Mifflin-St Jeor for a sitting day (resting ${k ? num(k.bmr) + " kcal" : "\u2013"} \u00d7 1.2). Food adds back what your steps and workouts burn. An estimate: adjust by what your weight does over 2\u20133 weeks.`}
+          ${which === "kcal" ? "Your tribe can see your body numbers." : ""}</p>
       </div>`;
   }
 
-  const DIET_PAGE = { dd: "Longevity", macros: "Macros", weight: "Biomarkers" };   // V5.6
+  const DIET_PAGE = { dd: "Longevity", macros: "Food", weight: "Biomarkers" };   // V5.6
   function dietView() {
     const D = state.diet || (state.diet = { day: todayISO(), page: "dd" });
     const head = `
@@ -15184,7 +15209,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       </div>
       <header class="masthead">
         <h1>${DIET_PAGE[D.page] || "Longevity"}</h1>
-        <p class="sub">${D.page === "macros" ? "The building block of muscle."
+        <p class="sub">${D.page === "macros" ? "What you eat, and what's left."
           : D.page === "weight" ? "Weight, and any body number you track."
           : "Dr. Greger&rsquo;s Daily Dozen, every day."}</p>
       </header>`;
@@ -15264,6 +15289,159 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       <p class="spsrc">${esc(inf.src)} &middot; <a href="${inf.url}" target="_blank" rel="noopener">source</a>.
         General information, not medical advice: check with your clinician, especially if you take medicines or have kidney disease.</p></li>`;
 
+  // ---------- V15.1: Food ----------
+  // Calories left = your goal (set for a sitting day) - what you ate + what you burned.
+  // Meals add up into the day's Calories, Protein, Carbs and Fat; a total you type wins for that day.
+  async function loadFood(day, force) {
+    const F = state.food; day = day || todayISO();
+    if (!force && F && F.day === day && (F.busy || Date.now() - (F.at || 0) < 30000)) return;
+    state.food = Object.assign({}, F && F.day === day ? F : { day }, { busy: true });
+    const r = await call("app_food_day", { p_code: state.code, p_person: state.meId, p_day: day });
+    state.food = r && !r.error ? Object.assign(r, { day, at: Date.now() }) : Object.assign({}, state.food, { busy: false, at: Date.now(), err: r && r.error });
+    if (r && !r.error && r.body) state.myBody = r.body;
+    if (state.view === "diet") render();
+  }
+  const fdSum = (items) => (items || []).reduce((a, x) => { const q = Number(x.qty) || 0, u = x.u || []; return [a[0] + q * (+u[0] || 0), a[1] + q * (+u[1] || 0), a[2] + q * (+u[2] || 0), a[3] + q * (+u[3] || 0)]; }, [0, 0, 0, 0]);
+  const fdN = (v) => num(Math.round(Number(v) || 0));
+  const fdG = (v) => { const n = Number(v) || 0; return n >= 10 ? String(Math.round(n)) : String(Math.round(n * 10) / 10); };
+  const fdRing = (f, col, size, inner) => { const r = size / 2 - 5, c = 2 * Math.PI * r, d = Math.max(0, Math.min(1, f)) * c;
+    return `<svg class="fdring" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" class="fdtrack"/><circle cx="${size / 2}" cy="${size / 2}" r="${r}" class="fdarc" style="stroke:${col}${d < 0.5 ? ";display:none" : ""}" stroke-dasharray="${d.toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/>${inner || ""}</svg>`; };
+  // A food's amounts: each unit with its grams, from what the database gave.
+  const fdUnits = (base) => { if (!base || !Array.isArray(base.per100)) return null;
+    const U = (Array.isArray(base.units) ? base.units : []).filter((u) => u && u[0] && Number(u[1]) > 0).map((u) => [String(u[0]), Number(u[1])]);
+    return U.concat([["100 g", 100], ["g", 1]]).filter((u, i, a) => a.findIndex((v) => v[0] === u[0]) === i); };
+  const fdPer = (base, g) => base.per100.map((v) => Math.round((Number(v) || 0) * g / 100 * 10000) / 10000);
+  function fdCard(x, mine, open) {
+    const q = Number(x.qty) || 0, u = x.u || [], k = q * (+u[0] || 0), tm = (() => { try { return new Date(x.at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); } catch { return ""; } })();
+    const U = fdUnits(x.base), amt = x.unit === "g" ? `${fdG(q)} g` : q === 1 ? (/^\d/.test(x.unit) ? x.unit : "1 " + x.unit) : /^1 /.test(x.unit) ? `${fdG(q)} \u00d7 ${x.unit.slice(2)}` : `${fdG(q)} ${x.unit}`;
+    return `<article class="fdcard${open ? " open" : ""}"><button type="button" class="fdcb" ${mine ? `data-fdopen="${x.id}"` : "disabled"} aria-expanded="${!!open}">
+        <span class="fdcn"><b>${esc(x.name)}</b><small>${esc(amt)}${tm ? ` \u00b7 ${esc(tm)}` : ""}</small></span>
+        <span class="fdck"><b>${fdN(k)}</b><small>kcal</small></span>
+        <span class="fdcm"><i class="mp">P ${fdG(q * (+u[1] || 0))}g</i><i class="mc">C ${fdG(q * (+u[2] || 0))}g</i><i class="mf">F ${fdG(q * (+u[3] || 0))}g</i></span></button>
+      ${open && mine ? `<div class="fdedit"><div class="fdqty"><button type="button" class="jnav" data-fdq="${x.id}|-1" aria-label="Less">\u2212</button><b>${fdG(q)}</b><button type="button" class="jnav" data-fdq="${x.id}|1" aria-label="More">+</button>
+          ${U ? `<select class="field fdunit" data-fdunit="${x.id}" aria-label="Unit">${U.map(([t]) => `<option${t === x.unit ? " selected" : ""}>${esc(t)}</option>`).join("")}</select>` : `<span class="fdu">${esc(x.unit)}</span>`}</div>
+        <div class="fdbtns"><button type="button" class="linkbtn" data-fdsave="${x.id}">\u2606 Save meal</button><button type="button" class="linkbtn gdel" data-fddel="${x.id}">Delete</button></div></div>` : ""}</article>`;
+  }
+  function foodTop(D) {
+    const F = state.food, day = D.day || todayISO(), m = me() || {};
+    if (!F || F.day !== day || (!F.busy && Date.now() - (F.at || 0) > 30000)) setTimeout(() => loadFood(day), 0);
+    if (!F || F.day !== day || !F.items) return `<section class="card fdtop"><p class="hint">Loading\u2026</p></section>`;
+    const [ek, ep, ec, ef] = fdSum(F.items), T = F.typed || {};
+    const eaten = T.kcal != null ? Number(T.kcal) : ek, P0 = T.protein_g != null ? Number(T.protein_g) : ep, C0 = T.carbs_g != null ? Number(T.carbs_g) : ec, F0 = T.fat_g != null ? Number(T.fat_g) : ef;
+    const goal = stdOf(m, "kcal"), B = F.burned || {}, burned = Number(B.total) || 0, budget = goal + burned, left = budget - eaten;
+    // carbs and fat you haven't set come from your calorie goal (55% and 30%, the middle of the Institute of Medicine's ranges)
+    const gP = stdOf(m, "macros"), gC = stdOf(m, "carbs") > 0 ? stdOf(m, "carbs") : Math.round(goal * 0.55 / 4 / 5) * 5, gF = stdOf(m, "fat") > 0 ? stdOf(m, "fat") : Math.round(goal * 0.3 / 9 / 5) * 5, hasGoal = m.kcal_target !== null && m.kcal_target !== undefined && m.kcal_target !== "";
+    const mac = (v, g, lab, col) => `<div class="fdm">${fdRing(g > 0 ? v / g : 0, col, 46)}<span><b>${fdG(v)}</b><small>/${fdN(g)}g</small></span><em>${lab}</em></div>`;
+    const typed = Object.keys(T).length;
+    return `<section class="card fdtop" id="fdTop">
+        <div class="fdhead"><div class="fdleft"><b class="fdbig${left < 0 ? " over" : ""}">${fdN(Math.abs(left))}</b><span>${left < 0 ? "Calories over" : "Calories left"}</span></div>
+          ${fdRing(budget > 0 ? eaten / budget : 0, left < 0 ? "#e0604a" : "#5fbf7f", 92, `<text x="46" y="51" class="fdrt">${budget > 0 ? Math.round(eaten / budget * 100) : 0}%</text>`)}</div>
+        <button type="button" class="fdeq" id="fdBurnT" aria-expanded="${!!D.fdb}"><span>Goal <b>${fdN(goal)}</b></span><span>\u2212 Eaten <b>${fdN(eaten)}</b></span><span>+ Burned <b>${fdN(burned)}</b></span></button>
+        ${D.fdb ? `<div class="fdburn"><p><span>${fdN(B.steps)} steps</span><b>${fdN(B.steps_kcal)}</b></p>${(B.work || []).map((w) => `<p><span>${esc(w.label)} \u00b7 ${w.min} min</span><b>${fdN(w.kcal)}</b></p>`).join("")}
+          <small>Beyond a sitting day, at ${fdG(B.kg)} kg. Your goal is set for a sitting day, so this is added back once. Estimates.</small></div>` : ""}
+        ${hasGoal ? "" : `<button type="button" class="linkbtn fdset" id="fdSetGoal">Set your calorie goal \u203a</button>`}
+        <div class="fdmacs">${mac(P0, gP, "Protein", "#e07a5f")}${mac(C0, gC, "Carbs", "#e0b04a")}${mac(F0, gF, "Fat", "#5b8def")}</div>
+        <div class="fdacts"><button type="button" class="btn fdgo" id="fdSearch">Search food</button><button type="button" class="btn-quiet fdgo2" id="fdQuick">Quick add</button><button type="button" class="btn-quiet fdgo2" id="fdSaved">Saved${(F.saved || []).length ? ` <small>${F.saved.length}</small>` : ""}</button></div>
+        ${typed ? `<p class="fdtyped">You typed a total for ${Object.keys(T).map((k) => ({ kcal: "calories", protein_g: "protein", carbs_g: "carbs", fat_g: "fat" })[k]).join(", ")}; it counts instead of your meals (${fdN(ek)} kcal). <button type="button" class="linkbtn" id="fdUseMeals">Use meals</button></p>` : ""}
+      </section>
+      <section class="fdmeals" aria-label="Today's food">${F.items.length ? F.items.slice().reverse().map((x) => fdCard(x, true, D.fdo === x.id)).join("") : `<p class="nnone fdnone">Nothing logged ${day === todayISO() ? "today" : "this day"}. Search a food, or quick add calories.</p>`}</section>
+      ${foodSheet(D)}`;
+  }
+  // Search, Quick add and Saved share one sheet.
+  function foodSheet(D) {
+    const S = D.fds; if (!S) return "";
+    const F = state.food || {};
+    let body = "";
+    if (S.kind === "quick") body = `<p class="eyebrow">Quick add</p>
+        <input class="field" id="fqName" maxlength="120" placeholder="What (optional)" value="${esc(S.name || "")}" aria-label="What">
+        <div class="fqrow"><label><span>Calories</span><input class="field" id="fqK" inputmode="numeric" value="${esc(S.k || "")}" placeholder="0"></label>
+          <label><span>Protein g</span><input class="field" id="fqP" inputmode="decimal" value="${esc(S.p || "")}" placeholder="0"></label>
+          <label><span>Carbs g</span><input class="field" id="fqC" inputmode="decimal" value="${esc(S.c || "")}" placeholder="0"></label>
+          <label><span>Fat g</span><input class="field" id="fqF" inputmode="decimal" value="${esc(S.f || "")}" placeholder="0"></label></div>
+        ${S.err ? `<p class="hint bad">${esc(S.err)}</p>` : ""}<button type="button" class="btn" id="fqAdd">Add</button>`;
+    else if (S.kind === "saved") body = `<p class="eyebrow">Saved meals</p>${(F.saved || []).length ? `<div class="fdsv">${F.saved.map((x) => { const q = Number(x.qty) || 1, u = x.u || [];
+          return `<div class="fdsvr"><button type="button" class="fdsvb" data-fdlog="${x.id}"><b>${esc(x.name)}</b><small>${fdG(q)} \u00d7 ${esc(x.unit)} \u00b7 ${fdN(q * (+u[0] || 0))} kcal</small></button><button type="button" class="tx" data-fdunsave="${x.id}" aria-label="Remove ${esc(x.name)}">\u00d7</button></div>`; }).join("")}</div>`
+        : `<p class="nnone">Nothing saved yet. Open a food you logged and tap \u2606 Save meal.</p>`}`;
+    else if (S.pick) { const X = S.pick, U = fdUnits(X.base) || [["serving", 0]], ui = Math.max(0, U.findIndex((u) => u[0] === S.unit)), g = U[ui][1], q = Number(S.qty) || 0;
+      const per = g ? fdPer(X.base, g) : [0, 0, 0, 0], tot = per.map((v) => v * q);
+      body = `<button type="button" class="linkbtn" id="fsBack">\u2039 Results</button><p class="fspn"><b>${esc(X.name)}</b>${X.brand ? `<small>${esc(X.brand)}</small>` : ""}</p>
+        <div class="fdqty fspick"><input class="field" id="fsQty" inputmode="decimal" value="${esc(String(S.qty))}" aria-label="Amount"><select class="field fdunit" id="fsUnit" aria-label="Unit">${U.map(([t, gg], i) => `<option value="${i}"${i === ui ? " selected" : ""}>${esc(t)}${t !== "g" && t !== "100 g" ? ` (${fdG(gg)} g)` : ""}</option>`).join("")}</select></div>
+        <p class="fstot"><b>${fdN(tot[0])}</b> kcal <span>P ${fdG(tot[1])}g \u00b7 C ${fdG(tot[2])}g \u00b7 F ${fdG(tot[3])}g</span></p>
+        ${S.err ? `<p class="hint bad">${esc(S.err)}</p>` : ""}<button type="button" class="btn" id="fsAdd">Add</button>`; }
+    else body = `<div class="qsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input class="field" id="fsQ" type="search" maxlength="80" autocomplete="off" enterkeyhint="search" placeholder="Search foods" value="${esc(S.q || "")}" aria-label="Search foods"></div>
+        ${S.busy ? `<p class="hint">Searching\u2026</p>` : (S.list || []).length ? `<div class="fsres">${S.list.map((x, i) => `<button type="button" class="fsr" data-fspick="${i}"><span><b>${esc(x.name)}</b><small>${esc([x.brand, x.src === "usda" ? "USDA" : "Open Food Facts"].filter(Boolean).join(" \u00b7 "))}</small></span><em>${fdN(x.base.per100[0])}<small> kcal/100 g</small></em></button>`).join("")}</div>`
+          : S.q && S.done ? `<p class="nnone">No foods found. Try fewer words, or Quick add.</p>` : `<p class="nnone">Type a food: \u201cbanana\u201d, \u201cgreek yogurt\u201d, \u201cchicken breast\u201d.</p>`}
+        ${S.done && S.noUsda ? `<p class="hint fsnote">Plain foods (from USDA) aren't switched on yet, so you're seeing packaged foods only.</p>` : ""}`;
+    return `<div class="sheetbg" id="fdBg"></div><div class="stdsheet fdsheet" role="dialog" aria-label="Add food"><header class="fdsh"><b>${D.day === todayISO() ? "Add to today" : "Add to " + esc(fullDate(D.day))}</b><button type="button" class="stx" id="fdX" aria-label="Close">\u2715</button></header>${body}</div>`;
+  }
+  // Packaged foods from Open Food Facts (no key); plain foods from USDA through the tribe's food-search function.
+  async function foodSearch(q) {
+    const off = fetch("https://world.openfoodfacts.org/cgi/search.pl?search_simple=1&action=process&json=1&page_size=15&fields=product_name,brands,nutriments,serving_size,serving_quantity&search_terms=" + encodeURIComponent(q))
+      .then((r) => r.json()).then((d) => (d.products || []).map((x) => { const n = x.nutriments || {};
+        const k = n["energy-kcal_100g"] != null ? Number(n["energy-kcal_100g"]) : n.energy_100g != null ? Number(n.energy_100g) / 4.184 : null;
+        if (k === null || !Number.isFinite(k) || k < 0 || !x.product_name) return null;
+        const sq = Number(x.serving_quantity);
+        return { name: String(x.product_name).slice(0, 120), brand: String(x.brands || "").split(",")[0].slice(0, 60), src: "off",
+          base: { per100: [Math.round(k), +n.proteins_100g || 0, +n.carbohydrates_100g || 0, +n.fat_100g || 0], units: sq > 0 ? [["1 serving", sq]] : [] } }; }).filter(Boolean));
+    const usda = fetch(SUPABASE_URL + "/functions/v1/food-search?q=" + encodeURIComponent(q), { headers: { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + SUPABASE_ANON_KEY } })
+      .then((r) => r.ok ? r.json() : Promise.reject(new Error("off"))).then((d) => { if (d.error) throw new Error(d.error); return (d.foods || []).map((x) => ({ name: x.name, brand: x.brand || "", src: "usda", base: { per100: x.per100, units: x.units || [] } })); });
+    const [a, b] = await Promise.allSettled([usda, off]);
+    return { list: (a.status === "fulfilled" ? a.value : []).concat(b.status === "fulfilled" ? b.value : []).slice(0, 30), noUsda: a.status !== "fulfilled", failed: a.status !== "fulfilled" && b.status !== "fulfilled" };
+  }
+  function wireFood() {
+    const D = state.diet; if (!D || D.page !== "macros") return;
+    const day = D.day || todayISO();
+    const after = async (r) => { if (r && r.error) { toast(r.offline ? "No signal. Not saved yet." : r.error, "bad"); render(); return false; }
+      await loadFood(day, true); await refresh(); if (day !== todayISO()) await loadDietDay(); render(); return true; };
+    const add = async (item) => after(await call("app_food_add", { p_code: state.code, p_person: state.meId, p_item: item, p_day: day }));
+    on("fdBurnT", "click", () => { D.fdb = !D.fdb; render(); });
+    on("fdSetGoal", "click", () => { D.calc = "kcal"; render(); document.getElementById("diet-kcal")?.scrollIntoView({ block: "start" }); });
+    on("fdSearch", "click", () => { D.fds = { kind: "search", q: "" }; render(); document.getElementById("fsQ")?.focus(); });
+    on("fdQuick", "click", () => { D.fds = { kind: "quick" }; render(); document.getElementById("fqK")?.focus(); });
+    on("fdSaved", "click", () => { D.fds = { kind: "saved" }; render(); });
+    const close = () => { D.fds = null; render(); };
+    on("fdX", "click", close); on("fdBg", "click", close);
+    on("fdUseMeals", "click", async () => after(await call("app_food_use_meals", { p_code: state.code, p_person: state.meId, p_day: day })));
+    document.querySelectorAll("[data-fdopen]").forEach((el) => el.addEventListener("click", () => { const id = Number(el.dataset.fdopen); D.fdo = D.fdo === id ? null : id; render(); }));
+    const itemOf = (id) => ((state.food || {}).items || []).find((x) => String(x.id) === String(id));
+    document.querySelectorAll("[data-fdq]").forEach((el) => el.addEventListener("click", async () => { const [id, d] = el.dataset.fdq.split("|"), x = itemOf(id); if (!x) return;
+      const q = Number(x.qty) || 1, step = x.unit === "g" ? (q >= 100 ? 25 : 10) : 0.5, nq = Math.round((q + Number(d) * step) * 100) / 100;
+      if (nq <= 0) return; x.qty = nq; render(); after(await call("app_food_set", { p_code: state.code, p_person: state.meId, p_id: Number(id), p_qty: nq })); }));
+    document.querySelectorAll("[data-fdunit]").forEach((el) => el.addEventListener("change", async () => { const x = itemOf(el.dataset.fdunit), U = x && fdUnits(x.base); if (!U) return;
+      const u = U.find((v) => v[0] === el.value); if (!u) return; const per = fdPer(x.base, u[1]), qty = u[0] === "g" ? Math.round((Number(x.qty) || 1) * (fdUnits(x.base).find((v) => v[0] === x.unit) || [0, 100])[1]) || 100 : 1;
+      after(await call("app_food_set", { p_code: state.code, p_person: state.meId, p_id: x.id, p_qty: qty, p_item: { unit: u[0], k: per[0], p: per[1], c: per[2], f: per[3] } })); }));
+    document.querySelectorAll("[data-fddel]").forEach((el) => el.addEventListener("click", async () => { D.fdo = null; after(await call("app_food_set", { p_code: state.code, p_person: state.meId, p_id: Number(el.dataset.fddel), p_qty: 0 })); }));
+    document.querySelectorAll("[data-fdsave]").forEach((el) => el.addEventListener("click", async () => { const r = await call("app_food_saved", { p_code: state.code, p_person: state.meId, p_log: Number(el.dataset.fdsave) });
+      if (await after(r)) toast(r.already ? "Already saved." : "Saved. Find it under Saved.", "ok"); }));
+    document.querySelectorAll("[data-fdlog]").forEach((el) => el.addEventListener("click", async () => { const x = ((state.food || {}).saved || []).find((y) => String(y.id) === el.dataset.fdlog); if (!x) return;
+      D.fds = null; const u = x.u || []; add({ name: x.name, unit: x.unit, qty: Number(x.qty) || 1, k: +u[0] || 0, p: +u[1] || 0, c: +u[2] || 0, f: +u[3] || 0, base: x.base || undefined, src: "saved" }); }));
+    document.querySelectorAll("[data-fdunsave]").forEach((el) => el.addEventListener("click", async () => after(await call("app_food_saved", { p_code: state.code, p_person: state.meId, p_del: Number(el.dataset.fdunsave) }))));
+    // Quick add
+    const S = D.fds;
+    ["fqName", "fqK", "fqP", "fqC", "fqF"].forEach((id) => on(id, "input", (e) => { if (S) S[{ fqName: "name", fqK: "k", fqP: "p", fqC: "c", fqF: "f" }[id]] = e.target.value; }));
+    on("fqAdd", "click", async () => { const n = (v) => Number(String(v || "").replace(",", ".")) || 0;
+      if (!(n(S.k) > 0) && !(n(S.p) > 0)) { S.err = "Type the calories (or protein) first."; render(); return; }
+      const k = n(S.k) || Math.round(n(S.p) * 4 + n(S.c) * 4 + n(S.f) * 9);
+      D.fds = null; add({ name: String(S.name || "").trim() || "Quick add", unit: "serving", qty: 1, k, p: n(S.p), c: n(S.c), f: n(S.f), src: "quick" }); });
+    // Search
+    { const f = document.getElementById("fsQ"); if (f && S) { let t0 = null;
+      const go = async () => { const q0 = f.value.trim(); S.q = f.value; if (q0.length < 2) { S.list = []; S.done = false; render(); return; }
+        S.busy = true; S.done = false; render(); const r = await foodSearch(q0); if (D.fds !== S || S.q.trim() !== q0) return;
+        S.busy = false; S.done = true; S.list = r.list; S.noUsda = r.noUsda; if (r.failed) S.list = []; render(); };
+      f.addEventListener("input", () => { clearTimeout(t0); S.q = f.value; t0 = setTimeout(go, 450); });
+      f.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(t0); go(); f.blur(); } }); } }
+    document.querySelectorAll("[data-fspick]").forEach((el) => el.addEventListener("click", () => { const X = S.list[Number(el.dataset.fspick)]; if (!X) return;
+      const U = fdUnits(X.base); S.pick = X; S.unit = U[0][0]; S.qty = U[0][0] === "g" ? 100 : 1; S.err = null; render(); }));
+    on("fsBack", "click", () => { S.pick = null; render(); });
+    on("fsQty", "input", (e) => { S.qty = e.target.value; const v = Number(String(S.qty).replace(",", ".")) || 0, X = S.pick, U = fdUnits(X.base), g = (U.find((u) => u[0] === S.unit) || U[0])[1], per = fdPer(X.base, g);
+      const t = document.querySelector(".fstot"); if (t) t.innerHTML = `<b>${fdN(per[0] * v)}</b> kcal <span>P ${fdG(per[1] * v)}g \u00b7 C ${fdG(per[2] * v)}g \u00b7 F ${fdG(per[3] * v)}g</span>`; });
+    on("fsUnit", "change", (e) => { const U = fdUnits(S.pick.base), u = U[Number(e.target.value)] || U[0]; S.unit = u[0]; S.qty = u[0] === "g" ? 100 : 1; render(); });
+    on("fsAdd", "click", () => { const X = S.pick, U = fdUnits(X.base), u = U.find((v) => v[0] === S.unit) || U[0], q = Number(String(S.qty).replace(",", ".")) || 0;
+      if (!(q > 0) || q > (u[0] === "g" ? 5000 : 100)) { S.err = "Type an amount."; render(); return; }
+      const per = fdPer(X.base, u[1]);
+      const item = { unit: u[0], qty: u[0] === "g" ? Math.round(q) : q, k: per[0], p: per[1], c: per[2], f: per[3] };
+      D.fds = null; add(Object.assign({ name: X.name + (X.brand ? ", " + X.brand : ""), base: X.base, src: X.src }, item)); });
+  }
   function macrosBody(D) {
     const m = me() || {}, V = dietVals(), sP = stdOf(m, "macros"), sK = stdOf(m, "kcal");
     const big = (f, v, unit, std, k) => {
@@ -15298,7 +15476,8 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     const mc = mm.startsWith("c:") ? (D.custom || []).find((c) => "c:" + c.id === mm) : null;
     if (mc) cards[mm] = customMainCard(D, mc);
     const order = [mm].concat(["protein", "kcal"], MACRO_X.map(([f]) => f)).filter((k, i, a) => a.indexOf(k) === i && cards[k] && shownX("macros", k));
-    return `${metaTop(D)}<div class="dnavtop">${dietDayNav(D)}</div>
+    return `${metaTop(D)}<div class="dnavtop">${dietDayNav(D)}</div>${foodTop(D)}
+      <p class="eyebrow fdgoals">Goals and typed totals</p>
       ${order.map((k) => cards[k]).join("")}
       ${extrasCard(D, "macros")}
 `;
@@ -15964,7 +16143,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   }
 
   function wireDiet() {
-    wireLabs();
+    wireLabs(); wireFood();
     const D = state.diet;
     on("back", "click", () => { state.view = "board"; state.diet = null; render(); refresh(); });
     if (!D) return;
@@ -16212,12 +16391,15 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       const f = document.getElementById(id);
       if (!f) return;
       f.addEventListener("input", () => {
-        const b = getBody(); b[key] = f.tagName === "SELECT" ? Number(f.value) : f.value.replace(/[^0-9]/g, "").slice(0, 3);
+        const b = getBody(); b[key] = f.tagName === "SELECT" ? Number(f.value) : key === "kg" || key === "cm" ? f.value.replace(/[^0-9.]/g, "").slice(0, 5) : f.value.replace(/[^0-9]/g, "").slice(0, 3);
         putBody(b); redrawCalc();
       });
       if (f.tagName === "SELECT") f.addEventListener("change", () => { const b = getBody(); b[key] = Number(f.value); putBody(b); redrawCalc(); });
     };
-    bind("cAge", "age"); bind("cLb", "lb"); bind("cFt", "ft"); bind("cIn", "inch"); bind("cAct", "act");
+    bind("cAge", "age"); bind("cLb", "lb"); bind("cFt", "ft"); bind("cIn", "inch"); bind("cCm", "cm"); bind("cKg", "kg");
+    document.querySelectorAll("[data-cunits]").forEach((el) => el.addEventListener("click", () => { const b = getBody(); b.units = el.dataset.cunits;
+      if (b.units === "metric") { const inch = Number(b.ft) * 12 + Number(b.inch || 0); if (inch > 0) b.cm = String(Math.round(inch * 2.54)); if (Number(b.lb) > 0) b.kg = String(Math.round(Number(b.lb) * LB_KG * 10) / 10); }
+      putBody(b); render(); }));
     document.querySelectorAll("[data-csex]").forEach((el) =>
       el.addEventListener("click", () => { const b = getBody(); b.sex = el.dataset.csex; putBody(b);
         document.querySelectorAll("[data-csex]").forEach((x) => x.setAttribute("aria-pressed", String(x === el)));
@@ -16226,6 +16408,8 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       document.querySelectorAll("[data-cset]").forEach((el) =>
         el.addEventListener("click", async () => {
           const k = calcStd(el.dataset.cfor), v = Number(el.dataset.cset);
+          if (el.classList.contains("low")) { D.msg = "That's under the safe floor. Type your own number with a clinician's advice."; D.msgFor = "kcal"; render(); return; }
+          if (el.dataset.cplan) { const b = getBody(), [pl, pc] = el.dataset.cplan.split("|"); b.plan = pl; b.pace = pc; putBody(b); }
           const m = me(); if (m && STD_FIELD[k]) m[STD_FIELD[k]] = v;
           if (TGT_KEY[k] && state.habits) state.habits.targets = Object.assign({}, state.habits.targets, { [TGT_KEY[k]]: v });
           D.calc = null; D.msg = null; render();
