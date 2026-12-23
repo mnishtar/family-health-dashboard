@@ -5076,7 +5076,67 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 .pffood .fdmeals { margin:8px 0; } .pfbody { color:var(--muted); font-size:12.5px; margin:6px 0 0; }
 .fdm { display:flex; flex-direction:column; align-items:center; text-align:center; gap:4px; padding:10px 4px 8px; min-width:0; }
 .fdm em { margin:0; }
-/*V151CSS*/
+/* V15.2 Food: one ring, one button */
+.fdtop { position:relative; padding:20px 18px 18px; text-align:center; }
+.fdgear { position:absolute; top:10px; right:10px; width:38px; height:38px; display:grid; place-items:center; border:none; border-radius:50%; background:none; color:var(--muted); cursor:pointer; }
+.fdgear svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.fdcen { position:relative; width:188px; height:188px; margin:4px auto 0; }
+.fdcen .fdring .fdtrack, .fdcen .fdring .fdarc { stroke-width:12; }
+.fdin { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.fdin .fdbig { font-size:46px; } .fdin span { color:var(--ink-2); font-size:14px; margin-top:4px; }
+.fdsub { margin:12px 0 0; color:var(--muted); font-size:14px; } .fdsub b { color:var(--ink); font-weight:600; }
+.fdbt { border:none; background:none; padding:0; color:inherit; font:inherit; cursor:pointer; text-decoration:underline dotted color-mix(in oklab, var(--ink) 30%, transparent); text-underline-offset:4px; }
+.fdburn { text-align:left; }
+.fdbars { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin:18px 0 0; text-align:left; }
+.fdbar span { display:flex; flex-direction:column; } .fdbar b { font-size:12px; font-weight:600; color:var(--muted); }
+.fdbar em { font-style:normal; font-size:15px; font-weight:700; color:var(--ink); margin-top:2px; } .fdbar em small { font-weight:400; color:var(--muted); font-size:11.5px; }
+.fdbar > i { display:block; height:5px; margin-top:6px; border-radius:3px; background:color-mix(in oklab, var(--ink) 10%, transparent); overflow:hidden; } .fdbar > i > i { display:block; height:100%; border-radius:3px; }
+.fdadd { width:100%; margin:12px 0 4px; height:48px; font-size:16px; }
+.fdcm { display:none; } .fdcard .fdcb { padding:12px 14px; }
+.fdlist { margin-top:4px; }
+.fdrow { display:flex; align-items:center; border-bottom:1px solid var(--line); }
+.fdrb { flex:1; display:flex; align-items:center; gap:10px; padding:11px 2px; border:none; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; min-width:0; }
+.fdrb > span { flex:1; min-width:0; } .fdrb b { display:block; font-size:14.5px; font-weight:600; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.fdrb small { color:var(--muted); font-size:12px; } .fdrb em { font-style:normal; font-weight:700; color:var(--ink); white-space:nowrap; } .fdrb em small { font-weight:400; }
+.fdplus { font-style:normal; width:28px; height:28px; display:grid; place-items:center; border-radius:50%; background:color-mix(in oklab, #5fbf7f 18%, transparent); color:#5fbf7f; font-weight:700; flex:none; }
+.fdqk { display:block; margin:14px auto 4px; } .fdquick { margin-top:12px; }
+.fdset .fsrow { display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); } .fdset .fsrow > span { flex:1; } .fdset .fsrow .of { font-size:15px; }
+.fdmain { display:flex; gap:6px; } .fdmain button { flex:1; }
+/* V15.2 Steps milestones */
+.drung { fill:var(--ground, #141615); stroke:color-mix(in oklab, var(--ink) 45%, transparent); stroke-width:1.6; }
+.drung.on { fill:var(--ink); stroke:var(--ink); }
+.dlap2 { fill:none; stroke:color-mix(in oklab, #7cc89a 75%, white); stroke-width:7; stroke-linecap:round; opacity:.9; }
+.msheet { text-align:center; padding:26px 22px 20px; }
+.msheet .mbig { font-size:52px; font-weight:800; line-height:1; color:var(--ink); font-variant-numeric:tabular-nums; margin:8px 0 2px; }
+.msheet .mok { width:58px; height:58px; margin:0 auto 6px; border-radius:50%; display:grid; place-items:center; background:var(--green); color:#fff; font-size:30px; font-weight:800; }
+.msheet .mpts { display:inline-block; margin:12px 0 4px; padding:5px 12px; border-radius:99px; background:color-mix(in oklab, var(--gold, #c9a45c) 18%, transparent); color:var(--gold, #c9a45c); font-weight:700; }
+.msheet .mnext { color:var(--ink-2); margin:8px 0 18px; } .msheet .mnext b { color:var(--ink); }
+.msheet .mlad { display:flex; justify-content:space-between; margin:16px 4px 6px; } .msheet .mlad span { display:flex; flex-direction:column; align-items:center; gap:4px; font-size:11px; color:var(--muted); }
+.msheet .mlad i { width:12px; height:12px; border-radius:50%; border:1.6px solid var(--line-strong); } .msheet .mlad .on i { background:var(--green); border-color:var(--green); } .msheet .mlad .on { color:var(--ink); }
+.msheet .mbtns { display:flex; gap:10px; } .msheet .mbtns .btn, .msheet .mbtns .btn-quiet { flex:1; }
+/* V15.2 Insights: Doer, words, source; a reader */
+.qnb { padding:18px 18px 16px; } .qnb .qbody { display:flex; flex-direction:column; gap:10px; padding:0; } .qnb .qwhoz { padding-right:30px; }
+.qwhoz { display:flex; align-items:center; gap:9px; min-width:0; } .qwhoz b { font-size:14.5px; font-weight:700; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.qwhoz em { font-style:normal; font-size:12px; color:var(--muted); white-space:nowrap; } .qwhoz em::before { content:"\00b7"; margin-right:7px; }
+.qav { flex:none; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; font-style:normal; font-size:11.5px; font-weight:700; letter-spacing:.02em;
+  color:var(--ink); background:color-mix(in oklab, var(--ink) 10%, transparent); }
+.qserif { font-family:var(--display); font-weight:400; font-size:19px; line-height:1.42; color:var(--ink); letter-spacing:-.005em; }
+.qnb .qclamp { -webkit-line-clamp:6; }
+.qsrcl { font-size:12.5px; color:var(--muted); } .qsrcl a { color:var(--ink-2); }
+.qnb .qstar { top:14px; right:12px; }
+.qsx.qfiltb svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; } .qsx.qfiltb.on { color:#e0b04a; }
+.qfilt .qtagrow { flex-wrap:wrap; }
+.qrd { position:fixed; z-index:60; left:50%; transform:translateX(-50%); top:max(14px, env(safe-area-inset-top)); bottom:max(14px, env(safe-area-inset-bottom)); width:min(560px, calc(100% - 20px));
+  display:flex; flex-direction:column; border-radius:22px; background:var(--surface); border:1px solid var(--line); box-shadow:0 24px 60px rgba(0,0,0,.5); overflow:hidden; }
+.qrdh { display:flex; justify-content:space-between; align-items:center; padding:10px 12px 10px 18px; border-bottom:1px solid var(--line); color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums; }
+.qrdi { display:flex; gap:4px; } .qrdi .camb { width:38px; height:38px; } .qrdi .camb svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.7; } .qrdi .camb.on { color:#e0b04a; }
+.qrdb { flex:1; overflow:auto; padding:22px 20px 16px; touch-action:pan-y; } .qwhoz.big .qav { width:38px; height:38px; font-size:13px; } .qwhoz.big b { font-size:16.5px; }
+.qrdt { font-size:22px; margin:18px 0 14px; white-space:pre-wrap; } .qrdm { color:var(--ink-2); font-size:14.5px; line-height:1.5; white-space:pre-wrap; margin:0 0 12px; }
+.qrdby { color:var(--muted); font-size:12.5px; margin:10px 0 18px; }
+.qrdf { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); border-top:1px solid var(--line); }
+.qrdf .btn-quiet { height:42px; padding:0 14px; } .qrdr { display:flex; gap:14px; }
+.qrdb[data-sw="easy"] { box-shadow:inset 0 0 0 2px #5fbf7f; } .qrdb[data-sw="hard"] { box-shadow:inset 0 0 0 2px #e0604a; }
+/*V152CSS*/
 </style>
 </head>
 <body>
@@ -5092,7 +5152,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 
   // Bump this when the file changes, so you can tell at a glance which
   // version a phone is actually running after a deploy.
-  const APP_VERSION = "15.1";
+  const APP_VERSION = "15.2";
 
   /* ---------- tiny helpers ---------------------------------------- */
   const app = document.getElementById("app");
@@ -6620,6 +6680,24 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
         <div class="fdmeals">${F.items.slice().reverse().map((x) => fdCard(x, false, false)).join("")}</div>` : `<p class="nnone">Nothing logged yet.</p>`}
       ${bodyLine ? `<p class="pfbody">${esc(bodyLine)}</p>` : ""}</section>`;
   }
+  // V15.2. Crossing a step milestone: a short celebration, the points, and how far the next one is.
+  function milestoneSheet(m) {
+    if (homePast() || !m || !state.meId) return "";
+    try { if (localStorage.getItem("fhd.t.nomile")) return ""; } catch {}   // tests that aren't about it
+    const goal = stdOf(m, "steps"), x = Number(m.steps) || 0, R = stepRungs(goal), n = R.filter((r) => x >= r).length;
+    const key = "fhd.rung." + state.meId + "." + familyISO();
+    let seen = 0; try { seen = Number(localStorage.getItem(key)) || 0; } catch {}
+    if (n > seen && !state.mile) { state.mile = { n, x, R, from: seen }; try { localStorage.setItem(key, String(n)); } catch {} }
+    const M = state.mile; if (!M) return "";
+    const hit = M.R[M.n - 1], next = M.R[M.n];
+    return `<div class="sheetbg" id="mlBg"></div><div class="stdsheet msheet" role="dialog" aria-label="Milestone reached">
+      <div class="mok" aria-hidden="true">\u2713</div><p class="eyebrow">Milestone ${M.n} of 5</p>
+      <p class="mbig">${num(hit)}</p><p class="hint">steps${M.n === 3 ? ": your goal" : M.n > 3 ? ", past your goal" : ""}</p>
+      <span class="mpts">+${2 * (M.n - M.from)} points</span>
+      <div class="mlad">${M.R.map((r, i) => `<span class="${i < M.n ? "on" : ""}"><i></i>${r >= 1000 ? (Math.round(r / 100) / 10) + "k" : r}</span>`).join("")}</div>
+      <p class="mnext">${next ? `Just <b>${num(next - M.x)}</b> more to ${num(next)}.` : "All five today. That's a big day."}</p>
+      <div class="mbtns"><button type="button" class="btn-quiet" id="mlShare">Share</button><button type="button" class="btn" id="mlOk">Continue</button></div></div>`;
+  }
   function storyEnd() {
     const T = (state.camp || {}).today;
     return `<div class="story stend" role="dialog" aria-label="All caught up">
@@ -6813,6 +6891,11 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     document.querySelectorAll("[data-gotoday]").forEach((el) => el.addEventListener("click", () => { state.allDay = null; state.wkOff = 0; render(); }));
     document.querySelectorAll("[data-alltip]").forEach((el) => el.addEventListener("click", () => toast(el.dataset.alltip, "ok")));   // V13.6: a day's breakdown
     on("recapShare", "click", shareRecap);
+    { const done = () => { state.mile = null; render(); };
+      on("mlOk", "click", done); on("mlBg", "click", done);
+      on("mlShare", "click", async () => { const M = state.mile; if (!M) return; const t = `I just passed ${num(M.R[M.n - 1])} steps today. Milestone ${M.n} of 5.`;
+        try { if (navigator.share) { await navigator.share({ text: t }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+        try { await navigator.clipboard.writeText(t); toast("Copied.", "ok"); } catch {} }); }
     on("myWeekShare", "click", shareMyWeek);
     document.querySelectorAll("[data-jseg]").forEach((el) => el.addEventListener("click", () => { state.jSeg = el.dataset.jseg; render(); }));
     document.querySelectorAll("[data-jh]").forEach((el) => el.addEventListener("click", () => { state.jHabit = el.dataset.jh; render(); }));
@@ -8736,9 +8819,14 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
           const vals = Array.isArray(it.vals) && it.vals.length ? it.vals : null;
           const n = Math.max(1, Number(it.sets) || last.length || 1);
           const sets = [];
+          // V15.2. An exercise you skipped last time starts from the last numbers you ever logged for it, never 0.
+          const kind0 = it.kind || "weight_reps", ever = lastSetsFor(it.exercise, kind0);
+          const zero = (o) => !o || !(Number(o.w) || Number(o.r) || Number(o.d) || Number(o.t));
           for (let i = 0; i < n; i++) {
-            const prev = last[i] || last[last.length - 1] || {};
-            const src = vals ? (vals[i] || vals[vals.length - 1] || {}) : prev;
+            let prev = last[i] || last[last.length - 1] || {};
+            if (zero(prev)) prev = ever[i] || ever[ever.length - 1] || {};
+            let src = vals ? (vals[i] || vals[vals.length - 1] || {}) : prev;
+            if (zero(src)) src = prev;
             const w = Number(src.w) || 0, r = Number(src.r) || 0;
             const d = Number(src.d) || 0, t = Number(src.t) || 0;
             sets.push({ w, r, d, t, on: false, s0: { w, r, d, t },
@@ -9394,7 +9482,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 
     const rows = x.sets.map((s, j) => {
       const cells =
-        kind === "weight_reps"   ? field(s,j,"w","0",units.w) + field(s,j,"r","0","reps")
+        kind === "weight_reps"   ? field(s,j,"w","\u2013",units.w) + field(s,j,"r","\u2013","reps")   // V15.2: a dash, never a made-up 0
       : kind === "duration"      ? field(s,j,"t","0:00","time")
       :                            field(s,j,"d","0",units.d) + field(s,j,"t","0:00","time");
       const pw = prevWords(s, kind);
@@ -10923,7 +11011,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       ${editRowHTML()}
       ${homeDials(m)}
       <button type="button" class="dadd" id="dialAdd">+ Add a dial</button>
-      ${welcomeBack()}${(setTimeout(() => loadCheckin(), 0), "")}`;
+      ${welcomeBack()}${milestoneSheet(m)}${(setTimeout(() => loadCheckin(), 0), "")}`;
 
     return `${head}
       ${body}
@@ -11258,7 +11346,8 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   }
   // V10.4. Your tribe's newest first (the server sends them newest first), then the starter ones.
   // V10.6. Insights › Family: what your tribe learned, in their own words.
-  const familyInsights = () => ((state.quotes || {}).list || []).filter((q) => q.own).map((q) => ({ k: "q" + q.id, id: q.id, t: q.t, a: q.a, s: q.s, m: q.m || "", tp: q.tp || null, p: q.p, pid: q.pid, own: !!q.mine, at: q.at, w: q.w || "", u: q.u || "", r: Array.isArray(q.r) ? q.r : [] }));
+  let qOrder = [];   // V15.2: the list as shown, for the reader's Previous / Next
+  const familyInsights = () => ((state.quotes || {}).list || []).filter((q) => q.own).map((q) => ({ k: "q" + q.id, id: q.id, t: q.t, a: q.a, s: q.s, m: q.m || "", tp: q.tp || null, p: q.p, pid: q.pid, own: !!q.mine, at: q.at, w: q.w || "", u: q.u || "", f: q.f || "", r: Array.isArray(q.r) ? q.r : [] }));
   // A steady shuffle for the day, so the scroll isn't the same order each visit.
   // V13.7. Search helpers: one plain form of every word (lowercase, no accents or
   // punctuation, a light plural/-ing trim), then a score per note.
@@ -11874,18 +11963,43 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   // when, and Edit / Delete (yours) or Remove for me (anyone else's).
   const qTagSel = () => state.qTags instanceof Set ? state.qTags : (state.qTags = new Set());
   // V13.3. One insight card, the same in the Insights feed and Evidence's \u2605 pile.
+  // V15.2. A card is the Doer, the words and where they're from. Tap it to read; swipe it to review.
+  const qInit = (who) => String(who || "?").trim().split(/\s+/).slice(0, 2).map((w) => (w[0] || "").toUpperCase()).join("") || "?";
+  const qWho = (q) => q.w || firstName({ name: q.a || "" });
+  const qCat = (q) => { const T = topicOf(q.tp); return (T && T.name) || tagList(q.p)[0] || ""; };
+  const qSrcLine = (q) => [q.s, q.f].filter(Boolean).join(" \u00b7 ");
   function insightCard(q) {
-    const Q = state.quotes || {}, saved = new Set(Q.saved || []), key = q.k, op = state.qOpen === key, sv = saved.has(q.k), T = topicOf(q.tp);
+    const Q = state.quotes || {}, saved = new Set(Q.saved || []), key = q.k, sv = saved.has(q.k);
     if (state.qEdit && state.qEdit.id === q.id) return `<article class="qcard sp qfam qedit"><div class="qnote">${noteFields("qe", state.qEdit)}</div></article>`;
-    // V13.4. The author on top (the Doer, else who wrote it); the words as they
-    // were written, line breaks kept, ten lines then \u2026; tap for the rest.
-    // \u2606 saves in one tap. Edit holds Delete; anyone else's note has \u22ef.
-    const who = q.w || firstName({ name: q.a || "" }), url = safeUrl(q.u);
-    return `<article class="qcard sp qfam qclean${op ? " open" : ""}" data-qk="${key}" data-qid="${q.id}"><button type="button" class="qbody" data-qopen="${key}" aria-expanded="${op}">
-        ${who ? `<b class="qsrc">${esc(who)}</b>` : ""}<span class="qt${op ? "" : " qclamp"}">${esc(String(q.t || "").trim())}</span>${!op && q.r.length ? `<span class="qrc">\u{1F4AC} ${q.r.length} add-on${q.r.length === 1 ? "" : "s"}</span>` : ""}${op ? `<span class="qx">${q.m ? `<span class="qxr"><small>More notes</small><span class="qxm">${esc(q.m)}</span></span>` : ""}<span class="qmeta">${esc([q.s, T && T.name, tagList(q.p)[0], q.w ? (q.own ? "added by you" : "added by " + firstName({ name: q.a || "" })) : ""].filter(Boolean).join(" \u00b7 "))}</span></span>` : ""}</button>
-      <button type="button" class="qstar${sv ? " on" : ""}" data-qsave="${q.k}" aria-pressed="${sv}" aria-label="${sv ? "Saved to Learn: tap to unsave" : "Save to Learn for review"}">${sv ? "\u2605" : "\u2606"}</button>
-      ${op ? `<div class="qfbar"><span class="qrd"><button type="button" class="linkbtn qhard" data-qread="${key}|hard">Hard</button><button type="button" class="linkbtn qeasy" data-qread="${key}|easy">Easy</button></span>${url ? `<a class="linkbtn qlink" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Source \u2197</a>` : ""}${q.own ? `<button type="button" class="linkbtn" data-qedit="${q.id}">Edit</button>` : ""}<button type="button" class="linkbtn qarch" data-qhide="${q.id}">Archive</button></div>
-      ${qThread(q)}` : ""}</article>`;
+    const who = qWho(q), cat = qCat(q), src = qSrcLine(q);
+    return `<article class="qcard qnb" data-qk="${key}" data-qid="${q.id}"><button type="button" class="qbody" data-qopen="${key}" aria-label="Read ${esc(who || "this")}">
+        <span class="qwhoz"><i class="qav" aria-hidden="true">${esc(qInit(who))}</i><b class="qsrc">${esc(who || "Unknown")}</b>${cat ? `<em>${esc(cat)}</em>` : ""}</span>
+        <span class="qt qserif qclamp">${esc(String(q.t || "").trim())}</span>
+        ${src ? `<span class="qsrcl">${esc(src)}</span>` : ""}</button>
+      <button type="button" class="qstar${sv ? " on" : ""}" data-qsave="${q.k}" aria-pressed="${sv}" aria-label="${sv ? "Saved: tap to unsave" : "Save"}">${sv ? "\u2605" : "\u2606"}</button></article>`;
+  }
+  // The reader: one card at a time, Previous / Next, swipe for Easy / Hard.
+  function qReader() {
+    const R = state.qRd; if (!R) return "";
+    const all = familyInsights(), q = all.find((x) => x.k === R.keys[R.i]);
+    if (!q) return "";
+    const Q = state.quotes || {}, sv = new Set(Q.saved || []).has(q.k), who = qWho(q), cat = qCat(q), url = safeUrl(q.u), src = qSrcLine(q);
+    return `<div class="sheetbg" id="qrdBg"></div><div class="qrd" role="dialog" aria-label="Insight">
+      <header class="qrdh"><span>${num(R.i + 1)} of ${num(R.keys.length)}</span><span class="qrdi">
+        <button type="button" class="camb" id="qrdCopy" aria-label="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+        <button type="button" class="camb${sv ? " on" : ""}" data-qsave="${q.k}" aria-pressed="${sv}" aria-label="${sv ? "Saved" : "Save"}">${sv ? "\u2605" : "\u2606"}</button>
+        <button type="button" class="camb" id="qrdX" aria-label="Close">\u2715</button></span></header>
+      <div class="qrdb" id="qrdCard" data-qk="${q.k}">
+        <p class="qwhoz big"><i class="qav" aria-hidden="true">${esc(qInit(who))}</i><b>${esc(who || "Unknown")}</b>${cat ? `<em>${esc(cat)}</em>` : ""}</p>
+        <p class="qt qserif qrdt">${esc(String(q.t || "").trim())}</p>
+        ${q.m ? `<p class="qrdm">${esc(q.m)}</p>` : ""}
+        ${src || url ? `<p class="qsrcl">${esc(src)}${url ? `${src ? " \u00b7 " : ""}<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Open source \u2197</a>` : ""}</p>` : ""}
+        <p class="qrdby">${[q.w ? (q.own ? "Added by you" : "Added by " + esc(firstName({ name: q.a || "" }))) : "", q.own ? `<button type="button" class="linkbtn" data-qedit="${q.id}">Edit</button>` : "", `<button type="button" class="linkbtn qarch" data-qhide="${q.id}">Archive</button>`].filter(Boolean).join(" \u00b7 ")}</p>
+        <p class="nday">Notes</p>${qThread(q)}
+      </div>
+      <footer class="qrdf"><button type="button" class="btn-quiet" id="qrdPrev" ${R.i ? "" : "disabled"}>\u2190 Previous</button>
+        <span class="qrdr"><button type="button" class="linkbtn qhard" data-qread="${q.k}|hard">Hard</button><button type="button" class="linkbtn qeasy" data-qread="${q.k}|easy">Easy</button></span>
+        <button type="button" class="btn-quiet" id="qrdNext" ${R.i < R.keys.length - 1 ? "" : "disabled"}>Next \u2192</button></footer></div>`;
   }
   // V13.7. Add on: under an open note, everyone's short replies, oldest first, and a box to add yours.
   function qThread(q) {
@@ -11946,8 +12060,10 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     if (QF === "review") { const g0 = state.qRevG && revGroups.some(([g]) => g === state.qRevG) ? state.qRevG : ""; xs = state.qRevG === "s:" ? [] : g0 ? dueAll.filter((q) => revKey(q) === g0) : dueAll; }
     const browse = !toks.length && !QF, unread = xs.filter((q) => !RD[q.k]), readN = xs.length - unread.length;
     const fresh = unread.filter((q) => Date.parse(q.at || 0) > cut).sort((a, b) => Date.parse(b.at || 0) - Date.parse(a.at || 0));
-    const seq = !browse ? xs : fresh.concat(seedShuffle(unread.filter((q) => !fresh.includes(q)), qSeed()));
-    const progress = QF === "trash" || QF === "review" || QF === "studies" || !xs.length ? "" : `<p class="qprog" aria-live="polite"><b>${num(readN)}</b> of ${num(xs.length)} read</p>`;
+    let seq = !browse ? xs : fresh.concat(seedShuffle(unread.filter((q) => !fresh.includes(q)), qSeed()));
+    if (state.qShufN && !toks.length && QF !== "trash") seq = seedShuffle(seq, qSeed() + state.qShufN * 7919);   // V15.2: Shuffle
+    qOrder = seq.map((q) => q.k);
+    const progress = true ? "" : `<p class="qprog" aria-live="polite"><b>${num(readN)}</b> of ${num(xs.length)} read</p>`;
     const revHead = QF !== "review" ? "" : `<div class="qrevg" role="group" aria-label="Review by topic"><button type="button" class="qc" data-qrevg="" aria-pressed="${!state.qRevG || (state.qRevG !== "s:" && !revGroups.some(([g]) => g === state.qRevG))}">All <small>${num(dueAll.length + studDue.length)}</small></button>${studDue.length ? `<button type="button" class="qc" data-qrevg="s:" aria-pressed="${state.qRevG === "s:"}">Studies <small>${num(studDue.length)}</small></button>` : ""}${revGroups.map(([g, n0]) => `<button type="button" class="qc" data-qrevg="${esc(g)}" aria-pressed="${state.qRevG === g}">${esc(revName(g))} <small>${num(n0)}</small></button>`).join("")}</div>`;
     const TR = (Q && Q.trash) || [];
     const lim = state.qLim || 15, all2 = QF === "trash" ? TR.map(trashCard) : seq.map(insightCard);
@@ -11975,7 +12091,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     const revG0 = QF === "review" && state.qRevG && (state.qRevG === "s:" || revGroups.some(([g]) => g === state.qRevG)) ? state.qRevG : "";
     const studRev = QF === "review" && studDue.length && (!revG0 || revG0 === "s:") ? `${revG0 ? "" : `<p class="qlibcat qrevst">Studies <small>${studDue.length}</small></p>`}${studDue.map((x) => studyCard(x, false)).join("")}` : "";
     const starTop = QF === "saved" ? ((C0 && C0.library) || []).filter((x) => x.saved && (x.kind || "study") === "study").map((x) => studyCard(x, false)).join("") : "";
-    const studyLead = !QF && !qq && !state.qExact && !sel.size && !who && C0 && C0.today && !RD["l" + C0.today.id] ? studyCard(Object.assign({}, ((C0.library || []).find((x) => String(x.id) === String(C0.today.id)) || {}), C0.today), true) : "";
+    const studyLead = false ? studyCard(Object.assign({}, ((C0.library || []).find((x) => String(x.id) === String(C0.today.id)) || {}), C0.today), true) : "";
     // Suggestions while you type: Doers, topics and books whose names match.
     const sugg = qq && !QX ? (() => { const nq = searchNorm(qq), hit = (name) => { const n0 = searchNorm(name); return n0 && (n0.startsWith(nq) || n0.includes(" " + nq)); }, out = [];
       const cnt = (f) => all.filter(f).length;
@@ -11983,7 +12099,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       (topics || []).filter((t) => hit(t.name)).slice(0, 2).forEach((t) => out.push(["topic", t.id, t.name, cnt((q) => String(q.tp) === String(t.id))]));
       [...new Set(all.map((q) => q.s).filter(Boolean))].filter(hit).slice(0, 2).forEach((b) => out.push(["book", b, b, cnt((q) => q.s === b)]));
       return out.filter((x) => x[3] > 0).slice(0, 5); })() : [];
-    const search = `<div class="qsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>${QX ? `<button type="button" class="qxchip" id="qExactX" aria-label="Clear ${esc(QX.label)}">${esc(QX.label)} <i aria-hidden="true">\u2715</i></button>` : `<input class="field" id="qSearch" type="search" maxlength="80" autocomplete="off" enterkeyhint="search" placeholder="Search insights" value="${esc(state.qQ || "")}" aria-label="Search notes">${qq ? `<button type="button" class="qsx" id="qSearchX" aria-label="Clear search">\u2715</button>` : ""}`}</div>
+    const search = `<div class="qsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>${QX ? `<button type="button" class="qxchip" id="qExactX" aria-label="Clear ${esc(QX.label)}">${esc(QX.label)} <i aria-hidden="true">\u2715</i></button>` : `<input class="field" id="qSearch" type="search" maxlength="80" autocomplete="off" enterkeyhint="search" placeholder="Search insights" value="${esc(state.qQ || "")}" aria-label="Search notes">${qq ? `<button type="button" class="qsx" id="qSearchX" aria-label="Clear search">\u2715</button>` : `<button type="button" class="qsx qfiltb${sel.size ? " on" : ""}" id="qFiltOpen" aria-label="Filter by tag${sel.size ? ", on" : ""}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg></button>`}`}</div>
       ${sugg.length ? `<div class="qsugg" role="listbox" aria-label="Suggestions">${sugg.map(([kind, v, label, n]) => `<button type="button" class="qsg" data-qsg="${kind}|${esc(String(v))}|${esc(label)}"><small>${kind === "doer" ? "Doer" : kind === "topic" ? "Topic" : "Book"}</small><b>${esc(label)}</b><em>${n}</em></button>`).join("")}</div>` : ""}${QX ? `<p class="qmine">${xs.length} note${xs.length === 1 ? "" : "s"}</p>` : qq ? `<p class="qmine">${qMiss ? "No note has all those words. Try fewer." : `${xs.length} note${xs.length === 1 ? "" : "s"}, best match first`}</p>` : ""}`;
     // V14.6. Insights \u203a opens the Library: every study, who wrote what, and what you archived.
     const whoChip = who ? (() => { const w0 = writers.find((q) => q.pid === who); return w0 ? `<button type="button" class="qxchip qwhochip" data-qwho="${who}" aria-label="Clear ${esc(w0.a)}">${who === state.meId ? "You" : esc(firstName({ name: w0.a }))} <i aria-hidden="true">\u2715</i></button>` : ""; })() : "";
@@ -11996,26 +12112,29 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 </div></div>`; })();
     // V14.7. Three line icons beside the search: Studies, Review (with what's due), Saved. The one you're in is filled and underlined.
     const dueN = dueAll.length + studDue.length;
-    const icons = `<div class="qicons2" role="group" aria-label="Studies, review and saved">
+    const icons = `<div class="qicons2" role="group" aria-label="Shuffle, studies, review and saved">
+      <button type="button" class="qsym2" id="qShuf" aria-label="Shuffle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3.5c2 0 3 1 4.2 3l1.6 3c1.2 2 2.2 3 4.2 3H20M4 17h3.5c1.4 0 2.3-.5 3.1-1.4M14.4 8.4c.8-.9 1.7-1.4 3.1-1.4H20M17.5 4.5 20 7l-2.5 2.5M17.5 14.5 20 17l-2.5 2.5"/></svg></button>
       <button type="button" class="qsym2" data-qf="studies" aria-pressed="${QF === "studies"}" aria-label="Studies${studUnread.length ? `, ${studUnread.length} new` : ""}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="qfill" d="M12 6.5C10.2 5 7.6 4.4 4 4.6v13c3.6-.2 6.2.4 8 1.9 1.8-1.5 4.4-2.1 8-1.9v-13c-3.6-.2-6.2.4-8 1.9z"/><path d="M12 6.5v13"/></svg></button>
       <button type="button" class="qsym2" data-qf="review" aria-pressed="${QF === "review"}" aria-label="Review${dueN ? `, ${dueN} due` : ""}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="qfill" x="5" y="3.5" width="14" height="17" rx="2.4"/><path d="M9 10.2a3.2 3.2 0 1 1 1.1 2.4M9 13.6v-3h3"/></svg>${dueN ? `<i class="qbadge">${dueN > 99 ? "99+" : dueN}</i>` : ""}</button>
       <button type="button" class="qsym2" data-qf="saved" aria-pressed="${QF === "saved"}" aria-label="Saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="qfill" d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.6L12 16.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></svg></button></div>`;
     return `<div class="qsrow">${search}${icons}</div>${whoChip ? `<div class="qwhorow">${whoChip}</div>` : ""}
-      <div class="qtagrow2"><div class="qchips qtop qtagrow" role="group" aria-label="Tags">${FAM_TAGS.map((f) => tagChip(f, f)).join("")}</div>
-</div>
-      ${(() => { const T = topics.filter((t) => sel.has(t.f)); return T.length ? `<div class="qchips qtprow" role="group" aria-label="Topics">${T.map((t) => tagChip("t:" + t.id, t.name)).join("")}</div>` : ""; })()}
+      ${sel.size ? `<div class="qwhorow">${[...sel].map((v) => `<button type="button" class="qxchip" ${v.startsWith("t:") ? `data-qtp="${v.slice(2)}"` : `data-qf="${esc(v)}"`}>${esc(v.startsWith("t:") ? ((topicOf(v.slice(2)) || {}).name || "Topic") : v)} <i aria-hidden="true">\u2715</i></button>`).join("")}</div>` : ""}
+      ${state.qFilt ? `<div class="sheetbg" id="qFiltBg"></div><div class="stdsheet qfilt" role="dialog" aria-label="Filter"><header class="fdsh"><b>Filter</b><button type="button" class="stx" id="qFiltX" aria-label="Close">\u2715</button></header>
+        <div class="qchips qtop qtagrow" role="group" aria-label="Tags">${FAM_TAGS.map((f) => tagChip(f, f)).join("")}</div>
+        ${(() => { const T = topics.filter((t) => sel.has(t.f)); return T.length ? `<p class="nday">Topics</p><div class="qchips qtprow" role="group" aria-label="Topics">${T.map((t) => tagChip("t:" + t.id, t.name)).join("")}</div>` : ""; })()}
+        <div class="stdbtns"><button type="button" class="btn" id="qFiltDone">Done</button></div></div>` : ""}
       ${false ? (TS && "t:" + TS.id === selTp[0] ? `<div class="qtpedit"><input class="field" id="tpName" maxlength="30" value="${esc(TS.name)}" aria-label="Topic name"><button type="button" class="linkbtn" id="tpSave">Save</button><button type="button" class="linkbtn gdel" id="tpDel">Delete</button><button type="button" class="linkbtn" id="tpX">Cancel</button></div>`
         : `<p class="qtpown"><button type="button" class="linkbtn" id="tpEd">Rename or delete this topic</button></p>`) : ""}
       ${QF === "trash" ? `<p class="qarchh"><button type="button" class="linkbtn" data-qf="trash">\u2039 Archived</button></p>` : ""}${revHead}${progress}<div class="qlist">${studAll}${starTop}${studyLead}${out.join("")}${studRev}</div>
       ${endBlock}
-      <button type="button" class="qfab" id="qFab" aria-label="Add an insight">+</button>${lib}`;
+      <button type="button" class="qfab" id="qFab" aria-label="Add an insight">+</button>${lib}${qReader()}`;
   }
   // "Quote. — Author, Source" blocks, a blank line apart.
   function wireQuotes() {
     document.querySelectorAll("[data-qfmt]").forEach((el) => el.addEventListener("click", () => { state.qFmt = state.qFmt === el.dataset.qfmt ? "" : el.dataset.qfmt; state.qOpen = null; state.qN = 15; state.qRounds = 1; render(); }));
     document.querySelectorAll("[data-qseg]").forEach((el) => el.addEventListener("click", () => { state.qSeg = el.dataset.qseg; try { localStorage.setItem("fhd.qseg", state.qSeg); } catch {}
       state.qOpen = null; state.qN = 15; state.qRounds = 1; state.qFilter = ""; state.qWho = ""; render(); }));
-    document.querySelectorAll("[data-qedit]").forEach((el) => el.addEventListener("click", () => {
+    document.querySelectorAll("[data-qedit]").forEach((el) => el.addEventListener("click", () => { state.qRd = null;
       const q = familyInsights().find((x) => String(x.id) === el.dataset.qedit); if (!q) return;
       state.qEdit = { id: q.id, t: q.t, tag: tagList(q.p).join(","), src: q.s || "", who: q.w || "", url: q.u || "", more: q.m || "", tp: q.tp ? String(q.tp) : null, tp0: q.tp || null }; render(); document.getElementById("qeText")?.focus(); }));
     { const qs = document.getElementById("qSearch"); if (qs) { let t0 = null;
@@ -12041,7 +12160,29 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       if (v === "saved" || v === "trash" || v === "studies" || v === "review") state.qFilter = state.qFilter === v ? "" : v; else { const S0 = qTagSel();
         const was = S0.has(v); S0.clear(); if (!was) S0.add(v); }   // V13.6: a tag shows all its topics; one tag at a time
       state.qOpen = null; state.qLim = 15; state.qOld = false; state.tpEdit = null; render(); }));
-    document.querySelectorAll("[data-qopen]").forEach((el) => el.addEventListener("click", () => { const k = el.dataset.qopen, was = state.qOpen === k, card = el.closest(".qcard, .evline"), t0 = card ? card.getBoundingClientRect().top : 0;
+    // V15.2. A card opens the reader, holding the list as it was so Previous / Next stay put.
+    document.querySelectorAll(".qnb [data-qopen]").forEach((el) => el.addEventListener("click", () => { const k = el.dataset.qopen, keys = qOrder.includes(k) ? qOrder.slice() : [k];
+      state.qRd = { keys, i: Math.max(0, keys.indexOf(k)) }; render(); }));
+    const rdGo = (d) => { const R = state.qRd; if (!R) return; const ni = R.i + d; if (ni < 0) return; if (ni >= R.keys.length) { state.qRd = null; render(); toast("\u2713 That's the last one here.", "ok"); return; } R.i = ni; render(); };
+    on("qrdX", "click", () => { state.qRd = null; render(); }); on("qrdBg", "click", () => { state.qRd = null; render(); });
+    on("qrdPrev", "click", () => rdGo(-1)); on("qrdNext", "click", () => rdGo(1));
+    on("qrdCopy", "click", async () => { const R = state.qRd, q = R && familyInsights().find((x) => x.k === R.keys[R.i]); if (!q) return;
+      const t = `\u201c${String(q.t || "").trim()}\u201d${qWho(q) ? ` \u2014 ${qWho(q)}` : ""}${q.s ? `, ${q.s}` : ""}`;
+      try { await navigator.clipboard.writeText(t); toast("Copied.", "ok"); } catch { toast("Couldn't copy here.", "bad"); } });
+    { const c = document.getElementById("qrdCard"); if (c) { let x0 = null, y0 = 0, dx = 0, mode = "";
+      c.addEventListener("touchstart", (e) => { if (e.target.closest("input, textarea, a, button")) { x0 = null; return; } const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; dx = 0; mode = ""; }, { passive: true });
+      c.addEventListener("touchmove", (e) => { if (x0 === null) return; const t = e.touches[0], ddx = t.clientX - x0, ddy = t.clientY - y0;
+        if (!mode) { if (Math.abs(ddx) > 12 && Math.abs(ddx) > Math.abs(ddy) * 1.4) mode = "x"; else if (Math.abs(ddy) > 12) { mode = "y"; return; } else return; }
+        if (mode !== "x") return; e.preventDefault(); dx = ddx; c.style.transition = "none"; c.style.transform = `translateX(${dx}px) rotate(${dx / 40}deg)`; c.dataset.sw = dx > 0 ? "easy" : "hard"; }, { passive: false });
+      const end = () => { if (x0 === null) return; x0 = null; if (mode !== "x") return; c.style.transition = "transform .2s ease, opacity .2s ease";
+        if (Math.abs(dx) < 96) { c.style.transform = ""; delete c.dataset.sw; return; }
+        const dir = dx > 0 ? 1 : -1; c.style.transform = `translateX(${dir * innerWidth}px)`; c.style.opacity = "0";
+        setTimeout(() => { qReadAct(c.dataset.qk, dir > 0 ? "easy" : "hard"); rdGo(1); }, 180); };
+      c.addEventListener("touchend", end, { passive: true }); c.addEventListener("touchcancel", end, { passive: true }); } }
+    on("qFiltOpen", "click", () => { state.qFilt = true; render(); });
+    const fx = () => { state.qFilt = false; render(); }; on("qFiltX", "click", fx); on("qFiltBg", "click", fx); on("qFiltDone", "click", fx);
+    on("qShuf", "click", () => { state.qShufN = (state.qShufN || 0) + 1; state.qLim = 15; render(); window.scrollTo(0, 0); });
+    document.querySelectorAll(":not(.qnb) > [data-qopen]").forEach((el) => el.addEventListener("click", () => { const k = el.dataset.qopen, was = state.qOpen === k, card = el.closest(".qcard, .evline"), t0 = card ? card.getBoundingClientRect().top : 0;
       state.qOpen = was ? null : k; state.qMenu = null; render();
       // V13.5. Closing a long note puts its top back where it was, so you never lose your place.
       if (was) { const c2 = document.querySelector(`[data-qopen="${k}"]`), c = c2 && c2.closest(".qcard, .evline"); if (c) { const d = c.getBoundingClientRect().top - t0; if (Math.abs(d) > 1) window.scrollBy(0, d); } } }));
@@ -12104,8 +12245,8 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
         c.style.transform = `translateX(${dir * innerWidth}px)`; c.style.opacity = "0";
         setTimeout(() => qReadAct(c.dataset.qk, dir > 0 ? "easy" : "hard"), 200); };   // V14.5: right = Easy, left = Hard
       c.addEventListener("touchend", end, { passive: true }); c.addEventListener("touchcancel", end, { passive: true }); });
-    document.querySelectorAll("[data-qhide]").forEach((el) => el.addEventListener("click", () => { state.qOpen = null; qArchive(el.dataset.qhide); }));
-    document.querySelectorAll("[data-qread]").forEach((el) => el.addEventListener("click", () => { const [k, a0] = el.dataset.qread.split("|"); state.qOpen = null; qReadAct(k, a0); }));
+    document.querySelectorAll("[data-qhide]").forEach((el) => el.addEventListener("click", () => { state.qOpen = null; state.qRd = null; qArchive(el.dataset.qhide); }));
+    document.querySelectorAll("[data-qread]").forEach((el) => el.addEventListener("click", () => { const [k, a0] = el.dataset.qread.split("|"); state.qOpen = null; qReadAct(k, a0); if (state.qRd) rdGo(1); }));
     document.querySelectorAll("[data-qrevg]").forEach((el) => el.addEventListener("click", () => { state.qRevG = el.dataset.qrevg; state.qLim = 15; render(); }));
     // V13.7. Add on: send with \u2191 or Return; your own can be deleted.
     const qrSend = async (id) => { const f = document.getElementById("qr_" + id); const t = ((f && f.value) || "").trim(); if (!t) return;
@@ -12809,6 +12950,8 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   const dialColor = (pct) => pct === null || pct === undefined ? "var(--line-strong)"
     : pct >= 100 ? "var(--green)"
     : `hsl(${Math.round(Math.max(0, Math.min(99, pct)) * 1.02)} 64% 56%)`;
+  // V15.2. Five step milestones around your goal, rounded to 500 (the server counts the same).
+  const stepRungs = (goal) => [0.5, 0.75, 1, 1.25, 1.5].map((f) => Math.max(500, Math.round(goal * f / 500) * 500));
   function dialRing(pct) {
     const f = pct === null || pct === undefined ? 0 : Math.max(0, Math.min(100, pct)) / 100;
     return `<svg class="dring" viewBox="0 0 120 120" aria-hidden="true">
@@ -13466,6 +13609,12 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     const go = (page) => clone ? "" : `data-go="${page}"`;
     const page = k === "goals" ? "goals" : k === "tasks" ? "tasks" : k;
     let ring = dialRing(k === "tasks" ? 0 : pct), centre = "", extra = "";
+    // V15.2. The milestone ladder sits on the Steps ring: 50% and 75% of your goal, the goal,
+    // then (a second lap) 125% and 150%. Each one reached is filled.
+    if (k === "steps" && std > 0) { const R = stepRungs(std), x = Number(v) || 0, lap2 = x >= std;
+      const dots = (lap2 ? [[R[3], 0.25], [R[4], 0.5]] : [[R[0], 0.5], [R[1], 0.75]]).map(([rv, f]) => { const a = 2 * Math.PI * f;
+        return `<circle cx="${(60 + 52 * Math.cos(a)).toFixed(1)}" cy="${(60 + 52 * Math.sin(a)).toFixed(1)}" r="3.8" class="drung${x >= rv ? " on" : ""}"><title>${num(rv)}</title></circle>`; }).join("");
+      ring = ring.replace("</svg>", `${lap2 ? `<circle cx="60" cy="60" r="52" class="dlap2" stroke-dasharray="${DIAL_C}" stroke-dashoffset="${(DIAL_C * (1 - Math.min(1, (x - std) / std))).toFixed(2)}"></circle>` : ""}${dots}</svg>`); }
 
     if (k === "work") {
       if (!state.work) loadWorkLocal();
@@ -15322,57 +15471,77 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
           ${U ? `<select class="field fdunit" data-fdunit="${x.id}" aria-label="Unit">${U.map(([t]) => `<option${t === x.unit ? " selected" : ""}>${esc(t)}</option>`).join("")}</select>` : `<span class="fdu">${esc(x.unit)}</span>`}</div>
         <div class="fdbtns"><button type="button" class="linkbtn" data-fdsave="${x.id}">\u2606 Save meal</button><button type="button" class="linkbtn gdel" data-fddel="${x.id}">Delete</button></div></div>` : ""}</article>`;
   }
+  // V15.2. Food from first principles: one number (calories left), one button (+ Add food).
+  const fdGoals = (m) => { const goal = stdOf(m, "kcal");
+    return { goal, p: stdOf(m, "macros"), c: stdOf(m, "carbs") > 0 ? stdOf(m, "carbs") : Math.round(goal * 0.55 / 4 / 5) * 5, f: stdOf(m, "fat") > 0 ? stdOf(m, "fat") : Math.round(goal * 0.3 / 9 / 5) * 5 }; };
   function foodTop(D) {
     const F = state.food, day = D.day || todayISO(), m = me() || {};
     if (!F || F.day !== day || (!F.busy && Date.now() - (F.at || 0) > 30000)) setTimeout(() => loadFood(day), 0);
     if (!F || F.day !== day || !F.items) return `<section class="card fdtop"><p class="hint">Loading\u2026</p></section>`;
-    const [ek, ep, ec, ef] = fdSum(F.items), T = F.typed || {};
-    const eaten = T.kcal != null ? Number(T.kcal) : ek, P0 = T.protein_g != null ? Number(T.protein_g) : ep, C0 = T.carbs_g != null ? Number(T.carbs_g) : ec, F0 = T.fat_g != null ? Number(T.fat_g) : ef;
-    const goal = stdOf(m, "kcal"), B = F.burned || {}, burned = Number(B.total) || 0, budget = goal + burned, left = budget - eaten;
-    // carbs and fat you haven't set come from your calorie goal (55% and 30%, the middle of the Institute of Medicine's ranges)
-    const gP = stdOf(m, "macros"), gC = stdOf(m, "carbs") > 0 ? stdOf(m, "carbs") : Math.round(goal * 0.55 / 4 / 5) * 5, gF = stdOf(m, "fat") > 0 ? stdOf(m, "fat") : Math.round(goal * 0.3 / 9 / 5) * 5, hasGoal = m.kcal_target !== null && m.kcal_target !== undefined && m.kcal_target !== "";
-    const mac = (v, g, lab, col) => `<div class="fdm">${fdRing(g > 0 ? v / g : 0, col, 46)}<span><b>${fdG(v)}</b><small>/${fdN(g)}g</small></span><em>${lab}</em></div>`;
-    const typed = Object.keys(T).length;
+    const [ek, ep, ec, ef] = fdSum(F.items), G = fdGoals(m), B = F.burned || {}, burned = Number(B.total) || 0;
+    const budget = G.goal + burned, left = budget - ek, over = left < 0;
+    const bar = (v, g, lab, col) => `<div class="fdbar"><span><b>${lab}</b><em>${fdG(v)}<small> / ${fdN(g)} g</small></em></span><i><i style="width:${g > 0 ? Math.min(100, v / g * 100).toFixed(1) : 0}%;background:${col}"></i></i></div>`;
     return `<section class="card fdtop" id="fdTop">
-        <div class="fdhead"><div class="fdleft"><b class="fdbig${left < 0 ? " over" : ""}">${fdN(Math.abs(left))}</b><span>${left < 0 ? "Calories over" : "Calories left"}</span></div>
-          ${fdRing(budget > 0 ? eaten / budget : 0, left < 0 ? "#e0604a" : "#5fbf7f", 92, `<text x="46" y="51" class="fdrt">${budget > 0 ? Math.round(eaten / budget * 100) : 0}%</text>`)}</div>
-        <button type="button" class="fdeq" id="fdBurnT" aria-expanded="${!!D.fdb}"><span>Goal <b>${fdN(goal)}</b></span><span>\u2212 Eaten <b>${fdN(eaten)}</b></span><span>+ Burned <b>${fdN(burned)}</b></span></button>
+        <button type="button" class="fdgear" id="fdSet" aria-label="Food goals"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+        <div class="fdcen">${fdRing(budget > 0 ? ek / budget : 0, over ? "#e0604a" : "#5fbf7f", 188)}
+          <div class="fdin"><b class="fdbig${over ? " over" : ""}">${fdN(Math.abs(left))}</b><span>${over ? "over" : "left"}</span></div></div>
+        <p class="fdsub">Eaten <b>${fdN(ek)}</b> \u00b7 <button type="button" class="fdbt" id="fdBurnT" aria-expanded="${!!D.fdb}">Burned <b>${fdN(burned)}</b></button></p>
         ${D.fdb ? `<div class="fdburn"><p><span>${fdN(B.steps)} steps</span><b>${fdN(B.steps_kcal)}</b></p>${(B.work || []).map((w) => `<p><span>${esc(w.label)} \u00b7 ${w.min} min</span><b>${fdN(w.kcal)}</b></p>`).join("")}
-          <small>Beyond a sitting day, at ${fdG(B.kg)} kg. Your goal is set for a sitting day, so this is added back once. Estimates.</small></div>` : ""}
-        ${hasGoal ? "" : `<button type="button" class="linkbtn fdset" id="fdSetGoal">Set your calorie goal \u203a</button>`}
-        <div class="fdmacs">${mac(P0, gP, "Protein", "#e07a5f")}${mac(C0, gC, "Carbs", "#e0b04a")}${mac(F0, gF, "Fat", "#5b8def")}</div>
-        <div class="fdacts"><button type="button" class="btn fdgo" id="fdSearch">Search food</button><button type="button" class="btn-quiet fdgo2" id="fdQuick">Quick add</button><button type="button" class="btn-quiet fdgo2" id="fdSaved">Saved${(F.saved || []).length ? ` <small>${F.saved.length}</small>` : ""}</button></div>
-        ${typed ? `<p class="fdtyped">You typed a total for ${Object.keys(T).map((k) => ({ kcal: "calories", protein_g: "protein", carbs_g: "carbs", fat_g: "fat" })[k]).join(", ")}; it counts instead of your meals (${fdN(ek)} kcal). <button type="button" class="linkbtn" id="fdUseMeals">Use meals</button></p>` : ""}
+          <small>Goal ${fdN(G.goal)} + burned ${fdN(burned)} \u2212 eaten ${fdN(ek)}. Burned is what moving added beyond a sitting day, at ${fdG(B.kg)} kg: an estimate.</small></div>` : ""}
+        <div class="fdbars">${bar(ep, G.p, "Protein", "#e07a5f")}${bar(ec, G.c, "Carbs", "#e0b04a")}${bar(ef, G.f, "Fat", "#5b8def")}</div>
       </section>
-      <section class="fdmeals" aria-label="Today's food">${F.items.length ? F.items.slice().reverse().map((x) => fdCard(x, true, D.fdo === x.id)).join("") : `<p class="nnone fdnone">Nothing logged ${day === todayISO() ? "today" : "this day"}. Search a food, or quick add calories.</p>`}</section>
-      ${foodSheet(D)}`;
+      <button type="button" class="btn fdadd" id="fdAdd">+ Add food</button>
+      <section class="fdmeals" aria-label="Foods">${F.items.length ? F.items.slice().reverse().map((x) => fdCard(x, true, D.fdo === x.id)).join("") : `<p class="nnone fdnone">Nothing logged ${day === todayISO() ? "today" : "this day"}.</p>`}</section>
+      ${foodSheet(D)}${foodSettings(D)}`;
   }
-  // Search, Quick add and Saved share one sheet.
+  // The usual portion: the database's own (1 banana, 1 serving), else 100 g.
+  const fdDefault = (base) => { const U = fdUnits(base) || [["100 g", 100]]; return U.find((u) => u[0] !== "g" && u[0] !== "100 g") || U.find((u) => u[0] === "100 g") || U[0]; };
   function foodSheet(D) {
     const S = D.fds; if (!S) return "";
-    const F = state.food || {};
-    let body = "";
-    if (S.kind === "quick") body = `<p class="eyebrow">Quick add</p>
-        <input class="field" id="fqName" maxlength="120" placeholder="What (optional)" value="${esc(S.name || "")}" aria-label="What">
-        <div class="fqrow"><label><span>Calories</span><input class="field" id="fqK" inputmode="numeric" value="${esc(S.k || "")}" placeholder="0"></label>
-          <label><span>Protein g</span><input class="field" id="fqP" inputmode="decimal" value="${esc(S.p || "")}" placeholder="0"></label>
-          <label><span>Carbs g</span><input class="field" id="fqC" inputmode="decimal" value="${esc(S.c || "")}" placeholder="0"></label>
-          <label><span>Fat g</span><input class="field" id="fqF" inputmode="decimal" value="${esc(S.f || "")}" placeholder="0"></label></div>
-        ${S.err ? `<p class="hint bad">${esc(S.err)}</p>` : ""}<button type="button" class="btn" id="fqAdd">Add</button>`;
-    else if (S.kind === "saved") body = `<p class="eyebrow">Saved meals</p>${(F.saved || []).length ? `<div class="fdsv">${F.saved.map((x) => { const q = Number(x.qty) || 1, u = x.u || [];
-          return `<div class="fdsvr"><button type="button" class="fdsvb" data-fdlog="${x.id}"><b>${esc(x.name)}</b><small>${fdG(q)} \u00d7 ${esc(x.unit)} \u00b7 ${fdN(q * (+u[0] || 0))} kcal</small></button><button type="button" class="tx" data-fdunsave="${x.id}" aria-label="Remove ${esc(x.name)}">\u00d7</button></div>`; }).join("")}</div>`
-        : `<p class="nnone">Nothing saved yet. Open a food you logged and tap \u2606 Save meal.</p>`}`;
-    else if (S.pick) { const X = S.pick, U = fdUnits(X.base) || [["serving", 0]], ui = Math.max(0, U.findIndex((u) => u[0] === S.unit)), g = U[ui][1], q = Number(S.qty) || 0;
-      const per = g ? fdPer(X.base, g) : [0, 0, 0, 0], tot = per.map((v) => v * q);
-      body = `<button type="button" class="linkbtn" id="fsBack">\u2039 Results</button><p class="fspn"><b>${esc(X.name)}</b>${X.brand ? `<small>${esc(X.brand)}</small>` : ""}</p>
-        <div class="fdqty fspick"><input class="field" id="fsQty" inputmode="decimal" value="${esc(String(S.qty))}" aria-label="Amount"><select class="field fdunit" id="fsUnit" aria-label="Unit">${U.map(([t, gg], i) => `<option value="${i}"${i === ui ? " selected" : ""}>${esc(t)}${t !== "g" && t !== "100 g" ? ` (${fdG(gg)} g)` : ""}</option>`).join("")}</select></div>
-        <p class="fstot"><b>${fdN(tot[0])}</b> kcal <span>P ${fdG(tot[1])}g \u00b7 C ${fdG(tot[2])}g \u00b7 F ${fdG(tot[3])}g</span></p>
-        ${S.err ? `<p class="hint bad">${esc(S.err)}</p>` : ""}<button type="button" class="btn" id="fsAdd">Add</button>`; }
-    else body = `<div class="qsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input class="field" id="fsQ" type="search" maxlength="80" autocomplete="off" enterkeyhint="search" placeholder="Search foods" value="${esc(S.q || "")}" aria-label="Search foods"></div>
-        ${S.busy ? `<p class="hint">Searching\u2026</p>` : (S.list || []).length ? `<div class="fsres">${S.list.map((x, i) => `<button type="button" class="fsr" data-fspick="${i}"><span><b>${esc(x.name)}</b><small>${esc([x.brand, x.src === "usda" ? "USDA" : "Open Food Facts"].filter(Boolean).join(" \u00b7 "))}</small></span><em>${fdN(x.base.per100[0])}<small> kcal/100 g</small></em></button>`).join("")}</div>`
-          : S.q && S.done ? `<p class="nnone">No foods found. Try fewer words, or Quick add.</p>` : `<p class="nnone">Type a food: \u201cbanana\u201d, \u201cgreek yogurt\u201d, \u201cchicken breast\u201d.</p>`}
-        ${S.done && S.noUsda ? `<p class="hint fsnote">Plain foods (from USDA) aren't switched on yet, so you're seeing packaged foods only.</p>` : ""}`;
-    return `<div class="sheetbg" id="fdBg"></div><div class="stdsheet fdsheet" role="dialog" aria-label="Add food"><header class="fdsh"><b>${D.day === todayISO() ? "Add to today" : "Add to " + esc(fullDate(D.day))}</b><button type="button" class="stx" id="fdX" aria-label="Close">\u2715</button></header>${body}</div>`;
+    const F = state.food || {}, n = (v) => fdN(v);
+    const row = (attrs, name, sub, k, extra) => `<div class="fdrow"><button type="button" class="fdrb" ${attrs}><span><b>${esc(name)}</b><small>${esc(sub)}</small></span><em>${n(k)}<small> kcal</small></em><i class="fdplus" aria-hidden="true">+</i></button>${extra || ""}</div>`;
+    let body;
+    if (S.q && S.q.trim().length >= 2) body = S.busy ? `<p class="hint">Searching\u2026</p>`
+      : (S.list || []).length ? S.list.map((x, i) => { const u = fdDefault(x.base), k = fdPer(x.base, u[1])[0];
+          return row(`data-fspick="${i}"`, x.name, [x.brand, u[0] + (u[0] !== "100 g" && u[0] !== "g" ? ` (${fdG(u[1])} g)` : ""), x.src === "usda" ? "USDA" : ""].filter(Boolean).join(" \u00b7 "), k); }).join("")
+        + (S.noUsda ? `<p class="hint fsnote">Plain foods (from USDA) aren't switched on yet, so you're seeing packaged foods only.</p>` : "")
+      : S.done ? `<p class="nnone">No foods found. Try fewer words, or Quick add below.</p>` : "";
+    else {
+      const R = F.recent || [], SV = F.saved || [];
+      body = `${R.length ? `<p class="nday">Recent</p>${R.map((x, i) => { const q = Number(x.qty) || 1, u = x.u || [];
+          return row(`data-fdrec="${i}"`, x.name, x.unit === "g" ? `${fdG(q)} g` : `${fdG(q)} \u00d7 ${x.unit}`, q * (+u[0] || 0)); }).join("")}` : ""}
+        ${SV.length ? `<p class="nday">Saved</p>${SV.map((x) => { const q = Number(x.qty) || 1, u = x.u || [];
+          return row(`data-fdlog="${x.id}"`, x.name, x.unit === "g" ? `${fdG(q)} g` : `${fdG(q)} \u00d7 ${x.unit}`, q * (+u[0] || 0), `<button type="button" class="tx" data-fdunsave="${x.id}" aria-label="Remove ${esc(x.name)} from Saved">\u00d7</button>`); }).join("")}` : ""}
+        ${!R.length && !SV.length ? `<p class="nnone">Search above. The foods you log show up here next time, one tap to add again.</p>` : ""}`;
+    }
+    const Q = S.quick;
+    return `<div class="sheetbg" id="fdBg"></div><div class="stdsheet fdsheet" role="dialog" aria-label="Add food">
+      <header class="fdsh"><b>${D.day === todayISO() ? "Add food" : "Add to " + esc(fullDate(D.day))}</b><button type="button" class="stx" id="fdX" aria-label="Close">\u2715</button></header>
+      <div class="qsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input class="field" id="fsQ" type="search" maxlength="80" autocomplete="off" enterkeyhint="search" placeholder="Search foods" value="${esc(S.q || "")}" aria-label="Search foods"></div>
+      <div class="fdlist">${body}</div>
+      ${Q ? `<div class="fdquick"><p class="nday">Quick add</p><input class="field" id="fqName" maxlength="120" placeholder="What (optional)" value="${esc(Q.name || "")}" aria-label="What">
+        <div class="fqrow"><label><span>Calories</span><input class="field" id="fqK" inputmode="numeric" value="${esc(Q.k || "")}" placeholder="0"></label>
+          <label><span>Protein g</span><input class="field" id="fqP" inputmode="decimal" value="${esc(Q.p || "")}" placeholder="0"></label>
+          <label><span>Carbs g</span><input class="field" id="fqC" inputmode="decimal" value="${esc(Q.c || "")}" placeholder="0"></label>
+          <label><span>Fat g</span><input class="field" id="fqF" inputmode="decimal" value="${esc(Q.f || "")}" placeholder="0"></label></div>
+        ${Q.err ? `<p class="hint bad">${esc(Q.err)}</p>` : ""}<button type="button" class="btn" id="fqAdd">Add</button></div>`
+        : `<button type="button" class="linkbtn fdqk" id="fdQuick">Quick add calories</button>`}
+    </div>`;
+  }
+  // \u2699: what counts as done, and the goals (with their calculators).
+  function foodSettings(D) {
+    if (!D.fset) return "";
+    const m = me() || {}, G = fdGoals(m), main = mainOf("macros") === "kcal" ? "kcal" : "protein";
+    const line = (lab, val, unit, which, metric) => `<div class="fsrow"><span><b>${lab}</b></span><button type="button" class="of" data-edit="goal" data-metric="${metric}"><b>${fdN(val)}</b> ${unit}</button>
+        <button type="button" class="linkbtn" data-dcalc="${which}" aria-expanded="${D.calc === which}">${D.calc === which ? "Close" : "Calculate"}</button></div>${D.calc === which ? calcPanel(which) : ""}`;
+    return `<div class="sheetbg" id="fsBg"></div><div class="stdsheet fdsheet fdset" role="dialog" aria-label="Food goals">
+      <header class="fdsh"><b>Food goals</b><button type="button" class="stx" id="fsX" aria-label="Close">\u2715</button></header>
+      <p class="nday">Your day counts as done when</p>
+      <div class="range fdmain" role="group" aria-label="Done means"><button type="button" data-mmain="macros|protein" aria-pressed="${main === "protein"}">Protein at goal</button><button type="button" data-mmain="macros|kcal" aria-pressed="${main === "kcal"}">Calories on target</button></div>
+      <p class="nday">Goals</p>
+      ${line("Calories", G.goal, "kcal", "kcal", "kcal")}${line("Protein", G.p, "g", "protein", "macros")}${line("Carbs", G.c, "g", "carbs", "carbs")}${line("Fat", G.f, "g", "fat", "fat")}
+      <p class="hint" style="margin-top:10px">Carbs and fat you haven't set follow your calories (55% and 30%).</p>
+    </div>`;
   }
   // Packaged foods from Open Food Facts (no key); plain foods from USDA through the tribe's food-search function.
   async function foodSearch(q) {
@@ -15393,94 +15562,57 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     const day = D.day || todayISO();
     const after = async (r) => { if (r && r.error) { toast(r.offline ? "No signal. Not saved yet." : r.error, "bad"); render(); return false; }
       await loadFood(day, true); await refresh(); if (day !== todayISO()) await loadDietDay(); render(); return true; };
-    const add = async (item) => after(await call("app_food_add", { p_code: state.code, p_person: state.meId, p_item: item, p_day: day }));
+    // one tap adds; Undo takes it back
+    const add = async (item) => { const r = await call("app_food_add", { p_code: state.code, p_person: state.meId, p_item: item, p_day: day });
+      if (await after(r)) { const u = item.u0 || item.k * (item.qty || 1);
+        toastUndo(`${item.name} \u00b7 ${fdN(u)} kcal`, async () => after(await call("app_food_set", { p_code: state.code, p_person: state.meId, p_id: r.id, p_qty: 0 }))); } };
     on("fdBurnT", "click", () => { D.fdb = !D.fdb; render(); });
-    on("fdSetGoal", "click", () => { D.calc = "kcal"; render(); document.getElementById("diet-kcal")?.scrollIntoView({ block: "start" }); });
-    on("fdSearch", "click", () => { D.fds = { kind: "search", q: "" }; render(); document.getElementById("fsQ")?.focus(); });
-    on("fdQuick", "click", () => { D.fds = { kind: "quick" }; render(); document.getElementById("fqK")?.focus(); });
-    on("fdSaved", "click", () => { D.fds = { kind: "saved" }; render(); });
+    on("fdSet", "click", () => { D.fset = true; render(); });
+    const closeSet = () => { D.fset = false; D.calc = null; render(); };
+    on("fsX", "click", closeSet); on("fsBg", "click", closeSet);
+    on("fdAdd", "click", () => { D.fds = { q: "" }; render(); document.getElementById("fsQ")?.focus(); });
     const close = () => { D.fds = null; render(); };
     on("fdX", "click", close); on("fdBg", "click", close);
-    on("fdUseMeals", "click", async () => after(await call("app_food_use_meals", { p_code: state.code, p_person: state.meId, p_day: day })));
     document.querySelectorAll("[data-fdopen]").forEach((el) => el.addEventListener("click", () => { const id = Number(el.dataset.fdopen); D.fdo = D.fdo === id ? null : id; render(); }));
     const itemOf = (id) => ((state.food || {}).items || []).find((x) => String(x.id) === String(id));
     document.querySelectorAll("[data-fdq]").forEach((el) => el.addEventListener("click", async () => { const [id, d] = el.dataset.fdq.split("|"), x = itemOf(id); if (!x) return;
       const q = Number(x.qty) || 1, step = x.unit === "g" ? (q >= 100 ? 25 : 10) : 0.5, nq = Math.round((q + Number(d) * step) * 100) / 100;
       if (nq <= 0) return; x.qty = nq; render(); after(await call("app_food_set", { p_code: state.code, p_person: state.meId, p_id: Number(id), p_qty: nq })); }));
     document.querySelectorAll("[data-fdunit]").forEach((el) => el.addEventListener("change", async () => { const x = itemOf(el.dataset.fdunit), U = x && fdUnits(x.base); if (!U) return;
-      const u = U.find((v) => v[0] === el.value); if (!u) return; const per = fdPer(x.base, u[1]), qty = u[0] === "g" ? Math.round((Number(x.qty) || 1) * (fdUnits(x.base).find((v) => v[0] === x.unit) || [0, 100])[1]) || 100 : 1;
+      const u = U.find((v) => v[0] === el.value); if (!u) return; const per = fdPer(x.base, u[1]), cur = (U.find((v) => v[0] === x.unit) || [0, 100])[1];
+      const qty = u[0] === "g" ? Math.round((Number(x.qty) || 1) * (x.unit === "g" ? 1 : cur)) || 100 : 1;
       after(await call("app_food_set", { p_code: state.code, p_person: state.meId, p_id: x.id, p_qty: qty, p_item: { unit: u[0], k: per[0], p: per[1], c: per[2], f: per[3] } })); }));
     document.querySelectorAll("[data-fddel]").forEach((el) => el.addEventListener("click", async () => { D.fdo = null; after(await call("app_food_set", { p_code: state.code, p_person: state.meId, p_id: Number(el.dataset.fddel), p_qty: 0 })); }));
     document.querySelectorAll("[data-fdsave]").forEach((el) => el.addEventListener("click", async () => { const r = await call("app_food_saved", { p_code: state.code, p_person: state.meId, p_log: Number(el.dataset.fdsave) });
-      if (await after(r)) toast(r.already ? "Already saved." : "Saved. Find it under Saved.", "ok"); }));
-    document.querySelectorAll("[data-fdlog]").forEach((el) => el.addEventListener("click", async () => { const x = ((state.food || {}).saved || []).find((y) => String(y.id) === el.dataset.fdlog); if (!x) return;
-      D.fds = null; const u = x.u || []; add({ name: x.name, unit: x.unit, qty: Number(x.qty) || 1, k: +u[0] || 0, p: +u[1] || 0, c: +u[2] || 0, f: +u[3] || 0, base: x.base || undefined, src: "saved" }); }));
-    document.querySelectorAll("[data-fdunsave]").forEach((el) => el.addEventListener("click", async () => after(await call("app_food_saved", { p_code: state.code, p_person: state.meId, p_del: Number(el.dataset.fdunsave) }))));
-    // Quick add
+      if (await after(r)) toast(r.already ? "Already saved." : "Saved. It's under + Add food.", "ok"); }));
     const S = D.fds;
-    ["fqName", "fqK", "fqP", "fqC", "fqF"].forEach((id) => on(id, "input", (e) => { if (S) S[{ fqName: "name", fqK: "k", fqP: "p", fqC: "c", fqF: "f" }[id]] = e.target.value; }));
-    on("fqAdd", "click", async () => { const n = (v) => Number(String(v || "").replace(",", ".")) || 0;
-      if (!(n(S.k) > 0) && !(n(S.p) > 0)) { S.err = "Type the calories (or protein) first."; render(); return; }
-      const k = n(S.k) || Math.round(n(S.p) * 4 + n(S.c) * 4 + n(S.f) * 9);
-      D.fds = null; add({ name: String(S.name || "").trim() || "Quick add", unit: "serving", qty: 1, k, p: n(S.p), c: n(S.c), f: n(S.f), src: "quick" }); });
-    // Search
+    const again = (x, src) => { const u = x.u || []; D.fds = null; render();
+      add({ name: x.name, unit: x.unit, qty: Number(x.qty) || 1, k: +u[0] || 0, p: +u[1] || 0, c: +u[2] || 0, f: +u[3] || 0, base: x.base || undefined, src, u0: (Number(x.qty) || 1) * (+u[0] || 0) }); };
+    document.querySelectorAll("[data-fdrec]").forEach((el) => el.addEventListener("click", () => { const x = ((state.food || {}).recent || [])[Number(el.dataset.fdrec)]; if (x) again(x, x.src === "usda" || x.src === "off" ? x.src : "saved"); }));
+    document.querySelectorAll("[data-fdlog]").forEach((el) => el.addEventListener("click", () => { const x = ((state.food || {}).saved || []).find((y) => String(y.id) === el.dataset.fdlog); if (x) again(x, "saved"); }));
+    document.querySelectorAll("[data-fdunsave]").forEach((el) => el.addEventListener("click", async () => after(await call("app_food_saved", { p_code: state.code, p_person: state.meId, p_del: Number(el.dataset.fdunsave) }))));
+    // search: a result adds its usual portion in one tap
     { const f = document.getElementById("fsQ"); if (f && S) { let t0 = null;
       const go = async () => { const q0 = f.value.trim(); S.q = f.value; if (q0.length < 2) { S.list = []; S.done = false; render(); return; }
         S.busy = true; S.done = false; render(); const r = await foodSearch(q0); if (D.fds !== S || S.q.trim() !== q0) return;
-        S.busy = false; S.done = true; S.list = r.list; S.noUsda = r.noUsda; if (r.failed) S.list = []; render(); };
-      f.addEventListener("input", () => { clearTimeout(t0); S.q = f.value; t0 = setTimeout(go, 450); });
+        S.busy = false; S.done = true; S.list = r.failed ? [] : r.list; S.noUsda = r.noUsda; render(); };
+      f.addEventListener("input", () => { clearTimeout(t0); S.q = f.value; t0 = setTimeout(go, 450); if (f.value.trim().length < 2 && S.list) { S.list = []; S.done = false; render(); } });
       f.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(t0); go(); f.blur(); } }); } }
     document.querySelectorAll("[data-fspick]").forEach((el) => el.addEventListener("click", () => { const X = S.list[Number(el.dataset.fspick)]; if (!X) return;
-      const U = fdUnits(X.base); S.pick = X; S.unit = U[0][0]; S.qty = U[0][0] === "g" ? 100 : 1; S.err = null; render(); }));
-    on("fsBack", "click", () => { S.pick = null; render(); });
-    on("fsQty", "input", (e) => { S.qty = e.target.value; const v = Number(String(S.qty).replace(",", ".")) || 0, X = S.pick, U = fdUnits(X.base), g = (U.find((u) => u[0] === S.unit) || U[0])[1], per = fdPer(X.base, g);
-      const t = document.querySelector(".fstot"); if (t) t.innerHTML = `<b>${fdN(per[0] * v)}</b> kcal <span>P ${fdG(per[1] * v)}g \u00b7 C ${fdG(per[2] * v)}g \u00b7 F ${fdG(per[3] * v)}g</span>`; });
-    on("fsUnit", "change", (e) => { const U = fdUnits(S.pick.base), u = U[Number(e.target.value)] || U[0]; S.unit = u[0]; S.qty = u[0] === "g" ? 100 : 1; render(); });
-    on("fsAdd", "click", () => { const X = S.pick, U = fdUnits(X.base), u = U.find((v) => v[0] === S.unit) || U[0], q = Number(String(S.qty).replace(",", ".")) || 0;
-      if (!(q > 0) || q > (u[0] === "g" ? 5000 : 100)) { S.err = "Type an amount."; render(); return; }
-      const per = fdPer(X.base, u[1]);
-      const item = { unit: u[0], qty: u[0] === "g" ? Math.round(q) : q, k: per[0], p: per[1], c: per[2], f: per[3] };
-      D.fds = null; add(Object.assign({ name: X.name + (X.brand ? ", " + X.brand : ""), base: X.base, src: X.src }, item)); });
+      const u = fdDefault(X.base), per = fdPer(X.base, u[1]); D.fds = null; render();
+      add({ name: X.name + (X.brand ? ", " + X.brand : ""), unit: u[0], qty: u[0] === "g" ? 100 : 1, k: per[0], p: per[1], c: per[2], f: per[3], base: X.base, src: X.src, u0: per[0] * (u[0] === "g" ? 100 : 1) }); }));
+    // quick add
+    on("fdQuick", "click", () => { S.quick = {}; render(); document.getElementById("fqK")?.focus(); });
+    const Q = S && S.quick;
+    ["fqName", "fqK", "fqP", "fqC", "fqF"].forEach((id) => on(id, "input", (e) => { if (Q) Q[{ fqName: "name", fqK: "k", fqP: "p", fqC: "c", fqF: "f" }[id]] = e.target.value; }));
+    on("fqAdd", "click", () => { const n = (v) => Number(String(v || "").replace(",", ".")) || 0;
+      if (!(n(Q.k) > 0) && !(n(Q.p) > 0)) { Q.err = "Type the calories (or protein) first."; render(); return; }
+      const k = n(Q.k) || Math.round(n(Q.p) * 4 + n(Q.c) * 4 + n(Q.f) * 9);
+      D.fds = null; render(); add({ name: String(Q.name || "").trim() || "Quick add", unit: "serving", qty: 1, k, p: n(Q.p), c: n(Q.c), f: n(Q.f), src: "quick" }); });
   }
   function macrosBody(D) {
-    const m = me() || {}, V = dietVals(), sP = stdOf(m, "macros"), sK = stdOf(m, "kcal");
-    const big = (f, v, unit, std, k) => {
-      const col = v === null ? "var(--muted)" : dialColor(stdPct(k, v, std));
-      return D.edit === f
-        ? `<div class="dbig"><input class="dbigin" id="dIn-${f}" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done"
-             autocomplete="off" value="${v === null ? "" : Math.round(v)}" placeholder="0" aria-label="${f === "protein" ? "Protein, grams" : "Calories"}">
-             <span class="dunit">${unit}</span></div>`
-        : `<button type="button" class="dbig dbigb" data-dedit="${f}" aria-label="${v === null ? "Nothing yet" : num(Math.round(v)) + " " + unit}. Tap to type the day's total">
-             <b style="color:${col}">${v === null ? "0" : num(Math.round(v))}</b><span class="dunit">${unit}</span></button>`;
-    };
-    // V11.7. Your main macro leads; hidden ones wait at the bottom.
-    const mm = mainOf("macros"), cards = {};
-    cards.protein = `
-      <section class="card dsec" id="diet-protein" style="--dc:var(--diet)">
-        <div class="dsh"><h2>Protein</h2>
-          <button type="button" class="of dofx" data-edit="goal" data-metric="macros">of <b>${num(sP)} g</b></button>${editBar(D, "macros", "protein")}</div>
-        ${big("protein", V.protein, "g", sP, "macros")}
-        ${dietMsg(D, "protein")}
-        <button type="button" class="linkbtn dcalc" data-dcalc="protein" aria-expanded="${D.calc === "protein"}">${D.calc === "protein" ? "Close the calculator" : "Calculate my target"}</button>
-        ${D.calc === "protein" ? calcPanel("protein") : ""}
-      </section>`;
-    cards.kcal = `<section class="card dsec${mm === "kcal" ? "" : " dmini"}" id="diet-kcal" style="--dc:var(--diet)">
-        <div class="dsh"><h2>Calories</h2>
-          <button type="button" class="of dofx" data-edit="goal" data-metric="kcal">of <b>${num(sK)}</b></button>${editBar(D, "macros", "kcal")}</div>
-        ${big("kcal", V.kcal, "kcal", sK, "kcal")}
-        ${dietMsg(D, "kcal")}
-        <button type="button" class="linkbtn dcalc" data-dcalc="kcal" aria-expanded="${D.calc === "kcal"}">${D.calc === "kcal" ? "Close the calculator" : "Calculate my target"}</button>
-        ${D.calc === "kcal" ? calcPanel("kcal") : ""}
-      </section>`;
-    MACRO_X.forEach((x) => { cards[x[0]] = macroCard(D, x); });
-    const mc = mm.startsWith("c:") ? (D.custom || []).find((c) => "c:" + c.id === mm) : null;
-    if (mc) cards[mm] = customMainCard(D, mc);
-    const order = [mm].concat(["protein", "kcal"], MACRO_X.map(([f]) => f)).filter((k, i, a) => a.indexOf(k) === i && cards[k] && shownX("macros", k));
-    return `${metaTop(D)}<div class="dnavtop">${dietDayNav(D)}</div>${foodTop(D)}
-      <p class="eyebrow fdgoals">Goals and typed totals</p>
-      ${order.map((k) => cards[k]).join("")}
-      ${extrasCard(D, "macros")}
-`;
+    // V15.2. The Food page is the day, one ring and one button; goals live behind \u2699.
+    return `${D.err ? `<p class="hint bad" style="text-align:center">${esc(D.err)}</p>` : ""}${foodTop(D)}`;   // the week strip above is the day picker
   }
   // V10.1. Carbs, fat and fiber: a card each, like Calories, with a
   // standard and a calculator. Remove any with the \u00d7.
@@ -17708,11 +17840,12 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     const valuesOnly = (a.tmpl || []).map((t) => {
       const x = a.ex.find((y) => y.name.toLowerCase() === t.name.toLowerCase());
       return { exercise: t.name, kind: t.kind, sets: t.sets,
-               vals: Array.from({ length: t.sets }, (_, i) =>
-                 x && x.sets[i] ? pickVals(x.sets[i]) : (t.vals && t.vals[i] ? pickVals(t.vals[i]) : pickVals({}))) };
+               vals: Array.from({ length: t.sets }, (_, i) =>   // V15.2: only sets you did; the rest keep their numbers
+                 x && x.sets[i] && counts(x.sets[i], x.kind) ? pickVals(x.sets[i]) : (t.vals && t.vals[i] ? pickVals(t.vals[i]) : pickVals({}))) };
     });
-    const asDone = a.ex.map((x) => ({ exercise: x.name, kind: x.kind, sets: x.sets.length,
-                                      vals: x.sets.map(pickVals) }));
+    const asDone = a.ex.map((x) => { const t = (a.tmpl || []).find((y) => y.name.toLowerCase() === x.name.toLowerCase());
+      return { exercise: x.name, kind: x.kind, sets: x.sets.length,
+               vals: x.sets.map((st, i) => counts(st, x.kind) || !(t && t.vals && t.vals[i]) ? pickVals(st) : pickVals(t.vals[i])) }; });
     state.lift.active = null;
     saveLocal(mode);
     state.lift.msg = prs ? `Logged. ${prs} personal record${prs === 1 ? "" : "s"}.` : "Logged.";
