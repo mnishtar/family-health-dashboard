@@ -5149,7 +5149,46 @@ button.fdside { cursor:pointer; } button.fdside span { text-decoration:underline
 .fdrb.on .fdplus { background:#5fbf7f; color:#08130d; }
 .fqkeep { display:flex; align-items:center; gap:8px; margin:4px 0 10px; color:var(--ink-2); font-size:14px; }
 .fdmeals2 .fdmrow { margin-top:8px; }
-/*V153CSS*/
+/* V15.4: rings you can type in, slim meals, repeat, amounts, barcode, one goals page */
+button.fdcen { border:none; background:none; padding:0; color:inherit; font:inherit; cursor:pointer; } button.fdcen:active .fdring, .fdrg:active .fdring { opacity:.75; }
+.fdrings { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; margin:18px -18px 0; scrollbar-width:none; -webkit-overflow-scrolling:touch; } .fdrings::-webkit-scrollbar { display:none; }
+.fdpage { flex:0 0 100%; box-sizing:border-box; scroll-snap-align:start; display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; padding:0 14px; }
+.fdrg { display:flex; flex-direction:column; align-items:center; gap:2px; min-width:0; padding:4px 0; border:none; background:none; color:inherit; font:inherit; cursor:pointer; }
+.fdrgc { position:relative; width:84px; height:84px; margin-bottom:4px; } .fdrgc .fdring .fdtrack, .fdrgc .fdring .fdarc { stroke-width:6; }
+.fdrgv { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; } .fdrgv b { font-size:21px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; letter-spacing:-.01em; } .fdrgv b.sm { font-size:17px; }
+.fdrgn { font-size:13px; font-weight:600; color:var(--ink-2); } .fdrg small { font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums; } .fdrg.over small { color:#e0a13c; }
+.fdqin { width:62px; padding:2px 0; border:none; border-bottom:2px solid #5fbf7f; border-radius:0; background:none; color:var(--ink); font:inherit; font-size:21px; font-weight:700; text-align:center; outline:none; font-variant-numeric:tabular-nums; }
+.fdin .fdqin { width:104px; font-size:32px; }
+.fddot2 { display:flex; justify-content:center; gap:6px; margin-top:12px; } .fddot2 i { width:6px; height:6px; border-radius:50%; background:color-mix(in oklab, var(--ink) 18%, transparent); } .fddot2 i.on { background:var(--ink-2); }
+.fdtop + .fdsec { margin-top:-10px; } .fdsec + .fdsec { margin-top:-16px; }
+.fdsec .fdsech { margin-bottom:8px; } .fdsec.none .fdsech { margin-bottom:0; } .fdsech span { white-space:nowrap; }
+.fdsec.none { padding:10px 10px 10px 14px; } .fdsec.none .fdsadd { width:auto; margin:0; height:40px; padding:0 14px; border:none; background:color-mix(in oklab, #5fbf7f 14%, transparent); color:#7fce99; font-size:14px; }
+.fdsec:not(.none) .fdsadd { height:40px; border:none; background:none; color:#7fce99; font-size:14px; }
+.fdrep { display:flex; align-items:center; gap:10px; width:100%; margin-top:8px; padding:9px 12px 9px 10px; border:1px solid var(--line); border-radius:12px; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; }
+.fdrep i { flex:none; font-style:normal; font-size:18px; color:#7fce99; } .fdrep span { flex:1; min-width:0; } .fdrep b { display:block; font-size:14px; font-weight:600; color:var(--ink); } .fdrep small { display:block; color:var(--muted); font-size:12.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .fdrep em { font-style:normal; color:var(--ink-2); font-size:14px; font-variant-numeric:tabular-nums; } .fdrep:disabled { opacity:.5; }
+.fdqn { width:68px; height:40px; margin:0; padding:0 6px; text-align:center; font-size:16px; font-variant-numeric:tabular-nums; } .fdqty .fdunit { height:40px; font-size:16px; flex:1; min-width:0; max-width:none; } .fdedit .fdqty { width:100%; }
+.fdadds { display:flex; flex-direction:column; overflow:hidden; } .fdadds .fdlist { flex:1 1 auto; min-height:120px; overflow-y:auto; -webkit-overflow-scrolling:touch; margin:0 -4px; padding:0 4px; } .fdadds .fdsh, .fdadds .fdsrch, .fdadds .fdqk { flex:none; } .fdadds .fdquick { overflow-y:auto; }
+.fdadds .fdsh > b { text-align:center; } .fdadds .fdsh .stx { position:static; margin:0; } .fdadds .fdok { width:auto; min-width:44px; height:40px; padding:0 14px; border-radius:99px; display:flex; align-items:center; justify-content:center; gap:6px; }
+.fdok .fdcount { min-width:0; height:auto; padding:0; background:none; color:inherit; font-size:15px; } .fdok .fdcount:empty { display:none; }
+.fdsrch { display:flex; gap:8px; align-items:center; margin:2px 0 8px; } .fdsrch .qsearch { flex:1; margin:0; } .fdsrch .qsearch input { height:46px; }
+.fdscan { flex:none; width:46px; height:46px; display:grid; place-items:center; border:1px solid var(--line-strong); border-radius:12px; background:none; color:var(--ink); cursor:pointer; } .fdscan svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+.fdrow .fdrb { padding:10px 2px; } .fdrow .fdrb:disabled { cursor:default; opacity:1; } .fdrow .fdrb small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.fdrow button.fdplus { width:44px; height:44px; margin-left:4px; border:none; background:none; font-size:0; position:relative; cursor:pointer; } .fdrow button.fdplus::before { content:"+"; position:absolute; inset:7px; display:grid; place-items:center; border-radius:50%; background:color-mix(in oklab, #5fbf7f 18%, transparent); color:#7fce99; font-size:18px; font-weight:700; } .fdrow.on button.fdplus::before { content:"\2713"; background:#5fbf7f; color:#08130d; font-size:15px; }
+.fdrow.open { border-bottom:none; } .fdamt { padding:2px 0 12px 40px; border-bottom:1px solid var(--line); } .fdamt .fdqty { gap:8px; } .fdamt .btn { flex:none; width:auto; height:40px; margin:0; padding:0 16px; } .fdamt .fdmac { margin-top:8px; } .fdamt .fdmac b { color:var(--ink); }
+.fdst { text-align:center; padding:12px 0; } .fdpkb { display:block; margin:14px auto; }
+.fqrow.three { grid-template-columns:repeat(3, 1fr); } .fdqbtn { display:flex; gap:8px; margin-top:12px; } .fdqbtn .btn-quiet { flex:none; } .fdqbtn .btn { flex:1; }
+.gtwo { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px; } .gseg button { flex:1; padding:9px 6px; font-size:13.5px; white-space:nowrap; } .fdset .cbrow { margin-top:8px; } .fdset .cbf input { height:42px; margin:0; font-size:16px; } .gprot { margin-top:12px; } .gplan { align-items:end; } .gplan .cbf { flex:1; } .gplan .gpace { flex:1.7; } .gpace button { padding:11px 2px; }
+#gOut { margin-top:14px; } .gres { padding:14px; border-radius:14px; background:color-mix(in oklab, #5fbf7f 8%, transparent); text-align:center; } .gres p { margin:0; } .gk { color:var(--ink-2); font-size:15px; } .gk b { font-size:30px; color:var(--ink); font-variant-numeric:tabular-nums; } .gw { color:var(--ink-2); font-size:14px; margin-top:2px !important; } .gm { color:var(--muted); font-size:13px; margin-top:6px !important; } .gres .btn { width:100%; margin:12px 0 0; } .gres small, .gbmi small { display:block; margin-top:10px; color:var(--muted); font-size:11.5px; line-height:1.45; }
+.gbmi { margin:0 2px 14px; } .gbmi p { margin:0; display:flex; align-items:baseline; gap:8px; } .gbmi p > span { color:var(--muted); font-size:13px; } .gbmi p b { font-size:20px; color:var(--ink); font-variant-numeric:tabular-nums; } .gbmi em { font-style:normal; font-size:13px; color:#e0a13c; } .gbmi em.ok { color:#7fce99; } .gbmi small { margin-top:6px; }
+.gbmib { position:relative; display:grid; grid-template-columns:repeat(4, 1fr); gap:2px; margin-top:8px; } .gbmib i { height:6px; border-radius:3px; background:color-mix(in oklab, var(--ink) 14%, transparent); } .gbmib i:nth-child(2) { background:#5fbf7f; } .gbmib u { position:absolute; top:-3px; width:3px; height:12px; border-radius:2px; background:var(--ink); transform:translateX(-50%); }
+.gbmi .gbl { position:relative; height:14px; margin-top:3px; } .gbmi .gbl span { position:absolute; transform:translateX(-50%); font-size:11px; } .gbl span:nth-child(1) { left:25%; } .gbl span:nth-child(2) { left:50%; } .gbl span:nth-child(3) { left:75%; }
+.grow { display:flex; align-items:center; gap:10px; padding:7px 0; border-bottom:1px solid var(--line); } .grow span { flex:1; font-size:15px; color:var(--ink); } .grow .field { width:88px; height:40px; margin:0; text-align:right; font-size:16px; font-variant-numeric:tabular-nums; } .grow em { width:32px; font-style:normal; color:var(--muted); font-size:13px; } .gmadd { margin-top:8px; } .gmadd.off { color:#e0a13c; } .gmadd .linkbtn { font-size:inherit; }
+.bcv { position:fixed; inset:0; z-index:120; background:#000; color:#fff; } .bcv video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.bcf { position:absolute; left:8%; right:8%; top:50%; height:180px; transform:translateY(-62%); border:2px solid rgba(255,255,255,.85); border-radius:18px; box-shadow:0 0 0 100vmax rgba(0,0,0,.45); } .bcf i { position:absolute; left:6%; right:6%; top:50%; height:2px; background:#5fbf7f; opacity:.85; }
+.bcm { position:absolute; left:20px; right:20px; bottom:calc(env(safe-area-inset-bottom, 0px) + 92px); margin:0; text-align:center; font-size:15px; text-shadow:0 1px 4px #000; } .bcx { position:absolute; top:calc(env(safe-area-inset-top, 0px) + 14px); right:16px; width:44px; height:44px; border:none; border-radius:50%; background:rgba(0,0,0,.5); color:#fff; font-size:18px; cursor:pointer; }
+.bct { position:absolute; left:16px; right:16px; bottom:calc(env(safe-area-inset-bottom, 0px) + 22px); display:flex; gap:8px; } .bct .field { flex:1; height:48px; margin:0; font-size:16px; background:rgba(20,26,23,.92); } .bct .btn { flex:none; width:auto; height:48px; margin:0; padding:0 20px; }
+.fdquick .hint { margin:0 0 12px; } @media (max-width:374px) { .fdrgc { width:76px; height:76px; } .fdrgc .fdring { width:76px; height:76px; } .gseg button { font-size:12.5px; padding:9px 3px; } .fdsech span { font-size:12.5px; } }
+/*V154CSS*/
 </style>
 </head>
 <body>
@@ -5165,7 +5204,7 @@ button.fdside { cursor:pointer; } button.fdside span { text-decoration:underline
 
   // Bump this when the file changes, so you can tell at a glance which
   // version a phone is actually running after a deploy.
-  const APP_VERSION = "15.3";
+  const APP_VERSION = "15.4";
 
   /* ---------- tiny helpers ---------------------------------------- */
   const app = document.getElementById("app");
@@ -6685,11 +6724,11 @@ button.fdside { cursor:pointer; } button.fdside span { text-decoration:underline
     if (!F || (!F.busy && Date.now() - (F.at || 0) > 30000)) { C[id] = Object.assign({}, F || {}, { busy: true });
       call("app_food_day", { p_code: state.code, p_person: state.meId, p_whom: id }).then((r) => { C[id] = r && !r.error ? Object.assign(r, { at: Date.now() }) : { at: Date.now(), err: true }; if (state.prof && state.prof.id === id) render(); }); }
     if (!F || !F.items) return "";
-    const [k, p0, c0, f0] = fdSum(F.items), b = F.body || {}, B = F.burned || {};
+    const T = fdTot(F), b = F.body || {}, B = F.burned || {}, any = F.items.length || T.some((v) => v > 0), bmi = bmiOf(Number(b.w_kg), Number(b.h_cm));
     const bodyLine = [b.age ? `${b.age} y` : "", Number(b.h_cm) > 0 ? (b.units === "metric" ? `${Math.round(b.h_cm)} cm` : `${Math.floor(b.h_cm / 2.54 / 12)}\u2032${Math.round(b.h_cm / 2.54 % 12)}\u2033`) : "",
-      Number(b.w_kg) > 0 ? (b.units === "metric" ? `${fdG(b.w_kg)} kg` : `${Math.round(b.w_kg / LB_KG)} lb`) : "", b.plan ? ({ lose: "losing", keep: "keeping", gain: "gaining" })[b.plan] + (b.pace && b.plan !== "keep" ? (b.units === "metric" ? ` ${{ 0.5: "0.25", 1: "0.45", 1.5: "0.7" }[Number(b.pace)]} kg/wk` : ` ${b.pace} lb/wk`) : "") : ""].filter(Boolean).join(" \u00b7 ");
+      Number(b.w_kg) > 0 ? (b.units === "metric" ? `${fdG(b.w_kg)} kg` : `${Math.round(b.w_kg / LB_KG)} lb`) : "", b.plan ? ({ lose: "losing", keep: "keeping", gain: "gaining" })[b.plan] + (b.pace && b.plan !== "keep" ? (b.units === "metric" ? ` ${KGW[Number(b.pace)]} kg/wk` : ` ${b.pace} lb/wk`) : "") : "", bmi ? `BMI ${bmi.toFixed(1)}` : ""].filter(Boolean).join(" \u00b7 ");
     return `<section class="pffood"><p class="nday">Food today</p>
-      ${F.items.length ? `<p class="pffs"><b>${fdN(k)}</b> kcal eaten \u00b7 ${fdN(B.total)} burned <span>P ${fdG(p0)}g \u00b7 C ${fdG(c0)}g \u00b7 F ${fdG(f0)}g</span></p>
+      ${any ? `<p class="pffs"><b>${fdN(T[0])}</b> kcal eaten \u00b7 ${fdN(B.total)} burned <span>P ${fdG(T[1])}g \u00b7 C ${fdG(T[2])}g \u00b7 F ${fdG(T[3])}g</span></p>
         <div class="fdmeals">${F.items.slice().reverse().map((x) => fdCard(x, false, false)).join("")}</div>` : `<p class="nnone">Nothing logged yet.</p>`}
       ${bodyLine ? `<p class="pfbody">${esc(bodyLine)}</p>` : ""}</section>`;
   }
@@ -15192,7 +15231,7 @@ button.fdside { cursor:pointer; } button.fdside span { text-decoration:underline
   async function saveWeigh(metric, value) {
     const D = state.diet, m = me();
     const field = metric === "weight_lb" ? "weight" : "bodyfat";
-    if (m) { m[field] = value; if (field === "weight") m.weight_date = todayISO(); }
+    if (m) { m[field] = value; if (field === "weight") { m.weight_date = todayISO(); if (Number((state.myBody || {}).w_kg) > 0) putBody(getBody()); } }
     render();
     const res = await call("app_log", { p_code: state.code, p_person: state.meId,
       p_value: value, p_metric: metric, p_date: todayISO(), p_tz: deviceTZ() });
@@ -15235,11 +15274,11 @@ button.fdside { cursor:pointer; } button.fdside span { text-decoration:underline
   // V15.1. Your body numbers live in your account (your tribe can see them); this phone keeps a copy.
   // The account holds metric; the form shows feet, inches and pounds, or cm and kg.
   const bodyFromAcct = (a) => { if (!a || typeof a !== "object") return {}; const o = {};
-    if (a.sex) o.sex = a.sex; if (a.age) o.age = String(a.age); if (a.units) o.units = a.units; if (a.plan) o.plan = a.plan; if (a.pace) o.pace = String(a.pace);
+    if (a.sex) o.sex = a.sex; if (a.age) o.age = String(a.age); if (a.units) o.units = a.units; if (a.plan) o.plan = a.plan; if (a.pace) o.pace = String(a.pace); if (a.sg) o.sg = String(a.sg); if (a.na) o.na = String(a.na);
     if (Number(a.h_cm) > 0) { const inch = Number(a.h_cm) / 2.54; o.ft = String(Math.floor(inch / 12)); o.inch = String(Math.round(inch % 12)); o.cm = String(Math.round(Number(a.h_cm))); if (o.inch === "12") { o.ft = String(+o.ft + 1); o.inch = "0"; } }
     if (Number(a.w_kg) > 0) { o.lb = String(Math.round(Number(a.w_kg) / LB_KG)); o.kg = String(Math.round(Number(a.w_kg) * 10) / 10); }
     return o; };
-  const bodyToAcct = (b) => { const inch = Number(b.ft) * 12 + Number(b.inch || 0), o = { sex: b.sex, age: b.age, units: b.units === "metric" ? "metric" : "us", plan: b.plan, pace: b.pace };
+  const bodyToAcct = (b) => { const inch = Number(b.ft) * 12 + Number(b.inch || 0), o = { sex: b.sex, age: b.age, units: b.units === "metric" ? "metric" : "us", plan: b.plan, pace: b.pace, sg: b.sg, na: b.na };
     if (b.units === "metric") { if (Number(b.cm) > 0) o.h_cm = String(Number(b.cm)); if (Number(b.kg) > 0) o.w_kg = String(Number(b.kg)); }
     else { if (inch > 0) o.h_cm = String(Math.round(inch * 2.54 * 10) / 10); if (Number(b.lb) > 0) o.w_kg = String(Math.round(Number(b.lb) * LB_KG * 10) / 10); }
     return o; };
@@ -15248,7 +15287,7 @@ button.fdside { cursor:pointer; } button.fdside span { text-decoration:underline
     try { b = JSON.parse(localStorage.getItem(bodyKey()) || "{}") || {}; } catch {}
     b = Object.assign({ sex: "", age: "", ft: "", inch: "", lb: "", cm: "", kg: "", units: "us", plan: "", pace: "" }, b, bodyFromAcct(state.myBody));
     const m = me() || {};
-    if (!b.lb && Number(m.weight) > 0) b.lb = String(Math.round(Number(m.weight)));
+    if (Number(m.weight) > 0) { b.lb = String(Math.round(Number(m.weight) * 10) / 10); b.kg = String(Math.round(Number(m.weight) * LB_KG * 10) / 10); }   // V15.4: your latest weigh-in is your weight
     return b;
   }
   function putBody(b) {
@@ -15260,76 +15299,30 @@ button.fdside { cursor:pointer; } button.fdside span { text-decoration:underline
   }
   const round5 = (x) => Math.round(x / 5) * 5;
   const round50 = (x) => Math.round(x / 50) * 50;
-  function proteinOptions(b) {
-    const lb = Number(b.lb);
-    if (!(lb >= 50 && lb <= 700)) return null;
-    const kg = lb * LB_KG;
-    return [
-      { v: round5(kg * 0.8), t: "General health", d: "0.36 g per lb (0.8 g/kg)" },
-      { v: round5(kg * 1.6), t: "Build muscle",   d: "0.73 g per lb (1.6 g/kg)" },
-    ];
+  // V15.4. The goal maths, in one place. Mifflin-St Jeor (1990) for a sitting day (x 1.2): Food adds back what your
+  // steps and workouts burn. A pound a week is 500 kcal a day. Protein 0.8 or 1.6 g/kg; fat 30% of calories; carbs are
+  // what is left, so the three always add up to the calories.
+  const PACES = { lose: ["0.5", "1", "1.5"], gain: ["0.25", "0.5", "1"] };
+  const KGW = { 0.25: "0.1", 0.5: "0.25", 1: "0.45", 1.5: "0.7" };
+  const bmiOf = (kg, cm) => kg > 0 && cm > 0 ? kg / Math.pow(cm / 100, 2) : null;
+  const bmiWord = (v) => v < 18.5 ? "Underweight" : v < 25 ? "Healthy" : v < 30 ? "Overweight" : "Obese";
+  const goalPace = (b) => b.plan === "lose" || b.plan === "gain" ? (PACES[b.plan].includes(String(Number(b.pace))) ? Number(b.pace) : b.plan === "lose" ? 1 : 0.5) : 0;
+  function goalMath(b) {
+    const lb = Number(b.lb), age = Number(b.age), inch = Number(b.ft) * 12 + Number(b.inch || 0), metric = b.units === "metric";
+    const kg = metric && Number(b.kg) > 0 ? Number(b.kg) : lb * LB_KG, cm = metric && Number(b.cm) > 0 ? Number(b.cm) : inch * 2.54;
+    const okKg = kg >= 23 && kg <= 318, okCm = cm >= 122 && cm <= 244, bmi = okKg && okCm ? bmiOf(kg, cm) : null;
+    if (!(b.sex === "m" || b.sex === "f") || !okKg || !okCm || !(age >= 13 && age <= 110)) return { bmi };
+    const bmr = 10 * kg + 6.25 * cm - 5 * age + (b.sex === "m" ? 5 : -161), pace = goalPace(b), plan = pace ? b.plan : "keep";
+    const kcal = round50(bmr * 1.2 + (plan === "lose" ? -500 : 500) * pace), floor = b.sex === "m" ? 1500 : 1200;
+    const p = round5(kg * (b.prot === "0.8" ? 0.8 : 1.6)), f = round5(kcal * 0.3 / 9), c = Math.max(0, round5((kcal - 4 * p - 9 * f) / 4));
+    return { bmi, bmr: Math.round(bmr), kg, plan, pace, kcal, floor, p, f, c, fb: Math.round(kcal / 1000 * 14) };
   }
-  function kcalOptions(b) {
-    const lb = Number(b.lb), age = Number(b.age), inch = Number(b.ft) * 12 + Number(b.inch || 0);
-    if (!(b.sex === "m" || b.sex === "f") || !(lb >= 50 && lb <= 700) || !(age >= 13 && age <= 110)
-        || !(inch >= 48 && inch <= 96)) return null;
-    const kg = lb * LB_KG, cm = inch * 2.54;
-    const bmr = 10 * kg + 6.25 * cm - 5 * age + (b.sex === "m" ? 5 : -161);
-    // V15.1. Set for a sitting day (x 1.2): Food adds back what your steps and workouts burn.
-    const tdee = bmr * 1.2, kgw = b.units === "metric";
-    const floor = b.sex === "m" ? 1500 : 1200;
-    const pace = (lb) => kgw ? `${{ 0.5: "0.25", 1: "0.45", 1.5: "0.7" }[lb]} kg a week` : `${lb} lb a week`;
-    return { bmr: Math.round(bmr), floor, list: [
-      { v: round50(tdee - 750), t: "Lose", d: pace(1.5), plan: "lose", pace: "1.5" },
-      { v: round50(tdee - 500), t: "Lose", d: pace(1), plan: "lose", pace: "1" },
-      { v: round50(tdee - 250), t: "Lose", d: pace(0.5), plan: "lose", pace: "0.5" },
-      { v: round50(tdee),       t: "Keep", d: "your weight steady", plan: "keep", pace: "" },
-      { v: round50(tdee + 250), t: "Gain", d: pace(0.5), plan: "gain", pace: "0.5" },
-    ] };
-  }
-  const calcStd = (which) => (which === "protein" ? "macros" : which);
-  // V10.1. Carbs and fat from your calorie standard (the Institute of
-  // Medicine's ranges: carbs 45-65%, fat 20-35% of calories); fiber at
-  // 14 g per 1,000 kcal (Dietary Guidelines for Americans).
-  function macroOptions(which, kcal) {
-    if (!(kcal > 0)) return null;
-    if (which === "carbs") return [[0.45, "Lower end", "45% of calories"], [0.55, "Middle", "55% of calories"], [0.65, "Upper end", "65% of calories"]].map(([f, t, d]) => ({ v: round5(kcal * f / 4), t, d }));
-    if (which === "fat") return [[0.2, "Lower end", "20% of calories"], [0.3, "Middle", "30% of calories"], [0.35, "Upper end", "35% of calories"]].map(([f, t, d]) => ({ v: round5(kcal * f / 9), t, d }));
-    if (which === "fiber") return [{ v: Math.round(kcal / 1000 * 14), t: "Recommended", d: "14 g per 1,000 kcal" }];
-    return null;
-  }
-  function calcPanel(which) {
-    const b = getBody(), m = me() || {};
-    const cur = stdOf(m, calcStd(which));
-    const field = (id, val, ph, label, w) => `<label class="cbf"${w ? ` style="flex:${w}"` : ""}><span>${label}</span>
-      <input class="field" id="${id}" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="${esc(val)}" placeholder="${ph}"></label>`;
-    const mac = which === "carbs" || which === "fat" || which === "fiber", kc = stdOf(m, "kcal");
-    const opts = which === "protein" ? proteinOptions(b) : mac ? macroOptions(which, kc) : (kcalOptions(b) || {}).list;
-    const k = which === "kcal" ? kcalOptions(b) : null;
-    return `
-      <div class="calc" id="calc">
-        ${which === "kcal" ? `<div class="cbrow"><div class="cbf cbsex"><span>Body</span><div class="range" role="group" aria-label="Body">
-            <button type="button" data-csex="m" aria-pressed="${b.sex === "m"}">Male</button>
-            <button type="button" data-csex="f" aria-pressed="${b.sex === "f"}">Female</button></div></div></div>
-          <div class="cbrow"><div class="cbf cbsex"><span>Units</span><div class="range" role="group" aria-label="Units">
-            <button type="button" data-cunits="us" aria-pressed="${b.units !== "metric"}">ft, lb</button>
-            <button type="button" data-cunits="metric" aria-pressed="${b.units === "metric"}">cm, kg</button></div></div></div>
-          <div class="cbrow">${field("cAge", b.age, "35", "Age", 1)}${b.units === "metric" ? field("cCm", b.cm, "178", "cm", 1.2) + field("cKg", b.kg, "77", "kg", 1.2)
-            : field("cFt", b.ft, "5", "Feet", 1) + field("cIn", b.inch, "10", "Inches", 1) + field("cLb", b.lb, "170", "Pounds", 1.2)}</div>`
-          : mac ? "" : `<div class="cbrow">${field("cLb", b.lb, "170", "Your weight, pounds", 1)}</div>`}
-        <div class="copts" id="cOpts">${opts ? opts.map((o) => `
-          <button type="button" class="copt${Math.round(cur) === o.v ? " on" : ""}${which === "kcal" && k && o.v < k.floor ? " low" : ""}" data-cset="${o.v}" data-cfor="${which}"${o.plan ? ` data-cplan="${o.plan}|${o.pace}"` : ""}>
-            <span><b>${esc(o.t)}</b><small>${esc(o.d)}</small></span>
-            <em>${num(o.v)}<small>${which === "kcal" ? "kcal" : "g"}</small></em></button>`).join("")
-          : `<p class="hint">${which === "protein" ? "Type your weight to see your target."
-              : "Fill in all five to see your three targets."}</p>`}</div>
-        ${k && k.list[0].v < k.floor ? `<p class="hint bad">Anything under ${num(k.floor)} kcal is greyed out: below that, ask a clinician first.</p>` : ""}
-        <p class="cnote">${mac ? `From your calorie goal, ${num(kc)} kcal. ${which === "fiber" ? "14 g per 1,000 kcal is the Dietary Guidelines' amount." : "The range is the Institute of Medicine's (2005)."} Change Calories and this changes too.`
-          : which === "protein"
-          ? "Protein: 0.8 g/kg is the RDA; 1.6 g/kg is where muscle gains level off (Morton 2018)."
-          : `Mifflin-St Jeor for a sitting day (resting ${k ? num(k.bmr) + " kcal" : "\u2013"} \u00d7 1.2). Food adds back what your steps and workouts burn. An estimate: adjust by what your weight does over 2\u20133 weeks.`}
-          ${which === "kcal" ? "Your tribe can see your body numbers." : ""}</p>
-      </div>`;
+  // When you reach a goal weight (lb) at this pace; null when the plan points the other way.
+  function goalDate(M, goalLb) {
+    if (!M || !M.pace || !(goalLb > 0)) return null;
+    const d = goalLb - M.kg / LB_KG; if (Math.abs(d) < 0.5) return { there: true };
+    if ((M.plan === "lose") !== (d < 0)) return { wrong: true };
+    return { iso: shiftISO(todayISO(), Math.round(Math.abs(d) / M.pace * 7)) };
   }
 
   const DIET_PAGE = { dd: "Longevity", macros: "Food", weight: "Biomarkers" };   // V5.6
@@ -15433,7 +15426,13 @@ button.fdside { cursor:pointer; } button.fdside span { text-decoration:underline
     if (r && !r.error && r.body) state.myBody = r.body;
     if (state.view === "diet") render();
   }
-  const fdSum = (items) => (items || []).reduce((a, x) => { const q = Number(x.qty) || 0, u = x.u || []; return [a[0] + q * (+u[0] || 0), a[1] + q * (+u[1] || 0), a[2] + q * (+u[2] || 0), a[3] + q * (+u[3] || 0)]; }, [0, 0, 0, 0]);
+  // The day's seven numbers, in the order the database keeps them: calories, protein, carbs, fat, fiber, sugar (g), sodium (mg).
+  const FDI = ["k", "p", "c", "f", "fb", "sg", "na"];
+  const FDK = { k: ["Calories", "kcal", "#5fbf7f"], p: ["Protein", "g", "#e07a5f"], c: ["Carbs", "g", "#e0b04a"], f: ["Fat", "g", "#5b8def"],
+    fb: ["Fiber", "g", "#5fbf7f"], sg: ["Sugar", "g", "#93a29a"], na: ["Sodium", "mg", "#93a29a"] };
+  const fdSum = (items) => (items || []).reduce((a, x) => { const q = Number(x.qty) || 0, u = x.u || []; return a.map((v, i) => v + q * (+u[i] || 0)); }, [0, 0, 0, 0, 0, 0, 0]);
+  // V15.4. Foods plus what you quick logged by tapping a ring.
+  const fdTot = (F) => { const q = F.quick || []; return fdSum(F.items).map((v, i) => Math.max(0, v + (Number(q[i]) || 0))); };
   const fdN = (v) => num(Math.round(Number(v) || 0));
   const fdG = (v) => { const n = Number(v) || 0; return n >= 10 ? String(Math.round(n)) : String(Math.round(n * 10) / 10); };
   const fdRing = (f, col, size, inner) => { const r = size / 2 - 5, c = 2 * Math.PI * r, d = Math.max(0, Math.min(1, f)) * c;
@@ -15441,15 +15440,17 @@ button.fdside { cursor:pointer; } button.fdside span { text-decoration:underline
   // A food's amounts: each unit with its grams, from what the database gave.
   const fdUnits = (base) => { if (!base || !Array.isArray(base.per100)) return null;
     const U = (Array.isArray(base.units) ? base.units : []).filter((u) => u && u[0] && Number(u[1]) > 0).map((u) => [String(u[0]), Number(u[1])]);
-    return U.concat([["100 g", 100], ["g", 1]]).filter((u, i, a) => a.findIndex((v) => v[0] === u[0]) === i); };
-  const fdPer = (base, g) => base.per100.map((v) => Math.round((Number(v) || 0) * g / 100 * 10000) / 10000);
+    return U.concat([["100 g", 100], ["g", 1], ["oz", 28.35]]).filter((u, i, a) => a.findIndex((v) => v[0] === u[0]) === i); };
+  const fdPer = (base, g) => FDI.map((_, i) => { const v = base.per100[i]; return v === null || v === undefined ? null : Math.round((Number(v) || 0) * g / 100 * 10000) / 10000; });
+  const fdItem = (x, per) => { const o = Object.assign({}, x); FDI.forEach((k, i) => { o[k] = i < 4 ? Number(per[i]) || 0 : per[i] === undefined ? null : per[i]; }); return o; };
+  const fdMacro = (it, q) => `P ${fdG(q * (+it.p || 0))} \u00b7 C ${fdG(q * (+it.c || 0))} \u00b7 F ${fdG(q * (+it.f || 0))}${it.fb != null ? ` \u00b7 fiber ${fdG(q * it.fb)}` : ""}`;
   // V15.3. A small picture for a food, by its name. No photos, no guessing beyond the words.
-  const FD_EMOJI = [[/banana/, "\u{1F34C}"], [/apple/, "\u{1F34E}"], [/orange|clementine|mandarin/, "\u{1F34A}"], [/grape/, "\u{1F347}"], [/strawberr|berr/, "\u{1F353}"],
+  const FD_EMOJI = [[/\boats?\b|oatmeal|cereal|granola|porridge/, "\u{1F963}"], [/banana/, "\u{1F34C}"], [/apple/, "\u{1F34E}"], [/orange|clementine|mandarin/, "\u{1F34A}"], [/grape/, "\u{1F347}"], [/strawberr|berr/, "\u{1F353}"],
     [/mango/, "\u{1F96D}"], [/pineapple/, "\u{1F34D}"], [/watermelon|melon/, "\u{1F349}"], [/peach|apricot/, "\u{1F351}"], [/pear/, "\u{1F350}"], [/cherr/, "\u{1F352}"], [/lemon|lime/, "\u{1F34B}"],
     [/avocado/, "\u{1F951}"], [/egg/, "\u{1F95A}"], [/coffee|espresso|latte|cappuccino/, "\u2615"], [/tea\b|chai/, "\u{1F375}"], [/milk/, "\u{1F95B}"], [/yog(h)?urt|kefir|lassi/, "\u{1F963}"],
     [/cheese|paneer/, "\u{1F9C0}"], [/bread|toast|roti|naan|chapati|paratha|bagel/, "\u{1F35E}"], [/rice|biryani|pulao/, "\u{1F35A}"], [/pasta|spaghetti|noodle/, "\u{1F35D}"],
     [/pizza/, "\u{1F355}"], [/burger/, "\u{1F354}"], [/sandwich|wrap/, "\u{1F96A}"], [/salad|lettuce|spinach|greens/, "\u{1F957}"], [/soup|dal|daal|lentil/, "\u{1F372}"],
-    [/chicken|turkey/, "\u{1F357}"], [/beef|steak|lamb|mutton|goat/, "\u{1F969}"], [/fish|salmon|tuna|shrimp|prawn/, "\u{1F41F}"], [/oat|cereal|granola|porridge/, "\u{1F963}"],
+    [/chicken|turkey/, "\u{1F357}"], [/beef|steak|lamb|mutton|goat/, "\u{1F969}"], [/fish|salmon|tuna|shrimp|prawn/, "\u{1F41F}"],
     [/potato|fries/, "\u{1F954}"], [/carrot/, "\u{1F955}"], [/broccoli/, "\u{1F966}"], [/tomato/, "\u{1F345}"], [/corn/, "\u{1F33D}"], [/nut|almond|walnut|cashew|peanut|pistachio/, "\u{1F95C}"],
     [/chocolate|cocoa/, "\u{1F36B}"], [/cookie|biscuit/, "\u{1F36A}"], [/cake|pastry|muffin|donut/, "\u{1F370}"], [/ice cream/, "\u{1F368}"], [/date/, "\u{1F334}"],
     [/juice|smoothie|shake/, "\u{1F964}"], [/water/, "\u{1F4A7}"], [/protein|whey/, "\u{1F4AA}"], [/bean|chickpea|chana|hummus/, "\u{1FAD8}"]];
@@ -15460,207 +15461,1114 @@ button.fdside { cursor:pointer; } button.fdside span { text-decoration:underline
   const fdMealOf = (x, M) => { if (x.meal && M.some((m) => m.id === x.meal)) return x.meal;
     let h = 12; try { h = new Date(x.at).getHours(); } catch {}
     const want = h < 11 ? "b" : h < 16 ? "l" : h < 21 ? "d" : "s"; return (M.find((m) => m.id === want) || M[M.length - 1]).id; };
-  const fdAmt = (q, unit) => unit === "g" ? `${fdG(q)} g` : q === 1 ? (/^\d/.test(unit) ? unit : "1 " + unit) : /^1 /.test(unit) ? `${fdG(q)} \u00d7 ${unit.slice(2)}` : `${fdG(q)} ${unit}${unit === "serving" ? "s" : ""}`;
+  // "2 eggs", "1.5 cups", "2 cans (12 fl oz)", "2 \u00d7 3 oz": an amount the way you would say it.
+  const FD_ASIS = /^(oz|tbsp|tsp|whole|regular|thin|thick|small|medium|large|jumbo|stick|g)$/;
+  function fdAmt(q, unit) {
+    if (unit === "g" || unit === "oz") return `${fdG(q)} ${unit}`;
+    const m = /^1 (\D.*)$/.exec(unit), one = m ? m[1] : null; if (q === 1) return one ? unit : /^1 \d/.test(unit) ? unit.slice(2) : /^\d/.test(unit) ? unit : "1 " + unit;
+    const n = fdQ(q); if (!one && /^\d/.test(unit)) return `${n} \u00d7 ${unit.replace(/^1 (?=\d)/, "")}`;
+    const w = /^([^,(]*[a-z])(.*)$/i.exec(one || unit); if (!w || q < 1) return `${n} ${one || unit}`;
+    return n + " " + w[1].replace(/[a-z]+$/i, (x) => FD_ASIS.test(x) ? x : /half$/.test(x) ? "halves" : /[^aeiou]y$/.test(x) ? x.slice(0, -1) + "ies" : /(s|sh|ch|x)$/.test(x) ? x + "es" : x + "s") + w[2];
+  }
+  const fdUnitName = (t) => t.replace(/^1 (?=\D)/, "");
   function fdCard(x, mine, open) {
-    const q = Number(x.qty) || 0, u = x.u || [], k = q * (+u[0] || 0), tm = (() => { try { return new Date(x.at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); } catch { return ""; } })();
-    const U = fdUnits(x.base), amt = fdAmt(q, x.unit);
-    const M = fdMeals(), here = fdMealOf(x, M);
+    const q = Number(x.qty) || 0, u = x.u || [], tm = (() => { try { return new Date(x.at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); } catch { return ""; } })();
+    const U = fdUnits(x.base), M = fdMeals(), here = fdMealOf(x, M);
     return `<article class="fdcard${open ? " open" : ""}"><button type="button" class="fdcb" ${mine ? `data-fdopen="${x.id}"` : "disabled"} aria-expanded="${!!open}">
         <span class="fdemo" aria-hidden="true">${fdEmoji(x.name)}</span>
-        <span class="fdcn"><b>${esc(x.name)}</b><small>${esc(amt)}${tm ? ` \u00b7 ${esc(tm)}` : ""}</small></span>
-        <span class="fdck"><b>${fdN(k)}</b><small>kcal</small></span></button>
-      ${open && mine ? `<div class="fdedit"><div class="fdqty"><button type="button" class="jnav" data-fdq="${x.id}|-1" aria-label="Less">\u2212</button><b>${fdG(q)}</b><button type="button" class="jnav" data-fdq="${x.id}|1" aria-label="More">+</button>
-          ${U ? `<select class="field fdunit" data-fdunit="${x.id}" aria-label="Unit">${U.map(([t]) => `<option${t === x.unit ? " selected" : ""}>${esc(t)}</option>`).join("")}</select>` : `<span class="fdu">${esc(x.unit)}</span>`}</div>
-        <p class="fdmac">P ${fdG(q * (+u[1] || 0))} g \u00b7 C ${fdG(q * (+u[2] || 0))} g \u00b7 F ${fdG(q * (+u[3] || 0))} g</p>
+        <span class="fdcn"><b>${esc(x.name)}</b><small>${esc(fdAmt(q, x.unit))}${tm ? ` \u00b7 ${esc(tm)}` : ""}</small></span>
+        <span class="fdck"><b>${fdN(q * (+u[0] || 0))}</b><small>kcal</small></span></button>
+      ${open && mine ? `<div class="fdedit"><div class="fdqty"><button type="button" class="jnav" data-fdq="${x.id}|-1" aria-label="Less">\u2212</button>
+          <input class="field fdqn" id="fdqn${x.id}" data-fdqn="${x.id}" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="${fdQ(q)}" aria-label="Amount"><button type="button" class="jnav" data-fdq="${x.id}|1" aria-label="More">+</button>
+          ${U ? `<select class="field fdunit" data-fdunit="${x.id}" aria-label="Unit">${U.map(([t]) => `<option value="${esc(t)}"${t === x.unit ? " selected" : ""}>${esc(fdUnitName(t))}</option>`).join("")}</select>` : `<span class="fdu">${esc(x.unit)}</span>`}</div>
+        <p class="fdmac">${fdMacro(fdItem({}, u), q)}</p>
         ${M.length > 1 ? `<div class="fdmove"><span>Move to</span>${M.filter((m) => m.id !== here).map((m) => `<button type="button" class="jchip" data-fdmove="${x.id}|${m.id}">${esc(m.n)}</button>`).join("")}</div>` : ""}
         <div class="fdbtns"><button type="button" class="linkbtn" data-fdsave="${x.id}">\u2606 Save this food</button><button type="button" class="linkbtn gdel" data-fddel="${x.id}">Delete</button></div></div>` : ""}</article>`;
   }
-  const fdGoals = (m) => { const goal = stdOf(m, "kcal");
-    return { goal, p: stdOf(m, "macros"), c: stdOf(m, "carbs") > 0 ? stdOf(m, "carbs") : Math.round(goal * 0.55 / 4 / 5) * 5, f: stdOf(m, "fat") > 0 ? stdOf(m, "fat") : Math.round(goal * 0.3 / 9 / 5) * 5 }; };
-  // V15.3. Food \u00b7 Left \u00b7 Exercise on top; then your meals, each with its own + Add food.
+  const fdQ = (q) => String(Math.round((Number(q) || 0) * 100) / 100);
+  const fdNum = (s) => { const t = String(s || "").trim().replace(/,(?=\d{3}(\D|$))/g, "").replace(",", "."); return t === "" ? null : Number(t); };
+  // V15.4. Everyday foods, built in: USDA's FNDDS 2021-2023 (what people eat, as eaten), per 100 g, with its household amounts.
+  // name | other words for it | kcal,protein,carbs,fat,fiber,sugar,sodium | amounts in grams, the usual one first
+  let fdLibC = null;
+  const fdLib = () => fdLibC || (fdLibC = FOODS.split("\n").map((l) => { const [name, al, n, u] = l.split("|");
+    return { name, brand: "", src: "usda", lib: true, words: fdWords(name), al: fdWords(al), base: { per100: n.split(",").map(Number), units: u ? u.split(";").map((x) => { const i = x.lastIndexOf("="); return [x.slice(0, i), Number(x.slice(i + 1))]; }) : [] } }; }));
+  const fdStem = (w) => w.length > 4 && /(oes|shes|ches|sses)$/.test(w) ? w.slice(0, -2) : w.length > 3 && /ies$/.test(w) ? w.slice(0, -3) + "y" : w.length > 3 && /[^s]s$/.test(w) ? w.slice(0, -1) : w;
+  const fdWords = (s) => String(s || "").toLowerCase().replace(/[\u2019']/g, "").split(/[^a-z0-9%&]+/).filter(Boolean).map(fdStem);
+  // Every word you type has to match the start of one of the food's words. Names beat other words; short names beat long ones.
+  function fdScore(qw, words, al) {
+    let s = 0;
+    for (const w of qw) { const i = words.findIndex((x) => x.startsWith(w)); if (i >= 0) s += (words[i] === w ? 12 : 8) + (i === 0 ? 5 : 0);
+      else if ((al || []).some((x) => x.startsWith(w))) s += (al || []).includes(w) ? 6 : 3; else return 0; }
+    return s - Math.min(4, words.length * 0.4);
+  }
+  function fdLocal(q) {
+    const qw = fdWords(q); if (!qw.length) return [];
+    const F = state.food || {}, seen = new Set(), out = [];
+    const add = (x, boost, key) => { const n = x.name.toLowerCase(); if (seen.has(n)) return; const s = fdScore(qw, x.words || fdWords(x.name), x.al); if (s > 0) { seen.add(n); out.push({ x, key, s: s + boost }); } };
+    (F.saved || []).forEach((x) => add(x, 6, (x.kind === "meal" ? "m" : "f") + x.id));
+    fdMine().forEach((x) => add(x, 6, "r:" + x.name.toLowerCase()));
+    fdLib().forEach((x) => add(x, 0, "l:" + x.name));
+    return out.sort((a, b) => b.s - a.s).slice(0, 20);
+  }
+  // Foods you have logged: usual ones first, then recent. Your last amount comes with them.
+  const fdMine = () => { const F = state.food || {}, seen = new Set(); return Object.values(F.usual || {}).flat().concat(F.recent || []).filter((x) => { const n = x.name.toLowerCase(); return seen.has(n) ? false : seen.add(n); }); };
+  const FD_COMMON = ["Egg, boiled", "Banana", "Bread, whole wheat", "Oatmeal, made with milk", "Greek yogurt, plain nonfat", "Chicken breast, baked", "Rice, white, cooked", "Coffee, black"];
+  const FOODS = `Egg, boiled|hard soft poached eggs|143,12.4,1,10,0,0.2,129|1 egg=50;1 cup=135;1 slice=5
+Egg, fried|eggs sunny side over easy|192,11.6,0.9,15.8,0,0.2,228|1 egg=55;1 cup=135
+Eggs, scrambled|omelet omelette egg|192,11.6,0.9,15.8,0,0.2,228|1 egg=55;1 cup=135
+Eggs, scrambled in butter|omelet omelette egg|182,11.6,0.9,14.6,0,0.2,263|1 egg=55;1 cup=135
+Eggs, scrambled, no fat|omelet omelette egg plain|143,12.4,1,9.9,0,0.2,244|1 egg=50;1 cup=135
+Omelet with cheese|omelette egg eggs scrambled|212,12.6,1.4,17.4,0,0.5,324|1 egg=65;1 cup=135
+Egg white, cooked|eggs whites|52,10.7,2.4,0,0,0.7,281|1 egg white=33;1 cup=135
+Egg, deviled|eggs|198,11.5,1.1,15.9,0,1.1,430|1 egg=30
+Egg salad|eggs|257,10.3,1,23.1,0,1,378|1 medium egg=68;1 large egg=74;1 extra large egg=82;1 cup=222
+Milk, whole||61,3.3,4.6,3.2,0,4.8,38|1 cup=244;1 fl oz=30.5
+Milk, 2%|reduced fat|50,3.4,4.9,1.9,0,4.9,39|1 cup=244;1 fl oz=30.5
+Milk, 1%|lowfat|43,3.4,5.2,0.9,0,5,39|1 cup=244;1 fl oz=30.5
+Milk, skim|nonfat fat free|34,3.4,4.9,0.1,0,5,41|1 cup=244;1 fl oz=30.5
+Milk, lactose free|lactaid|61,3.3,4.6,3.2,0,4.8,38|1 cup=244;1 fl oz=30.5
+Chocolate milk||76,3,12.1,1.9,0.7,9.6,66|1 cup=248;1 fl oz=31
+Buttermilk|chaas|43,3.5,4.8,1.1,0,5.4,92|1 cup=244;1 fl oz=30.5
+Almond milk, unsweetened||15,0.6,0.3,1.2,0,0,60|1 cup=244;1 fl oz=30.5
+Almond milk, sweetened||30,0.5,4.3,1.2,0,4,58|1 cup=244;1 fl oz=30.5
+Oat milk||45,0.7,5.4,2.3,0.5,2,43|1 cup=244;1 fl oz=30.5
+Soy milk, unsweetened|soya|38,3.5,1.3,2.1,0,0.6,34|1 cup=244;1 fl oz=30.5
+Coconut milk, for cooking||230,2.3,5.5,23.8,2.2,3.3,15|1 fl oz=30
+Kefir||52,3.6,7.5,1,0,6.9,38|1 cup=244;1 fl oz=30.5
+Half and half|creamer|131,3.1,4.3,11.5,0,4.1,61|1 tbsp=15;1 cup=240;1 fl oz=30;1 small cup=15;1 tsp=5
+Heavy cream|whipping|343,2,3.8,35.6,0,2.9,21|1 tbsp=15;1 cup=240;1 fl oz=30;1 tsp=5
+Coffee creamer||251,0.7,35.1,13.5,1.1,33,67|1 tbsp=15;1 cup=240;1 fl oz=30;1 small cup=15;1 tsp=5
+Whipped cream||346,1.9,9.5,33.4,0,8.6,20|1 tbsp=2.5;1 cup=40;1 tsp=0.8
+Sour cream||196,3.1,5.6,18,0,3.4,50|1 tbsp=15;1 cup=240;1 small cup=30;1 tsp=5
+Cream cheese|philadelphia|343,5.8,4.6,33.5,0,3.8,368|1 tbsp=15;1 cup=240;1 small cup=28.4;1 tsp=5
+Yogurt, plain whole milk|yoghurt curd dahi|78,3.8,5.6,4.5,0,4.1,42|1 6 oz container=170;1 4 oz container=113;1 cup=245
+Yogurt, plain low fat|yoghurt curd dahi|63,5.2,7,1.6,0,7,70|1 6 oz container=170;1 4 oz container=113;1 cup=245
+Yogurt, plain nonfat|yoghurt fat free|50,4.2,8.1,0.1,0,7.7,51|1 6 oz container=170;1 4 oz container=113;1 cup=245
+Yogurt, fruit|yoghurt strawberry|93,4.6,15.7,1.3,0.2,12.8,65|1 6 oz container=170;1 4 oz container=113;1 cup=245
+Greek yogurt, plain nonfat|yoghurt fage chobani 0%|59,10.3,3.6,0.4,0,3.3,36|1 5.3 oz container=150;1 6 oz container=170;1 cup=245
+Greek yogurt, plain low fat|yoghurt 2%|67,10.2,3.6,1.4,0,3.2,36|1 5.3 oz container=150;1 6 oz container=170;1 cup=245
+Greek yogurt, plain whole milk|yoghurt 5%|94,8.8,4.8,4.4,0,3.2,34|1 5.3 oz container=150;1 6 oz container=170;1 cup=245
+Greek yogurt, fruit|yoghurt chobani|83,9.2,10.8,0.3,0.1,8.2,36|1 5.3 oz container=150;1 6 oz container=170;1 cup=245
+Yogurt parfait|yoghurt|104,5.2,16.1,2.2,1.3,10.4,44|1 parfait=150
+Cottage cheese||103,11.6,4.6,4.2,0,2.7,350|1/2 cup=105;1 cup=210
+Cottage cheese, low fat||82,11,4.3,2.3,0,4.1,321|1/2 cup=113;1 cup=226
+Ricotta|cheese|148,9.6,6,9.5,0,0.3,102|1/2 cup=123;1 cup=246
+Cheddar cheese||409,23.3,2.4,34,0,0.3,654|1 slice=21;1 stick=28.4;1 cup, shredded=113;1 cup, diced=132
+Mozzarella|cheese string|296,23.7,4.4,20.4,0,1.8,699|1 stick=28.4;1 slice=21;1 string=4.7;1 cup, diced=132;1 cup, shredded=113
+Parmesan, grated|cheese|412,29.9,8.4,28.8,0,0.4,1400|1 tbsp=6.2;1 cup=100;1 tsp=2.1
+Feta|cheese|273,19.7,5.6,19.1,0,1.6,1030|1 oz=28.4;1 wedge (1.33 oz)=38;1 cup, crumbled=150
+Goat cheese||364,21.6,0.1,29.8,0,0.1,415|1 oz=28.4;1 cup, crumbled=140
+Swiss cheese||393,27,1.4,31,0,0,185|1 slice=21;1 cup, shredded=108;1 cup, diced=132
+Provolone|cheese|357,23.4,2.5,28.1,0,0.6,601|1 slice=21;1 cup, diced=132
+American cheese|slice|340,16.8,7.2,27.2,0,4.7,1430|1 slice=21;1 stick=28.4;1 cup, shredded=113;1 cup, diced=140;1 cup, cubed=132
+Brie|cheese|334,20.8,0.5,27.7,0,0.5,629|1 oz=28.4;1 package (4.5 oz)=128;1 cup, sliced=144
+Gouda|cheese edam|356,24.9,2.2,27.4,0,2.2,819|1 slice=21;1 package (7 oz)=198;1 cup, diced=132
+Monterey Jack|cheese pepper jack|392,22.6,1.9,32.6,0,0.5,662|1 slice=21;1 cup, shredded=113;1 cup, diced=132
+Blue cheese|gorgonzola|353,21.4,2.3,28.7,0,0.5,1150|1 oz=28.4;1 slice=21;1 cup, crumbled=135
+Paneer|indian cheese|299,15.9,22.5,15.5,0,23.3,185|
+Butter||743,0.8,0.1,82.2,0,0.6,524|1 tbsp=14;1 cup=224;1 stick=113;1 pat=7;1 tsp=4.7
+Ghee|clarified butter desi|876,0.3,0,99.5,0,0,2|1 tbsp=14;1 cup=224;1 tsp=4.7
+Margarine||533,0.2,0.9,59.8,0,0,674|1 tbsp=14;1 cup=224;1 small cup=5;1 tsp=4.7
+Olive oil|evoo|900,0,0,100,0,0,2|1 tbsp=14;1 cup=224;1 tsp=4.7
+Vegetable oil|canola cooking|900,0,0,100,0,0,0|1 tbsp=14;1 cup=224;1 tsp=4.7
+Coconut oil||895,0,0.8,99.1,0,0,0|1 tbsp=14;1 cup=224;1 tsp=4.7
+Sesame oil||884,0,0,100,0,0,0|1 tbsp=14;1 cup=224;1 tsp=4.7
+Mayonnaise|mayo|680,1,0.6,74.8,0,0.6,635|1 tbsp=13.8;1 cup=220;1 packet=12;1 dipping-size container=28;1 tsp=4.6
+Peanut butter|pb|598,22.2,22.3,51.4,5,10.5,426|1 tbsp=16;1 single serving=45;1 tsp=5.3
+Almond butter||641,20.7,21.1,52.7,9.6,4.4,232|1 tbsp=16;1 tsp=5.3
+Cashew butter||609,12.1,30.3,53,3,9.1,295|1 tbsp=16;1 tsp=5.3
+Tahini|sesame|697,19.7,14.2,62.4,8.4,0.5,64|1 tbsp=15;1 tsp=5
+Nutella|chocolate hazelnut spread|539,5.4,62.4,29.7,5.4,54,41|1 tbsp=20;1 tsp=6.7
+Almonds|nuts badam|626,21.4,20,51.1,10.8,4.3,0|1 oz=28.4;1 cup=141;1 package=50
+Almonds, salted|nuts|601,20.1,20.2,53.4,10.5,4.7,386|1 oz=28.4;1 cup=141;1 package=50
+Walnuts|nuts akhrot|730,14.6,10.9,69.7,5.2,2.6,0|1 oz=28.4;1 cup=120;1 package=50
+Cashews|nuts kaju|574,15.3,32.7,46.4,3,5,16|1 oz=28.4;1 cup=130;1 package=50
+Cashews, salted|nuts|578,14.7,31.4,47.5,2.9,4.8,399|1 oz=28.4;1 cup=130;1 package=50
+Pistachios|nuts pista|576,20.2,27.2,47,9.9,7.4,389|1 oz=28.4;1 cup=128;1 package=50
+Peanuts|nuts|599,28,15.3,52.5,9.4,4.2,320|1 oz=28.4;1 peanut=1;1 cup=146;1 package=50
+Pecans|nuts|750,10,12.7,73.3,5.8,4,0|1 oz=28.4;1 cup=100;1 package=50
+Hazelnuts|nuts filberts|628,15,16.7,60.8,9.7,4.3,0|1 oz=28.4;1 cup=135;1 package=50
+Macadamia nuts||716,7.8,12.8,76.1,8,4.1,353|1 oz=28.4;1 cup=132;1 package=50
+Mixed nuts||610,19.6,20.9,53.8,7.4,4.5,313|1 oz=28.4;1 cup=142;1 package=50
+Brazil nuts||659,14.3,11.7,67.1,7.5,2.3,3|1 oz=28.4;1 cup=133
+Pine nuts||673,13.7,13.1,68.4,3.7,3.6,2|1 oz=28.4;1 cup=135
+Trail mix|nuts|454,10.9,51.1,26.8,6.4,36.5,134|1 oz=28.4;1 cup=140;1 package=50
+Chia seeds||486,16.5,42.1,30.7,34.4,1.6,16|1 tbsp=10.5;1 cup=168;1 tsp=3.5
+Flax seeds|flaxseed ground|545,18,34.4,37.3,23.1,1.6,37|1 tbsp=10.5;1 cup=168;1 tsp=3.5
+Pumpkin seeds|pepitas|567,29.5,14.5,48.5,6.4,1.3,477|1 oz=28.4;1 cup=144;1 package=50
+Sunflower seeds||575,19.1,23.8,49.2,11,2.7,462|1 oz=28.4;1 cup=144;1 package=50
+Sesame seeds|til|631,20.4,11.7,61.2,11.6,0.5,47|1 tbsp=8;1 cup=128;1 tsp=2.7
+Banana|bananas|97,0.7,22.7,0.3,1.7,15.8,0|1 banana=126;1 slice=6;1 cup=150;1 cup, mashed=225
+Apple|apples|61,0.2,14.8,0.1,2.1,12.1,0|1 medium=200;1 small=165;1 large=242;1 extra large=295;1 slice=25
+Orange|oranges|50,0.9,11.8,0.1,2.2,9,4|1 whole=154;1 slice=15;1 cup=180
+Clementine|mandarin cutie|53,0.8,13.3,0.3,1.8,10.6,2|1 whole=85;1 slice=8;1 cup=200
+Grapefruit||42,0.8,10.7,0.1,1.6,6.9,0|1 whole=308;1 half=154;1 slice=25;1 cup=180
+Grapes|grape|83,0.9,19.4,0.2,0.9,16.7,5|1 cup=150;1 grape=7
+Strawberries|strawberry|36,0.6,8,0.2,1.8,4.9,0|1 cup=150;1 whole=18
+Blueberries|blueberry|64,0.7,14.6,0.3,2.4,9.4,0|1 cup=150;1 berry=2
+Raspberries|raspberry|57,1,12.9,0.2,6.5,2.7,0|1 cup=150;1 berry=2
+Blackberries|blackberry|43,1.4,9.6,0.5,5.3,4.9,1|1 cup=150;1 blackberry=5
+Mixed berries, frozen||52,0.8,12.5,0.3,4.1,6.6,1|1 cup=150
+Cherries|cherry|71,1,16.2,0.2,2.1,13.9,0|1 cup=150;1 cherry=7
+Mango|aam mangoes|60,0.8,15,0.4,1.6,13.7,1|1 cup=165;1 slice=25;1 mango=210
+Pineapple||60,0.5,14.1,0.2,0.9,11.4,0|1 cup=165;1 slice=56;1 chunk=15;1 whole=905
+Watermelon||30,0.6,7.5,0.1,0.4,6.2,1|1 cup=155;1 cube=15;1 small wedge=218;1 medium wedge=325;1 large wedge=432
+Cantaloupe|melon|38,0.8,8.2,0.2,0.8,7.9,30|1 cup=155;1 cube=15;1 small wedge=35;1 medium wedge=70;1 large wedge=105
+Honeydew|melon|36,0.5,9.1,0.1,0.8,8.1,18|1 cup=155;1 cube=15;1 small wedge=65;1 medium wedge=125;1 large wedge=190
+Peach|peaches|46,0.9,10.1,0.3,1.5,8.4,13|1 whole=150;1 slice=20;1 cup=155
+Nectarine||43,1.1,9.2,0.3,1.5,7.9,13|1 whole=140;1 slice=20;1 cup=155
+Pear|pears|59,0.4,15.2,0.1,3.1,9.7,3|1 whole=180;1 slice=25;1 cup=125
+Plum|plums|46,0.7,11.4,0.3,1.4,9.9,0|1 whole=75;1 cup=155
+Apricot||48,1.4,11.1,0.4,2,9.2,1|1 apricot=35;1 slice=10;1 cup=155
+Kiwi||64,1.1,14,0.4,3,9,5|1 whole=75;1 slice=7;1 cup=180
+Papaya||43,0.5,10.8,0.3,1.7,7.8,8|1 cup=165;1 slice=40;1 whole=330;1 cup, mashed=230
+Guava|amrood|68,2.5,14.3,0.9,5.4,8.9,2|1 whole=55;1 slice=15;1 cup=165
+Pomegranate|anar|83,1.7,18.7,1.2,4,13.7,3|1 whole=250;1 cup=175
+Lychee|litchi|66,0.8,16.5,0.4,1.3,15.2,1|1 cup=190;1 lychee=10
+Dragon fruit|pitaya|68,0.7,16.2,0.2,1.8,12,1|1 whole=75;1 slice=7;1 cup=180
+Fig, fresh|figs|74,0.8,19.2,0.3,2.9,16.3,1|1 fig=50
+Persimmon||70,0.6,18.6,0.2,3.6,12.5,1|1 whole=170;1 slice=20
+Passion fruit||97,2.2,23.4,0.7,10.4,11.2,28|1 whole=18;1 cup=236
+Lemon||29,1.1,9.3,0.3,2.8,2.5,2|1 whole=65;1 slice or wedge=8;1 cup=200
+Lime||30,0.7,10.5,0.2,2.8,1.7,2|1 whole=65;1 slice or wedge=8;1 cup=200
+Avocado|avocados|160,2,8.5,14.7,6.7,0.7,7|1 half=75;1 slice=15;1 whole=150;1 cup, mashed or pureed=230
+Guacamole|avocado|145,1.9,8.1,13.1,6.1,0.9,317|1 tbsp=15;1 small cup=70;1 tsp=5
+Dates|khajoor medjool date|282,2.5,75,0.4,8,63.4,2|1 date=8;1 cup=160
+Raisins|kishmish|299,3.3,79.3,0.2,4.5,65.2,26|1/4 cup=40;1 small box (1.5 oz)=43;1 cup=160
+Prunes|dried plums|240,2.2,63.9,0.4,7.1,38.1,2|1 prune=8;1 cup=160
+Dried cranberries|craisins|308,0.2,82.8,1.1,5.3,72.6,5|1/4 cup=40;1 berry=0.5;1 cup=160
+Dried apricots||241,3.4,62.6,0.5,7.3,53.4,10|1/4 cup=40;1 slice=8;1 cup=160
+Dried figs|anjeer|277,3.3,63.9,0.9,9.8,47.9,10|1 fig=8;1 cup=160
+Dried mango||319,2.5,78.6,1.2,2.4,66.3,162|1/4 cup=40;1 slice=8;1 cup=160
+Applesauce, unsweetened||52,0.3,12.3,0.2,1.1,9.7,1|1 cup=245;1 snack size container=113;1 pouch=90
+Chicken breast, baked|skinless roasted broiled oven|161,30.2,0,3.5,0,0,360|1 medium breast=120;1 cup, cooked, diced=135;1 small breast=105;1 medium slice=60;1 thick slice=85
+Chicken breast, grilled|skinless|176,29.6,0,5.5,0,0,353|1 medium breast=120;1 cup, cooked, diced=135;1 small breast=105;1 medium slice=60;1 thick slice=85
+Chicken breast, pan cooked|sauteed skinless|176,29.6,0,5.5,0,0,353|1 medium breast=120;1 cup, cooked, diced=135;1 small breast=105;1 medium slice=60;1 thick slice=85
+Chicken breast, with skin|roasted baked|192,26.2,0,8.8,0,0,336|1 medium breast=130;1 cup, cooked, diced=135;1 small breast=110;1 large breast=145;1 medium slice=60
+Chicken thigh, baked|skinless roasted|178,24.6,0,8.1,0,0,336|1 medium thigh=70;1 cup, cooked, diced=135;1 small thigh=65;1 large thigh=90
+Chicken thigh, with skin|roasted baked|231,23.1,0,14.6,0,0,332|1 medium thigh=80;1 cup, cooked, diced=135;1 small thigh=75;1 large thigh=105
+Chicken drumstick|leg with skin|190,23.2,0,10.1,0,0,353|1 medium drumstick=60;1 cup, cooked, diced=135;1 small drumstick=45;1 large drumstick=80
+Chicken drumstick, no skin|leg skinless|154,24.1,0,5.7,0,0,358|1 medium drumstick=50;1 cup, cooked, diced=135;1 small drumstick=40;1 large drumstick=65
+Chicken wings|wing|265,23.1,0,18.4,0,0,402|1 wing=35;1 drummette=22
+Chicken wings, hot sauce|buffalo wing|254,17.6,2.5,19.5,0,2.5,741|1 drummette=35
+Rotisserie chicken|roast|164,26.8,0,6.4,0,0,345|3 oz=85;1 cup, cooked, diced=135;1 piece=50;1 slice=60;1/2 chicken=245
+Chicken, ground|mince keema|201,27.1,0,10.3,0,0,400|3 oz=85;1 cup=130;1 patty=60
+Fried chicken breast||243,21.5,6,14.1,0.2,0.1,299|1 medium breast=175;1 cup, cooked, diced=135;1 small breast=150;1 large breast=195;1 medium slice=60
+Fried chicken thigh||273,19,6,18.6,0.2,0.1,346|1 medium thigh=110;1 cup, cooked, diced=135;1 small thigh=100;1 large thigh=140
+Fried chicken drumstick|leg|241,19.1,6,15.1,0.2,0.1,363|1 medium drumstick=85;1 cup, cooked, diced=135;1 small drumstick=65;1 large drumstick=110
+Chicken nuggets||304,15.2,15.8,20,1.2,0.3,596|1 nugget=16;1 cup=140
+Chicken tenders|strips fingers|240,14.6,14.9,13.6,1.7,0.6,527|1 fillet=120
+Chicken curry|salan indian masala|107,6.5,6.5,6.5,1.4,2.6,376|1 cup=240
+Chicken curry with rice|indian|116,5,15.1,4,1,1.6,324|1 cup=200
+Barbecue chicken|bbq|167,19,12.2,4.6,0.3,10,550|3 oz=85;1 cup=240
+Chicken parmesan|parmigiana parm|174,16.2,8.3,8.3,0.8,1.7,414|1 patty with sauce and cheese=182;1 cup=209;1/2 breast with sauce and cheese=159;1 thigh with sauce and cheese=106
+Chicken salad||235,13.9,2.9,18.8,0.4,2.1,484|1 cup=226
+Chicken teriyaki||163,25.7,1.6,6,0,1.5,723|1 cup=244;1/2 chicken breast with sauce=128;1 chicken thigh with sauce=76;1 chicken leg with sauce=145;1 chicken drumstick with sauce=70
+Orange chicken|chinese|262,14.5,22.5,12.7,0.8,13.6,553|1 cup=252;1/2 chicken breast with sauce=134;1 chicken thigh with sauce=85;1 chicken leg with sauce=156;1 chicken drumstick with sauce=71
+General Tso's chicken|chinese|295,12.9,24,16.4,0.9,11.6,435|1 cup=146
+Kung pao chicken|chinese|129,9.8,6.9,7,1.5,3,402|1 cup=162
+Sesame chicken|chinese|293,14.3,26.9,14.2,0.7,16,482|1 cup=252;1/2 chicken breast with sauce=134;1 chicken thigh with sauce=85;1 chicken leg with sauce=156;1 chicken drumstick with sauce=71
+Chicken kebab with vegetables|kabob shish|104,13,5.1,3.7,0.8,2.4,346|1 skewer=202;1 cup=154
+Turkey, ground|mince|211,26.9,0,11.5,0,0,412|3 oz=85;1 cup=130;1 patty=60
+Turkey breast, deli|lunch meat sliced cold cut|106,14.8,2.2,3.8,0,0.9,810|1 slice=28;1 cup, pieces=140
+Turkey, roasted|breast white|139,28.8,0,2.1,0,0,467|3 oz=85;1 medium slice=60;1 thick slice=85;1 cup, cooked, diced=135
+Turkey bacon||368,29.5,4.2,25.9,0,4.2,2020|1 medium slice=11;1 thin slice=8;1 thick slice=14;1 cup, pieces=82
+Chicken sausage|turkey|193,19.6,1.1,12.2,0,0,705|1 patty=35;1 breakfast size link=20;1 bun-size or griller link=75;1 slice=15;1 cup=138
+Duck||336,18.9,0,28.2,0,0,221|1 breast=120;1/2 duck=380;1 leg=90;1 wing=50;1 cup, cooked, diced=140
+Beef, ground|mince keema hamburger|261,25.6,0,16.8,0,0,381|3 oz=85;1 cup=125
+Beef patty|burger hamburger|272,25.4,0,18.2,0,0,383|1 medium patty=85;1 small patty=65;1 large patty=120;1 cup=125;3 oz=85
+Steak, sirloin|beef|262,26.2,0,16.6,0,0,361|1 regular=160;1 slice=30;1 thin=120;1 thick=240;1 cup=135
+Steak, ribeye|beef|289,23.5,0,21.6,0,0,361|1 regular=240;1 slice=30;1 thin=180;1 thick=360;1 cup=135
+Steak, strip|beef new york|262,26.2,0,16.6,0,0,361|1 regular=240;1 slice=30;1 thin=180;1 thick=360;1 cup=135
+Steak, tenderloin|beef filet mignon|196,30.5,0,8.2,0,0,366|1 regular=160;1 slice=30;1 thin=120;1 thick=240;1 cup=135
+Steak, flank|beef skirt|243,29.1,0,14.1,0,0,370|1 regular=160;1 slice=30;1 thin=120;1 thick=240;1 cup=135
+Beef roast||206,29.1,0,9.7,0,0,372|3 oz=85;1 slice=60;1 thick slice=90;1 cup=135
+Beef brisket||231,29.4,0,12,0,0,377|3 oz=85;1 slice=60;1 thick slice=90;1 cup=135
+Beef stew meat||251,28.4,0,15.4,0,0,370|3 oz=85;1 cup=135
+Beef short ribs||253,18.2,12.1,14.1,0.3,9.9,650|3 oz=85;1 rib=70;1 cup=135
+Beef jerky||410,33.2,11,25.6,1.8,9,1780|1 oz=28.4;1 cup, pieces=90;3 oz=85
+Roast beef, deli|lunch meat|115,18.6,0.6,3.7,0,0.3,853|1 slice=28;1 cup, pieces=140
+Beef curry|salan indian masala|113,7.6,6.5,6.6,1.4,2.6,359|1 cup=240
+Beef stew||107,8.8,6.3,5.1,1.3,1.6,307|1 cup=255
+Beef and broccoli|chinese|160,10.4,5.1,10.6,1.3,1.2,440|1 cup=217
+Beef kebab with vegetables|kabob shish|122,14.8,5.1,4.9,0.8,2.4,208|1 skewer=202;1 cup=154
+Swedish meatballs|meatball|170,12.5,6.3,10.3,0.2,2.5,537|1 meatball with sauce=45;1 cup=246
+Meatloaf||199,17.5,7.2,10.7,0.4,1.8,416|1 medium slice=108;1 large slice=144;1 small patty=81;1 medium patty=101;1 large patty=134
+Chili with beans|beef|118,9.8,10.2,4.3,3,1.5,340|1 cup=255
+Shepherd's pie||123,7.6,8.7,6.3,1.5,1.9,264|1 individual pie=250;1 slice=210;1 pie=1260;1 cup=200
+Lamb chop||264,27.4,0,16.3,0,0,387|3 oz=85;1 chop=90;1 cup=135
+Lamb, ground|mince keema|281,24.6,0,19.5,0,0,388|3 oz=85;1 patty=85;1 cup=125
+Lamb kebab with vegetables|kabob shish|162,12,5.1,10.3,0.8,2.4,222|1 skewer=202;1 cup=154
+Goat meat|mutton|142,26.9,0,3,0,0,392|3 oz=85;1 cup=135
+Lamb stew||117,8.2,6.3,6.4,1.3,1.6,308|1 cup=255
+Veal chop||158,29.5,0.1,4.4,0,0,391|3 oz=85;1 chop=90;1 cup=135
+Venison|deer|149,30,0,2.4,0,0,364|3 oz=85;1 patty=85;1 cup=135
+Bison|buffalo|178,25.2,0,8.6,0,0,383|3 oz=85;1 patty=85;1 cup=135
+Liver, beef||174,26.3,5.1,4.6,0,0,384|3 oz=85;1 slice=85;1 cup=125
+Liver, chicken|kaleji|189,20,6.5,8.7,0.2,0,453|3 oz=85;1 liver=22;1 cup=140
+Pork chop||195,27,0,9.2,0,0,351|1 regular=120;1 thin=90;1 thick=180;1 slice=30;1 cup=135
+Pork tenderloin||134,24.6,0.1,3.4,0,0,339|3 oz=85;1 slice=30;1 cup=135
+Pulled pork|bbq|249,24.8,0,15.9,0,0,422|3 oz=85;1 cup=135;1 slice=60
+Pork ribs||254,16.2,12.1,15.1,0.3,9.9,678|3 oz=85;1 rib=35;1 cup=135
+Bacon||468,33.9,1.7,35.1,0,0,1680|1 medium slice=8;1 thin slice=5;1 thick slice=12;1 cup, pieces=80
+Ham, deli|lunch meat|101,16.7,0.3,3.7,0,0,890|1 slice=28;1 cup, pieces=140
+Sausage, pork|breakfast|325,18.5,1.4,27.2,0,1.1,814|1 patty=35;1 breakfast size link=20;1 bun-size or griller link=75;1 half smoke sausage=112;1 slice=15
+Italian sausage||317,18.2,2.1,26.2,0,1.5,766|1 patty=35;1 breakfast size link=20;1 bun-size or griller link=75;1 slice=15;1 cup=138
+Pepperoni||504,19.2,1.2,46.3,0,0,1580|1 slice=2;1 cup=140
+Salami||378,21.1,0.7,31.6,0,0.3,1760|1 slice=28;1 cup=140
+Hot dog, no bun|frankfurter|310,11.7,2.9,28,0,1.3,828|1 hot dog=57;1 footlong=88
+Hot dog, with bun|frankfurter|296,10.8,23.7,17.4,0.8,3.9,681|1 hot dog=102
+Salmon, baked|fish|274,25.4,0,18.4,0,0,294|1 regular fillet=140;1 large fillet=210;1 cup=135
+Salmon, grilled|fish|259,25.9,0,16.5,0,0,288|1 regular fillet=140;1 large fillet=210;1 cup=135
+Salmon, smoked|fish lox|117,18.3,0,4.3,0,0,672|3 oz=85;1 cup=135
+Salmon, raw|fish sashimi|188,20.4,0,11.2,0,0,63|3 oz=85;1 cup=135
+Tuna, canned|fish can|85,19,0.1,0.9,0,0,219|1 standard can=115;1 cup=135;1 small can=75;1 large can=255
+Tuna steak|fish|176,30.3,0,5.1,0,0,271|1 regular fillet=90;1 large fillet=135
+Tuna salad|fish|194,10.1,2.9,15.8,0.4,2.1,418|1 cup=238
+Cod, baked|fish|126,19,0,5,0,0,351|1 regular fillet=140;1 large fillet=210;1 cup=135
+Tilapia, baked|fish|160,25,0,6.7,0,0,280|1 regular fillet=90;1 large fillet=135
+Halibut|fish|175,20.7,7.8,6.2,0.3,0.1,334|3 oz=85;1 fillet=140;1 steak=210;1 cup=135
+Trout, baked|fish|216,24.8,0,12.2,0,0,279|1 regular fillet=90;1 large fillet=135
+Sea bass, baked|fish|161,22.9,0,7,0,0,300|1 regular fillet=90;1 large fillet=135
+Haddock, baked|fish|126,20.3,0,5.1,0,0,300|1 regular fillet=140;1 large fillet=210;1 cup=135
+Mackerel, baked|fish|237,24.9,0,14.3,0,0,322|1 regular fillet=140;1 large fillet=210;1 cup=135
+Catfish, baked|fish|189,18.9,0,11.9,0,0,337|1 regular fillet=90;1 large fillet=135
+Snapper|fish|185,22.8,7.8,6.3,0.3,0.1,330|1 fillet=90;1 cup=135
+Swordfish|fish|231,21.9,7.8,11.8,0.3,0.1,348|1 fillet=140;1 steak=210;1 cup=135
+Sardines|fish|208,24.6,0,11.4,0,0,307|1 standard can=75;1 sardine=12
+Anchovies|fish|210,28.9,0,9.7,0,0,3670|1 anchovy=4;1 can=45
+Fish sticks||277,11,21.7,16.2,1.5,1.6,402|1 stick=20
+Fried fish||227,15.3,11.7,13,0.5,0.2,405|1 regular fillet=90;1 large fillet=135
+Fish curry|salan|93,4.9,6.7,5.4,1.4,2.6,351|1 cup=240
+Shrimp|prawn prawns|90,17.2,1.1,1.3,0,0,248|3 oz=85;1 tiny shrimp=5;1 medium shrimp=10;1 jumbo shrimp=15;1 prawn=20
+Shrimp, grilled|prawn prawns|110,17.3,1.2,3.5,0,0,359|3 oz=85;1 tiny shrimp=5;1 medium shrimp=10;1 jumbo shrimp=15;1 prawn=20
+Shrimp, fried|prawn prawns|218,12.3,12.4,12.9,0.5,0.2,434|3 oz=85;1 tiny shrimp=5;1 medium shrimp=10;1 jumbo shrimp=15;1 prawn=20
+Scallops||126,15,4,5.1,0,0,415|3 oz=85;1 scallop=15;1 cup=135
+Crab||83,17.9,0,0.7,0,0,395|3 oz=85;1 crab=40;1 leg=15;1 cup=135
+Lobster||97,20.9,0,0.9,0,0,535|3 oz=85;1 lobster=200;1 tail=100;1 claw=50;1 cup=135
+Mussels||109,15.1,4.7,2.8,0,0,362|1 cup=135;1 mussel=15
+Clams||109,18.6,4.5,1.2,0,0,71|1 cup=135;1 clam=15
+Oysters||51,5.7,2.7,1.7,0,0.6,85|1 cup=225;1 oyster=15
+Calamari, fried|squid|234,13.8,14.1,13.2,0.5,0.2,377|3 oz=85;1 item=15;1 cup=135
+Tofu|bean curd|61,7.2,1.2,3.7,0.2,0.7,8|3 oz=85;1 cup=248;1 piece=120
+Tofu, fried|bean curd|270,18.8,8.9,20.2,3.9,2.7,16|3 oz=85
+Edamame|soybeans|140,11.5,8.6,7.6,5,2.1,127|1 cup=160
+Veggie burger patty|vegetarian|177,15.7,14.3,6.3,4.9,1.1,569|1 patty=100;1 cup=125
+Falafel|chickpea|514,8.3,29,41.2,4.8,4.5,499|1 patty=17
+Hummus|chickpea|243,7.3,14.9,17.1,5.4,0.3,438|1 tbsp=15;1 small cup=70;1 tsp=5
+Lentils, cooked|dal daal|115,9,20,0.4,7.9,1.8,233|1 cup=180
+Dal|daal lentil lentils indian|145,8.6,19.2,4.3,7.5,1.7,309|1 cup=240
+Lentil curry|dal daal indian|111,3.7,12.3,5.7,3.4,3.2,383|1 cup=240
+Lentil curry with rice|dal daal chawal indian|118,3.3,18.6,3.5,2.2,1.9,328|1 cup=200
+Sambar|indian lentil|86,4.3,11.8,2.7,4,2,207|1 cup=248
+Chickpeas, cooked|garbanzo chana chole|163,8.8,27.3,2.6,7.6,4.8,238|1 cup=180;1 pea=2
+Chickpeas, canned|garbanzo chana chole|146,8.2,22.4,3.2,7.3,4.3,327|1 cup=180;1 pea=2
+Chickpeas and spinach|chana saag palak indian|89,4.1,8.8,4.3,3,1.8,270|1 cup=245
+Palak paneer|saag spinach indian|101,5.4,4.3,7,0.9,1.9,242|1 cup=200
+Black beans||134,8.9,24.3,0.4,10.1,0.3,348|1 cup=180
+Kidney beans|rajma|135,8.7,24.7,0.6,8,3.1,311|1 cup=180
+Pinto beans||137,7.7,25.3,0.9,7.7,1.7,315|1 cup=180
+White beans|cannellini navy|168,10.8,30.9,0.6,7.2,2.1,345|1 cup=180
+Black-eyed peas|lobia|166,7.2,19.3,7,6,3.1,220|1 cup=185
+Split peas||117,8.3,21,0.4,8.2,2.9,233|1 cup=180
+Mung beans|moong|156,6.5,17.8,6.9,7.1,1.9,218|1 cup=185
+Refried beans||90,5,13.6,2,3.7,0.5,370|1 cup=260
+Baked beans||105,4.5,21.6,0.9,4.4,8.2,391|1 cup=260
+Beans and rice||164,6.5,25.2,4.2,3.7,0.2,231|1 cup=170
+Vegetarian chili|beans|119,6.3,18.9,2.4,6,1.6,316|1 cup=255
+Rice, white, cooked|basmati jasmine plain steamed chawal|129,2.7,28,0.3,0.4,0.1,245|1 cup=158
+Rice, brown, cooked||123,2.4,25.8,1.1,1,0.2,201|1 cup=195
+Rice, white, with oil|basmati jasmine|151,2.6,27.2,3.1,0.4,0.1,238|1 cup=163
+Rice pilaf|pulao pilau|137,3.3,24.1,3,0.4,0.5,414|1 cup=206
+Biryani with chicken|rice indian|104,7.2,13.6,2.4,1.1,1.9,161|1 cup=196
+Biryani with meat|rice lamb beef goat mutton indian|145,8.5,12.2,6.8,1,1.7,98|1 cup=196
+Biryani with vegetables|rice indian|109,1.9,17.9,3.2,1.2,1.2,177|1 cup=172
+Fried rice with chicken|chinese|173,7.3,27.6,3.7,0.9,0.5,359|1 cup=198
+Fried rice, no meat|chinese vegetable|174,3.8,32.5,3.2,1.1,0.6,361|1 cup=166
+Fried rice with shrimp|chinese|166,6.7,27.8,3,0.9,0.5,324|1 cup=198
+Wild rice||100,4,21.2,0.3,1.8,0.7,238|1 cup=164
+Congee|rice porridge|39,0.8,8.4,0.1,0.1,0,234|1 cup=255
+Quinoa, cooked||120,4.4,21.2,1.9,2.8,0.9,163|1 cup=170
+Couscous||111,3.8,23.1,0.2,1.4,0.1,189|1 cup=160
+Bulgur|daliya|83,3.1,18.5,0.2,4.5,0.1,219|1 cup=140
+Barley||139,2.2,27.2,2.7,3.7,0.3,199|1 cup=170
+Wheat porridge|dalia daliya cereal|47,1.6,10.4,0.3,1.3,0.1,71|1 cup=240
+Oatmeal, made with water|oats porridge|64,2.2,11.4,1.1,1.7,0.2,70|1 cup=240
+Oatmeal, made with milk|oats porridge|116,5.6,16.2,3.2,1.7,5.1,105|1 cup=240
+Oatmeal, instant maple|oats quaker|102,2.4,20.2,1.2,1.9,8,136|1 cup=240;1 single serving container=210
+Oats, dry|rolled oatmeal overnight|379,13.2,67.7,6.5,10.1,1,6|1 cup=80
+Cream of wheat|sooji suji|65,1.4,10.4,1.8,0.5,0,83|1 cup=240
+Upma|sooji suji indian|87,2,13.8,2.6,1.3,1.6,98|1 cup=170
+Granola|cereal|420,9.8,67.4,13,7.4,22.2,161|1/2 cup=55;1 cup=110;1 single pack=30
+Cheerios|cereal|374,12.4,67.9,6.2,10.5,4.9,506|1 cup=30;1 piece=0.1
+Honey Nut Cheerios|cereal|385,8.6,76,5.4,7.6,32.4,580|1 cup=40;1 single pack=30
+Corn flakes|cereal|365,6.4,79.5,1.6,3.5,9.4,703|1 cup=30
+Bran flakes|cereal|361,9.7,75,2.4,20.5,15.3,585|1 cup=50;1 single pack=30
+Shredded wheat|cereal|358,11.9,73.8,1.7,13,0.3,2|1 cup=45;1 single pack=30;1 spoon size biscuit=3;1 rectangular biscuit=25
+Rice Krispies|cereal|358,7,79.8,1.2,0.4,9.8,505|1 cup=25;1 single pack=30
+Pasta, cooked|spaghetti penne noodles macaroni|157,5.8,30.7,0.9,1.8,0.6,232|1 cup=140
+Pasta, whole grain|spaghetti penne wheat|148,6,29.9,1.7,3.9,0.8,235|1 cup=140
+Pasta with tomato sauce|spaghetti marinara|106,3.7,19.9,1.2,1.8,2.9,202|1 cup=250
+Pasta with meat sauce|spaghetti bolognese|125,5.9,19.2,2.6,1.6,2.4,199|1 cup=250
+Pasta with cream sauce|alfredo fettuccine|154,4,16.8,7.7,0.9,0.7,266|1 cup=250
+Pasta alfredo with chicken|fettuccine|157,6.3,16.7,7,0.9,0.6,250|1 cup=250
+Mac and cheese|macaroni|223,8.7,23.1,10.5,1.2,2.4,358|1 cup=230
+Lasagna with meat||139,7.5,16.2,5,1.6,3.3,390|1 piece=232;1 cup=250
+Lasagna, no meat|vegetable cheese|130,6.5,13.8,5.3,1.7,4.2,284|1 piece=256;1 lasagna (8" square)=1360;1 lasagna (7" x 12")=2048;1 cup=250
+Ravioli, cheese||98,4,15.2,2.3,1.2,3.6,246|1 cup=250;1 piece=38
+Noodles, egg||137,4.5,25,2.1,1.2,0.4,236|1 cup=160
+Rice noodles|vermicelli|107,1.8,23.9,0.2,1,0,250|1 cup=175
+Ramen|instant noodles|66,1.5,9,2.6,0.4,0.3,282|1 cup=245;1 small cup=440
+Pho|vietnamese|77,5.8,5.6,3.3,0.4,0.5,365|1 cup=245
+Pad thai with chicken|thai noodles|154,8.1,14.4,7.5,1.2,4.1,384|1 cup=200
+Lo mein with chicken|chinese noodles|130,9.2,16.2,3.1,1,2.1,413|1 cup=200
+Bread, white|slice toast|267,9.4,49.2,3.6,2.3,5.3,450|1 regular slice=28;1 thick slice=43;1 cup=40
+Bread, whole wheat|slice toast brown|254,12.3,43.1,3.5,6,4.4,430|1 regular slice=36;1 thick slice=43
+Bread, multigrain|slice toast|265,13.4,43.3,4.2,7.4,6.4,360|1 regular slice=36;1 thick slice=43;1 sandwich thin=42
+Bread, sourdough|slice toast|272,10.8,51.9,2.4,2.2,4.6,602|1 regular slice=31;1 thick slice=43;1 individual loaf=82
+Bread, rye|slice toast|259,8.5,48.3,3.3,5.8,3.9,570|1 regular slice=32;1 thick slice=43
+Bread, sprouted|ezekiel slice toast|188,13.2,33.9,0,5.3,2.6,474|1 slice=26
+Bread, French|baguette|272,10.8,51.9,2.4,2.2,4.6,602|1 regular slice=64;1 thick slice=96;1 slice, Vienna bread=28;1 individual loaf=82;1 baguette=324
+Garlic bread||349,8.3,41.6,16.6,2.5,3.7,620|1 small slice=39;1 medium slice=79;1 large slice=118;1 slice Texas Toast=41;1 baguette=393
+Naan|nan indian|311,11.1,50.2,7.3,5.2,3.7,508|1 small naan=44;1 large naan (10")=177
+Roti|chapati chappati phulka indian bread|299,7.8,46.1,9.2,9.7,2.9,298|1 medium roti (7")=40;1 small roti (6")=27;1 large roti (8")=52
+Paratha|indian bread|326,6.4,45.4,13.2,9.6,4.2,452|1 paratha=70
+Puri|poori indian bread|409,6.8,39.2,24.9,3.5,0.2,170|1 puri=36
+Pita|bread|275,9.1,55.7,1.2,2.2,1.3,536|1 medium pita=57;1 small pita=28;1 large pita=85;1 extra large pita=114
+Pita, whole wheat|bread|262,9.8,55.9,1.7,6.1,2.9,421|1 medium pita=57;1 small pita=28;1 large pita=85;1 extra large pita=114
+Bagel||264,10.6,52.4,1.3,1.6,8.4,422|1 regular=105;1 small=69;1 large=131
+Bagel, whole wheat||250,10.2,48.9,1.5,4.1,6.1,439|1 regular=105;1 small=69;1 large=131
+English muffin||227,8.9,44.2,1.7,3.5,3.5,425|1 muffin=58;1 sandwich size muffin=92;1 crumpet=45
+Croissant||406,8.2,45.8,21,2.6,11.3,300|1 medium croissant=57;1 mini croissant=28;1 small croissant=42;1 large croissant=73
+Tortilla, flour|wrap|306,8.2,49.4,8,3.5,3.7,700|1 medium=45;1 small=33;1 large=71;1 extra large=104
+Tortilla, corn||218,5.7,44.6,2.9,6.3,0.9,45|1 medium=28;1 small=18;1 large=44;1 extra large=65
+Tortilla, whole wheat|wrap|310,9.8,45.9,9.8,9.8,2.4,617|1 medium=45;1 small=33;1 large=71;1 extra large=104
+Hamburger bun||267,9.4,49.2,3.6,2.3,5.3,450|1 hamburger bun=52
+Dinner roll||279,9.8,50.1,3.9,1.8,7.3,494|1 regular roll=43;1 large roll=52;1 extra large roll=68
+Cornbread||330,6.6,54.5,9.6,2.3,16,599|1 piece=60;1 cup, crumbled=89;1 square cornbread (8" pan)=541
+Biscuit||350,7,44.9,16,1.4,4.6,801|1 biscuit=45
+Pancakes|pancake|282,7.4,35.3,12.1,2.1,7,508|1 medium pancake=50;1 silver dollar pancake=20;1 large pancake=90;1 extra large pancake=150
+Waffle|waffles|373,8.7,41.5,18.8,2.5,8.3,597|1 medium waffle=75;1 small waffle=40;1 Belgian waffle=135
+French toast||273,10.4,32.3,11.4,1.2,10.1,302|1 slice=65
+Crepe||224,8.8,22,11.3,0.6,4.5,278|1 crepe=65
+Dosa|indian|210,5.7,37,4,1.8,0.3,309|1 medium=80;1 small=35;1 large=155
+Dosa, filled|masala indian|184,5.5,30.8,4.3,2.2,1.1,330|1 medium=267;1 small=113;1 large=523
+Idli|indian|128,6.4,25,0.3,5.8,1.9,252|1 idli=38
+Vada|indian|266,12.8,33.2,9.7,5.8,1.3,315|1 vada=30
+Samosa|indian|310,5.1,33.2,17.5,1.8,1.3,388|1 samosa=100;1 small samosa=25
+Pakora|bhaji indian|125,4.9,16.2,4.8,3.2,3,380|1 pakora=12
+Papad|papadum indian|371,25.6,59.9,3.2,18.6,0,1740|1 papad=9
+Muffin, blueberry||375,4.5,53,16.1,1.1,31.5,336|1 medium=130;1 small=70;1 large=180
+Muffin, chocolate chip||402,5.8,55.4,19,1.8,32.9,306|1 medium=130;1 small=70;1 large=180
+Scone||382,6.7,48.1,18.4,1.2,13.4,446|1 regular=70
+Danish|pastry|371,5.4,47.8,18.5,1.9,27.5,445|1 medium=113;1 small=56;1 large=142
+Cinnamon roll|bun|452,4.5,48.6,26.6,1.2,25.7,305|1 medium=90;1 small=54;1 large=153;1 Pizza Hut stick=27;1 Papa John stick=42
+Donut, glazed|doughnut|421,6.1,47.9,22.7,2.1,22.8,316|1 doughnut=60
+Donut, chocolate|doughnut|416,5.1,51,21.7,1.9,29.7,289|1 doughnut=75
+Potato, baked|aloo|93,2.5,21,0.1,2.2,1.2,186|1 medium=285;1 small=230;1 large=400;1 cup=130
+Potato, boiled|aloo|93,1.9,21.5,0.1,1.5,1.7,159|1 medium=170;1 baby potato=60;1 small=130;1 large=300;1 cup=160
+Mashed potatoes|potato|114,2.1,17.6,4.1,1.2,2.1,210|1 cup=250
+French fries|potato|158,2.8,25.6,5.5,2,0.4,324|1 cup=60;1 wedge=9;1 crinkle cut=5
+French fries, fast food|potato|312,3.4,41.4,14.7,3.8,0.3,210|1 medium order=145;1 small order=110;1 large order=180;1 wedge=9;1 crinkle cut=5
+Hash browns|potato|190,1.9,18.6,12.3,1.6,1.2,343|1 cup=160
+Tater tots|potato|187,2,26.1,9.2,2.4,0.3,451|1 cup=130;1 piece=8
+Home fries|roasted potatoes|185,2,18.8,11.5,1.6,1.3,279|1 potato=100;1 cup=200
+Potato salad||168,1.5,15.8,11.1,1.5,1.3,179|1 cup=275
+Sweet potato, baked|yam|82,1.6,18,0.4,3.1,6.3,154|1 medium=150;1 small=80;1 large=235;1 cup, mashed=250
+Sweet potato fries||192,2.3,37.4,9.4,6,13.6,154|1 cup=60
+Plantain, cooked||144,1.3,30.9,3.2,1.6,17,116|1 cup=170;1 slice=25;1 whole=225
+Cassava|yuca|191,1.4,39.6,3,1.9,1.8,145|1 cup=160
+Corn, cooked|cob|86,3.3,18.6,1.4,2,6.2,131|1 regular ear=105;1 cup=165;1 mini ear=55
+Green peas|matar|78,5.1,14.2,0.3,4.5,4.4,188|1 cup=160
+Broccoli, raw||39,2.6,6.3,0.3,2.4,1.4,36|1 cup=90;1 piece=10
+Broccoli, cooked|steamed|41,2.7,6.5,0.3,2.5,1.4,158|1 cup=155;1 piece=10;1 spear=40
+Broccoli, cooked in oil|roasted sauteed|67,2.6,6.3,3.4,2.4,1.4,153|1 cup=160;1 piece=10;1 spear=40
+Cauliflower, cooked|gobi steamed|26,2,5.2,0.3,2.1,2,152|1 cup=155;1 piece=13
+Cauliflower, cooked in oil|gobi roasted|52,1.9,5,3.3,2,1.9,147|1 cup=160;1 piece=13
+Spinach, raw|palak|27,2.9,2.4,0.6,1.6,0.4,111|1 cup=25;1 leaf=10
+Spinach, cooked|palak|33,3.4,3.1,0.7,1.9,0.5,262|1 cup=180
+Spinach, cooked in oil|palak sauteed|63,3.3,3,4.1,1.8,0.5,254|1 cup=185
+Kale, raw||43,2.9,4.4,1.5,4.1,0.8,53|1 cup=25;1 leaf=10
+Kale, cooked||46,3.1,4.7,1.6,4.4,0.9,181|1 cup=130
+Lettuce||20,0.9,3.7,0.1,1.3,1.1,23|1 cup=35;1 leaf=8
+Romaine|lettuce|21,1,4.1,0.1,1.8,1.2,23|1 cup=35;1 leaf=13
+Arugula|lettuce|25,2.6,3.6,0.7,1.6,2,27|1 cup=20;1 leaf=2
+Mixed greens|salad spring mix|21,1.3,3.4,0.2,1.4,1,41|1 cup=35
+Carrots, raw|carrot|44,0.9,9.7,0.2,2.9,4.8,75|1 regular carrot=60;1 cup=120;1 baby carrot=10;1 slice=5;1 single serving bag=80
+Carrots, cooked|carrot|50,1,10.7,0.4,3.2,4.9,211|1 regular carrot=60;1 cup=155;1 baby carrot=10;1 slice=5;1 cup, mashed=230
+Cucumber|kheera|16,0.6,3,0.2,0.5,1.7,2|1 cup=120;1 slice=10;1 regular=200
+Tomato|tomatoes tamatar|20,0.8,4,0.3,1.2,2.6,4|1 whole=125;1 slice=20;1 grape tomato=8;1 cherry=17;1 Italian tomato=60
+Bell pepper, red|capsicum|31,0.9,6.7,0.1,1.2,4.2,0|1 regular=120;1 piece=10;1 cup=150
+Bell pepper, green|capsicum|23,0.7,4.8,0.1,0.9,2.4,0|1 regular=120;1 piece=10;1 cup=150
+Onion, raw|onions|38,0.9,8.5,0.1,1.7,5.8,1|1 whole=148;1 slice=15;1 ring=5;1 cup=160
+Onion, cooked|onions|47,1.3,11,0.1,2,5,141|1 cup=210;1 slice=15;1 whole=148
+Garlic||143,6.6,28.2,0.4,2.7,1,17|1 clove=3;1 teaspoon=5;1 cup=135
+Mushrooms, raw||31,2.9,4.1,0.3,1.7,2,6|1 cup=70;1 slice=6;1 whole=18
+Mushrooms, cooked in oil|sauteed|70,3.5,5,4,2.1,2.4,148|1 cup=160;1 slice=6;1 whole=13
+Zucchini, raw|courgette|17,1.2,3.1,0.3,1,2.5,8|1 cup=115;1 slice=10;1 whole=200
+Zucchini, cooked|courgette|21,1.3,4.1,0.3,1.2,3.2,142|1 cup=180;1 slice=10;1 whole=200;1 cup, mashed=240
+Eggplant, cooked|aubergine baingan|27,1.1,6.3,0.2,3.2,3.8,127|1 cup=95;1 slice=55;1 whole=540
+Okra, cooked|bhindi|35,2.1,8,0.2,3.4,1.6,132|1 cup=160;1 pod=10
+Asparagus, cooked||21,2.4,4.2,0.1,2.3,2,127|1 cup=180;1 piece=4;1 spear=16
+Green beans, cooked||42,2,7.7,0.3,3.1,2.4,121|1 cup=140;1 cut piece=2;1 bean=6
+Green beans, cooked in oil||68,2,7.5,3.3,3,2.4,117|1 cup=145;1 cut piece=2;1 bean=6
+Brussels sprouts, cooked||45,3.5,9.3,0.3,3.9,2.3,147|1 cup=155;1 sprout=20
+Brussels sprouts, with fat|roasted|67,3.4,9,3,3.8,2.2,151|1 cup=160;1 sprout=20
+Cabbage, raw||31,1,6.4,0.2,2.5,3.2,16|1 cup=90;1 leaf=25
+Cabbage, cooked||32,1,6.6,0.2,2.6,3.3,137|1 cup=150
+Celery||17,0.5,3.3,0.2,1.6,1.3,97|1 stalk=40;1 piece=4;1 cup=120
+Beets, cooked|beetroot|45,1.7,9.9,0.2,2.9,7,202|1 whole=50;1 slice=10;1 cup=170
+Radish|mooli|16,0.7,3.4,0.1,1.6,1.9,39|1 cup=115;1 slice=1;1 whole=5
+Butternut squash|acorn|37,0.9,8.8,0.3,2.8,3.3,117|1 cup=225
+Pumpkin, cooked||52,1.1,6.8,2.8,0.5,2.9,131|1 cup=230;1 cup, mashed=250
+Mixed vegetables|frozen|65,2.9,13,0.1,4.4,3.1,151|1 cup=180
+Vegetable curry|sabzi indian|86,1.6,8.8,5.3,1.8,3.2,388|1 cup=240
+Olives, black||116,0.8,6,10.9,1.6,0,735|1 olive=5;1 cup=135
+Olives, green||145,1,3.8,15.3,3.3,0.5,1560|1 olive=4;1 cup=135
+Pickles||14,0.5,2,0.4,1,1.3,808|1 half=40;1 regular=80;1 slice=7;1 cup=155
+Kimchi||15,1.1,2.4,0.5,1.6,1.1,498|1 cup=150
+Sauerkraut||40,0.9,4.2,2.5,2.8,1.7,659|1 cup=140
+Coleslaw||117,0.9,10.4,8,1.9,7.4,280|1 cup=220;1 single serving container=150
+Caesar salad||77,4,7.5,3.4,1.8,1.2,238|1 cup=79
+Greek salad||48,2.8,4.3,2.3,1.5,1.4,246|1 cup=105
+Tabbouleh|tabouli|127,1.6,9.7,9.7,1.8,1.3,495|1 cup=160
+Seaweed|nori|298,31.8,52.4,4,5.6,3,575|1 cup=15;1 strip=0.5
+Hamburger|burger|288,17.5,20.7,14.4,0.7,3,355|1 burger=145
+Cheeseburger|burger|296,17.9,18.7,16.2,0.6,3,438|1 burger=165
+Big Mac|mcdonalds burger|261,11.9,21.5,14.1,1.4,3.3,485|1 burger=205
+Quarter Pounder with cheese|mcdonalds burger|269,15.2,19.7,14.4,1.2,3.6,591|1 burger=200
+Whopper|burger king|226,11.3,17.3,12.4,1.5,4,342|1 burger=270
+Turkey burger|chicken|234,20,20.7,7.7,0.7,3,356|1 burger=145
+Veggie burger|vegetarian|224,13,30.8,5.2,3.5,3.9,534|1 burger=160
+Chicken sandwich, fried|chick fil a|269,12.4,28.1,11.7,1.7,3.1,503|1 regular sandwich=140;1 large sandwich=280
+Chicken sandwich, grilled||216,21.8,19.7,4.8,0.7,2.9,408|1 regular sandwich=140;1 large sandwich=280
+Pizza, cheese|slice|266,11.4,33.3,9.7,2.3,3.6,540|1 slice=119;1 slice, small pizza=80;1 slice, medium pizza=86;1 slice, extra-large pizza=128;1 personal size pizza (5-7" diameter)=175
+Pizza, cheese, thin crust|slice|266,11.4,33.3,9.7,2.3,3.6,540|1 slice=86;1 slice, small pizza=59;1 slice, medium pizza=63;1 slice, extra-large pizza=98;1 personal size pizza (5-7" diameter)=127
+Pizza, pepperoni|slice|282,11.7,32,11.9,2.3,3.3,620|1 slice=124;1 slice, small pizza=86;1 slice, medium pizza=88;1 slice, extra-large pizza=134;1 personal size pizza (5-7" diameter)=184
+Turkey and cheese sandwich||214,14.2,21.6,7.6,2.4,3.1,679|1 regular=135;1 large=205
+Ham and cheese sandwich||212,14.9,20.8,7.6,2.4,2.7,711|1 regular=135;1 large=205
+Tuna sandwich||217,10.5,17.1,11.9,2.1,3.1,425|1 regular=180;1 large=270
+Grilled cheese|sandwich|343,11,28.1,20.8,1.2,4.5,822|1 sandwich=116
+Peanut butter and jelly|pbj sandwich|361,11.4,45.2,16.6,2.8,15,368|1 sandwich=112
+Egg sandwich, English muffin|breakfast|230,11.7,20.6,11.2,1.5,2.1,444|1 regular=135;1 large=205
+BLT|sandwich|231,10.9,29.7,7.5,1.7,3.7,521|1 sandwich=105
+Gyro|shawarma doner|184,11.2,18.8,6.8,1,1.7,323|1 sandwich=200
+Falafel sandwich||265,6.2,27,14.8,2.5,3,359|1 sandwich=215
+Burrito, chicken|chipotle|209,11.1,26,6.5,2,1.6,466|1 regular=220;1 large=330;1 cup=120
+Burrito, beef|chipotle|225,10.8,26,8.3,2,1.6,465|1 regular=220;1 large=330;1 cup=120
+Burrito, bean||196,8.1,29.5,5.2,4.9,1.7,449|1 regular=190;1 large=285;1 cup=120
+Burrito bowl, chicken|chipotle|145,13,10.6,5.4,1,0.2,311|1 bowl=315
+Burrito bowl, beef|chipotle steak|171,12.5,10.6,8.5,1,0.2,310|1 bowl=315
+Taco, beef||249,15.5,15.3,13.9,2.1,0.3,375|1 regular=105;1 large=160;1 cup=120
+Taco, chicken||211,16.2,15.3,9.6,2.1,0.3,378|1 regular=105;1 large=160;1 cup=120
+Taco, fish||275,11.6,23,15.3,2.5,0.4,447|1 regular=100;1 large=150;1 cup=120
+Quesadilla, cheese||316,13.4,28.6,16.2,2,2.4,676|1 full circle=120;1 half circle=60;1 triangular piece=30;1 cup=95
+Quesadilla, chicken||287,14.4,27.3,13,1.9,2.1,601|1 full circle=140;1 half circle=70;1 triangular piece=35;1 cup=95
+Enchilada, chicken||178,10,14.6,9,2.3,0.8,459|1 enchilada=150;1 cup=170
+Nachos with cheese||266,4.5,27.8,15.7,2,0.5,547|1 order=250;1 cup=135
+Fajita, chicken||206,11.3,18,9.8,1.5,2.4,451|1 fajita=95;1 cup=120
+Sushi roll, California||94,2.9,18.4,0.7,1,2.1,428|1 roll (6 pieces)=180;1 piece=30;1 cup=150
+Sushi roll, salmon||103,6.9,15.3,1.3,0.7,0.9,350|1 roll (6 pieces)=180;1 piece=30;1 cup=150
+Sushi roll, tuna||97,7.4,15.3,0.3,0.7,0.9,342|1 roll (6 pieces)=180;1 piece=30;1 cup=150
+Sushi, salmon|nigiri|107,8.9,13.4,1.7,0.6,0.8,317|1 piece=35;1 cup=140
+Dumplings, steamed|potsticker momo|113,6.9,11.1,4.6,1.2,2.3,368|1 dumpling=25;1 cup=75
+Dumplings, fried|potsticker momo|192,8.8,14,11.1,1.5,2.9,467|1 dumpling=25;1 cup=75
+Egg roll|spring|266,7.6,27,14.1,2,5.1,449|1 egg roll=64;1 cup=125
+Soup, chicken noodle||53,3.8,6.2,1.4,0.7,0.8,248|1 cup=245
+Soup, tomato||19,0.7,3.6,0.4,0.9,2,244|1 cup=245
+Soup, lentil||60,3.8,10.2,0.7,3.7,1.7,244|1 cup=255
+Soup, minestrone||40,1.7,7.3,0.5,1.5,1,241|1 cup=245;1 can=525;1 small cup=440
+Soup, vegetable||27,0.8,5.1,0.5,1,1.3,243|1 cup=245
+Soup, clam chowder||93,3.1,9.2,4.8,1,0.9,247|1 cup=255;1 can=525;1 small cup=440
+Soup, broccoli cheese||82,4.3,6.1,4.5,1.3,1,329|1 cup=255;1 can=525;1 small cup=440
+Soup, miso||24,2.2,2.3,0.8,0.6,0.8,467|1 cup=245
+Soup, hot and sour||39,2.6,4.3,1.2,0.5,0.4,376|1 cup=245
+Broth|bone stock|6,0.9,0.2,0.2,0,0.2,372|1 cup=240;1 can=525;1 carton=910;1 small cup=440
+Potato chips|crisps lays|532,6.4,53.8,34,3.1,0.3,527|1 oz=28.4;1 chip=2;1 small single serving bag=28;1 medium single serving bag=57;1 large single serving bag=85
+Tortilla chips||472,7.1,67.8,20.7,5.4,0.8,328|1 oz=28.4;1 chip=3;1 small single serving bag=28;1 medium single serving bag=57;1 large single serving bag=85
+Doritos|chips|519,7.4,60.8,27.4,5.1,2.6,691|1 oz=28.4;1 chip=3;1 small single serving bag=28;1 medium single serving bag=57;1 large single serving bag=85
+Cheetos|chips|567,5.5,54.5,36.5,0.8,3.6,928|1 oz=28.4;1 piece=2;1 puff=3;1 small single serving bag=28;1 medium single serving bag=57
+Popcorn, air-popped||385,12.9,77.5,4.5,14.4,0.9,162|1 cup, popped=8;1 kernel=0.2
+Popcorn, buttered|microwave|518,9.1,55,30.6,10.2,0.6,764|1 cup, popped=14;1 regular microwave bag=85;1 snack/mini microwave bag=43;1 kernel=0.2
+Pretzels||384,10,80.4,2.9,3.4,2.2,1120|1 oz=28.4;1-3 ring thin pretzel=3;1-3 ring thick pretzel=17;1 pretzel stick=1;1 rod=10
+Crackers, saltine||418,9.5,74,8.6,2.8,1.3,941|1 cracker=3;1 sleeve=115;1 cup=50
+Crackers, Ritz||510,6.6,61.3,26.4,2.3,8.2,726|1 cracker=3;1 small or medium single serving bag=45;1 large single serving bag=85;1 fresh stack=50;1 sleeve=115
+Crackers, wheat|wheat thins|441,8.9,70.1,15.3,8.6,8.3,750|1 oz=28.4;1 cracker=3;1 Big cracker=5;1 snack stick=2;1 small or medium single serving bag=45
+Goldfish crackers||489,10.9,59.4,22.7,2.3,4.5,973|1 oz=28.4;1 goldfish=1;1 small or medium single serving bag=45;1 large single serving bag=85;1 cup=50
+Rice cake||392,7.1,81.1,4.3,4.2,0.9,71|1 large cake=9;1 mini cake=3
+Granola bar||471,10.1,64.4,19.8,5.3,28.6,294|1 bar=43;1 New Trail=40;1 fun size bar=18;1 Sunbelt bar=31
+Clif Bar|energy|346,14.7,65.4,5.9,7.4,31.6,195|1 bar=68
+Protein bar|quest|386,22.4,55.2,9.9,4.7,29.3,320|1 bar=34
+KIND bar|nut|502,13.9,43.7,32.3,5.8,22.6,45|1 bar=40
+Protein powder, whey|shake scoop|352,78.1,6.2,1.6,3.1,0,156|1 scoop=26;1 large scoop=32;1 tbsp=13
+Protein powder|shake scoop|352,78.1,6.2,1.6,3.1,0,156|1 scoop=31;1 tbsp=15.5
+Protein shake, ready to drink|premier fairlife core power|61,6.6,0.8,3.4,0.4,0.6,72|1 bottle (11 fl oz)=352;1 cup=256;1 fl oz=32
+Ensure||105,3.8,16.9,2.5,0,9.7,84|1 bottle (8 fl oz)=252
+Fruit smoothie||66,2.3,12,1.1,1.1,8.9,28|12 fl oz=324;1 cup=216;1 small, shop (20 fl oz)=540;1 medium, shop (32 fl oz)=864
+Fruit smoothie, no dairy||54,0.6,12.7,0.3,1.5,8.8,2|12 fl oz=324;1 cup=216;1 small, shop (20 fl oz)=540;1 medium, shop (32 fl oz)=864
+Green smoothie||63,1.1,13.8,0.4,1,9.8,19|12 fl oz=324;1 cup=216;1 small, shop (20 fl oz)=540;1 medium, shop (32 fl oz)=864
+Milkshake, chocolate|shake|120,3.5,13.5,6.1,0.5,12.6,52|1 milkshake (10 fl oz)=280;1 fl oz=28;1 cup=224
+Yogurt drink|drinkable yoghurt lassi|74,3.6,12.6,1.1,0.1,10.3,53|1 bottle=150;1 cup=245
+Dark chocolate||550,5.1,60,32.2,7.2,46.1,23|1 oz=28.4;1 piece=8;1 fun/snack size=15;1 pouch/regular size=45;1 large/king size=90
+Milk chocolate||535,7.7,59.4,29.7,3.4,51.5,79|1 oz=28.4;1 piece=8;1 fun/snack size=15;1 pouch/regular size=45;1 large/king size=90
+M&Ms||492,4.3,71.2,21.1,2.8,63.7,61|1 oz=28.4;1 piece=2;1 fun/snack size=15;1 pouch/regular size=45;1 large/king size=90
+Peanut butter cup|reeses|487,7.8,64.1,24.7,2.8,46.5,294|1 cup=8;1 regular pack (2 cups)=45
+Gummy candy|bears|396,0,98.9,0,0.1,59,44|1 oz=28.4;1 piece=2;1 snack size/pouch/regular size=60;1 large/king size=120;1 sharing/movie theater size=240
+Ice cream, vanilla||207,3.5,23.6,11,0.7,21.2,80|1 cup=135;1 scoop=120;1/2 cup=67.5
+Ice cream, chocolate||216,3.8,28.2,11,1.2,25.4,76|1 cup=135;1 scoop=120;1/2 cup=67.5
+Frozen yogurt||127,3,21.6,3.6,0,19.9,63|1 cup=175;1/2 cup=87.5
+Popsicle||79,0,19.2,0.2,0,13.7,7|1 single stick=50;1 double stick=100;1 fl oz=30
+Chocolate chip cookie|cookies|492,5.1,65.4,24.7,2,32.9,311|1 medium cookie=30;1 small cookie=20;1 large cookie=45;1 small bar=25;1 medium bar=38
+Oatmeal cookie|cookies|450,6.2,68.7,18.1,2.8,24.7,520|1 medium=30;1 small=20;1 large=45;1 Tastykake Oatmeal Raisin Bar=57
+Oreo|cookies|464,5.2,71,19.1,2.9,40.7,388|1 cookie=11;1 thin=7
+Brownie||401,2.9,63.6,17,1.5,47.2,234|1 medium=65;1 small=40;1 large=110
+Chocolate cake|cupcake|345,3.3,52.2,15.2,1.6,37.8,295|1 slice=175;1 cupcake=90;1 small slice=115
+White cake with icing|cupcake vanilla|359,2.4,55,14.3,0.4,41.3,313|1 slice=175;1 cupcake=90;1 small slice=115
+Carrot cake||374,2.5,51.8,17.5,1.1,38.5,288|1 slice=200;1 cupcake=90
+Cheesecake||399,5.3,34.8,26.5,0.5,26.6,277|1 slice=175
+Apple pie||296,2.7,37.6,15.3,1.8,15.9,217|1 regular slice=150;1 mini/small slice=75;1 large slice=250;1 regular pie (8-9" dia)=1200;1 large pie (10" dia plus)=2000
+Pumpkin pie||249,4.8,36.3,9.8,1.7,24.6,252|1 regular slice=150;1 mini/small slice=75;1 large slice=250;1 regular pie (8-9" dia)=1200;1 large pie (10" dia plus)=2000
+Rice pudding|kheer|108,3.2,18.4,2.1,0.3,11.6,97|1 cup=260;1 snack size container=110
+Custard||97,5.1,11,3.6,0,10.9,84|1 cup=260
+Baklava||440,6.6,37.6,29.3,2.5,12.8,311|1 piece=80
+Ladoo|laddu mithai indian|411,6.9,46.7,22.2,4,29.8,140|1 piece=60
+Barfi|burfi mithai indian|284,5.4,40.4,11.4,0.4,37,71|1 piece=45
+Tiramisu||353,5.7,29.4,23.9,0.6,18.7,173|1 piece=175;1 cup=145
+Fruit bread|banana bread loaf|374,6,47.3,18.1,1.2,25.2,302|1 slice=41;1 individual loaf=57
+Honey||304,0.3,82.4,0,0.2,82.1,4|1 tbsp=20;1 single serving container=14;1 cup=320;1 tsp=6.7
+Sugar||401,0,99.6,0.3,0,99.8,1|1 tbsp=12.5;1 cup=200;1 teaspoon=4.2;1 individual packet=3.5;1 cube=2.3
+Sugar, brown|gur shakkar|380,0.1,98.1,0,0,97,28|1 tbsp=13.8;1 cup=220;1 teaspoon=4.6;1 tsp=4.6
+Pancake syrup|maple|265,0,69.6,0.1,0,42,61|1 tbsp=20;1 cup=320;1 single serving container=60;1 tsp=6.7
+Jam|jelly preserves|278,0.4,68.9,0.1,1.1,48.5,32|1 tbsp=20;1 individual packet=14;1 tsp=6.7
+Ketchup||109,1.1,27.1,0.3,0.3,21.5,928|1 tbsp=17;1 cup=272;1 packet=10;1 dipping-size container=28;1 tsp=5.7
+Mustard||69,4.2,5.3,3.4,4.3,1.4,1100|1 tbsp=15;1 packet=5;1 tsp=5
+Barbecue sauce|bbq|172,0.8,40.8,0.6,0.9,33.2,1030|1 tbsp=17;1 cup=272;1 packet=9;1 dipping-size container=28;1 tsp=5.7
+Hot sauce|sriracha tabasco|12,1.3,0.8,0.8,0.6,0.1,633|1 tbsp=16;1 packet=9;10 drops=0.8;1 tsp=5.3
+Soy sauce||53,8.1,4.9,0.6,0.8,0.4,5490|1 tbsp=16;1 individual packet=9;1 tsp=5.3
+Teriyaki sauce||89,5.9,15.6,0,0.1,14.1,3830|1 tbsp=16;1 individual packet=9;1 tsp=5.3
+Salsa||34,1.4,6.7,0.2,1.8,3.8,656|1 tbsp=16;1 cup=256;1 packet=9;1 tsp=5.3
+Pesto||580,8.6,5.7,59.2,1,0.7,988|1 tbsp=16;1 tsp=5.3
+Tomato sauce|marinara pasta|51,1.4,8.1,1.5,1.8,5.5,419|1 tbsp=16.2;1 cup=260;1 tsp=5.4
+Alfredo sauce||150,2.1,1.8,15,0,0.9,552|1 tbsp=16.2;1 cup=260;1 tsp=5.4
+Gravy||48,0.7,5.3,2.6,0.1,0.3,389|1/4 cup=60;1 cup=240
+Tzatziki|yogurt|91,5.2,4.1,6,0.2,2.5,307|1 tbsp=15;1 small cup=70;1 tsp=5
+Chutney||246,0.3,60.6,0.1,1,42.7,802|1 tbsp=16;1 tsp=5.3
+Ranch dressing|salad|430,1.3,5.9,44.5,0,4.7,810|1 tbsp=15;1 cup=240;1 packet=44;1 dipping-size container=70;1 tsp=5
+Italian dressing|salad vinaigrette|240,0.4,12.1,21.1,0,10.8,993|1 tbsp=14.7;1 cup=235;1 packet=44;1 dipping-size container=57;1 tsp=4.9
+Caesar dressing|salad|542,2.2,3.3,57.8,0.5,2.8,1210|1 tbsp=14.7;1 cup=235;1 packet=44;1 dipping-size container=57;1 tsp=4.9
+Honey mustard dressing|salad|464,0.9,23.3,40.8,0.4,15.8,512|1 tbsp=15.6;1 cup=250;1 packet=44;1 dipping-size container=57;1 tsp=5.2
+Vinegar|balsamic|21,0,0.9,0,0,0.4,5|1 tbsp=15;1 packet=9;1 tsp=5
+Coffee, black||1,0.1,0,0,0,0,2|1 cup (8 fl oz)=240;1 small (12 fl oz)=360;1 medium (16 fl oz)=480;1 large (20 fl oz)=600
+Espresso|coffee|9,0.1,1.7,0.2,0,0,14|1 shot=30;1 double shot=60
+Latte|coffee|43,2.8,4.3,1.6,0,4.1,35|1 cup (8 fl oz)=240;1 small (12 fl oz)=360;1 medium (16 fl oz)=480;1 large (20 fl oz)=600
+Latte, skim|coffee nonfat|30,2.9,4.4,0.1,0,4.2,36|1 cup (8 fl oz)=240;1 small (12 fl oz)=360;1 medium (16 fl oz)=480;1 large (20 fl oz)=600
+Latte, oat or almond milk|coffee|28,1,2.8,1.4,0.1,1.7,44|1 cup (8 fl oz)=240;1 small (12 fl oz)=360;1 medium (16 fl oz)=480;1 large (20 fl oz)=600
+Cappuccino|coffee|27,1.7,2.8,1,0,2.5,23|1 cup (8 fl oz)=240;1 small (12 fl oz)=360;1 medium (16 fl oz)=480;1 large (20 fl oz)=600
+Mocha|coffee|64,2.6,10.2,1.5,0,9.3,46|1 small (12 fl oz)=372;1 medium (16 fl oz)=496;1 large (20 fl oz)=620
+Iced coffee|cold brew|1,0.1,0,0,0,0,2|1 cup (8 fl oz)=240;1 small (12 fl oz)=360;1 medium (16 fl oz)=480;1 large (20 fl oz)=600
+Frappuccino|coffee|83,1.6,12.9,2.8,0,12.6,21|1 small (12 fl oz)=372;1 medium (16 fl oz)=496;1 large (20 fl oz)=620
+Tea, black||1,0,0.3,0,0,0,3|1 cup (8 fl oz)=240;1 small (12 fl oz)=360;1 medium (16 fl oz)=480;1 large (20 fl oz)=600
+Tea, green||1,0.2,0,0,0,0,1|1 cup (8 fl oz)=240;1 small (12 fl oz)=360;1 medium (16 fl oz)=480;1 large (20 fl oz)=600
+Tea with milk|chai|51,1.6,8.9,1.1,0.1,8.7,20|1 cup (8 fl oz)=240;1 small (12 fl oz)=360;1 medium (16 fl oz)=480;1 large (20 fl oz)=600
+Herbal tea||1,0,0.2,0,0,0,1|1 cup (8 fl oz)=240;1 small (12 fl oz)=360;1 medium (16 fl oz)=480;1 large (20 fl oz)=600
+Iced tea, sweet||45,0,10.8,0.2,0,9.5,3|1 can (12 fl oz)=372;1 bottle (16.9 fl oz)=524;1 bottle (20 fl oz)=620
+Bubble tea|boba|55,0.4,10.4,1.4,0.1,3.5,9|1 drink=435;1 cup=240
+Hot chocolate|cocoa|72,1.8,13.9,1,0.2,12,66|1 cup=248;1 fl oz=31
+Orange juice|oj|47,0.8,10.2,0.3,0.3,8.2,2|1 cup=248;1 fl oz=31
+Apple juice||48,0.1,11.3,0.2,0.2,10.1,5|1 cup=248;1 fl oz=31
+Cranberry juice||46,0.1,11.2,0.2,0.2,9,7|1 cup=248;1 fl oz=31
+Grape juice||66,0.2,15.7,0.3,0.2,14.2,6|1 cup=248;1 fl oz=31
+Pomegranate juice||54,0.1,13.1,0.3,0.1,12.6,9|1 cup=248;1 fl oz=31
+Lemonade||46,0,12.1,0,0,11.7,6|1 cup=248;1 fl oz=31
+Coconut water||18,0.2,4.2,0,0,3.9,26|1 cup=240;1 fl oz=30
+Cola|coke pepsi soda|42,0,10.4,0.2,0,9.9,3|1 can (12 fl oz)=372;1 bottle (16.9 fl oz)=524;1 bottle (20 fl oz)=620
+Diet cola|coke zero pepsi soda|2,0.1,0.3,0,0,0,8|1 can (12 fl oz)=360;1 bottle (16.9 fl oz)=507;1 bottle (20 fl oz)=600
+Ginger ale|soda|34,0,8.8,0,0,8.9,7|1 can (12 fl oz)=372;1 bottle (16.9 fl oz)=524;1 bottle (20 fl oz)=620
+Lemon-lime soda|sprite 7up|40,0.1,10.1,0,0,9,9|1 can (12 fl oz)=372;1 bottle (16.9 fl oz)=524;1 bottle (20 fl oz)=620
+Gatorade|sports drink|26,0,6.4,0,0,5.2,39|1 bottle (20 fl oz)=620;1 bottle (12 fl oz)=372;1 cup=248
+Red Bull|energy|43,0.5,10.2,0,0,10.2,39|1 can (8.4 fl oz)=260;1 can (12 fl oz)=372
+Monster|energy|47,0.5,11.3,0,0,10.9,77|1 can (16 fl oz)=496
+Kombucha||16,0.1,4,0,0,4,2|1 bottle (12 fl oz)=372;1 cup=248
+Beer||43,0.5,3.5,0,0,0,4|1 can (12 fl oz)=360;1 pint=480;1 fl oz=30
+Wine, red||85,0.1,2.6,0,0,0.6,4|1 glass=180;1 fl oz=30;1/2 bottle=375
+Wine, white||82,0.1,2.6,0,0,1,5|1 glass=180;1 fl oz=30;1/2 bottle=375
+Whiskey|bourbon scotch|231,0,0,0,0,0,1|1 shot=42;1 drink=63
+Vodka||231,0,0,0,0,0,1|1 shot=42;1 drink=63
+Margarita|cocktail|122,0.1,16.1,0.1,0,16.1,204|1 drink=225;1 fl oz=30`;
+  // V15.4. Carbs and fat you haven't set are worked out from your calories and protein, so the three add up. Fiber: 14 g
+  // per 1,000 kcal (Dietary Guidelines). Sugar: 18% of calories (the EU's reference intake, 90 g at 2,000). Sodium: 2,300 mg.
+  const fdGoals = (m) => { const goal = stdOf(m, "kcal"), p = stdOf(m, "macros"), b = state.myBody || {};
+    const f = stdOf(m, "fat") > 0 ? stdOf(m, "fat") : round5(goal * 0.3 / 9), c = stdOf(m, "carbs") > 0 ? stdOf(m, "carbs") : Math.max(0, round5((goal - 4 * p - 9 * f) / 4));
+    return { goal, k: goal, p, c, f, fb: stdOf(m, "fiber") > 0 ? stdOf(m, "fiber") : Math.round(goal / 1000 * 14), sg: Number(b.sg) || round5(goal * 0.18 / 4), na: Number(b.na) || 2300 }; };
+  const fdLim = (k) => k === "sg" || k === "na";
+  const fdRingIn = (key, v) => `<input class="fdqin" id="fdqIn" data-key="${key}" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="${Math.round(v) || ""}" placeholder="0" aria-label="${FDK[key][0]} today, ${FDK[key][1]}">`;
+  // One small ring. Tap it, type the day's number, done: no food, no other macro.
+  function fdMini(key, F, T, G, D) {
+    const i = FDI.indexOf(key), [name, unit, col] = FDK[key], v = T[i], g = G[key], n = (F.items || []).length;
+    const miss = i > 3 ? (F.items || []).filter((x) => (x.u || [])[i] == null).length : 0, none = miss === n && n > 0 && !Number((F.quick || [])[i]);
+    const over = fdLim(key) && g > 0 && v > g, on = D.fdq === key;
+    const txt = none ? "\u2013" : fdN(v) + (miss ? "+" : "");
+    const inner = `<span class="fdrgc">${fdRing(g > 0 && !none ? v / g : 0, over ? "#e0a13c" : col, 84)}<span class="fdrgv">${on ? fdRingIn(key, v) : `<b class="${txt.length > 4 ? "sm" : ""}">${txt}</b>`}</span></span>
+      <span class="fdrgn">${name}</span><small>${over ? `${fdN(v - g)} ${unit} over` : `/ ${fdN(g)} ${unit}`}</small>`;
+    return on ? `<div class="fdrg on">${inner}</div>`
+      : `<button type="button" class="fdrg${over ? " over" : ""}" data-fdring="${key}" aria-label="${name}: ${none ? "not known" : `${fdN(v)} of ${fdN(g)} ${unit}`}. Tap to type today's total">${inner}</button>`;
+  }
+  // The last time you ate this meal, this week: one tap logs it again.
+  const fdRepeat = (mm) => { const R = ((state.food || {}).repeat || {})[mm.id]; if (!R || !(R.items || []).length) return "";
+    const day = (state.food || {}).day || todayISO(), when = R.day === shiftISO(day, -1) ? (day === todayISO() ? "yesterday" : "the day before") : new Date(R.day + "T00:00:00Z").toLocaleDateString(undefined, { weekday: "long", timeZone: "UTC" });
+    const names = R.items.map((x) => x.name.split(",")[0]), k = R.items.reduce((a, x) => a + (+x.k || 0) * (Number(x.qty) || 1), 0);
+    return `<button type="button" class="fdrep" data-fdrep="${mm.id}"><i aria-hidden="true">\u21bb</i><span><b>Repeat ${esc(when)}</b><small>${esc(names.slice(0, 3).join(", "))}${names.length > 3 ? ` +${names.length - 3}` : ""}</small></span><em>${fdN(k)}</em></button>`; };
   function foodTop(D) {
     const F = state.food, day = D.day || todayISO(), m = me() || {};
     if (!F || F.day !== day || (!F.busy && Date.now() - (F.at || 0) > 30000)) setTimeout(() => loadFood(day), 0);
-    if (!F || F.day !== day || !F.items) return `<section class="card fdtop"><p class="hint">Loading\u2026</p></section>`;
-    const [ek, ep, ec, ef] = fdSum(F.items), G = fdGoals(m), B = F.burned || {}, burned = Number(B.total) || 0;
-    const budget = G.goal + burned, left = budget - ek, over = left < 0;
-    const bar = (v, g, lab, col) => `<div class="fdbar"><span><b>${lab}</b><em>${fdG(v)}<small> / ${fdN(g)} g</small></em></span><i><i style="width:${g > 0 ? Math.min(100, v / g * 100).toFixed(1) : 0}%;background:${col}"></i></i></div>`;
+    if (!F || F.day !== day || !F.items) return `<section class="card fdtop"><p class="hint">${F && F.err ? esc(F.err) : "Loading\u2026"}</p></section>`;
+    const T = fdTot(F), G = fdGoals(m), B = F.burned || {}, burned = Number(B.total) || 0, ek = T[0];
+    const budget = G.goal + burned, left = budget - ek, over = left < 0, big = D.fdq === "k";
     const M = fdMeals(), by = new Map(M.map((x) => [x.id, []])); F.items.forEach((x) => by.get(fdMealOf(x, M)).push(x));
-    const sec = (mm) => { const xs = by.get(mm.id) || [], tot = fdSum(xs)[0], menu = D.fdmenu === mm.id;
-      return `<section class="card fdsec" data-meal="${mm.id}"><header class="fdsech"><b>${esc(mm.n)}</b>${xs.length ? `<span>${fdN(tot)} kcal</span>` : ""}
-          ${xs.length ? `<button type="button" class="fddots" data-fdmenu="${mm.id}" aria-label="${esc(mm.n)} options" aria-expanded="${menu}">\u22ef</button>` : ""}</header>
+    const sec = (mm) => { const xs = by.get(mm.id) || [], s = fdSum(xs), menu = D.fdmenu === mm.id;
+      return `<section class="card fdsec${xs.length ? "" : " none"}" data-meal="${mm.id}"><header class="fdsech"><b>${esc(mm.n)}</b>${xs.length ? `<span>${fdN(s[0])} kcal \u00b7 ${fdG(s[1])} g protein</span>` : ""}
+          ${xs.length ? `<button type="button" class="fddots" data-fdmenu="${mm.id}" aria-label="${esc(mm.n)} options" aria-expanded="${menu}">\u22ef</button>` : `<button type="button" class="fdsadd" data-fdadd="${mm.id}" aria-label="Add food to ${esc(mm.n)}">+ Add food</button>`}</header>
         ${menu ? `<div class="fdmenu"><label class="tlab" for="fdMealName">Save ${esc(mm.n.toLowerCase())} as a meal</label><div class="fdmrow"><input class="field" id="fdMealName" maxlength="60" value="${esc(D.fdmname || "My " + mm.n.toLowerCase())}"><button type="button" class="btn" data-fdmsave="${mm.id}">Save</button></div></div>` : ""}
-        ${xs.slice().reverse().map((x) => fdCard(x, true, D.fdo === x.id)).join("")}
-        <button type="button" class="fdsadd" data-fdadd="${mm.id}">+ Add food</button></section>`; };
+        ${xs.map((x) => fdCard(x, true, D.fdo === x.id)).join("")}
+        ${xs.length ? `<button type="button" class="fdsadd" data-fdadd="${mm.id}" aria-label="Add food to ${esc(mm.n)}">+ Add food</button>` : fdRepeat(mm)}</section>`; };
+    const page = (ks) => `<div class="fdpage">${ks.map((k) => fdMini(k, F, T, G, D)).join("")}</div>`, pg = D.fdpg || 0;
     return `<section class="card fdtop" id="fdTop">
         <button type="button" class="fdgear" id="fdSet" aria-label="Food goals and meals"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
         <p class="fdgoal">Goal <b>${fdN(G.goal)}</b> kcal</p>
         <div class="fdtri"><div class="fdside"><span>Food</span><b>${fdN(ek)}</b></div>
-          <div class="fdcen">${fdRing(budget > 0 ? ek / budget : 0, over ? "#e0604a" : "#5fbf7f", 150)}<div class="fdin"><b class="fdbig${over ? " over" : ""}">${fdN(Math.abs(left))}</b><span>${over ? "over" : "left"}</span></div></div>
+          ${big ? `<div class="fdcen">${fdRing(budget > 0 ? ek / budget : 0, over ? "#e0604a" : "#5fbf7f", 150)}<div class="fdin">${fdRingIn("k", ek)}<span>eaten today</span></div></div>`
+            : `<button type="button" class="fdcen" data-fdring="k" aria-label="${fdN(Math.abs(left))} calories ${over ? "over" : "left"}. Tap to type the calories you ate today">${fdRing(budget > 0 ? ek / budget : 0, over ? "#e0604a" : "#5fbf7f", 150)}<span class="fdin"><b class="fdbig${over ? " over" : ""}">${fdN(Math.abs(left))}</b><span>${over ? "over" : "left"}</span></span></button>`}
           <button type="button" class="fdside fdbt" id="fdBurnT" aria-expanded="${!!D.fdb}"><span>Exercise</span><b>${fdN(burned)}</b></button></div>
         ${D.fdb ? `<div class="fdburn"><p><span>${fdN(B.steps)} steps</span><b>${fdN(B.steps_kcal)}</b></p>${(B.work || []).map((w) => `<p><span>${esc(w.label)} \u00b7 ${w.min} min</span><b>${fdN(w.kcal)}</b></p>`).join("")}
           <small>Left = goal ${fdN(G.goal)} \u2212 food ${fdN(ek)} + exercise ${fdN(burned)}. Exercise is what moving added beyond a sitting day, at ${fdG(B.kg)} kg: an estimate.</small></div>` : ""}
-        <div class="fdbars">${bar(ep, G.p, "Protein", "#e07a5f")}${bar(ec, G.c, "Carbs", "#e0b04a")}${bar(ef, G.f, "Fat", "#5b8def")}</div>
+        <div class="fdrings" id="fdRings">${page(["p", "c", "f"])}${page(["fb", "sg", "na"])}</div>
+        <div class="fddot2" aria-hidden="true"><i class="${pg ? "" : "on"}"></i><i class="${pg ? "on" : ""}"></i></div>
       </section>
       ${M.map(sec).join("")}
       ${foodSheet(D)}${foodSettings(D)}`;
   }
   // The usual portion: the database's own (1 banana, 1 serving), else 100 g.
-  const fdDefault = (base) => { const U = fdUnits(base) || [["100 g", 100]]; return U.find((u) => u[0] !== "g" && u[0] !== "100 g") || U.find((u) => u[0] === "100 g") || U[0]; };
-  // A row in Add food: a food to pick. What it adds is computed once, so the + and the \u2713 agree.
-  const fdItemOf = (x) => { if (x.base && Array.isArray(x.base.per100) && !x.u) { const u = fdDefault(x.base), per = fdPer(x.base, u[1]);
-      return { name: x.name + (x.brand ? ", " + x.brand : ""), unit: u[0], qty: u[0] === "g" ? 100 : 1, k: per[0], p: per[1], c: per[2], f: per[3], base: x.base, src: x.src }; }
-    const u = x.u || []; return { name: x.name, unit: x.unit || "serving", qty: Number(x.qty) || 1, k: +u[0] || 0, p: +u[1] || 0, c: +u[2] || 0, f: +u[3] || 0, base: x.base || undefined, src: x.src === "usda" || x.src === "off" ? x.src : "saved" }; };
+  const fdDefault = (base) => { const U = fdUnits(base) || [["100 g", 100]]; return U.find((u) => u[0] !== "g" && u[0] !== "oz" && u[0] !== "100 g") || U.find((u) => u[0] === "100 g") || U[0]; };
+  // What a + adds: your last amount of that food if you have logged it, else the usual portion.
+  const fdItemOf = (x) => { const last = !x.u && fdMine().find((y) => y.name.toLowerCase() === (x.name + (x.brand ? ", " + x.brand : "")).toLowerCase()); if (last) x = last;
+    if (x.base && Array.isArray(x.base.per100) && !x.u) { const u = fdDefault(x.base);
+      return fdItem({ name: x.name + (x.brand ? ", " + x.brand : ""), unit: u[0], qty: 1, base: x.base, src: x.src }, fdPer(x.base, u[1])); }
+    return fdItem({ name: x.name, unit: x.unit || "serving", qty: Number(x.qty) || 1, base: x.base || undefined, src: x.src === "usda" || x.src === "off" ? x.src : "saved" }, x.u || []); };
+  const fdSub = (it) => { const g = it.base && (fdUnits(it.base) || []).find((u) => u[0] === it.unit); return fdAmt(it.qty, it.unit) + (g && it.unit !== "g" && it.unit !== "100 g" && it.unit !== "oz" ? ` (${fdN(g[1] * it.qty)} g)` : ""); };
+  // Everything a row can stand for, by its key.
+  function fdItems(S, key) {
+    const F = state.food || {}, id = key.slice(1), rest = key.slice(2);
+    if (key[0] === "m") { const x = (F.saved || []).find((y) => String(y.id) === id); return x ? (x.items || []).map((it) => Object.assign({}, it, { qty: Number(it.qty) || 1, k: +it.k || 0, p: +it.p || 0, c: +it.c || 0, f: +it.f || 0, base: it.base || undefined, src: "saved" })) : []; }
+    const x = key[0] === "f" ? (F.saved || []).find((y) => String(y.id) === id) : key[0] === "r" ? fdMine().find((y) => y.name.toLowerCase() === rest)
+      : key[0] === "l" ? fdLib().find((y) => y.name === rest) : (S.pk || {})[rest];
+    return x ? [fdItemOf(x)] : [];
+  }
+  function fdRow(S, key, name, extra) {
+    const pick = S.sel.find((x) => x.key === key), items = pick ? pick.items : fdItems(S, key); if (!items.length) return "";
+    const it = items[0], meal = key[0] === "m", k = items.reduce((a, x) => a + x.k * x.qty, 0), open = S.amt && S.amt.key === key;
+    return `<div class="fdrow${pick ? " on" : ""}${open ? " open" : ""}"><button type="button" class="fdrb" data-fdname="${esc(key)}" aria-expanded="${!!open}"${meal ? " disabled" : ""}><span class="fdemo" aria-hidden="true">${fdEmoji(name)}</span><span><b>${esc(name)}</b><small>${esc(meal ? items.map((x) => x.name.split(",")[0]).slice(0, 3).join(", ") + (items.length > 3 ? ` +${items.length - 3}` : "") : fdSub(it))}</small></span><em>${fdN(k)}<small> kcal</small></em></button>
+      <button type="button" class="fdplus" data-fdpick="${esc(key)}" aria-pressed="${!!pick}" aria-label="${pick ? "Remove" : "Add"} ${esc(name)}">${pick ? "\u2713" : "+"}</button>${extra || ""}</div>${open ? fdAmount(S) : ""}`;
+  }
+  // The amount: type it, pick the unit, and the numbers follow as you type.
+  function fdAmount(S) {
+    const A = S.amt, U = fdUnits(A.it.base);
+    return `<div class="fdamt"><div class="fdqty"><input class="field fdqn" id="faQ" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="${esc(A.q)}" aria-label="Amount">
+        ${U ? `<select class="field fdunit" id="faU" aria-label="Unit">${U.map(([t]) => `<option value="${esc(t)}"${t === A.it.unit ? " selected" : ""}>${esc(fdUnitName(t))}</option>`).join("")}</select>` : `<span class="fdu">${esc(A.it.unit)}</span>`}
+        <button type="button" class="btn" id="faOk">${S.sel.some((x) => x.key === A.key) ? "Update" : "Add"}</button></div>
+      <p class="fdmac" id="faM">${fdAmtWords(A)}</p></div>`;
+  }
+  const fdAmtWords = (A) => { const q = fdNum(A.q) || 0; return `<b>${fdN(A.it.k * q)} kcal</b> \u00b7 ${fdMacro(A.it, q)}`; };
+  function fdList(S) {
+    const F = state.food || {}, un = (id, n) => `<button type="button" class="tx" data-fdunsave="${id}" aria-label="Remove ${esc(n)}">\u00d7</button>`, h = (t) => `<p class="nday">${esc(t)}</p>`;
+    const found = S.scan ? fdRow(S, "o:" + S.scan, ((S.pk || {})[S.scan] || {}).title || "") : "";
+    if (S.q.trim()) {
+      const L = fdLocal(S.q), P = S.list || [], nm = (x) => x.name + (x.brand ? ", " + x.brand : "");
+      return found + L.map((r) => fdRow(S, r.key, nm(r.x))).join("")
+        + (P.length ? h("Packaged") + P.map((x) => fdRow(S, "o:" + x.id, x.title)).join("") : "")
+        + (S.busy ? `<p class="hint fdst">Looking through packaged foods\u2026</p>` : S.off ? `<p class="hint fdst">Couldn't reach the packaged foods list. Everyday foods still work.</p>`
+          : S.done && !P.length && !L.length ? `<p class="nnone">No match. Try fewer words, or make your own below.</p>` : S.q.trim().length > 2 && !S.done ? `<button type="button" class="linkbtn fdpkb" id="fdPk">Search packaged foods</button>` : "");
+    }
+    const M = fdMeals(), mn = (M.find((x) => x.id === S.meal) || M[0]).n, SV = F.saved || [], meals = SV.filter((x) => x.kind === "meal"), mine = SV.filter((x) => x.kind !== "meal");
+    const U = ((F.usual || {})[S.meal] || []), un0 = new Set(U.map((x) => x.name.toLowerCase())), my0 = new Set(mine.map((x) => x.name.toLowerCase())), R = (F.recent || []).filter((x) => !un0.has(x.name.toLowerCase()) && !my0.has(x.name.toLowerCase())).slice(0, 12);
+    const seen = new Set(U.concat(R, mine).map((x) => x.name.toLowerCase())), few = U.length + R.length + mine.length < 6 ? FD_COMMON.filter((n) => !seen.has(n.toLowerCase())) : [];
+    return found + (U.length ? h(`Your usual ${mn.toLowerCase()}`) + U.map((x) => fdRow(S, "r:" + x.name.toLowerCase(), x.name)).join("") : "")
+      + (meals.length ? h("Your meals") + meals.map((x) => fdRow(S, "m" + x.id, x.name, un(x.id, x.name))).join("") : "")
+      + (R.length ? h("Recent") + R.map((x) => fdRow(S, "r:" + x.name.toLowerCase(), x.name)).join("") : "")
+      + (mine.length ? h("My foods") + mine.map((x) => fdRow(S, "f" + x.id, x.name, un(x.id, x.name))).join("") : "")
+      + (few.length ? h("Common") + few.map((n) => fdRow(S, "l:" + n, n)).join("") : "");
+  }
+  const FD_BAR = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5h3M17 5h3v2M20 17v2h-3M7 19H4v-2M7.5 8.5v7M10 8.5v7M12.5 8.5v7M14.5 8.5v7M16.8 8.5v7"/></svg>`;
   function foodSheet(D) {
     const S = D.fds; if (!S) return "";
-    const F = state.food || {}, M = fdMeals(), meal = M.find((x) => x.id === S.meal) || M[0], sel = S.sel || [];
-    const picked = (key) => sel.some((x) => x.key === key);
-    const row = (key, name, sub, k, extra) => `<div class="fdrow"><button type="button" class="fdrb${picked(key) ? " on" : ""}" data-fdpick="${esc(key)}" aria-pressed="${picked(key)}"><span class="fdemo" aria-hidden="true">${fdEmoji(name)}</span><span><b>${esc(name)}</b><small>${esc(sub)}</small></span><em>${fdN(k)}<small> kcal</small></em><i class="fdplus" aria-hidden="true">${picked(key) ? "\u2713" : "+"}</i></button>${extra || ""}</div>`;
-    let body;
-    if (S.q && S.q.trim().length >= 2) body = S.busy ? `<p class="hint">Searching\u2026</p>`
-      : (S.list || []).length ? S.list.map((x, i) => { const it = fdItemOf(x);
-          return row("s" + i, it.name, [it.unit + (it.unit !== "100 g" && it.unit !== "g" ? ` (${fdG(fdDefault(x.base)[1])} g)` : ""), x.src === "usda" ? "USDA" : ""].filter(Boolean).join(" \u00b7 "), it.k * it.qty); }).join("")
-      : S.done ? `<p class="nnone">No foods found. Try fewer words, or Quick add below.</p>` : "";
-    else {
-      const R = F.recent || [], SV = F.saved || [], meals = SV.filter((x) => x.kind === "meal"), mine = SV.filter((x) => x.kind !== "meal");
-      const one = (x) => { const q = Number(x.qty) || 1, u = x.u || []; return [fdAmt(q, x.unit), q * (+u[0] || 0)]; };
-      body = `${meals.length ? `<p class="nday">Your meals</p>${meals.map((x) => row("m" + x.id, x.name, `${(x.items || []).length} food${(x.items || []).length === 1 ? "" : "s"}`, +(x.u || [])[0] || 0, `<button type="button" class="tx" data-fdunsave="${x.id}" aria-label="Remove ${esc(x.name)}">\u00d7</button>`)).join("")}` : ""}
-        ${R.length ? `<p class="nday">Recent</p>${R.map((x, i) => { const [sub, k] = one(x); return row("r" + i, x.name, sub, k); }).join("")}` : ""}
-        ${mine.length ? `<p class="nday">My foods</p>${mine.map((x) => { const [sub, k] = one(x); return row("f" + x.id, x.name, sub, k, `<button type="button" class="tx" data-fdunsave="${x.id}" aria-label="Remove ${esc(x.name)}">\u00d7</button>`); }).join("")}` : ""}
-        ${!R.length && !SV.length ? `<p class="nnone">Search above. What you log shows up here next time.</p>` : ""}`;
-    }
-    const Q = S.quick;
-    return `<div class="sheetbg" id="fdBg"></div><div class="stdsheet fdsheet" role="dialog" aria-label="Add to ${esc(meal.n)}">
-      <header class="fdsh"><span class="fdcount${sel.length ? " on" : ""}" aria-label="${sel.length} picked">${sel.length}</span><b>${esc(meal.n)}${D.day === todayISO() ? "" : " \u00b7 " + esc(shortDay(D.day))}</b>
-        <button type="button" class="fdok" id="fdOk" ${sel.length ? "" : "disabled"} aria-label="Add ${sel.length} to ${esc(meal.n)}">\u2713</button><button type="button" class="stx" id="fdX" aria-label="Close">\u2715</button></header>
-      <div class="qsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input class="field" id="fsQ" type="search" maxlength="80" autocomplete="off" enterkeyhint="search" placeholder="Search foods" value="${esc(S.q || "")}" aria-label="Search foods"></div>
-      <div class="fdlist">${body}</div>
-      ${Q ? `<div class="fdquick"><p class="nday">Quick add</p><input class="field" id="fqName" maxlength="120" placeholder="What (optional)" value="${esc(Q.name || "")}" aria-label="What">
-        <div class="fqrow"><label><span>Calories</span><input class="field" id="fqK" inputmode="numeric" value="${esc(Q.k || "")}" placeholder="0"></label>
-          <label><span>Protein g</span><input class="field" id="fqP" inputmode="decimal" value="${esc(Q.p || "")}" placeholder="0"></label>
-          <label><span>Carbs g</span><input class="field" id="fqC" inputmode="decimal" value="${esc(Q.c || "")}" placeholder="0"></label>
-          <label><span>Fat g</span><input class="field" id="fqF" inputmode="decimal" value="${esc(Q.f || "")}" placeholder="0"></label></div>
-        <label class="fqkeep"><input type="checkbox" id="fqKeep" ${Q.keep ? "checked" : ""}> Keep in My foods</label>
-        ${Q.err ? `<p class="hint bad">${esc(Q.err)}</p>` : ""}<button type="button" class="btn" id="fqAdd">Add</button></div>`
-        : `<button type="button" class="linkbtn fdqk" id="fdQuick">Quick add, or make your own food</button>`}
+    const M = fdMeals(), meal = M.find((x) => x.id === S.meal) || M[0], n = S.sel.length, Q = S.quick;
+    const f = (id, lab, k, mode) => `<label><span>${lab}</span><input class="field" id="${id}" data-fq="${k}" inputmode="${mode || "decimal"}" autocomplete="off" value="${esc(Q[k] || "")}" placeholder="0"></label>`;
+    return `<div class="sheetbg" id="fdBg"></div><div class="stdsheet fdsheet fdadds" role="dialog" aria-label="Add to ${esc(meal.n)}">
+      <header class="fdsh"><button type="button" class="stx" id="fdX" aria-label="Close">\u2715</button><b>${esc(meal.n)}${D.day === todayISO() ? "" : " \u00b7 " + esc(shortDay(D.day))}</b>
+        <button type="button" class="fdok" id="fdOk" ${n ? "" : "disabled"} aria-label="Add ${n} to ${esc(meal.n)}">\u2713<span class="fdcount">${n || ""}</span></button></header>
+      ${Q ? `<div class="fdquick"><p class="nday">${Q.code ? "From the label" : "Quick add"}</p>${Q.code ? `<p class="hint">${esc(Q.why || "Not in the database yet.")} Copy one serving from the label once; next time the scan finds it.</p>` : ""}
+          <input class="field" id="fqName" data-fq="name" maxlength="120" placeholder="${Q.code ? "What is it" : "What (optional)"}" value="${esc(Q.name || "")}" aria-label="What">
+          <div class="fqrow">${f("fqK", "Calories", "k", "numeric")}${f("fqP", "Protein g", "p")}${f("fqC", "Carbs g", "c")}${f("fqF", "Fat g", "f")}</div>
+          ${Q.more || Q.code ? `<div class="fqrow three">${f("fqFb", "Fiber g", "fb")}${f("fqSg", "Sugar g", "sg")}${f("fqNa", "Sodium mg", "na")}</div>` : `<button type="button" class="linkbtn" id="fqMore">+ Fiber, sugar, sodium</button>`}
+          ${Q.code ? "" : `<label class="fqkeep"><input type="checkbox" id="fqKeep" ${Q.keep ? "checked" : ""}> Keep in My foods</label>`}
+          ${Q.err ? `<p class="hint bad">${esc(Q.err)}</p>` : ""}<div class="fdqbtn"><button type="button" class="btn-quiet" id="fqBack">Back</button><button type="button" class="btn" id="fqAdd">Add to ${esc(meal.n)}</button></div></div>`
+        : `<div class="fdsrch"><div class="qsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input class="field" id="fsQ" type="search" maxlength="80" autocomplete="off" autocorrect="off" enterkeyhint="search" placeholder="Search foods" value="${esc(S.q || "")}" aria-label="Search foods"></div>
+          <button type="button" class="fdscan" id="fdScan" aria-label="Scan a barcode">${FD_BAR}</button></div>
+        <div class="fdlist" id="fdList">${fdList(S)}</div>
+        <button type="button" class="linkbtn fdqk" id="fdQuick">Quick add, or make your own food</button>`}
     </div>`;
   }
-  // \u2699: what counts as done, the goals (with their calculators), and your meals.
+  // \u2699, all on one page: you, your plan, your goals, your weight, your meals.
+  const GKG = (b, lb) => b.units === "metric" ? Math.round(lb * LB_KG * 10) / 10 : Math.round(lb * 10) / 10;
+  function goalResult(D) {
+    const b = D.gb, M = goalMath(b), goalLb = stdOf(me() || {}, "weight"), W = goalDate(M, goalLb), unit = b.units === "metric" ? "kg" : "lb", low = M.kcal && M.kcal < M.floor;
+    const adult = !(Number(b.age) < 20), v = M.bmi;
+    const bmi = v ? `<div class="gbmi"><p><span>BMI</span><b>${v.toFixed(1)}</b>${adult ? `<em class="${v >= 18.5 && v < 25 ? "ok" : ""}">${bmiWord(v)}</em>` : ""}</p>
+        ${adult ? `<div class="gbmib" aria-hidden="true"><i></i><i></i><i></i><i></i><u style="left:${Math.max(1, Math.min(99, v < 18.5 ? (v - 13.5) / 5 * 25 : v < 25 ? 25 + (v - 18.5) / 6.5 * 25 : v < 30 ? 50 + (v - 25) / 5 * 25 : 75 + (v - 30) / 10 * 25)).toFixed(1)}%"></u></div><p class="gbl" aria-hidden="true"><span>18.5</span><span>25</span><span>30</span></p>` : ""}
+        <small>Height and weight only: it can't tell muscle from fat.${adult ? "" : " Under 20 it needs age charts, so no range here."} Your tribe can see it.</small></div>` : "";
+    if (!M.kcal) return bmi + `<p class="hint">Fill in all of the above to see your numbers.</p>`;
+    const when = !M.pace ? "keeps your weight steady" : !W ? `${M.plan === "lose" ? "loses" : "gains"} about ${b.units === "metric" ? KGW[M.pace] + " kg" : M.pace + " lb"} a week`
+      : W.there ? "you are at your goal weight" : W.wrong ? `your goal weight is ${M.plan === "lose" ? "above" : "below"} where you are now` : `${GKG(b, goalLb)} ${unit} around ${new Date(W.iso + "T00:00:00Z").toLocaleDateString(undefined, { month: "short", day: "numeric", year: W.iso.slice(0, 4) === todayISO().slice(0, 4) ? undefined : "numeric", timeZone: "UTC" })}`;
+    return bmi + `<div class="gres"><p class="gk"><b>${fdN(M.kcal)}</b> kcal a day</p><p class="gw">${esc(when)}</p>
+        <p class="gm">Protein ${M.p} g \u00b7 Carbs ${M.c} g \u00b7 Fat ${M.f} g</p>
+        ${low ? `<p class="hint bad">Under ${fdN(M.floor)} kcal a day, ask a clinician first. Pick a slower pace.</p>` : `<button type="button" class="btn" id="gUse">Use these goals</button>`}
+        <small>Mifflin-St Jeor for a sitting day (resting ${fdN(M.bmr)} \u00d7 1.2). Food adds back what your steps and workouts burn. An estimate: adjust it by what your weight does over 2\u20133 weeks.</small></div>`;
+  }
+  const goalAdd = () => { const G = fdGoals(me() || {}), t = 4 * G.p + 4 * G.c + 9 * G.f, d = t - G.goal;
+    return Math.abs(d) <= Math.max(50, G.goal * 0.04) ? `<p class="hint gmadd">Protein, carbs and fat add up to your calories. \u2713</p>`
+      : `<p class="hint gmadd off">Protein, carbs and fat add up to ${fdN(t)} kcal, ${fdN(Math.abs(d))} ${d > 0 ? "over" : "under"} your calories. ${G.goal - 4 * G.p - 9 * G.f >= 0 ? `<button type="button" class="linkbtn" id="gFix">Fit the carbs</button>` : "Lower protein or fat."}</p>`; };
+  const G_ROWS = [["k", "Calories", "kcal"], ["p", "Protein", "g"], ["c", "Carbs", "g"], ["f", "Fat", "g"], ["fb", "Fiber", "g"], ["sg", "Sugar, at most", "g"], ["na", "Sodium, at most", "mg"]];
+  const G_STD = { k: "kcal", p: "macros", c: "carbs", f: "fat", fb: "fiber" };
   function foodSettings(D) {
     if (!D.fset) return "";
-    const m = me() || {}, G = fdGoals(m), main = mainOf("macros") === "kcal" ? "kcal" : "protein";
-    const ME = D.fmeals || (D.fmeals = fdMeals().map((x) => Object.assign({}, x)));
-    const line = (lab, val, unit, which, metric) => `<div class="fsrow"><span><b>${lab}</b></span><button type="button" class="of" data-edit="goal" data-metric="${metric}"><b>${fdN(val)}</b> ${unit}</button>
-        <button type="button" class="linkbtn" data-dcalc="${which}" aria-expanded="${D.calc === which}">${D.calc === which ? "Close" : "Calculate"}</button></div>${D.calc === which ? calcPanel(which) : ""}`;
-    return `<div class="sheetbg" id="fsBg"></div><div class="stdsheet fdsheet fdset" role="dialog" aria-label="Food goals and meals">
+    const m = me() || {}, G = fdGoals(m), main = mainOf("macros") === "kcal" ? "kcal" : "protein", b = D.gb || (D.gb = Object.assign(getBody(), { })), met = b.units === "metric", gw = stdOf(m, "weight");
+    const ME = D.fmeals || (D.fmeals = fdMeals().map((x) => Object.assign({}, x))), plan = b.plan || "keep", pace = goalPace(b);
+    const f = (id, k, lab, ph) => `<label class="cbf"><span>${lab}</span><input class="field" id="${id}" data-gb="${k}" inputmode="${k === "lb" || k === "kg" ? "decimal" : "numeric"}" enterkeyhint="done" autocomplete="off" value="${esc(b[k] || "")}" placeholder="${ph}"></label>`;
+    const seg = (name, cur, list) => `<div class="range gseg" role="group" aria-label="${name}">${list.map(([v, t]) => `<button type="button" data-gs="${v}" aria-pressed="${cur === v.split("|")[1]}">${t}</button>`).join("")}</div>`;
+    return `<div class="sheetbg" id="fsBg"></div><div class="stdsheet fdsheet fdset" id="fdSetS" role="dialog" aria-label="Food goals and meals">
       <header class="fdsh"><b>Food goals</b><button type="button" class="stx" id="fsX" aria-label="Close">\u2715</button></header>
+      <p class="nday">You</p>
+      <div class="gtwo">${seg("Body", b.sex, [["sex|m", "Male"], ["sex|f", "Female"]])}${seg("Units", met ? "metric" : "us", [["units|us", "ft, lb"], ["units|metric", "cm, kg"]])}</div>
+      <div class="cbrow">${f("gAge", "age", "Age", "35")}${met ? f("gCm", "cm", "Height, cm", "175") + f("gKg", "kg", "Weight, kg", "70") : f("gFt", "ft", "Feet", "5") + f("gInch", "inch", "Inches", "9") + f("gLb", "lb", "Pounds", "155")}</div>
+      <p class="nday">Your plan</p>
+      ${seg("Plan", plan, [["plan|lose", "Lose"], ["plan|keep", "Keep"], ["plan|gain", "Gain"]])}
+      ${plan === "keep" ? "" : `<div class="cbrow gplan"><label class="cbf"><span>Goal weight, ${met ? "kg" : "lb"}</span><input class="field" id="gGoal" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="${gw > 0 ? GKG(b, gw) : ""}" placeholder="${met ? "73" : "160"}"></label>
+        <div class="cbf gpace"><span>A week</span>${seg("Pace", String(pace), PACES[plan].map((x) => ["pace|" + x, met ? `${KGW[Number(x)]} kg` : `${x} lb`]))}</div></div>`}
+      <div class="cbf gprot"><span>Protein</span>${seg("Protein", b.prot === "0.8" ? "0.8" : "1.6", [["prot|0.8", "General health"], ["prot|1.6", "Build or keep muscle"]])}</div>
+      <div id="gOut">${goalResult(D)}</div>
+      <p class="nday">Your goals</p>
+      <div class="grows">${G_ROWS.map(([k, t, u]) => `<label class="grow"><span>${t}</span><input class="field" id="gr_${k}" data-gr="${k}" inputmode="numeric" enterkeyhint="done" autocomplete="off" value="${Math.round(G[k])}"><em>${u}</em></label>`).join("")}</div>
+      <div id="gSum">${goalAdd()}</div>
       <p class="nday">Your day counts as done when</p>
       <div class="range fdmain" role="group" aria-label="Done means"><button type="button" data-mmain="macros|protein" aria-pressed="${main === "protein"}">Protein at goal</button><button type="button" data-mmain="macros|kcal" aria-pressed="${main === "kcal"}">Calories on target</button></div>
-      <p class="nday">Goals</p>
-      ${line("Calories", G.goal, "kcal", "kcal", "kcal")}${line("Protein", G.p, "g", "protein", "macros")}${line("Carbs", G.c, "g", "carbs", "carbs")}${line("Fat", G.f, "g", "fat", "fat")}
-      <p class="hint" style="margin-top:10px">Carbs and fat you haven't set follow your calories (55% and 30%).</p>
+      <p class="nday">Your weight</p>
+      <div id="gWt">${weightChart(D.wh || [], gw)}</div>
       <p class="nday">Your meals</p>
-      <div class="fdmeals2">${ME.map((x, i) => `<div class="fdmrow"><input class="field" data-fmname="${i}" maxlength="24" value="${esc(x.n)}" aria-label="Meal ${i + 1} name">${ME.length > 1 ? `<button type="button" class="tx" data-fmdel="${i}" aria-label="Remove ${esc(x.n)}">\u00d7</button>` : ""}</div>`).join("")}</div>
+      <div class="fdmeals2">${ME.map((x, i) => `<div class="fdmrow"><input class="field" id="fmn${i}" data-fmname="${i}" maxlength="24" value="${esc(x.n)}" aria-label="Meal ${i + 1} name">${ME.length > 1 ? `<button type="button" class="tx" data-fmdel="${i}" aria-label="Remove ${esc(x.n)}">\u00d7</button>` : ""}</div>`).join("")}</div>
       ${ME.length < 6 ? `<button type="button" class="linkbtn" id="fmAdd">+ Add a meal</button>` : ""}
       ${D.fmerr ? `<p class="hint bad">${esc(D.fmerr)}</p>` : ""}<button type="button" class="btn" id="fmSave" style="width:100%;margin-top:10px">Save meals</button>
     </div>`;
   }
-  // Packaged foods from Open Food Facts (no key); plain foods from USDA through the tribe's food-search function.
+  function wireSettings(D) {
+    if (!D.fset) return;
+    const b = D.gb, m = me() || {}, id = (x) => document.getElementById(x);
+    const out = () => { if (id("gOut")) { id("gOut").innerHTML = goalResult(D); on("gUse", "click", use); } };
+    const sum = () => { const G = fdGoals(me() || {}); document.querySelectorAll("[data-gr]").forEach((el) => { if (el !== document.activeElement) el.value = Math.round(G[el.dataset.gr]); });
+      if (id("gSum")) { id("gSum").innerHTML = goalAdd(); on("gFix", "click", async () => { const g = fdGoals(me() || {}); await std("c", Math.max(1, round5((g.goal - 4 * g.p - 9 * g.f) / 4))); sum(); }); } };
+    const fail = (r) => { if (r && r.error) toast(r.offline ? "No signal. Not saved yet." : r.error, "bad"); return !(r && r.error); };
+    // a goal, saved where every habit keeps its own (sugar and sodium limits live with your body numbers)
+    const std = async (k, v) => { if (k === "sg" || k === "na") { b[k] = String(v); putBody(b); return true; }
+      const s = G_STD[k] || k, p = me(); if (p && STD_FIELD[s]) p[STD_FIELD[s]] = v;
+      if (TGT_KEY[s] && state.habits) state.habits.targets = Object.assign({}, state.habits.targets, { [TGT_KEY[s]]: v });
+      return fail(await call("app_set_goal", { p_code: state.code, p_person: state.meId, p_target: v, p_metric: STD[s].key })); };
+    const use = async () => { const M = goalMath(b); if (!M.kcal || M.kcal < M.floor) return; putBody(b);
+      let ok = true; for (const [k, v] of [["k", M.kcal], ["p", M.p], ["c", M.c], ["f", M.f], ["fb", M.fb]]) ok = (await std(k, v)) && ok;
+      sum(); if (ok) toast(`Goals set: ${fdN(M.kcal)} kcal, ${M.p} g protein.`, "ok"); await refresh(true); };
+    on("gUse", "click", use);
+    const lbOf = () => b.units === "metric" ? Math.round(Number(b.kg) / LB_KG * 10) / 10 : Number(b.lb);
+    document.querySelectorAll("[data-gb]").forEach((el) => {
+      el.addEventListener("input", () => { b[el.dataset.gb] = el.value.replace(",", ".").replace(/[^0-9.]/g, "").slice(0, 5); out(); });
+      el.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); el.blur(); } });
+      el.addEventListener("change", async () => { const lb = lbOf(), k = el.dataset.gb; putBody(b);
+        // Your weight is one number: typed here, it is today's weigh-in.
+        if ((k === "lb" || k === "kg") && lb >= 50 && lb <= 1000 && Math.abs(lb - Number((me() || {}).weight || 0)) > 0.05) {
+          const p = me(); if (p) { p.weight = lb; p.weight_date = todayISO(); }
+          if (fail(await call("app_log", { p_code: state.code, p_person: state.meId, p_value: lb, p_metric: "weight_lb", p_date: todayISO(), p_tz: deviceTZ() }))) { toast("Saved as today's weigh-in.", "ok"); await loadWeightHist(); chart(); state.dirty = true; } } }); });
+    const chart = () => { if (id("gWt")) id("gWt").innerHTML = weightChart(D.wh || [], stdOf(me() || {}, "weight")); };
+    if (!D.whAsk) { D.whAsk = true; loadWeightHist().then(chart); }
+    document.querySelectorAll("[data-gs]").forEach((el) => el.addEventListener("click", () => { const [k, v] = el.dataset.gs.split("|");
+      if (k === "units" && v !== b.units) { if (v === "metric") { const inch = Number(b.ft) * 12 + Number(b.inch || 0); if (inch > 0) b.cm = String(Math.round(inch * 2.54)); if (Number(b.lb) > 0) b.kg = String(Math.round(Number(b.lb) * LB_KG * 10) / 10); }
+        else { if (Number(b.cm) > 0) { const t = Math.round(Number(b.cm) / 2.54); b.ft = String(Math.floor(t / 12)); b.inch = String(t % 12); } if (Number(b.kg) > 0) b.lb = String(Math.round(Number(b.kg) / LB_KG * 10) / 10); } }
+      b[k] = v; if (k === "plan") b.pace = String(goalPace(b)); putBody(b); const s = id("fdSetS"), y = s ? s.scrollTop : 0; render(); if (id("fdSetS")) id("fdSetS").scrollTop = y; }));
+    { const g = id("gGoal"); if (g) { const lb = () => { const v = fdNum(g.value); return v > 0 ? (b.units === "metric" ? Math.round(v / LB_KG * 10) / 10 : v) : 0; };
+      g.addEventListener("input", () => { const p = me(); if (p && lb() >= 50) { p.weight_target = lb(); out(); chart(); } });
+      g.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); g.blur(); } });
+      g.addEventListener("change", async () => { const v = lb(); if (v >= 50 && v <= 1000) await std("weight", v); else if (g.value.trim()) toast("Type a goal weight like " + (b.units === "metric" ? "73." : "160."), "bad"); }); } }
+    document.querySelectorAll("[data-gr]").forEach((el) => {
+      el.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); el.blur(); } });
+      el.addEventListener("change", async () => { const k = el.dataset.gr, v = Math.round(fdNum(el.value) || 0), max = { k: 20000, p: 1000, c: 2000, f: 1000, fb: 500, sg: 1000, na: 20000 }[k];
+        if (!(v > 0) || v > max) { sum(); return; } await std(k, v); sum(); state.dirty = true; }); });
+    sum();
+  }
+  // Packaged foods: Open Food Facts, no key. A label that doesn't say fiber, sugar or sodium stays unknown, never 0.
+  function offFood(x) {
+    const n = x.nutriments || {}, g = (k) => n[k + "_100g"] == null || n[k + "_100g"] === "" || !Number.isFinite(Number(n[k + "_100g"])) ? null : Number(n[k + "_100g"]);
+    const k = g("energy-kcal") != null ? g("energy-kcal") : g("energy") != null ? g("energy") / 4.184 : null;
+    if (k === null || k < 0 || !x.product_name) return null;
+    const sq = Number(x.serving_quantity), name = String(x.product_name).trim().slice(0, 100), brand = String(x.brands || "").split(",")[0].trim().slice(0, 40), na = g("sodium");
+    return { name, brand, title: (name + (brand && !name.toLowerCase().includes(brand.toLowerCase()) ? ", " + brand : "")).slice(0, 120), src: "off",
+      base: { per100: [Math.round(k), g("proteins") || 0, g("carbohydrates") || 0, g("fat") || 0, g("fiber"), g("sugars"), na === null ? null : Math.round(na * 1000)], units: sq > 0 && sq <= 2000 ? [["1 serving", sq]] : [] } };
+  }
+  const OFF_FIELDS = "code,product_name,brands,nutriments,serving_size,serving_quantity";
   async function foodSearch(q) {
-    const off = fetch("https://world.openfoodfacts.org/cgi/search.pl?search_simple=1&action=process&json=1&page_size=15&fields=product_name,brands,nutriments,serving_size,serving_quantity&search_terms=" + encodeURIComponent(q))
-      .then((r) => r.json()).then((d) => (d.products || []).map((x) => { const n = x.nutriments || {};
-        const k = n["energy-kcal_100g"] != null ? Number(n["energy-kcal_100g"]) : n.energy_100g != null ? Number(n.energy_100g) / 4.184 : null;
-        if (k === null || !Number.isFinite(k) || k < 0 || !x.product_name) return null;
-        const sq = Number(x.serving_quantity);
-        return { name: String(x.product_name).slice(0, 120), brand: String(x.brands || "").split(",")[0].slice(0, 60), src: "off",
-          base: { per100: [Math.round(k), +n.proteins_100g || 0, +n.carbohydrates_100g || 0, +n.fat_100g || 0], units: sq > 0 ? [["1 serving", sq]] : [] } }; }).filter(Boolean));
-    const usda = fetch(SUPABASE_URL + "/functions/v1/food-search?q=" + encodeURIComponent(q), { headers: { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + SUPABASE_ANON_KEY } })
-      .then((r) => r.ok ? r.json() : Promise.reject(new Error("off"))).then((d) => { if (d.error) throw new Error(d.error); return (d.foods || []).map((x) => ({ name: x.name, brand: x.brand || "", src: "usda", base: { per100: x.per100, units: x.units || [] } })); });
-    const [a, b] = await Promise.allSettled([usda, off]);
-    return { list: (a.status === "fulfilled" ? a.value : []).concat(b.status === "fulfilled" ? b.value : []).slice(0, 30), noUsda: a.status !== "fulfilled", failed: a.status !== "fulfilled" && b.status !== "fulfilled" };
+    try {
+      const r = await fetch("https://world.openfoodfacts.org/cgi/search.pl?search_simple=1&action=process&json=1&page_size=20&fields=" + OFF_FIELDS + "&search_terms=" + encodeURIComponent(q));
+      if (!r.ok) throw new Error(String(r.status)); const d = await r.json(), seen = new Set();
+      return { list: (d.products || []).map((x, i) => { const f = offFood(x); return f && Object.assign(f, { id: String(x.code || "s" + i) }); }).filter((f) => f && !seen.has(f.title.toLowerCase()) && seen.add(f.title.toLowerCase())).slice(0, 15) };
+    } catch { return { list: [], off: true }; }
+  }
+  // One barcode: your own foods first, then Open Food Facts.
+  async function foodByCode(code) {
+    const own = ((state.food || {}).saved || []).find((x) => x.code === code); if (own) return { key: "f" + own.id };
+    try {
+      const r = await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=${OFF_FIELDS}`);
+      if (r.status === 404) return { none: true }; if (!r.ok) throw new Error(String(r.status));
+      const d = await r.json(); if (!d || !d.product || d.status === 0) return { none: true };
+      const f = offFood(d.product); return f ? { food: Object.assign(f, { id: code }) } : { none: true, name: String(d.product.product_name || "").trim(), why: "It's listed, but without its numbers." };
+    } catch { return { off: true }; }
+  }
+  // ---------- V15.4: barcode reader ----------
+  // iPhone Safari has no barcode reader of its own, so this reads the four grocery kinds (UPC-A, UPC-E, EAN-13, EAN-8)
+  // straight from the camera picture: many thin lines across it, each turned into bar widths, matched to the digit
+  // patterns and proven by the check digit. A code counts only when several lines agree.
+  const BC_L = [[3,2,1,1],[2,2,2,1],[2,1,2,2],[1,4,1,1],[1,1,3,2],[1,2,3,1],[1,1,1,4],[1,3,1,2],[1,2,1,3],[3,1,1,2]];
+  const BC_G = BC_L.map((p) => p.slice().reverse());
+  const BC_FIRST = [0, 11, 13, 14, 19, 25, 28, 21, 22, 26];   // which of the left six are "G", for the 13th digit
+  const BC_E = [56, 52, 50, 49, 44, 38, 35, 42, 41, 37];      // UPC-E: parity gives the check digit
+  const bcSum = (s) => { let t = 0; for (let i = s.length - 2, w = 3; i >= 0; i--, w = 4 - w) t += (+s[i]) * w; return (10 - t % 10) % 10; };
+  const bcOK = (s) => /^\d{8}$|^\d{12,13}$/.test(s) && bcSum(s) === +s[s.length - 1];
+  function bcUPCA(e) {   // UPC-E (8 digits) to the full UPC-A
+    const n = e[0], d = e.slice(1, 7), c = e[7], x = d[5];
+    return n + (x <= "2" ? d.slice(0, 2) + x + "0000" + d.slice(2, 5) : x === "3" ? d.slice(0, 3) + "00000" + d.slice(3, 5) : x === "4" ? d.slice(0, 4) + "00000" + d[4] : d.slice(0, 5) + "0000" + x) + c;
+  }
+  function bcDigit(r, i, both) {
+    const t = r[i] + r[i + 1] + r[i + 2] + r[i + 3]; let best = 1e9, second = 1e9, v = -1;
+    // widths of neighbouring bar + space pairs do not move when ink spreads or the picture blurs; single widths break the ties
+    const a = (r[i] + r[i + 1]) * 7 / t, b = (r[i + 1] + r[i + 2]) * 7 / t, w = [r[i] * 7 / t, r[i + 1] * 7 / t, r[i + 2] * 7 / t, r[i + 3] * 7 / t];
+    for (let k = 0; k < (both ? 20 : 10); k++) { const p = k < 10 ? BC_L[k] : BC_G[k - 10];
+      let e = Math.abs(p[0] + p[1] - a) + Math.abs(p[1] + p[2] - b);
+      for (let j = 0; j < 4; j++) e += 0.35 * Math.abs(p[j] - w[j]);
+      if (e < best) { second = best; best = e; v = k; } else if (e < second) second = e; }
+    return best < 1.5 && second - best > 0.12 ? v : -1;
+  }
+  function bcRuns(r, first) {   // r: run widths, r[first] is a bar
+    const near = (x, m) => x > m * 0.4 && x < m * 1.8;
+    for (let i = first; i + 32 < r.length; i += 2) {
+      const m = (r[i] + r[i + 1] + r[i + 2]) / 3; if (!near(r[i], m) || !near(r[i + 1], m) || !near(r[i + 2], m)) continue;
+      if (i > 0 && r[i - 1] < m * 3.5) continue;   // the quiet white before the first bar
+      const wide = (j) => { const t = r[j] + r[j + 1] + r[j + 2] + r[j + 3]; return t > m * 4.6 && t < m * 9.8; };
+      const L = []; let par = 0, j = i + 3, n = 0;
+      for (; n < 6 && j + 3 < r.length; n++, j += 4) { if (!wide(j)) break; const v = bcDigit(r, j, true); if (v < 0) break; L.push(v % 10); par = par * 2 + (v > 9 ? 1 : 0); }
+      const right = (from, count) => { const R = []; for (let k = 0, q = from; k < count; k++, q += 4) { if (q + 3 >= r.length || !wide(q)) return null; const v = bcDigit(r, q, false); if (v < 0) return null; R.push(v); } return R; };
+      const mid = (q) => { for (let k = 0; k < 5; k++) if (!(r[q + k] < m * 2.1)) return false; return true; };
+      const quiet = (q) => q >= r.length || r[q] > m * 3.5;
+      if (n === 6) {
+        if (mid(j)) { const R = right(j + 5, 6), f = BC_FIRST.indexOf(par); if (R && f >= 0 && quiet(j + 5 + 24 + 3)) { const s = f + L.join("") + R.join(""); if (bcOK(s)) return { code: f === 0 ? s.slice(1) : s, need: 2 }; } }
+        const c = BC_E.indexOf(par), c1 = BC_E.indexOf(63 - par);
+        if ((c >= 0 || c1 >= 0) && r[j + 5] < m * 2.1 && quiet(j + 6)) { const u = bcUPCA((c >= 0 ? "0" : "1") + L.join("") + (c >= 0 ? c : c1)); if (bcOK(u)) return { code: u, need: 3 }; } }
+      if (n >= 4 && par >> (n - 4) === 0) { const q = i + 3 + 16; if (mid(q)) { const R = right(q + 5, 4); if (R && quiet(q + 5 + 16 + 3)) { const s = L.slice(0, 4).join("") + R.join(""); if (bcOK(s)) return { code: s, need: 3 }; } } }
+    }
+    return null;
+  }
+  function bcLine(v, n) {   // one line of brightness: edges found between pixels, against the light around them
+    const W = Math.max(12, n >> 5), lo = new Float32Array(n), hi = new Float32Array(n);
+    for (let b = 0; b * W < n; b++) { let a = 255, z = 0; for (let i = b * W; i < Math.min(n, (b + 1) * W); i++) { if (v[i] < a) a = v[i]; if (v[i] > z) z = v[i]; } lo[b] = a; hi[b] = z; }
+    const B = Math.ceil(n / W), th = new Float32Array(B);
+    let gl = 255, gh = 0; for (let b = 0; b < B; b++) { gl = Math.min(gl, lo[b]); gh = Math.max(gh, hi[b]); }
+    if (gh - gl < 24) return null;
+    for (let b = 0; b < B; b++) { let a = 255, z = 0; for (let k = Math.max(0, b - 1); k <= Math.min(B - 1, b + 1); k++) { a = Math.min(a, lo[k]); z = Math.max(z, hi[k]); } th[b] = z - a > (gh - gl) * 0.22 ? (a + z) / 2 : (gl + gh) / 2; }
+    const T = (i) => { const f = i / W - 0.5, b = Math.max(0, Math.min(B - 1, Math.floor(f))), c = Math.min(B - 1, b + 1), t = Math.max(0, Math.min(1, f - b)); return th[b] * (1 - t) + th[c] * t; };
+    const runs = []; let last = 0, d0 = v[0] - T(0), dark = d0 < 0; const firstDark = dark;
+    for (let i = 1; i < n; i++) { const d = v[i] - T(i); if ((d < 0) !== dark) { const x = i - 1 + d0 / (d0 - d); runs.push(x - last); last = x; dark = !dark; } d0 = d; }
+    runs.push(n - last);
+    return { runs, first: firstDark ? 0 : 1 };
+  }
+  // gray: brightness per pixel. Tries level lines first, then tilted and upright ones.
+  function readBarcode(gray, W, H, votes) {
+    votes = votes || new Map(); const N = Math.max(W, H), v = new Float32Array(N), w = new Float32Array(N);
+    for (const deg of [0, 90, 12, -12, 78, 102, 25, -25, 45, -45]) {
+      const a = deg * Math.PI / 180, cx = Math.cos(a), sy = Math.sin(a), nx = -sy, ny = cx, span = Math.abs(cx) * H + Math.abs(sy) * W, lines = deg === 0 || deg === 90 ? 25 : 11;
+      const len = Math.min(Math.abs(cx) > 0.01 ? W / Math.abs(cx) : 1e9, Math.abs(sy) > 0.01 ? H / Math.abs(sy) : 1e9), n = Math.min(N, Math.floor(len));
+      for (let k = 0; k < lines; k++) {
+        const o = ((k % 2 ? 1 : -1) * Math.ceil(k / 2) / lines) * span * 0.85, x0 = W / 2 + nx * o - cx * n / 2, y0 = H / 2 + ny * o - sy * n / 2;
+        for (let i = 0; i < n; i++) { let s = 0, c = 0;   // three neighbouring lines averaged: less noise
+          for (let q = -1; q <= 1; q++) { const x = x0 + cx * i + nx * q, y = y0 + sy * i + ny * q; if (x < 0 || y < 0 || x > W - 2 || y > H - 2) continue;
+            const xi = x | 0, yi = y | 0, fx = x - xi, fy = y - yi, p = yi * W + xi;
+            s += (gray[p] * (1 - fx) + gray[p + 1] * fx) * (1 - fy) + (gray[p + W] * (1 - fx) + gray[p + W + 1] * fx) * fy; c++; }
+          v[i] = c ? s / c : 255; }
+        let hit = null;
+        for (let pass = 0; pass < 3 && !hit; pass++) {   // as seen, then sharpened: small or soft bars come apart
+          if (pass) { const d = pass === 1 ? 1 : 2, g = pass === 1 ? 0.9 : 1.3; for (let i = 0; i < n; i++) w[i] = v[i] + g * (2 * v[i] - v[Math.max(0, i - d)] - v[Math.min(n - 1, i + d)]); }
+          const L = bcLine(pass ? w : v, n); if (!L || L.runs.length < 33) { if (!L) break; continue; }
+          hit = bcRuns(L.runs, L.first) || bcRuns(L.runs.slice().reverse(), (L.runs.length - 1 - L.first) % 2 === 0 ? 0 : 1);
+        }
+        if (hit) { const c = (votes.get(hit.code) || 0) + 1; votes.set(hit.code, c); if (c >= hit.need) return hit.code; }
+      }
+    }
+    return null;
+  }
+  // The camera, over everything, only while you scan. Nothing it sees leaves the phone; only the number is looked up.
+  function openScan(done) {
+    const el = document.createElement("div"); el.className = "bcv"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Scan a barcode");
+    el.innerHTML = `<video playsinline muted autoplay></video><div class="bcf" aria-hidden="true"><i></i></div><p class="bcm" role="status">Point at the barcode</p>
+      <button type="button" class="bcx" aria-label="Close">\u2715</button><form class="bct"><input class="field" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="Or type the number" aria-label="Barcode number"><button class="btn">Find</button></form>`;
+    document.body.appendChild(el);
+    const vid = el.querySelector("video"), msg = el.querySelector(".bcm"), inp = el.querySelector("input"); let stream = null, over = false, timer = 0;
+    const close = () => { if (over) return; over = true; clearTimeout(timer); document.removeEventListener("visibilitychange", hide); if (stream) stream.getTracks().forEach((t) => t.stop()); el.remove(); };
+    const hide = () => { if (document.hidden) close(); }; document.addEventListener("visibilitychange", hide);
+    const got = (code) => { close(); try { navigator.vibrate && navigator.vibrate(40); } catch {} done(code); };
+    el.querySelector(".bcx").onclick = close;
+    el.querySelector("form").onsubmit = (e) => { e.preventDefault(); const c = inp.value.replace(/\D/g, ""); if (bcOK(c)) got(c.length === 13 && c[0] === "0" ? c.slice(1) : c); else msg.textContent = "Check the number: it should be 8, 12 or 13 digits."; };
+    const cv = document.createElement("canvas"), cx = cv.getContext("2d", { willReadFrequently: true }); let votes = new Map(), frame = 0;
+    const look = () => { if (over) return;
+      if (vid.readyState >= 2 && vid.videoWidth) { const s = Math.min(1, 1100 / Math.max(vid.videoWidth, vid.videoHeight)), W = cv.width = Math.round(vid.videoWidth * s), H = cv.height = Math.round(vid.videoHeight * s);
+        cx.drawImage(vid, 0, 0, W, H); const d = cx.getImageData(0, 0, W, H).data, g = new Uint8ClampedArray(W * H); for (let i = 0, j = 0; i < g.length; i++, j += 4) g[i] = (d[j] * 77 + d[j + 1] * 150 + d[j + 2] * 29) >> 8;
+        if (++frame % 4 === 0) votes = new Map();   // old frames stop counting
+        const code = readBarcode(g, W, H, votes); if (code) return got(code); }
+      timer = setTimeout(look, 90); };
+    if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) { msg.textContent = "No camera here. Type the number instead."; return close; }
+    navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } } }).then((s) => {
+      if (over) { s.getTracks().forEach((t) => t.stop()); return; } stream = s; vid.srcObject = s; vid.play().catch(() => {}); look();
+      setTimeout(() => { if (!over) msg.textContent = "Hold it a hand's width away, in good light"; }, 6000);
+    }).catch(() => { msg.textContent = "The camera is off for Tribes. Allow it in your phone's settings, or type the number."; });
+    return close;
+  }
+  // Type a ring's number: it is the whole day's total. Foods you add later still count on top.
+  function fdRingSave(D) {
+    const el = document.getElementById("fdqIn"), F = state.food, day = D.day || todayISO(); if (!el || !F || !F.items || el.dataset.done) return; el.dataset.done = "1";
+    const key = el.dataset.key, i = FDI.indexOf(key), v = fdNum(el.value), now = fdTot(F)[i]; D.fdq = null;
+    if (v !== null && (!Number.isFinite(v) || v < 0)) return;
+    if (v === null ? !Number((F.quick || [])[i]) : v === Math.round(now)) return;   // nothing changed
+    const q = (F.quick || [0, 0, 0, 0, 0, 0, 0]).slice(), was = q[i]; q[i] = v === null ? 0 : v - fdSum(F.items)[i]; F.quick = q;
+    call("app_food_quick", { p_code: state.code, p_person: state.meId, p_key: key, p_total: v, p_day: day }).then(async (r) => {
+      if (r.error) { q[i] = was; toast(r.offline ? "No signal. Not saved yet." : r.error, "bad"); render(); return; }
+      await loadFood(day, true); state.dirty = true; await refresh(); if (day !== todayISO()) await loadDietDay(); render(); });
   }
   function wireFood() {
     const D = state.diet; if (!D || D.page !== "macros") return;
-    const day = D.day || todayISO();
+    const day = D.day || todayISO(), $ = (x) => document.getElementById(x), each = (s, fn) => document.querySelectorAll(s).forEach(fn);
     const after = async (r) => { if (r && r.error) { toast(r.offline ? "No signal. Not saved yet." : r.error, "bad"); render(); return false; }
-      await loadFood(day, true); await refresh(); if (day !== todayISO()) await loadDietDay(); render(); return true; };
+      await loadFood(day, true); state.dirty = true; await refresh(); if (day !== todayISO()) await loadDietDay(); render(); return true; };
+    // the rings
+    each("[data-fdring]", (el) => el.addEventListener("click", () => { fdRingSave(D); D.fdq = el.dataset.fdring; render(); const n = $("fdqIn"); if (n) { n.focus(); n.select(); } }));
+    { const n = $("fdqIn"); if (n) { n.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); fdRingSave(D); render(); } else if (e.key === "Escape") { D.fdq = null; render(); } });
+      n.addEventListener("blur", () => { if (repainting) return; setTimeout(() => { if (n.isConnected && !n.dataset.done && document.activeElement !== n) { fdRingSave(D); render(); } }, 120); }); } }
+    { const r = $("fdRings"); if (r) { const w = () => r.clientWidth || 1; if (D.fdpg) r.scrollLeft = r.scrollWidth;
+      r.addEventListener("scroll", () => { const p = r.scrollLeft > w() / 2 ? 1 : 0; if (p !== (D.fdpg || 0)) { D.fdpg = p; each(".fddot2 i", (x, i) => x.classList.toggle("on", i === p)); } }, { passive: true }); } }
     on("fdBurnT", "click", () => { D.fdb = !D.fdb; render(); });
-    on("fdSet", "click", () => { D.fset = true; D.fmeals = null; D.fmerr = null; render(); });
-    const closeSet = () => { D.fset = false; D.calc = null; render(); };
-    on("fsX", "click", closeSet); on("fsBg", "click", closeSet);
-    document.querySelectorAll("[data-fdadd]").forEach((el) => el.addEventListener("click", () => { D.fds = { meal: el.dataset.fdadd, q: "", sel: [] }; render(); document.getElementById("fsQ")?.focus(); }));
-    const close = () => { D.fds = null; render(); };
-    on("fdX", "click", close); on("fdBg", "click", close);
-    document.querySelectorAll("[data-fdopen]").forEach((el) => el.addEventListener("click", () => { const id = Number(el.dataset.fdopen); D.fdo = D.fdo === id ? null : id; render(); }));
+    on("fdSet", "click", () => { D.fset = true; D.fmeals = null; D.fmerr = null; D.gb = null; D.whAsk = false; render(); });
+    const closeSet = () => { D.fset = false; D.gb = null; render(); if (state.dirty) refresh(); };
+    on("fsX", "click", closeSet); on("fsBg", "click", closeSet); wireSettings(D);
+    each("[data-fdadd]", (el) => el.addEventListener("click", () => { D.fds = { meal: el.dataset.fdadd, q: "", sel: [], pk: {} }; D.fdo = null; render(); }));
+    each("[data-fdrep]", (el) => el.addEventListener("click", async () => { const mm = el.dataset.fdrep, R = ((state.food || {}).repeat || {})[mm]; if (!R || el.disabled) return; el.disabled = true;
+      const r = await call("app_food_add_many", { p_code: state.code, p_person: state.meId, p_items: R.items, p_day: day, p_meal: mm });
+      if (await after(r)) fdUndo(R.items, r.ids, mm); }));
+    const fdUndo = (items, ids, mm) => { const k = items.reduce((a, x) => a + (+x.k || 0) * (Number(x.qty) || 1), 0);
+      toastUndo(`${items.length === 1 ? items[0].name : items.length + " foods"} \u00b7 ${fdN(k)} kcal to ${(fdMeals().find((x) => x.id === mm) || {}).n || "your day"}`, async () => {
+        for (const id of ids || []) await call("app_food_set", { p_code: state.code, p_person: state.meId, p_id: id, p_qty: 0 }); after({}); }); };
+    // a logged food: amount, unit, move, save, delete
+    each("[data-fdopen]", (el) => el.addEventListener("click", () => { const id = Number(el.dataset.fdopen); D.fdo = D.fdo === id ? null : id; render(); }));
     const itemOf = (id) => ((state.food || {}).items || []).find((x) => String(x.id) === String(id));
-    document.querySelectorAll("[data-fdq]").forEach((el) => el.addEventListener("click", async () => { const [id, d] = el.dataset.fdq.split("|"), x = itemOf(id); if (!x) return;
-      const q = Number(x.qty) || 1, step = x.unit === "g" ? (q >= 100 ? 25 : 10) : 0.5, nq = Math.round((q + Number(d) * step) * 100) / 100;
-      if (nq <= 0) return; x.qty = nq; render(); after(await call("app_food_set", { p_code: state.code, p_person: state.meId, p_id: Number(id), p_qty: nq })); }));
-    document.querySelectorAll("[data-fdunit]").forEach((el) => el.addEventListener("change", async () => { const x = itemOf(el.dataset.fdunit), U = x && fdUnits(x.base); if (!U) return;
-      const u = U.find((v) => v[0] === el.value); if (!u) return; const per = fdPer(x.base, u[1]), cur = (U.find((v) => v[0] === x.unit) || [0, 100])[1];
-      const qty = u[0] === "g" ? Math.round((Number(x.qty) || 1) * (x.unit === "g" ? 1 : cur)) || 100 : 1;
-      after(await call("app_food_set", { p_code: state.code, p_person: state.meId, p_id: x.id, p_qty: qty, p_item: { unit: u[0], k: per[0], p: per[1], c: per[2], f: per[3] } })); }));
-    document.querySelectorAll("[data-fddel]").forEach((el) => el.addEventListener("click", async () => { D.fdo = null; after(await call("app_food_set", { p_code: state.code, p_person: state.meId, p_id: Number(el.dataset.fddel), p_qty: 0 })); }));
-    document.querySelectorAll("[data-fdmove]").forEach((el) => el.addEventListener("click", async () => { const [id, mm] = el.dataset.fdmove.split("|"); D.fdo = null;
+    const setQty = async (x, nq) => { if (!(nq > 0) || nq === Number(x.qty)) return; x.qty = nq; render(); after(await call("app_food_set", { p_code: state.code, p_person: state.meId, p_id: x.id, p_qty: nq })); };
+    each("[data-fdq]", (el) => el.addEventListener("click", () => { const [id, d] = el.dataset.fdq.split("|"), x = itemOf(id); if (!x) return;
+      const q = Number(x.qty) || 1, step = x.unit === "g" ? (q >= 100 ? 25 : 10) : q < 1 || (q === 1 && d < 0) ? 0.25 : 0.5; setQty(x, Math.round((q + Number(d) * step) * 100) / 100); }));
+    each("[data-fdqn]", (el) => { el.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); el.blur(); } });
+      el.addEventListener("change", () => { const x = itemOf(el.dataset.fdqn), v = fdNum(el.value); if (!x) return; if (v > 0) setQty(x, Math.round(v * 100) / 100); else render(); }); });
+    each("[data-fdunit]", (el) => el.addEventListener("change", async () => { const x = itemOf(el.dataset.fdunit), U = x && fdUnits(x.base); if (!U) return;
+      const u = U.find((v) => v[0] === el.value); if (!u) return; const p = fdItem({}, fdPer(x.base, u[1]));
+      after(await call("app_food_set", { p_code: state.code, p_person: state.meId, p_id: x.id, p_qty: fdSame(x, U, u), p_item: Object.assign({ unit: u[0] }, p) })); }));
+    each("[data-fddel]", (el) => el.addEventListener("click", async () => { D.fdo = null; after(await call("app_food_set", { p_code: state.code, p_person: state.meId, p_id: Number(el.dataset.fddel), p_qty: 0 })); }));
+    each("[data-fdmove]", (el) => el.addEventListener("click", async () => { const [id, mm] = el.dataset.fdmove.split("|"); D.fdo = null;
       after(await call("app_food_move", { p_code: state.code, p_person: state.meId, p_id: Number(id), p_meal: mm })); }));
-    document.querySelectorAll("[data-fdsave]").forEach((el) => el.addEventListener("click", async () => { const r = await call("app_food_saved", { p_code: state.code, p_person: state.meId, p_log: Number(el.dataset.fdsave) });
+    each("[data-fdsave]", (el) => el.addEventListener("click", async () => { const r = await call("app_food_saved", { p_code: state.code, p_person: state.meId, p_log: Number(el.dataset.fdsave) });
       if (await after(r)) toast(r.already ? "Already in My foods." : "Saved to My foods.", "ok"); }));
     // a meal's \u22ef: save it as one of your meals
-    document.querySelectorAll("[data-fdmenu]").forEach((el) => el.addEventListener("click", () => { D.fdmenu = D.fdmenu === el.dataset.fdmenu ? null : el.dataset.fdmenu; D.fdmname = null; render(); document.getElementById("fdMealName")?.select(); }));
+    each("[data-fdmenu]", (el) => el.addEventListener("click", () => { D.fdmenu = D.fdmenu === el.dataset.fdmenu ? null : el.dataset.fdmenu; D.fdmname = null; render(); $("fdMealName")?.select(); }));
     on("fdMealName", "input", (e) => { D.fdmname = e.target.value; });
-    document.querySelectorAll("[data-fdmsave]").forEach((el) => el.addEventListener("click", async () => { const mm = el.dataset.fdmsave, M = fdMeals(), F = state.food || {};
-      const ids = (F.items || []).filter((x) => fdMealOf(x, M) === mm).map((x) => Number(x.id));
-      const name = String((document.getElementById("fdMealName") || {}).value || "").trim();
+    each("[data-fdmsave]", (el) => el.addEventListener("click", async () => { const mm = el.dataset.fdmsave, M = fdMeals(), F = state.food || {};
+      const ids = (F.items || []).filter((x) => fdMealOf(x, M) === mm).map((x) => Number(x.id)), name = String(($("fdMealName") || {}).value || "").trim();
       const r = await call("app_food_meal_save", { p_code: state.code, p_person: state.meId, p_day: day, p_meal: null, p_name: name, p_ids: ids });
       if (await after(r)) { D.fdmenu = null; render(); toast(`Saved \u201c${name}\u201d. It's under + Add food.`, "ok"); } }));
-    document.querySelectorAll("[data-fdunsave]").forEach((el) => el.addEventListener("click", async (e) => { e.stopPropagation(); after(await call("app_food_saved", { p_code: state.code, p_person: state.meId, p_del: Number(el.dataset.fdunsave) })); }));
     // \u2699 meals
-    document.querySelectorAll("[data-fmname]").forEach((el) => el.addEventListener("input", () => { D.fmeals[Number(el.dataset.fmname)].n = el.value; }));
-    document.querySelectorAll("[data-fmdel]").forEach((el) => el.addEventListener("click", () => { D.fmeals.splice(Number(el.dataset.fmdel), 1); render(); }));
-    on("fmAdd", "click", () => { const used = new Set(D.fmeals.map((x) => x.id)); let i = 1; while (used.has("m" + i)) i++; D.fmeals.push({ id: "m" + i, n: "" }); render();
-      document.querySelector(`[data-fmname="${D.fmeals.length - 1}"]`)?.focus(); });
+    each("[data-fmname]", (el) => el.addEventListener("input", () => { D.fmeals[Number(el.dataset.fmname)].n = el.value; }));
+    const keepY = (fn) => { const y = ($("fdSetS") || {}).scrollTop || 0; fn(); render(); if ($("fdSetS")) $("fdSetS").scrollTop = y; };
+    each("[data-fmdel]", (el) => el.addEventListener("click", () => keepY(() => D.fmeals.splice(Number(el.dataset.fmdel), 1))));
+    on("fmAdd", "click", () => { const used = new Set(D.fmeals.map((x) => x.id)); let i = 1; while (used.has("m" + i)) i++; keepY(() => D.fmeals.push({ id: "m" + i, n: "" })); $("fmn" + (D.fmeals.length - 1))?.focus(); });
     on("fmSave", "click", async () => { const list = D.fmeals.map((x) => ({ id: x.id, n: String(x.n || "").trim() }));
-      if (list.some((x) => !x.n)) { D.fmerr = "Give each meal a name, or remove it."; render(); return; }
+      if (list.some((x) => !x.n)) { keepY(() => { D.fmerr = "Give each meal a name, or remove it."; }); return; }
       const r = await call("app_meals_set", { p_code: state.code, p_person: state.meId, p_meals: list });
-      if (r.error) { D.fmerr = r.offline ? "No signal. Not saved yet." : r.error; render(); return; }
+      if (r.error) { keepY(() => { D.fmerr = r.offline ? "No signal. Not saved yet." : r.error; }); return; }
       D.fmeals = null; D.fset = false; after(r); toast("Meals saved.", "ok"); });
-    // Add food: pick several, then \u2713 adds them all to this meal
-    const S = D.fds;
-    const keyItems = (key) => { const F = state.food || {};
-      if (key[0] === "s") { const x = (S.list || [])[Number(key.slice(1))]; return x ? [fdItemOf(x)] : []; }
-      if (key[0] === "r") { const x = (F.recent || [])[Number(key.slice(1))]; return x ? [fdItemOf(x)] : []; }
-      const x = (F.saved || []).find((y) => String(y.id) === key.slice(1)); if (!x) return [];
-      if (x.kind === "meal") return (x.items || []).map((it) => ({ name: it.name, unit: it.unit, qty: Number(it.qty) || 1, k: +it.k || 0, p: +it.p || 0, c: +it.c || 0, f: +it.f || 0, base: it.base || undefined, src: "saved" }));
-      return [fdItemOf(x)]; };
-    document.querySelectorAll("[data-fdpick]").forEach((el) => el.addEventListener("click", () => { const key = el.dataset.fdpick, i = S.sel.findIndex((x) => x.key === key);
-      if (i >= 0) S.sel.splice(i, 1); else S.sel.push({ key, items: keyItems(key) }); render(); }));
-    on("fdOk", "click", async () => { const items = S.sel.flatMap((x) => x.items), meal = S.meal; if (!items.length) return;
+    wireAdd(D, day, after, fdUndo);
+  }
+  // Changing the unit keeps the food: 2 eggs become 100 g, not 2 g.
+  function fdSame(x, U, u) {
+    const g = (Number(x.qty) || 1) * ((U.find((v) => v[0] === x.unit) || [0, 0])[1] || 0); if (!g) return u[0] === "g" ? Math.round(u[1] * 100) || 100 : 1;
+    const q = g / u[1]; return u[0] === "g" ? Math.max(1, Math.round(q)) : Math.min(100, Math.max(0.25, Math.round(q * 4) / 4));
+  }
+  // + Add food: pick as many as you like, then \u2713 once. Only the list repaints, so the keyboard stays up.
+  function wireAdd(D, day, after, undo) {
+    const S = D.fds, $ = (x) => document.getElementById(x), sheet = document.querySelector(".fdadds"); if (!S || !sheet) return;
+    const close = () => { clearTimeout(S.t); if (S.cam) S.cam(); D.fds = null; render(); };
+    on("fdX", "click", close); on("fdBg", "click", close);
+    const paint = (keepAmt) => { const L = $("fdList"), a = document.activeElement, ref = keepAmt && a && a.id; if (L) L.innerHTML = fdList(S); if (ref && $(ref)) $(ref).focus();
+      const n = S.sel.length, ok = $("fdOk"); if (ok) { ok.disabled = !n; ok.querySelector(".fdcount").textContent = n || ""; } };
+    const L = $("fdList");
+    if (L) {
+      L.addEventListener("click", async (e) => { const t = e.target.closest("[data-fdpick],[data-fdname],[data-fdunsave],#faOk,#fdPk"); if (!t) return;
+        if (t.id === "fdPk") { clearTimeout(S.t); return far(); }
+        if (t.dataset.fdunsave) { const id = t.dataset.fdunsave; S.sel = S.sel.filter((x) => x.key !== "m" + id && x.key !== "f" + id); return after(await call("app_food_saved", { p_code: state.code, p_person: state.meId, p_del: Number(id) })); }
+        if (t.dataset.fdpick) { const key = t.dataset.fdpick, i = S.sel.findIndex((x) => x.key === key); if (i >= 0) S.sel.splice(i, 1); else S.sel.push({ key, items: fdItems(S, key) }); S.amt = null; return paint(); }
+        if (t.dataset.fdname) { const key = t.dataset.fdname; if (S.amt && S.amt.key === key) S.amt = null; else openAmt(key); paint(); const q = $("faQ"); if (q) { q.focus(); q.select(); } return; }
+        if (t.id === "faOk") takeAmt(); });
+      L.addEventListener("input", (e) => { const A = S.amt; if (!A) return; if (e.target.id === "faQ") { A.q = e.target.value; $("faM").innerHTML = fdAmtWords(A); } });
+      L.addEventListener("change", (e) => { const A = S.amt; if (!A || e.target.id !== "faU") return; const U = fdUnits(A.it.base), u = U.find((v) => v[0] === e.target.value); if (!u) return;
+        A.q = fdQ(fdSame({ qty: fdNum(A.q) || 1, unit: A.it.unit }, U, u)); A.it = fdItem(Object.assign({}, A.it, { unit: u[0] }), fdPer(A.it.base, u[1])); $("faQ").value = A.q; $("faM").innerHTML = fdAmtWords(A); });
+      L.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.id === "faQ") { e.preventDefault(); takeAmt(); } });
+    }
+    const openAmt = (key) => { const p = S.sel.find((x) => x.key === key), it = (p ? p.items : fdItems(S, key))[0]; if (it) S.amt = { key, it, q: fdQ(it.qty) }; };
+    const takeAmt = () => { const A = S.amt, q = fdNum(A.q); if (!(q > 0) || q > (A.it.unit === "g" ? 5000 : 100)) { toast("Type an amount first.", "bad"); return; }
+      const items = [Object.assign({}, A.it, { qty: Math.round(q * 100) / 100 })], i = S.sel.findIndex((x) => x.key === A.key); if (i >= 0) S.sel[i] = { key: A.key, items }; else S.sel.push({ key: A.key, items }); S.amt = null; paint(); };
+    // everyday foods as you type; packaged ones after you pause (their list allows ten searches a minute)
+    const far = async () => { const q0 = S.q.trim(); if (q0.length < 3) return; S.busy = true; S.off = false; paint(true); const r = await foodSearch(q0); if (D.fds !== S || S.q.trim() !== q0) return;
+      S.busy = false; S.done = true; S.off = !!r.off; S.list = r.list; r.list.forEach((x) => { S.pk[x.id] = x; }); paint(true); };
+    { const f = $("fsQ"); if (f) {
+      f.addEventListener("input", () => { S.q = f.value; S.list = []; S.done = S.off = S.busy = false; S.amt = null; clearTimeout(S.t); if (f.value.trim().length > 2) S.t = setTimeout(far, 900); paint(); });
+      f.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(S.t); far(); f.blur(); } }); } }
+    on("fdOk", "click", async () => { const items = S.sel.flatMap((x) => x.items), meal = S.meal; if (!items.length) return; clearTimeout(S.t);
       D.fds = null; render();
-      const r = await call("app_food_add_many", { p_code: state.code, p_person: state.meId, p_items: items, p_day: day, p_meal: meal });
-      if (await after(r)) { const k = items.reduce((a, x) => a + x.k * x.qty, 0), M = fdMeals(), mn = (M.find((x) => x.id === meal) || {}).n || "";
-        toastUndo(`${items.length === 1 ? items[0].name : items.length + " foods"} \u00b7 ${fdN(k)} kcal to ${mn}`, async () => {
-          for (const id of r.ids || []) await call("app_food_set", { p_code: state.code, p_person: state.meId, p_id: id, p_qty: 0 });
-          after({}); }); } });
-    { const f = document.getElementById("fsQ"); if (f && S) { let t0 = null;
-      const go = async () => { const q0 = f.value.trim(); S.q = f.value; if (q0.length < 2) { S.list = []; S.done = false; render(); return; }
-        S.busy = true; S.done = false; render(); const r = await foodSearch(q0); if (D.fds !== S || S.q.trim() !== q0) return;
-        // picks from an earlier search keep their foods; only the list changes
-        S.busy = false; S.done = true; S.list = r.failed ? [] : r.list; S.sel = S.sel.map((x) => x.key[0] === "s" ? Object.assign({}, x, { key: "x" + x.key }) : x); render(); };
-      f.addEventListener("input", () => { clearTimeout(t0); S.q = f.value; t0 = setTimeout(go, 450); if (f.value.trim().length < 2 && S.list && S.list.length) { S.list = []; S.done = false; render(); } });
-      f.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(t0); go(); f.blur(); } }); } }
+      const r = await call("app_food_add_many", { p_code: state.code, p_person: state.meId, p_items: items, p_day: day, p_meal: meal }); if (await after(r)) undo(items, r.ids, meal); });
+    on("fdScan", "click", () => { S.cam = openScan(async (code) => { S.cam = null; toast("Looking it up\u2026"); const r = await foodByCode(code); if (D.fds !== S) return;
+      const hide = () => { const t = $("toast"); if (t) t.className = "toast"; };
+      if (r.off) { toast("Couldn't look it up. Try again when you have signal.", "bad"); return; } hide(); S.q = ""; S.list = [];
+      if (r.key) { S.sel = S.sel.filter((x) => x.key !== r.key).concat({ key: r.key, items: fdItems(S, r.key) }); openAmt(r.key); render(); const el = document.querySelector(`[data-fdname="${r.key}"]`); if (el) el.scrollIntoView({ block: "center" }); return; }
+      if (r.food) { S.pk[code] = r.food; S.scan = code; const key = "o:" + code; S.sel = S.sel.filter((x) => x.key !== key).concat({ key, items: fdItems(S, key) }); openAmt(key); render(); return; }
+      S.quick = { code, name: r.name || "", why: r.why }; render(); $("fqName")?.focus(); }); });
     // quick add, or your own food
-    on("fdQuick", "click", () => { S.quick = { keep: false }; render(); document.getElementById("fqK")?.focus(); });
-    const Q = S && S.quick;
-    ["fqName", "fqK", "fqP", "fqC", "fqF"].forEach((id) => on(id, "input", (e) => { if (Q) Q[{ fqName: "name", fqK: "k", fqP: "p", fqC: "c", fqF: "f" }[id]] = e.target.value; }));
-    on("fqKeep", "change", (e) => { if (Q) Q.keep = e.target.checked; });
-    on("fqAdd", "click", async () => { const n = (v) => Number(String(v || "").replace(",", ".")) || 0;
-      if (!(n(Q.k) > 0) && !(n(Q.p) > 0)) { Q.err = "Type the calories (or protein) first."; render(); return; }
-      if (Q.keep && !String(Q.name || "").trim()) { Q.err = "Name it to keep it in My foods."; render(); return; }
-      const k = n(Q.k) || Math.round(n(Q.p) * 4 + n(Q.c) * 4 + n(Q.f) * 9);
-      const item = { name: String(Q.name || "").trim() || "Quick add", unit: "serving", qty: 1, k, p: n(Q.p), c: n(Q.c), f: n(Q.f), src: "quick" }, meal = S.meal;
-      D.fds = null; render();
-      if (Q.keep) await call("app_food_mine", { p_code: state.code, p_person: state.meId, p_item: item });
-      after(await call("app_food_add_many", { p_code: state.code, p_person: state.meId, p_items: [item], p_day: day, p_meal: meal })); });
+    on("fdQuick", "click", () => { S.quick = { keep: false }; render(); $("fqK")?.focus(); });
+    const Q = S.quick; if (!Q) return;
+    sheet.querySelectorAll("[data-fq]").forEach((el) => el.addEventListener("input", () => { Q[el.dataset.fq] = el.value; }));
+    on("fqKeep", "change", (e) => { Q.keep = e.target.checked; });
+    on("fqMore", "click", () => { Q.more = true; render(); $("fqFb")?.focus(); });
+    on("fqBack", "click", () => { S.quick = null; render(); });
+    on("fqAdd", "click", async () => { const n = (v) => fdNum(v) || 0, opt = (v) => fdNum(v), name = String(Q.name || "").trim();
+      if (FDI.some((k) => Q[k] && !(fdNum(Q[k]) >= 0))) { Q.err = "Use numbers only."; render(); return; }
+      if (!(n(Q.k) > 0) && !(n(Q.p) > 0) && !(n(Q.c) > 0) && !(n(Q.f) > 0)) { Q.err = "Type the calories (or protein) first."; render(); return; }
+      if ((Q.keep || Q.code) && !name) { Q.err = Q.code ? "Name it, so you know it next time." : "Name it to keep it in My foods."; render(); return; }
+      const item = { name: name || "Quick add", unit: "serving", qty: 1, k: n(Q.k) || Math.round(n(Q.p) * 4 + n(Q.c) * 4 + n(Q.f) * 9), p: n(Q.p), c: n(Q.c), f: n(Q.f), fb: opt(Q.fb), sg: opt(Q.sg), na: opt(Q.na), src: "quick" };
+      if (Q.keep || Q.code) { const r = await call("app_food_mine", { p_code: state.code, p_person: state.meId, p_item: Object.assign({ code: Q.code || null }, item) }); if (r.error) { Q.err = r.offline ? "No signal. Not saved yet." : r.error; render(); return; } }
+      S.quick = null;
+      if (S.sel.length) { S.sel.push({ key: "q" + Date.now(), items: [item] }); await loadFood(day, true); render(); return; }   // still picking: it joins the others
+      D.fds = null; render(); const r = await call("app_food_add_many", { p_code: state.code, p_person: state.meId, p_items: [item], p_day: day, p_meal: S.meal }); if (await after(r)) undo([item], r.ids, S.meal); });
   }
   function macrosBody(D) {
     // V15.2. The Food page is the day, one ring and one button; goals live behind \u2699.
@@ -15678,29 +16586,6 @@ button.fdside { cursor:pointer; } button.fdside span { text-decoration:underline
     return `<label class="shrow"><span><b>Share my numbers with my tribe</b><small>${on ? "Your tribe sees your Macros and Biomarkers numbers when they open your journey." : "Off: your tribe sees a \u2713 on the days you log, never the numbers."}</small></span>
       <input type="checkbox" class="shsw" id="shareBody" ${on ? "checked" : ""} aria-label="Share my numbers with my tribe"></label>`;
   }
-  function customMainCard(D, c) {
-    const k = "c:" + c.id, v = c.v == null ? null : Number(c.v), g = c.g ? Number(c.g) : 0;
-    return `<section class="card dsec" id="diet-${esc(c.id)}" style="--dc:var(--diet)">
-        <div class="dsh"><h2>${esc(c.n)}</h2>${D.gedit === k ? gInput(k, c.n) : `<button type="button" class="of dofx" data-gedit="${esc(k)}">${g ? `of <b>${fmtNum(g)}${c.u ? " " + esc(c.u) : ""}</b>` : "set a goal"}</button>`}${editBar(D, "macros", k)}</div>
-        ${D.xedit === k ? `<div class="dbig"><input class="dbigx xin" id="xIn" data-x="${esc(k)}" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="0" value="${v === null ? "" : fmtNum(v)}" aria-label="${esc(c.n)}"><span class="dunit">${esc(c.u || "")}</span></div>`
-          : `<button type="button" class="dbig dbigb" data-xedit="${esc(k)}"><b style="color:${v === null ? "var(--muted)" : "var(--ink)"}">${v === null ? "0" : fmtNum(v)}</b><span class="dunit">${esc(c.u || "")}</span></button>`}
-        ${D.msg && D.msgFor === "extra" ? `<p class="hint bad">${esc(D.msg)}</p>` : ""}
-      </section>`;
-  }
-  function macroCard(D, [f, label, sk]) {
-    const x = (D.xv || {})[f] || {}, v = x.v == null ? null : Number(x.v), t = stdOf(me(), sk);
-    const col = v === null ? "var(--muted)" : t > 0 ? dialColor(stdPct(sk, v, t)) : "var(--ink)";
-    return `<section class="card dsec dmini" id="diet-${f}" style="--dc:var(--diet)">
-        <div class="dsh"><h2>${label}</h2>
-          <button type="button" class="of dofx" data-edit="goal" data-metric="${sk}">${t > 0 ? `of <b>${num(t)} g</b>` : "set a goal"}</button>${editBar(D, "macros", f)}</div>
-        ${D.xedit === f ? `<div class="dbig"><input class="dbigx xin" id="xIn" data-x="${f}" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="0" value="${v === null ? "" : fmtNum(v)}" aria-label="${label}, grams"><span class="dunit">g</span></div>`
-          : `<button type="button" class="dbig dbigb" data-xedit="${f}" aria-label="${label}: ${v === null ? "nothing yet" : fmtNum(v) + " g"}. Tap to type the day's total"><b style="color:${col}">${v === null ? "0" : fmtNum(v)}</b><span class="dunit">g</span></button>`}
-        ${dietMsg(D, sk)}
-        <button type="button" class="linkbtn dcalc" data-dcalc="${sk}" aria-expanded="${D.calc === sk}">${D.calc === sk ? "Close the calculator" : "Calculate my target"}</button>
-        ${D.calc === sk ? calcPanel(sk) : ""}
-      </section>`;
-  }
-
   const lb1 = (v) => (Math.round(Number(v) * 10) / 10).toFixed(1);
   // V4.4. Weight in lb or kg, your choice (the same setting as Train's).
   // Kept in pounds either way; a kilo typed is kept to the hundredth so it
@@ -16318,7 +17203,7 @@ button.fdside { cursor:pointer; } button.fdside span { text-decoration:underline
   }
 
   async function openDiet(seg) {
-    state.diet = { day: todayISO(), page: DIET_PAGE[seg] ? seg : "dd", vals: null, calc: null, edit: null, msg: null };
+    state.diet = { day: todayISO(), page: DIET_PAGE[seg] ? seg : "dd", vals: null, edit: null, msg: null };
     state.view = "diet";
     render(); window.scrollTo(0, 0);
     if (state.diet.page === "weight") await loadWeightHist();
@@ -16406,7 +17291,7 @@ button.fdside { cursor:pointer; } button.fdside span { text-decoration:underline
     document.querySelectorAll("[data-mrm]").forEach((el) => el.addEventListener("click", () => {
       const k = el.dataset.mrm;
       try { localStorage.setItem(extraKey(), JSON.stringify(extraList().filter((x) => x !== k))); } catch {}
-      D.xoff = Object.assign({}, D.xoff, { [k]: true }); if (D.calc && calcStd(D.calc) && STD[D.calc] && STD[D.calc].key === k) D.calc = null; render();
+      D.xoff = Object.assign({}, D.xoff, { [k]: true }); render();
     }));
     document.querySelectorAll("[data-xpick]").forEach((el) =>
       el.addEventListener("click", () => {
@@ -16439,7 +17324,7 @@ button.fdside { cursor:pointer; } button.fdside span { text-decoration:underline
       D.wopen = false; if (pg === "weight") await loadBio(); else await loadMac(); render(); }));
     document.querySelectorAll("[data-mhide]").forEach((el) => el.addEventListener("click", () => {
       const k = el.dataset.mhide; if (mainOf(D.page) === k) return;
-      setShown(k, false); D.xoff = Object.assign({}, D.xoff, { [k]: true }); if (D.calc && STD[D.calc] && STD[D.calc].key === k) D.calc = null; render(); }));
+      setShown(k, false); D.xoff = Object.assign({}, D.xoff, { [k]: true }); render(); }));
     document.querySelectorAll("[data-mshow]").forEach((el) => el.addEventListener("click", () => {
       const k = el.dataset.mshow; setShown(k, true); if (D.xoff) delete D.xoff[k]; render(); }));
     document.querySelectorAll("[data-biomain]").forEach((el) => el.addEventListener("click", async () => {
@@ -16550,60 +17435,6 @@ button.fdside { cursor:pointer; } button.fdside span { text-decoration:underline
         const [field, d] = el.dataset.dadd.split(":");
         saveDiet(metricOf(field), Number(dietVals()[field] || 0) + Number(d));
       }));
-    document.querySelectorAll("[data-dcalc]").forEach((el) =>
-      el.addEventListener("click", () => {
-        D.calc = D.calc === el.dataset.dcalc ? null : el.dataset.dcalc; render();
-        if (D.calc) document.getElementById("calc")?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-      }));
-    // The calculator redraws its answers as you type, without a repaint
-    // that would take the keyboard away.
-    const redrawCalc = () => {
-      const box = document.getElementById("calc");
-      if (!box) return;
-      const tmp = document.createElement("div");
-      tmp.innerHTML = calcPanel(D.calc);
-      const fresh = tmp.querySelector("#cOpts"), old = box.querySelector("#cOpts");
-      if (fresh && old) old.replaceWith(fresh);
-      const nb = tmp.querySelector(".hint.bad"), ob = box.querySelector(".hint.bad");
-      if (ob) ob.remove();
-      if (nb) box.querySelector("#cOpts").after(nb);
-      const nn = tmp.querySelector(".cnote"), on2 = box.querySelector(".cnote");
-      if (nn && on2) on2.replaceWith(nn);
-      wireCalcSet();
-    };
-    const bind = (id, key) => {
-      const f = document.getElementById(id);
-      if (!f) return;
-      f.addEventListener("input", () => {
-        const b = getBody(); b[key] = f.tagName === "SELECT" ? Number(f.value) : key === "kg" || key === "cm" ? f.value.replace(/[^0-9.]/g, "").slice(0, 5) : f.value.replace(/[^0-9]/g, "").slice(0, 3);
-        putBody(b); redrawCalc();
-      });
-      if (f.tagName === "SELECT") f.addEventListener("change", () => { const b = getBody(); b[key] = Number(f.value); putBody(b); redrawCalc(); });
-    };
-    bind("cAge", "age"); bind("cLb", "lb"); bind("cFt", "ft"); bind("cIn", "inch"); bind("cCm", "cm"); bind("cKg", "kg");
-    document.querySelectorAll("[data-cunits]").forEach((el) => el.addEventListener("click", () => { const b = getBody(); b.units = el.dataset.cunits;
-      if (b.units === "metric") { const inch = Number(b.ft) * 12 + Number(b.inch || 0); if (inch > 0) b.cm = String(Math.round(inch * 2.54)); if (Number(b.lb) > 0) b.kg = String(Math.round(Number(b.lb) * LB_KG * 10) / 10); }
-      putBody(b); render(); }));
-    document.querySelectorAll("[data-csex]").forEach((el) =>
-      el.addEventListener("click", () => { const b = getBody(); b.sex = el.dataset.csex; putBody(b);
-        document.querySelectorAll("[data-csex]").forEach((x) => x.setAttribute("aria-pressed", String(x === el)));
-        redrawCalc(); }));
-    function wireCalcSet() {
-      document.querySelectorAll("[data-cset]").forEach((el) =>
-        el.addEventListener("click", async () => {
-          const k = calcStd(el.dataset.cfor), v = Number(el.dataset.cset);
-          if (el.classList.contains("low")) { D.msg = "That's under the safe floor. Type your own number with a clinician's advice."; D.msgFor = "kcal"; render(); return; }
-          if (el.dataset.cplan) { const b = getBody(), [pl, pc] = el.dataset.cplan.split("|"); b.plan = pl; b.pace = pc; putBody(b); }
-          const m = me(); if (m && STD_FIELD[k]) m[STD_FIELD[k]] = v;
-          if (TGT_KEY[k] && state.habits) state.habits.targets = Object.assign({}, state.habits.targets, { [TGT_KEY[k]]: v });
-          D.calc = null; D.msg = null; render();
-          const res = await call("app_set_goal", { p_code: state.code, p_person: state.meId, p_target: v, p_metric: STD[k].key });
-          if (res.error) { D.msg = res.offline ? "No signal. Not saved yet." : res.error; D.msgFor = el.dataset.cfor; }
-          await refresh();
-          if (state.view === "diet") render();
-        }));
-    }
-    wireCalcSet();
   }
 
   function sleepView() {
