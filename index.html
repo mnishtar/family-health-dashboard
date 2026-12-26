@@ -5188,7 +5188,54 @@ button.fdcen { border:none; background:none; padding:0; color:inherit; font:inhe
 .bcm { position:absolute; left:20px; right:20px; bottom:calc(env(safe-area-inset-bottom, 0px) + 92px); margin:0; text-align:center; font-size:15px; text-shadow:0 1px 4px #000; } .bcx { position:absolute; top:calc(env(safe-area-inset-top, 0px) + 14px); right:16px; width:44px; height:44px; border:none; border-radius:50%; background:rgba(0,0,0,.5); color:#fff; font-size:18px; cursor:pointer; }
 .bct { position:absolute; left:16px; right:16px; bottom:calc(env(safe-area-inset-bottom, 0px) + 22px); display:flex; gap:8px; } .bct .field { flex:1; height:48px; margin:0; font-size:16px; background:rgba(20,26,23,.92); } .bct .btn { flex:none; width:auto; height:48px; margin:0; padding:0 20px; }
 .fdquick .hint { margin:0 0 12px; } @media (max-width:374px) { .fdrgc { width:76px; height:76px; } .fdrgc .fdring { width:76px; height:76px; } .gseg button { font-size:12.5px; padding:9px 3px; } .fdsech span { font-size:12.5px; } }
-/*V154CSS*/
+/* V15.5 Insights: name, words, source, a bookmark. Nothing else. */
+.ins5 .htabh { display:flex; align-items:center; justify-content:space-between; }
+.qsic5 { width:44px; height:44px; margin-right:-8px; border:none; background:none; color:var(--ink-2); display:grid; place-items:center; cursor:pointer; } .qsic5 svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; }
+.qcount5 { display:flex; align-items:baseline; gap:8px; margin:0 2px 16px; font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; } .qcount5 i { font-style:normal; opacity:.5; } .qcount5 em { margin-left:auto; font-style:normal; }
+.qcount5 span { padding-bottom:3px; border-bottom:2px solid transparent; } .qcount5 b { font-size:16px; font-weight:700; } .qcount5 .on { border-color:currentColor; }
+.qcount5 .qn { color:#7fa8c6; } .qcount5 .qh { color:#e0846f; } .qcount5 .qe { color:#6fbf8b; }
+.qcard.qc5 { position:relative; padding:22px 22px 20px; border:none; border-radius:20px; background:var(--surface); box-shadow:none; }
+.ins5 .qlist { display:flex; flex-direction:column; gap:12px; }
+.qc5 .qbody { display:block; width:100%; padding:0; text-align:left; }
+.qname { display:block; margin:0 40px 12px 0; padding:0; border:none; background:none; font:inherit; font-size:14px; font-weight:600; line-height:1.3; letter-spacing:.005em; color:var(--ink-2); text-align:left; }
+.qc5 .qt.qserif { font-size:20px; line-height:1.45; } .qc5 .qclamp { -webkit-line-clamp:7; line-clamp:7; }
+.qsrc5 { display:block; max-width:100%; margin:12px 0 -6px; padding:6px 0; border:none; background:none; font:inherit; font-size:12.5px; line-height:1.4; color:var(--muted); text-align:left; cursor:pointer; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.qbm { position:absolute; top:9px; right:9px; width:44px; height:44px; display:grid; place-items:center; border:none; background:none; color:color-mix(in oklab, var(--muted) 75%, transparent); cursor:pointer; }
+.qbm svg, .qrd5 .camb[data-qsave] svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linejoin:round; } .qbm.on, .qrd5 .camb[data-qsave].on { color:#6fbf8b; } .qbm.on svg, .qrd5 .camb[data-qsave].on svg { fill:currentColor; }
+.qstudy .qbm { top:6px; right:6px; } .qstudy .qslab, .qstudy .qsrc { padding-right:34px; }
+.ins5 .qlist .qcard[data-sw]::after { content:none; }
+.qsay5 { position:absolute; left:0; right:0; display:flex; align-items:center; padding:0 26px; pointer-events:none; opacity:0; font-size:14px; } .qlist.day { position:relative; } .qsay5 b { display:block; font-size:17px; } .qsay5.hard { justify-content:flex-end; text-align:right; color:#e0846f; } .qsay5.easy { color:#6fbf8b; }
+.qdone5 { display:flex; flex-direction:column; align-items:center; gap:18px; padding:72px 0 40px; text-align:center; } .qdone5 p { margin:0; } .qdone5 b { font-family:var(--display); font-size:24px; font-weight:500; color:var(--ink); } .qdone5 small { color:var(--muted); font-size:14px; }
+.qbar5 { display:flex; align-items:center; gap:10px; margin:0 2px 14px; } .qbar5 b { font-size:16px; font-weight:700; color:var(--ink); min-width:0; } .qbar5 small { flex:none; font-size:13px; color:var(--muted); } .qbar5 .stx { flex:none; width:36px; height:36px; font-size:14px; background:color-mix(in oklab, var(--ink) 8%, transparent); color:var(--ink-2); }
+.qsh5 { display:flex; align-items:center; gap:14px; margin:0 0 16px; } .qsh5 .qsearch { flex:1; margin:0; } .qsh5 .linkbtn { color:var(--ink-2); font-size:15px; }
+.qseg5 { display:flex; gap:22px; margin:0 2px 8px; } .qseg5 button { padding:8px 0; border:none; border-bottom:2px solid transparent; background:none; font:inherit; font-size:15px; font-weight:600; color:var(--muted); cursor:pointer; } .qseg5 button[aria-selected="true"] { color:var(--ink); border-color:#6fbf8b; }
+.qsl5 { margin:0 0 16px; } .qsrow5 { display:flex; align-items:baseline; gap:10px; width:100%; padding:14px 2px; border:none; border-bottom:1px solid var(--line); background:none; font:inherit; color:var(--ink); text-align:left; cursor:pointer; } .qsrow5 b { flex:1; min-width:0; font-size:16px; font-weight:500; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .qsrow5 small { font-size:12px; color:var(--muted); } .qsrow5 em { font-style:normal; font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; }
+.qlib5 .prjrow small { flex:none; } .qday5 { display:flex; align-items:center; gap:12px; padding:16px 2px; border-top:1px solid color-mix(in oklab, var(--ink) 7%, transparent); } .qday5 > span { flex:1; } .qday5 span b { display:block; font-size:16px; font-weight:700; } .qday5 span small { display:block; margin-top:2px; font-size:12.5px; line-height:1.4; color:var(--muted); } .qday5 .jnav { width:40px; height:40px; } .qdn { min-width:26px; text-align:center; font-size:20px; font-variant-numeric:tabular-nums; }
+.qrd5 { border:none; } .qrd5 .qrdh { border:none; padding:12px 12px 4px; } .qrd5 .camb { width:44px; height:44px; background:none; color:var(--ink-2); } .qrd5 .camb svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linejoin:round; stroke-linecap:round; } .qrd5 .qrdn { font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; } .qrd5 .qrdh .qrdn { margin-right:auto; padding-left:6px; }
+.qrd5 .qrdb { padding:18px 26px 20px; } .qrd5 .qname.big { margin:0; font-size:16px; cursor:pointer; } .qrd5 .qrdt { font-size:25px; line-height:1.45; margin:18px 0 10px; } .qrds { margin:0 0 18px; } .qrds .qsrc5 { margin:0; font-size:14px; white-space:normal; } .qrds small { font-size:12.5px; color:var(--muted); }
+.qrd5 .qthread { margin:26px 0 0; padding:0; border:none; background:none; } .qrd5 .qrep { font-size:15px; line-height:1.5; } .qrd5 .qrep small { display:block; margin-top:2px; font-size:12px; color:var(--muted); } .qrd5 .qrep .linkbtn { font-size:12px; color:var(--ink-2); } .qrd5 .qrdby { margin:26px 0 0; line-height:2; } .qrd5 .qrdby .linkbtn, .qrd5 .qrdby a { font-size:12.5px; color:var(--muted); }
+.qrd5 .qrdf { border:none; padding:10px 16px calc(14px + env(safe-area-inset-bottom, 0px)); } .qrate { flex:1; height:58px; border:none; border-radius:16px; background:var(--surface-2); font:inherit; font-size:16px; font-weight:700; cursor:pointer; } .qrate small { display:block; font-size:11.5px; font-weight:500; opacity:.8; } .qrate.hard { color:#e0846f; } .qrate.easy { color:#6fbf8b; } .qrate.go { background:color-mix(in oklab, currentColor 22%, var(--surface-2)); }
+.qrd5 .qrdb[data-sw] { box-shadow:none; }
+/* V15.5 Send, chat */
+.sendbg { z-index:130; } .stdsheet.sendsh { z-index:131; } .sendq { margin:0 0 14px; font-size:17px; } .sendp { display:flex; gap:6px; overflow-x:auto; margin:14px -4px 0; padding:4px; } .sendp button { flex:none; width:76px; display:flex; flex-direction:column; align-items:center; gap:6px; padding:8px 0; border:none; background:none; color:var(--ink-2); font:inherit; cursor:pointer; } .sendp .fav, .sendall { width:52px; height:52px; font-size:16px; } .sendall { display:grid; place-items:center; border-radius:50%; background:var(--surface-2); color:var(--ink); font-weight:700; } .sendp small { font-size:12px; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .sendp .going { opacity:.4; }
+.chins { display:block; width:100%; margin:2px 0 6px; padding:14px 14px 12px; border:none; border-radius:14px; background:color-mix(in oklab, #000 24%, transparent); color:var(--ink); font:inherit; text-align:left; } .chins b { display:block; margin-bottom:6px; font-size:12.5px; font-weight:600; opacity:.85; } .chins .qserif { display:block; font-size:16.5px; } .chins small { display:block; margin-top:8px; font-size:11.5px; opacity:.65; }
+/* V15.5 Today's person */
+.spot2 .pday { display:block; padding-top:18px; } .pdh { display:flex; align-items:center; gap:14px; width:100%; padding:0; border:none; background:none; color:var(--ink); font:inherit; text-align:left; cursor:pointer; } .pdh .fav { flex:none; width:60px; height:60px; font-size:20px; } .pdh b { display:block; font-family:var(--display); font-weight:500; font-size:23px; line-height:1.2; } .pdh small { display:block; margin-top:3px; font-size:14px; line-height:1.4; color:var(--ink-2); }
+.pdw { position:relative; display:flex; gap:8px; align-items:flex-end; margin:20px 0 0; height:66px; } .pdw span { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:5px; } .pdw i { display:block; width:100%; max-width:26px; border-radius:5px; background:color-mix(in oklab, var(--ink) 16%, transparent); } .pdw .ok i { background:#4f9d6c; } .pdw small { height:13px; font-size:11px; line-height:13px; color:var(--muted); } .pdw u { position:absolute; left:0; right:0; border-top:1px dashed color-mix(in oklab, var(--ink) 24%, transparent); }
+.pds { display:flex; justify-content:space-between; gap:12px; margin:14px 0 0; font-size:12.5px; color:var(--muted); } .pds b { font-size:15px; color:var(--ink); font-variant-numeric:tabular-nums; }
+.pdv { display:flex; align-items:center; gap:12px; width:100%; margin:16px 0 0; padding:0; border:none; background:none; color:var(--ink-2); font:inherit; font-size:14px; text-align:left; cursor:pointer; } .pdv img { width:56px; height:56px; object-fit:cover; border-radius:12px; } .pda { display:flex; gap:10px; margin:18px 0 0; } .pda > * { flex:1; height:44px; display:grid; place-items:center; } .pda .sent { color:var(--muted); }
+/* V15.5 Notes: highlights and pasted pages */
+.pedit .eb { flex:1; min-width:0; min-height:1.6em; outline:none; white-space:pre-wrap; overflow-wrap:anywhere; color:var(--ink); -webkit-user-select:text; user-select:text; } .pedit .eb.egb { color:var(--ink-2); } .pedit .eb:empty::before { content:attr(data-ph); color:var(--muted); opacity:.6; pointer-events:none; }
+mark.hl { background:color-mix(in oklab, #6fbf8b 34%, transparent); color:inherit; border-radius:3px; padding:.08em 0; -webkit-box-decoration-break:clone; box-decoration-break:clone; } .peblocks mark.hl { cursor:pointer; }
+.peblocks.pen { touch-action:pan-y; cursor:crosshair; } .peblocks.pen .eb { touch-action:pan-y; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; } #penLay { position:fixed; inset:0; z-index:90; pointer-events:none; } #penLay i { position:absolute; border-radius:3px; background:color-mix(in oklab, #6fbf8b 40%, transparent); }
+.pebar .phl.sel { color:#6fbf8b; } .pebar .phl.on { background:#6fbf8b; color:#0e1a13; } .ebwait { display:block; padding:30px 0; width:100%; border-radius:12px; background:var(--surface); color:var(--muted); font-size:13px; text-align:center; }
+#hlMenu { position:fixed; z-index:120; display:flex; padding:4px; border-radius:14px; background:#2f3632; box-shadow:0 10px 30px rgba(0,0,0,.5); } #hlMenu button { height:42px; padding:0 13px; border:none; border-radius:10px; background:none; color:#eef0eb; font:inherit; font-size:14px; font-weight:600; white-space:nowrap; cursor:pointer; } #hlMenu button + button { box-shadow:-1px 0 0 rgba(255,255,255,.09); }
+.nsfull { z-index:95; }
+.spot2 .splist > li { background:var(--surface); border-color:transparent; } .sendsh .stx { width:40px; height:40px; font-size:16px; background:none; color:var(--ink-2); } .qsh5 .linkbtn { text-decoration:none; }
+.nsfull .nshead .linkbtn:first-child { justify-self:start; } .nsfull .nshead .linkbtn:last-child { justify-self:end; } .ntbox .qtpadd { height:34px; padding:0 14px; border:1px dashed var(--line-strong); border-radius:99px; background:none; color:var(--muted); font:inherit; font-size:13.5px; cursor:pointer; }
+.ebi .stx { width:34px; height:34px; font-size:14px; background:rgba(0,0,0,.5); }
+.ntbox .qtp:not(.qtpadd) { height:34px; padding:0 14px; border:1px solid var(--line-strong); border-radius:99px; background:none; color:var(--ink-2); font:inherit; font-size:13.5px; cursor:pointer; } .ntbox .qtp[aria-pressed="true"] { background:var(--ink); border-color:var(--ink); color:var(--ground); }
+/*V155CSS*/
 </style>
 </head>
 <body>
@@ -5204,7 +5251,7 @@ button.fdcen { border:none; background:none; padding:0; color:inherit; font:inhe
 
   // Bump this when the file changes, so you can tell at a glance which
   // version a phone is actually running after a deploy.
-  const APP_VERSION = "15.4";
+  const APP_VERSION = "15.5";
 
   /* ---------- tiny helpers ---------------------------------------- */
   const app = document.getElementById("app");
@@ -6239,9 +6286,9 @@ button.fdcen { border:none; background:none; padding:0; color:inherit; font:inhe
         ${held ? `<div class="chrbar" role="group" aria-label="React">${CH_EMO.map((e) => `<button type="button" class="chemo${(m0.reacts || []).some((r) => r.mine && r.e === e) ? " on" : ""}" data-chreact="${m0.id}|${e}" aria-label="React ${e}">${e}</button>`).join("")}
           ${C.emoPick ? `<input class="chemoin" id="chEmoIn" maxlength="16" autocomplete="off" aria-label="Any emoji" placeholder="\u{1F600}">` : `<button type="button" class="chemo chplus" id="chEmoPlus" aria-label="More emoji">+</button>`}</div>` : ""}
         ${fam && !m0.mine && first ? `<small class="chwho">${esc(firstName(m0))}</small>` : ""}
-        ${X ? `<div class="chstory"><small>${m0.mine ? "You replied to their story" : "Replied to your story"}</small>${X.thumb ? `<img src="${esc(X.thumb)}" alt="">` : `<span class="wtext mini" style="--wb:${winBg(X.bg)}">${esc(X.caption || "")}</span>`}${X.thumb && X.caption ? `<i>${esc(X.caption)}</i>` : ""}</div>` : ""}
+        ${X && X.kind === "insight" ? chatInsight(X) : X ? `<div class="chstory"><small>${m0.mine ? "You replied to their story" : "Replied to your story"}</small>${X.thumb ? `<img src="${esc(X.thumb)}" alt="">` : `<span class="wtext mini" style="--wb:${winBg(X.bg)}">${esc(X.caption || "")}</span>`}${X.thumb && X.caption ? `<i>${esc(X.caption)}</i>` : ""}</div>` : ""}
         ${R ? `<div class="chquote"><b>${R.mine ? "You" : esc(firstName(R))}</b><span>${esc(R.body || "")}</span></div>` : ""}
-        ${m0.img ? `<img src="${esc(m0.img)}" alt="Photo from ${esc(m0.name)}">` : ""}${m0.body ? `<p>${esc(m0.body)}</p>` : ""}
+        ${m0.img ? `<img src="${esc(m0.img)}" alt="Photo from ${esc(m0.name)}">` : ""}${m0.body && !(X && X.auto) ? `<p>${esc(m0.body)}</p>` : ""}
         <small class="chat2">${d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</small>
         ${(m0.reacts || []).length ? `<span class="chreacts">${m0.reacts.map((r) => `<i class="${r.mine ? "mine" : ""}">${r.e}${r.n > 1 ? r.n : ""}</i>`).join("")}</span>` : ""}
         ${held ? `<div class="chmenu" role="menu"><button type="button" role="menuitem" data-chreply="${m0.id}">\u21a9\ufe0e Reply</button>${m0.body ? `<button type="button" role="menuitem" data-chcopy="${m0.id}">Copy</button>` : ""}${m0.mine ? `<button type="button" role="menuitem" class="bad" data-chdel="${m0.id}">Delete</button>` : ""}</div>` : ""}</div>`; }).join("");
@@ -6381,6 +6428,9 @@ button.fdcen { border:none; background:none; padding:0; color:inherit; font:inhe
       const r = await call("app_chat_leave", { p_code: state.code, p_person: state.meId, p_thread: C.thread });
       if (r.error && !r.offline) { toast(r.error, "bad"); return; } back(); await loadChats(); render(); } }, { label: "Keep", kind: "quiet" }] }));
     const box = document.getElementById("chBody"), inp = document.getElementById("chIn");
+    document.querySelectorAll("[data-chins]").forEach((el) => el.addEventListener("click", async () => { const k = "q" + el.dataset.chins;   // V15.5: open the insight itself
+      if (!(state.quotes && state.quotes.list)) await loadQuotes(); if (!familyInsights().some((q) => q.k === k)) { toast("It's not in Insights any more.", "bad"); return; }
+      if (state.chat) state.chat = null; state.view = "board"; state.homeTab = "sparks"; state.qSr = false; state.qRd = { keys: [k], i: 0 }; render(); }));
     if (box && C.stick) { box.scrollTop = box.scrollHeight; C.stick = false; }
     if (inp) { inp.addEventListener("input", () => { C.draft = inp.value; });
       if (C.typing) { inp.focus(); try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch {} }
@@ -6575,6 +6625,24 @@ button.fdcen { border:none; background:none; padding:0; color:inherit; font:inhe
         <div class="stdbtns"><button type="button" class="btn-quiet" id="wkX">Cancel</button><button type="button" class="btn" id="wkGo" ${W.busy ? "disabled" : ""}>${W.busy ? "Posting\u2026" : "Post"}</button></div>
       </div>`;
   }
+  // V15.5. Send an insight, or a highlight from a note, to someone in the tribe: it lands in your chat with them.
+  function sendSheet() {
+    const S = state.sendIns; if (!S) return "";
+    const P = (state.people || []).filter((p) => p.id !== state.meId);
+    return `<div class="sheetbg sendbg" id="snBg"></div><div class="stdsheet sendsh" role="dialog" aria-label="Send to someone"><header class="fdsh"><b>Send to</b><button type="button" class="stx" id="snX" aria-label="Close">\u2715</button></header>
+      <p class="sendq qserif">\u201c${esc(qBare(S.text).slice(0, 160))}${qBare(S.text).length > 160 ? "\u2026" : ""}\u201d</p>
+      <input class="field" id="snNote" maxlength="300" autocomplete="off" placeholder="Add a line (optional)" value="${esc(S.note || "")}" aria-label="Add a line, optional">
+      <div class="sendp">${P.map((p) => `<button type="button" data-snto="${p.id}">${avHTML(p.id, p.name, p.hue, "")}<small>${esc(firstName(p))}</small></button>`).join("")}<button type="button" data-snto="family"><span class="sendall" aria-hidden="true">All</span><small>Everyone</small></button></div></div>`;
+  }
+  function wireSend() {
+    const S = state.sendIns; if (!S) return; const x = () => { state.sendIns = null; render(); };
+    on("snX", "click", x); on("snBg", "click", x); on("snNote", "input", (e) => { S.note = e.target.value; });
+    document.querySelectorAll("[data-snto]").forEach((el) => el.addEventListener("click", async () => { if (S.busy) return; S.busy = true; el.classList.add("going"); const to = el.dataset.snto;
+      const r = await call("app_chat_send", { p_code: state.code, p_person: state.meId, p_thread: to === "family" ? "family" : dmThread(state.meId, to), p_body: String(S.note || "").trim(), p_img: null, p_reply: null, p_ctx: Object.assign({ kind: "insight", who: S.who || "", text: S.text, src: S.src || "" }, S.q ? { q: S.q } : {}) });
+      if (r.error) { S.busy = false; toast(r.offline ? "No signal. Not sent yet." : r.error, "bad"); render(); return; }
+      state.sendIns = null; render(); toast(`Sent to ${to === "family" ? "everyone" : firstName((state.people || []).find((p) => p.id === to) || { name: "" })}.`, "ok"); }));
+  }
+  const chatInsight = (X) => `<${X.q ? `button type="button" data-chins="${X.q}"` : "div"} class="chins"><b>${esc(X.who || "")}</b><span class="qserif">\u201c${esc(qBare(X.text))}\u201d</span>${X.src ? `<small>${esc(X.src)}</small>` : ""}</${X.q ? "button" : "div"}>`;
   function personSheet() {
     if (state.chat) return chatView();
     if (state.workDraft) return workSheet();
@@ -7143,23 +7211,36 @@ button.fdcen { border:none; background:none; padding:0; color:inherit; font:inhe
     }
   }
   const SPOT_W = { pbday: 10, pbweek: 9, jump: 8, full: 8, streak: 7, week: 7, back: 6, "10k": 5, goal: 5, up: 4, wins: 3, cheered: 2 };
+  // V15.5. A person a day: everyone in the tribe has a day before anyone has a second one.
+  async function loadPersonDay(force) {
+    const S = state.pday; if (!state.meId || (S && S.busy) || (!force && S && Date.now() - (S.at || 0) < 60000)) return;
+    state.pday = Object.assign({}, S || {}, { busy: true });
+    const r = await call("app_person_day", { p_code: state.code, p_person: state.meId });
+    state.pday = r && !r.error ? Object.assign(r, { at: Date.now() }) : Object.assign({}, S || {}, { busy: false, at: Date.now() });
+    if (state.view === "board" && homeTab() === "tribe") render();
+  }
+  function personDay() {
+    const D = state.pday; if (!D || (!D.busy && Date.now() - (D.at || 0) > 60000)) setTimeout(() => loadPersonDay(), 0);
+    const x = D && D.person; if (!x) return "";
+    const mine = x.id === state.meId, nm = mine ? "You" : esc(firstName(x)), W = D.week || [], goal = Number(D.goal) || 0, hits = W.filter((d) => goal > 0 && Number(d.v) >= goal).length, avg = W.length ? W.reduce((a, d) => a + Number(d.v), 0) / W.length : 0, top = Math.max(goal, ...W.map((d) => Number(d.v)), 1);
+    // the best true thing to say about their week, most special first
+    const it = ((state.spot || {}).items || []).filter((q) => q.id === x.id && ["pbday", "pbweek", "streak", "goalrun", "10k", "goal"].includes(q.kind))[0], L = it && spotLine(it), B = D.best;
+    const line = L ? L[1] : D.streak >= 3 ? `${D.streak} days in a row logged` : hits ? `${hits} goal day${hits === 1 ? "" : "s"} in the last week` : B ? `Best day ever: ${num(Math.round(B.v))} steps` : mine ? "Log your first steps today" : `Hasn't logged steps yet. A hello could start it.`;
+    const S = soc(x.id), V = D.win;
+    return `<li class="pday"><span class="spmh">${mine ? "Today is your day" : "Today's person"}</span>
+      <button type="button" class="pdh" data-prof="${x.id}">${avHTML(x.id, x.name, x.hue, "")}<span><b>${mine ? "You" : esc(x.name)}</b><small>${line}</small></span></button>
+      <div class="pdw" role="img" aria-label="${nm}: last seven days of steps, ${num(Math.round(avg))} a day on average">${W.map((d) => { const v = Number(d.v); return `<span class="${goal > 0 && v >= goal ? "ok" : ""}"><i style="height:${Math.max(3, Math.round(v / top * 44))}px"></i><small>${new Date(d.d + "T00:00:00Z").toLocaleDateString(undefined, { weekday: "narrow", timeZone: "UTC" })}</small></span>`; }).join("")}${goal > 0 ? `<u style="bottom:${Math.round(goal / top * 44) + 18}px" aria-hidden="true"></u>` : ""}</div>
+      <p class="pds"><span><b>${num(Math.round(Number(D.today) || 0))}</b> today</span><span><b>${num(Math.round(avg))}</b> a day</span>${goal > 0 ? `<span><b>${num(goal)}</b> goal</span>` : ""}</p>
+      ${V ? `<button type="button" class="pdv" data-person="${x.id}">${V.thumb ? `<img src="${esc(V.thumb)}" alt="">` : ""}<span>${esc(V.caption || (mine ? "Your photo today" : `${firstName(x)}'s photo today`))}</span></button>` : ""}
+      ${mine ? "" : `<div class="pda">${S.mine ? `<span class="btn-quiet sent">\u2764 Cheered</span>` : `<button type="button" class="btn-quiet" data-cheer="${x.id}">\u{1F389} Cheer</button>`}<button type="button" class="btn-quiet" data-pdmsg="${x.id}">Write to ${nm}</button></div>`}</li>`;
+  }
   // V14.2. Spotlight is two things: one member of the tribe each day, and the
   // tribe's step goal (last week, now, this week's target).
   function spotlight() {
     const G = state.garden; if (!G) return "";
     const H = state.chal; if (!H || H.this === undefined) { if (!(H && H.busy)) setTimeout(() => loadChallenge(), 0); }
-    // V14.4. A win to celebrate: one person a day (you too), skipping anyone with nothing new:
-    // streak milestones, personal bests, first goal or 10k day, goal days in a row.
     const SP = state.spot; if (!SP || (!SP.busy && Date.now() - (SP.at || 0) > 60000)) setTimeout(() => loadSpotlight(), 0);
-    const WIN_K = { pbday: 10, pbweek: 9, streak: 8, goalrun: 7, "10k": 6, goal: 5 }, byP = new Map();
-    ((SP && SP.items) || []).filter((it) => WIN_K[it.kind] && it.id).forEach((it) => { const b = byP.get(it.id); if (!b || WIN_K[it.kind] > WIN_K[b.kind]) byP.set(it.id, it); });
-    let member = "";
-    // V15.3. Each time you open Tribe, the next person with a win.
-    let turn = 0; try { turn = Number(localStorage.getItem("fhd.winturn")) || 0; } catch {}
-    if (byP.size) { const ids = [...byP.keys()].sort(), dayN = Math.floor(Date.parse(familyISO() + "T00:00:00Z") / 864e5), it = byP.get(ids[(dayN + turn) % ids.length]);
-      const x = (G.people || []).find((q) => q.id === it.id) || { id: it.id, name: it.name }, mine = x.id === state.meId, p = (state.people || []).find((q) => q.id === x.id) || {}, L = spotLine(it), S = soc(x.id);
-      const cheer = mine ? "" : S.mine ? `<span class="spc sent" aria-label="You cheered ${esc(x.name)}">❤</span>` : `<button type="button" class="spc" data-cheer="${x.id}" aria-label="Cheer ${esc(x.name)}">\u{1F389}</button>`;
-      if (L) member = `<li class="spmem spwin"><span class="spmh">${L[0]} Win of the day</span><span class="spmrow">${avHTML(x.id, x.name, p.hue, "")}<span class="spt"><b>${L[1]}</b></span>${cheer}</span></li>`; }
+    const member = personDay();   // V15.5
     let goal = "";
     if (H && H.this !== undefined) { const now0 = Number(H.this) || 0, last0 = Number(H.last) || 0, left = Number(H.days_left);
       const tgt = last0 > 0 ? Math.max(1000, Math.round(last0 * 1.05 / 1000) * 1000) : null;
@@ -7361,6 +7442,7 @@ button.fdcen { border:none; background:none; padding:0; color:inherit; font:inhe
   function wireGame() {
     on("cheerOk", "click", async () => { state.cheersOk = true; if (state.garden) { state.garden.cheers_new = []; state.garden.reacts_new = []; } render();
       await call("app_cheers_seen", { p_code: state.code, p_person: state.meId }); });
+    document.querySelectorAll("[data-pdmsg]").forEach((el) => el.addEventListener("click", () => { state.chat = { thread: null }; openThread(dmThread(state.meId, el.dataset.pdmsg)); }));
     document.querySelectorAll("[data-cheer]").forEach((el) => el.addEventListener("click", async () => {
       const id = el.dataset.cheer, S = soc(id); if (S.mine) return;
       S.mine = "\u{1F389}"; if (state.social) state.social.by[id] = S; render();
@@ -11372,7 +11454,7 @@ button.fdcen { border:none; background:none; padding:0; color:inherit; font:inhe
     if (!state.meId || (state.quotes && state.quotes.busy)) return;
     state.quotes = Object.assign({}, state.quotes || {}, { busy: true });
     const r = await call("app_quotes", { p_code: state.code, p_person: state.meId });
-    state.quotes = r && !r.error ? { owner: !!r.owner, list: r.list || [], saved: r.saved || [], reads: r.reads || {}, skew: r.now ? r.now * 1000 - Date.now() : 0, topics: r.topics || [], trash: r.trash || [] } : Object.assign({}, state.quotes, { busy: false, err: true });
+    state.quotes = r && !r.error ? { owner: !!r.owner, list: r.list || [], saved: r.saved || [], reads: r.reads || {}, skew: r.now ? r.now * 1000 - Date.now() : 0, topics: r.topics || [], trash: r.trash || [], daily: r.daily || 10 } : Object.assign({}, state.quotes, { busy: false, err: true });
     if (state.view === "board" && (homeTab() === "sparks" || homeTab() === "evidence")) render();
   }
   // V10.4. Your tribe's newest first (the server sends them newest first), then the starter ones.
@@ -11493,8 +11575,9 @@ button.fdcen { border:none; background:none; padding:0; color:inherit; font:inhe
   }
   // V14.6. A page, read-only: headings, paragraphs, checklists, toggles (tap to open), photos.
   function docHTML(doc) {
-    return (Array.isArray(doc) ? doc : []).map((b) => b.t === "h" ? `<h3 class="dh">${esc(b.x || "")}</h3>` : b.t === "c" ? `<p class="dc${b.d ? " on" : ""}"><i aria-hidden="true">${b.d ? "\u2713" : ""}</i><span>${esc(b.x || "")}</span></p>`
-      : b.t === "g" ? `<details class="dg"${b.o ? " open" : ""}><summary>${esc(b.x || "")}</summary><div class="prtext">${esc(b.b || "")}</div></details>` : b.t === "i" ? `<img class="di" src="${esc(b.m || "")}" alt="Photo">` : `<p class="prtext">${esc(b.x || "")}</p>`).join("");
+    const X = (b) => hlHTML(b.x, b.hl);
+    return (Array.isArray(doc) ? doc : []).map((b) => b.t === "h" ? `<h3 class="dh">${X(b)}</h3>` : b.t === "c" ? `<p class="dc${b.d ? " on" : ""}"><i aria-hidden="true">${b.d ? "\u2713" : ""}</i><span>${X(b)}</span></p>`
+      : b.t === "g" ? `<details class="dg"${b.o ? " open" : ""}><summary>${X(b)}</summary><div class="prtext">${hlHTML(b.b, b.hb)}</div></details>` : b.t === "i" ? `<img class="di" src="${esc(b.m || "")}" alt="Photo" referrerpolicy="no-referrer">` : `<p class="prtext">${X(b)}</p>`).join("");
   }
   function postReader() {
     const R = state.pRead; if (!R) return "";
@@ -11603,14 +11686,155 @@ button.fdcen { border:none; background:none; padding:0; color:inherit; font:inhe
   // The editor: a title, then blocks. Enter starts the next block; '# ' heading, '[] ' checklist, '> ' toggle.
   const PB = { p: "", h: "Heading", c: "To-do", g: "Toggle" };
   const pageWords = (P) => { const tx = [P.title].concat((P.doc || []).map((b) => (b.x || "") + " " + (b.b || ""))).join(" ").trim(); return tx ? tx.split(/\s+/).filter(Boolean).length : 0; };
+  // ---------- V15.5: highlights ----------
+  // A line of a page is its words plus the stretches you marked: x and hl [[from, to], ...] (b and hb inside a toggle).
+  // Each line is an editable box that shows the marks; the boxes answer value / selectionStart / setSelectionRange the
+  // way a text field does, so everything that types into them stays the same.
+  const hlNorm = (hl, n) => { const L = (Array.isArray(hl) ? hl : []).map(([a, b]) => [Math.max(0, Math.min(n, Number(a) || 0)), Math.max(0, Math.min(n, Number(b) || 0))]).filter(([a, b]) => b > a).sort((p, q) => p[0] - q[0]), out = [];
+    L.forEach(([a, b]) => { const z = out[out.length - 1]; if (z && a <= z[1]) z[1] = Math.max(z[1], b); else out.push([a, b]); }); return out; };
+  const hlCut = (hl, a, b) => hlNorm((hl || []).map(([p, q]) => [Math.max(p, a) - a, Math.min(q, b) - a]).filter(([p, q]) => q > p), b - a);
+  const hlSub = (hl, a, b) => (hl || []).flatMap(([p, q]) => q <= a || p >= b ? [[p, q]] : [[p, a], [b, q]].filter(([x, y]) => y > x));
+  const hlHTML = (t, hl) => { t = String(t || ""); let out = "", at = 0; hlNorm(hl, t.length).forEach(([a, b]) => { out += esc(t.slice(at, a)) + `<mark class="hl">${esc(t.slice(a, b))}</mark>`; at = b; }); return out + esc(t.slice(at)) + (t.endsWith("\n") ? "<br>" : ""); };
+  const setHl = (b, k, hl) => { const f = k === "b" ? "hb" : "hl", L = hlNorm(hl, String(b[k] || "").length); if (L.length) b[f] = L; else delete b[f]; };
+  // The words in a box, and which of them sit inside a mark.
+  function ebRead(root) {
+    let t = "", hl = []; const walk = (n, m) => { if (n.nodeType === 3) { const a = t.length; t += n.nodeValue.replace(/\u00a0/g, " "); if (m && t.length > a) hl.push([a, t.length]); }
+      else if (n.nodeName === "BR") { t += "\n"; } else { const blk = /^(DIV|P)$/.test(n.nodeName) && n !== root; if (blk && t && !t.endsWith("\n")) t += "\n"; n.childNodes.forEach((c) => walk(c, m || n.nodeName === "MARK")); } };
+    walk(root, false); if (root.lastChild && root.lastChild.nodeName === "BR") t = t.slice(0, -1);   // the box's own last line break
+    return { t, hl: hlNorm(hl, t.length) };
+  }
+  function ebOff(root, node, off) {   // where a place in the box is, in characters
+    let n = 0, hit = null; const walk = (x) => { if (hit !== null) return; if (x === node && x.nodeType !== 3) { for (let i = 0; i < off && hit === null; i++) if (x.childNodes[i]) walk(x.childNodes[i]); if (hit === null) hit = n; return; }
+      if (x.nodeType === 3) { if (x === node) { hit = n + off; return; } n += x.nodeValue.length; } else if (x.nodeName === "BR") n += 1; else x.childNodes.forEach(walk); };
+    walk(root); return hit === null ? n : hit;
+  }
+  function ebAt(root, off) {   // and back
+    let n = off, hit = null; const walk = (x) => { if (hit) return; if (x.nodeType === 3) { if (n <= x.nodeValue.length) hit = [x, n]; else n -= x.nodeValue.length; } else if (x.nodeName === "BR") { if (n === 0) hit = [x.parentNode, [...x.parentNode.childNodes].indexOf(x)]; else n -= 1; } else x.childNodes.forEach(walk); };
+    root.childNodes.forEach(walk); return hit || [root, root.childNodes.length];
+  }
+  function ebWire(el) {
+    if (el.__eb) return; el.__eb = true;
+    const sel = () => { const s = getSelection(); return s && s.rangeCount && el.contains(s.getRangeAt(0).startContainer) && el.contains(s.getRangeAt(0).endContainer) ? s.getRangeAt(0) : null; };
+    Object.defineProperties(el, {
+      value: { get: () => ebRead(el).t, set: (v) => { el.innerHTML = hlHTML(v, []); }, configurable: true },
+      selectionStart: { get: () => { const r = sel(); return r ? ebOff(el, r.startContainer, r.startOffset) : ebRead(el).t.length; }, configurable: true },
+      selectionEnd: { get: () => { const r = sel(); return r ? ebOff(el, r.endContainer, r.endOffset) : ebRead(el).t.length; }, configurable: true },
+      setSelectionRange: { value: (a, b) => { const r = document.createRange(), s = getSelection(), A = ebAt(el, a), B = ebAt(el, b); r.setStart(A[0], A[1]); r.setEnd(B[0], B[1]); s.removeAllRanges(); s.addRange(r); }, configurable: true } });
+  }
+  const ebOf = (n) => { const e = n && (n.nodeType === 1 ? n : n.parentElement); return e && e.closest(".pedit .eb"); };
+  const ebKey = (el) => el.dataset.bb !== undefined ? [Number(el.dataset.bb), "b"] : [Number(el.dataset.bi), "x"];
+  // The words you have selected in the page: which box, from, to.
+  function pageSel() { const s = getSelection(); if (!s || !s.rangeCount || s.isCollapsed) return null; const r = s.getRangeAt(0), a = ebOf(r.startContainer), b = ebOf(r.endContainer); if (!a || a !== b) return null;
+    const f = ebOff(a, r.startContainer, r.startOffset), t = ebOff(a, r.endContainer, r.endOffset); return t > f ? { el: a, f, t } : null; }
+  function pageMark(i, k, f, t, on) {   // mark or unmark a stretch
+    const P = state.page, b = P && P.doc[i]; if (!b) return; const fld = k === "b" ? "hb" : "hl"; setHl(b, k, on ? (b[fld] || []).concat([[f, t]]) : hlSub(b[fld], f, t)); pageDirty(); }
+  const ebPaint = (i, k) => { const P = state.page, el = document.getElementById((k === "b" ? "pbb_" : "pb_") + i); if (el && P.doc[i]) el.innerHTML = hlHTML(P.doc[i][k], P.doc[i][k === "b" ? "hb" : "hl"]); return el; };
+  // The highlighter: with words selected it marks them (or clears them if they already are). With nothing selected it
+  // becomes a pen: drag along the words. Up and down still scrolls.
+  function penTap() {
+    const P = state.page; if (!P) return; let S = pageSel();
+    // some phones drop the selection as you reach for the button: the one you had a moment ago still counts
+    if (!S && P.sel && P.selGone && Date.now() - P.selGone < 900) { const el = document.getElementById(P.sel.id); if (el && el.__eb) S = { el, f: P.sel.f, t: P.sel.t }; }
+    P.sel = null; P.selGone = 0;
+    if (S) { const [i, k] = ebKey(S.el), hl = P.doc[i][k === "b" ? "hb" : "hl"] || [], all = hlNorm(hl, 1e9).some(([a, b]) => a <= S.f && b >= S.t);
+      pageMark(i, k, S.f, S.t, !all); const el = ebPaint(i, k); if (el) { el.focus({ preventScroll: true }); el.setSelectionRange(S.t, S.t); } hlMenuClose(); return; }
+    P.pen = !P.pen; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); pageRepaint(null); penBtn(); if (P.pen) toast("Drag along the words to highlight. Tap the pen to stop.", "ok");
+  }
+  function penBtn() { const P = state.page, el = document.getElementById("pHl"); if (!el || !P) return; const S = pageSel(); if (S) { P.sel = { id: S.el.id, f: S.f, t: S.t }; P.selGone = 0; } else if (P.sel && !P.selGone) P.selGone = Date.now(); el.classList.toggle("on", !!P.pen); el.classList.toggle("sel", !!S && !P.pen); el.setAttribute("aria-pressed", String(!!P.pen)); }
+  if (!window.__hlSel) { window.__hlSel = true; document.addEventListener("selectionchange", () => { if (state.page) penBtn(); }); }
+  // Which character is under the finger. Asked of the text itself, so it works while selecting is off.
+  function charAt(el, x, y) {
+    const n = ebRead(el).t.length; if (!n) return 0; const r = document.createRange();
+    const box = (i) => { const A = ebAt(el, i), B = ebAt(el, i + 1); r.setStart(A[0], A[1]); r.setEnd(B[0], B[1]); const L = r.getClientRects(); return L[L.length - 1] || r.getBoundingClientRect(); };
+    let lo = 0, hi = n - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1, b = box(m); if (b.top > y || (b.bottom > y && b.left > x)) hi = m - 1; else lo = m; }
+    const b = box(lo); return x > (b.left + b.right) / 2 || y > b.bottom ? lo + 1 : lo;
+  }
+  const wordEdges = (t, a, b) => { const w = (c) => c !== undefined && /[\p{L}\p{N}'\u2019-]/u.test(c); while (a > 0 && w(t[a - 1]) && w(t[a])) a--; while (b < t.length && w(t[b - 1]) && w(t[b])) b++; while (a < b && /\s/.test(t[a])) a++; while (b > a && /\s/.test(t[b - 1])) b--; return [a, b]; };
+  function wirePen(host) {
+    const P = state.page; let S = null; const lay = () => { let o = document.getElementById("penLay"); if (!o) { o = document.createElement("div"); o.id = "penLay"; document.body.appendChild(o); } return o; }, clear = () => { const o = document.getElementById("penLay"); if (o) o.remove(); };
+    const under = (x, y) => { const L = [...host.querySelectorAll(".eb")]; let best = null, d = 1e9; L.forEach((el) => { const r = el.getBoundingClientRect(), q = y < r.top ? r.top - y : y > r.bottom ? y - r.bottom : 0; if (q < d) { d = q; best = el; } }); return best; };
+    const parts = (x, y) => { const L = [...host.querySelectorAll(".eb")], a = L.indexOf(S.el), e2 = under(x, y), b = L.indexOf(e2), o2 = charAt(e2, x, y); let A = [a, S.o], B = [b, o2]; if (B[0] < A[0] || (B[0] === A[0] && B[1] < A[1])) [A, B] = [B, A];
+      return L.slice(A[0], B[0] + 1).map((el, j, Z) => { const t = ebRead(el).t; let f = j === 0 ? A[1] : 0, u = j === Z.length - 1 ? B[1] : t.length; if (f === u) return null; [f, u] = wordEdges(t, f, u); return u > f ? { el, f, u } : null; }).filter(Boolean); };
+    host.addEventListener("pointerdown", (e) => { if (!P.pen || !e.isPrimary || e.target.closest("button, img")) return; const el = under(e.clientX, e.clientY); if (!el) return; S = { el, o: charAt(el, e.clientX, e.clientY), x: e.clientX, y: e.clientY, go: false }; });
+    host.addEventListener("pointermove", (e) => { if (!S) return; if (!S.go) { if (Math.abs(e.clientX - S.x) < 6) return; S.go = true; try { host.setPointerCapture(e.pointerId); } catch {} }
+      const o = lay(); o.innerHTML = ""; S.p = parts(e.clientX, e.clientY); const r = document.createRange();
+      S.p.forEach(({ el, f, u }) => { const A = ebAt(el, f), B = ebAt(el, u); r.setStart(A[0], A[1]); r.setEnd(B[0], B[1]); [...r.getClientRects()].forEach((q) => { const i = document.createElement("i"); i.style.cssText = `left:${q.left}px;top:${q.top}px;width:${q.width}px;height:${q.height}px`; o.appendChild(i); }); }); });
+    const end = (ok) => () => { if (!S) return; const s = S; S = null; clear(); if (!ok || !s.go || !s.p) return; host.__drag = Date.now(); s.p.forEach(({ el, f, u }) => { const [i, k] = ebKey(el); pageMark(i, k, f, u, true); ebPaint(i, k); }); };
+    host.addEventListener("pointerup", end(true)); host.addEventListener("pointercancel", end(false));
+  }
+  // Tap a highlight: copy it, keep it in Insights, send it, or take the mark off.
+  function hlMenuClose() { const m = document.getElementById("hlMenu"); if (m) m.remove(); }
+  function hlMenu(mark) {
+    hlMenuClose(); const el = ebOf(mark), P = state.page; if (!el || !P) return; const [i, k] = ebKey(el), n = [...el.querySelectorAll("mark.hl")].indexOf(mark), R = ebRead(el), z = R.hl[n]; if (!z) return; const text = R.t.slice(z[0], z[1]).trim();
+    const m = document.createElement("div"), q = mark.getClientRects()[0] || mark.getBoundingClientRect(); m.id = "hlMenu"; m.setAttribute("role", "menu");
+    m.innerHTML = [["copy", "Copy"], ["ins", "To Insights"], ["send", "Send"]].concat(P.edit === false ? [] : [["off", "Remove"]]).map(([a, t]) => `<button type="button" role="menuitem" data-hm="${a}">${t}</button>`).join("");
+    document.body.appendChild(m); const w = m.offsetWidth, up = q.top > 116; m.style.left = Math.max(10, Math.min(innerWidth - w - 10, q.left + q.width / 2 - w / 2)) + "px"; m.style.top = (up ? q.top - m.offsetHeight - 8 : mark.getBoundingClientRect().bottom + 8) + "px";
+    m.addEventListener("pointerdown", (e) => e.preventDefault());
+    m.addEventListener("click", async (e) => { const b = e.target.closest("[data-hm]"); if (!b) return; hlMenuClose(); const a = b.dataset.hm;
+      if (a === "copy") { try { await navigator.clipboard.writeText(text); toast("Copied.", "ok"); } catch { toast("Couldn't copy here.", "bad"); } }
+      else if (a === "off") { pageMark(i, k, z[0], z[1], false); ebPaint(i, k); }
+      else if (a === "send") { if (P.dirty) pageSave(); state.sendIns = { text: text.slice(0, 600), who: (me() || {}).name || "", src: P.title || "" }; render(); }
+      else { if (P.dirty) pageSave(); toInsight(text, P.title); } });
+  }
+  document.addEventListener("pointerdown", (e) => { if (!e.target.closest || !e.target.closest("#hlMenu")) hlMenuClose(); }, true);
+  addEventListener("scroll", hlMenuClose, true);
+  // Words on their way to Insights: the add sheet opens with them in it, yours to finish.
+  function toInsight(text, src) { let st = {}; try { st = JSON.parse(localStorage.getItem("fhd.nsticky." + profileId()) || "{}") || {}; } catch {}
+    state.pMenu = null; state.noteSheet = { t: String(text).slice(0, 12000), more: "", tag: tagList(st.tag).filter((t) => FAM_TAGS.includes(t)).join(","), tp: st.tp || null, src: String(src || "").slice(0, 160), who: "", open: true }; render(); }
+
+  // ---------- V15.5: paste a web page, pictures too ----------
+  // Copied from a page: its headings, paragraphs and pictures become lines of the note, in order.
+  function clipBlocks(html) {
+    const D = new DOMParser().parseFromString(html, "text/html"), out = []; let cur = "";
+    D.querySelectorAll("script, style, noscript, template, svg, button, input, select, iframe").forEach((x) => x.remove());
+    const put = (t) => { const x = cur.replace(/[ \t\u00a0]+/g, " ").replace(/ *\n */g, "\n").trim(); if (x === "\u2022") { cur = "\u2022 "; return; } cur = ""; if (x) out.push({ t: t || "p", x: x.slice(0, 20000) }); };
+    const BL = /^(P|DIV|SECTION|ARTICLE|HEADER|FOOTER|MAIN|ASIDE|FIGURE|FIGCAPTION|BLOCKQUOTE|UL|OL|LI|TABLE|TR|PRE|DL|DT|DD|HR|H[1-6]|NAV|FORM)$/;
+    const walk = (n, t) => { if (n.nodeType === 3) { cur += n.nodeValue.replace(/\s+/g, " "); return; } if (n.nodeType !== 1) return; const N = n.nodeName;
+      if (N === "BR") { cur += "\n"; return; }
+      if (N === "IMG") { const s = n.getAttribute("src") || "", w = Number(n.getAttribute("width")) || 999, h = Number(n.getAttribute("height")) || 999; if (/^(https?:|blob:|data:image\/(?!svg))/i.test(s) && w > 48 && h > 48) { put(t); out.push({ t: "i", src: s }); } return; }
+      const bl = BL.test(N), nt = /^H[1-6]$/.test(N) ? "h" : bl && N !== "DIV" ? "p" : t; if (bl) put(t); if (N === "LI") cur += "\u2022 "; n.childNodes.forEach((c) => walk(c, nt)); if (N === "TD" || N === "TH") cur += "  "; if (bl) put(nt); };
+    D.body.childNodes.forEach((c) => walk(c, "p")); put("p"); return out.slice(0, 400);
+  }
+  // One pasted picture as a photo of ours: on white, small enough to keep. Null if it can't be read.
+  function picData(blob) { return new Promise((ok) => { const u = URL.createObjectURL(blob), im = new Image(); im.onerror = () => { URL.revokeObjectURL(u); ok(null); };
+    im.onload = () => { if (im.width < 40 || im.height < 40) { URL.revokeObjectURL(u); return ok(null); } const k = Math.min(1, 900 / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      let q = 0.8, d = c.toDataURL("image/jpeg", q); while (d.length > 250000 && q > 0.3) { q -= 0.1; d = c.toDataURL("image/jpeg", q); } ok(d.length <= 250000 ? d : null); }; im.src = u; }); }
+  // The site's picture: a real copy if the site allows it, else a link that shows it. Its address never learns whose note it is.
+  async function picFrom(src) {
+    const url = src.replace(/^http:/i, "https:");
+    try { const r = await fetch(url, /^https:/i.test(url) ? { mode: "cors", credentials: "omit", referrerPolicy: "no-referrer" } : {}); if (r.ok) { const d = await picData(await r.blob()); if (d) return { m: d }; } } catch {}
+    if (!/^https:\/\/[^\s"'<>\\]+$/i.test(url) || url.length > 2000) return null;
+    return new Promise((ok) => { const im = new Image(); im.referrerPolicy = "no-referrer"; const t = setTimeout(() => ok(null), 12000); im.onload = () => { clearTimeout(t); ok(im.width >= 40 && im.height >= 40 ? { m: url, link: true } : null); }; im.onerror = () => { clearTimeout(t); ok(null); }; im.src = url; });
+  }
+  function pagePaste(e, el) {
+    const cd = e.clipboardData, P = state.page; if (!cd || !P) return; const files = [...(cd.files || [])].filter((f) => /^image\//.test(f.type)), html = cd.getData("text/html"), plain = cd.getData("text/plain");
+    const [i, k] = ebKey(el), b = P.doc[i]; let L = html ? clipBlocks(html) : []; const imgs = L.filter((x) => x.t === "i");
+    if (imgs.length && files.length >= imgs.length) imgs.forEach((x, j) => { x.file = files[j]; });   // the phone handed us the pictures themselves
+    else if (files.length && !L.length && !plain.trim()) L = files.map((f) => ({ t: "i", file: f }));   // a picture on its own (a spreadsheet's picture of its own cells is skipped)
+    if (k === "b" || (L.length < 2 && !L.some((x) => x.t === "i"))) {   // plain words go where the cursor is
+      const t = (plain || L.map((x) => x.x).filter(Boolean).join("\n\n")).replace(/\r\n?/g, "\n"); e.preventDefault(); if (!t) return;
+      const R = ebRead(el), a = el.selectionStart, z = el.selectionEnd, cap = k === "b" ? 40000 : 20000; if (R.t.length + t.length > cap) { toast("That's too long for one line. Paste it in parts.", "bad"); return; } b[k] = R.t.slice(0, a) + t + R.t.slice(z); setHl(b, k, hlCut(R.hl, 0, a).concat(hlCut(R.hl, z, R.t.length).map(([p, q]) => [p + a + t.length, q + a + t.length]))); ebPaint(i, k); el.focus(); el.setSelectionRange(a + t.length, a + t.length); pageDirty(); return; }
+    e.preventDefault(); const R = ebRead(el), a = el.selectionStart, z = el.selectionEnd, tail = { t: "p", x: R.t.slice(z) }; setHl(tail, "x", hlCut(R.hl, z, R.t.length)); b.x = R.t.slice(0, a); setHl(b, "x", hlCut(R.hl, 0, a));
+    let stored = P.doc.filter((x) => x.t === "i").length, over = 0; const add = L.filter((x) => { if (x.t !== "i") return true; if (stored >= 24) { over++; return false; } stored++; return true; }).map((x) => x.t === "i" ? { t: "i", m: "", wait: x } : { t: x.t, x: x.x });
+    const empty = b.t === "p" && !b.x; P.doc.splice(empty ? i : i + 1, empty ? 1 : 0, ...add); const at = (empty ? i : i + 1) + add.length; if (tail.x || !P.doc[at]) P.doc.splice(at, 0, tail);
+    pageDirty(); pageRepaint("pb_" + Math.min(at, P.doc.length - 1), 0);
+    const jobs = add.filter((x) => x.wait); let link = 0, lost = 0; if (!jobs.length) return;
+    Promise.all(jobs.map(async (x) => { const w = x.wait; let r = w.file ? await picData(w.file).then((d) => d && { m: d }) : null; if (!r && w.src) r = await picFrom(w.src);
+      if (r && !r.link && P.doc.filter((y) => y.t === "i" && /^data:/.test(y.m || "")).length >= 8) r = w.src && /^https:/.test(w.src) ? { m: w.src, link: true } : null;   // eight kept copies a page; the rest stay links
+      delete x.wait; if (r) { x.m = r.m; if (r.link) link++; } else { lost++; const j = P.doc.indexOf(x); if (j >= 0) P.doc.splice(j, 1); }
+      if (state.page === P) { const f = document.activeElement && ebOf(document.activeElement); const id = f && f.id; pageDirty(); if (!id) pageRepaint(null); else { const c = f.selectionStart, ref = f.__blk; pageRepaint(null); const j = P.doc.indexOf(ref); const n = document.getElementById("pb_" + (j < 0 ? ebKey(f)[0] : j)); if (n) { n.focus({ preventScroll: true }); n.setSelectionRange(c, c); } } } else P.dirty = true; }))
+      .then(() => { pageSave(P); lost += over; if (link || lost) toast([link ? `${link} picture${link === 1 ? " is a link" : "s are links"}: the site doesn't allow copies.` : "", lost ? `${lost} couldn't be copied.` : ""].filter(Boolean).join(" "), lost ? "bad" : "ok"); });
+  }
+  const EB_CE = (() => { const d = document.createElement("div"); try { d.contentEditable = "plaintext-only"; return d.contentEditable === "plaintext-only" ? "plaintext-only" : "true"; } catch { return "true"; } })();
   function pageBodyHTML(P) {
-    const ro = P.edit === false;
-    const blk = (b, i) => { const ta = (cls, ph) => `<textarea class="eb ${cls}" id="pb_${i}" data-bi="${i}" rows="1" placeholder="${ph}" ${ro ? "readonly" : ""} aria-label="${esc(ph || "Text")}">${esc(b.x || "")}</textarea>`;
+    const ro = P.edit === false || P.pen;
+    const box = (id, cls, ph, data, t, hl) => `<div class="eb ${cls}" id="${id}" ${data} ${ro ? "" : `contenteditable="${EB_CE}" role="textbox" aria-multiline="true" autocapitalize="sentences" spellcheck="true"`} data-ph="${esc(ph)}" aria-label="${esc(ph || "Text")}">${hlHTML(t, hl)}</div>`;
+    const blk = (b, i) => { const ta = (cls, ph) => box("pb_" + i, cls, ph, `data-bi="${i}"`, b.x, b.hl);
       if (b.t === "h") return `<div class="ebr ebh">${ta("eh", "Heading")}</div>`;
       if (b.t === "c") return `<div class="ebr ebc"><button type="button" class="ebck${b.d ? " on" : ""}" data-bck="${i}" aria-pressed="${!!b.d}" aria-label="Done">${b.d ? "\u2713" : ""}</button>${ta("ec", "To-do")}</div>`;
-      if (b.t === "g") return `<div class="ebr ebg${b.o ? " open" : ""}"><button type="button" class="ebtg" data-btg="${i}" aria-expanded="${!!b.o}" aria-label="Open or close">\u25b8</button>${ta("eg", "Toggle")}</div>${b.o ? `<div class="ebgb"><textarea class="eb egb" id="pbb_${i}" data-bb="${i}" rows="1" placeholder="Inside the toggle" ${ro ? "readonly" : ""} aria-label="Inside the toggle">${esc(b.b || "")}</textarea></div>` : ""}`;
-      if (b.t === "i") return `<div class="ebr ebi"><img src="${esc(b.m || "")}" alt="Photo">${ro ? "" : `<button type="button" class="stx" data-bix="${i}" aria-label="Remove the photo">\u2715</button>`}</div>`;
-      return `<div class="ebr ebp">${ta("ep", i === 0 && !(P.doc || []).some((z) => z.x) ? "Start writing\u2026" : "")}</div>`; };
+      if (b.t === "g") return `<div class="ebr ebg${b.o ? " open" : ""}"><button type="button" class="ebtg" data-btg="${i}" aria-expanded="${!!b.o}" aria-label="Open or close">\u25b8</button>${ta("eg", "Toggle")}</div>${b.o ? `<div class="ebgb">${box("pbb_" + i, "egb", "Inside the toggle", `data-bb="${i}"`, b.b, b.hb)}</div>` : ""}`;
+      if (b.t === "i") return `<div class="ebr ebi">${b.m ? `<img src="${esc(b.m)}" alt="Photo"${/^https:/.test(b.m) ? ` referrerpolicy="no-referrer" loading="lazy"` : ""}>` : `<span class="ebwait">Bringing the picture\u2026</span>`}${P.edit === false ? "" : `<button type="button" class="stx" data-bix="${i}" aria-label="Remove the photo">\u2715</button>`}</div>`;
+      return `<div class="ebr ebp">${ta("ep", i === 0 && !(P.doc || []).some((z) => z.x || z.t === "i") ? "Start writing\u2026" : "")}</div>`; };
     return (P.doc || []).map(blk).join("");
   }
   function pageEditor() {
@@ -11628,7 +11852,7 @@ button.fdcen { border:none; background:none; padding:0; color:inherit; font:inhe
         <div class="peblocks">${pageBodyHTML(P)}</div>
         ${P.id && (P.shared || (P.replies || []).length) ? `<div class="qthread pthread pgthread"><p class="nday">Add-ons</p>${(P.replies || []).map((r) => `<p class="qrep"><b>${r.mine ? "You" : esc(firstName({ name: r.by || "" }))}</b> ${esc(r.t)} <small>${chatAgo(r.at)}</small>${r.mine ? ` <button type="button" class="qrx" data-pgrdel="${r.id}" aria-label="Delete your add-on">\u00d7</button>` : ""}</p>`).join("")}
           <div class="qradd"><input class="field" id="pgr_${P.id}" maxlength="1000" autocomplete="off" enterkeyhint="send" placeholder="Add on\u2026" aria-label="Add on to this page"><button type="button" class="qrsend" id="pgrSend" aria-label="Send">\u2191</button></div></div>` : ""}</div>
-      ${ro ? "" : `<footer class="pebar"><button type="button" data-pb="h" aria-label="Heading">Aa</button><button type="button" data-pb="c" aria-label="Checklist"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.5 12.2l2.4 2.4 4.8-5"/></svg></button><button type="button" data-pb="g" aria-label="Toggle">\u25b8</button><button type="button" id="pPhoto" aria-label="Photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg></button><input type="file" id="pFile" accept="image/*" hidden><span></span><button type="button" class="btn pedone" id="pDone">Done</button></footer>`}
+      ${ro ? "" : `<footer class="pebar"><button type="button" data-pb="h" aria-label="Heading">Aa</button><button type="button" data-pb="c" aria-label="Checklist"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.5 12.2l2.4 2.4 4.8-5"/></svg></button><button type="button" data-pb="g" aria-label="Toggle">\u25b8</button><button type="button" id="pPhoto" aria-label="Photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg></button><input type="file" id="pFile" accept="image/*" hidden><button type="button" id="pHl" class="phl${P.pen ? " on" : ""}" aria-pressed="${!!P.pen}" aria-label="Highlighter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 6 18H3.5l3-3z"/><path d="m8 13 7.5-8.5a1.8 1.8 0 0 1 2.6-.1l1.5 1.5a1.8 1.8 0 0 1-.1 2.6L11 16z"/><path d="M12 20h8.5"/></svg></button><span></span><button type="button" class="btn pedone" id="pDone">Done</button></footer>`}
       ${menu ? `<div class="sheetbg" data-pmenu=""></div>${menu}` : ""}</div>`;
   }
   const byDay = (L) => { const out = []; let last = ""; L.forEach((x) => { const d = isoOf(x.at); if (d !== last) { out.push(`<p class="nday">${esc(dayHead(d))}</p>`); last = d; } out.push(noteRow(x)); }); return out.join(""); };
@@ -11710,25 +11934,26 @@ button.fdcen { border:none; background:none; padding:0; color:inherit; font:inhe
     state.page = { id: r.id, title: r.title || "", doc, pinned: !!r.pinned, mine: !!r.mine, edit: !!r.edit, proj: r.proj ? String(r.proj) : null, folder: r.folder || null, sec: r.sec || null, tribes: r.tribes || [], shared: !!r.shared, replies: r.replies || [] };
     render();
   }
-  async function pageSave() {
-    const P = state.page; clearTimeout(pageSave.t); if (!P || !P.dirty || P.edit === false) return;
+  async function pageSave(P0) {
+    const P = P0 && P0.doc ? P0 : state.page, here = P === state.page; if (here) clearTimeout(pageSave.t); if (!P || !P.dirty || P.edit === false) return;
+    if (!here && state.page && P.id && state.page.id === P.id) return;   // opened again since: that copy is the page now
     if (P.saving) { P.again = true; return; }
     const text = (P.doc || []).some((b) => (b.x || "").trim() || (b.b || "").trim() || b.t === "i");
     if (!P.id && !P.title.trim() && !text) { P.dirty = false; return; }
     P.saving = true; P.dirty = false; const sv = document.querySelector(".pesv"); if (sv) sv.textContent = "Saving\u2026";
-    const r = await call("app_note_save", { p_code: state.code, p_person: state.meId, p_id: P.id || null, p_title: P.title, p_doc: P.doc, p_project: P.id ? null : (P.proj ? Number(P.proj) : null), p_section: P.id ? null : (P.sec ? Number(P.sec) : null) });
+    const r = await call("app_note_save", { p_code: state.code, p_person: state.meId, p_id: P.id || null, p_title: P.title, p_doc: P.doc.filter((b) => b.t !== "i" || b.m).map((b) => { if (!b.wait) return b; const c = Object.assign({}, b); delete c.wait; return c; }), p_project: P.id ? null : (P.proj ? Number(P.proj) : null), p_section: P.id ? null : (P.sec ? Number(P.sec) : null) });
     P.saving = false; const sv2 = document.querySelector(".pesv");
     if (r.error) { P.dirty = true; if (sv2) sv2.textContent = r.offline ? "Not saved yet (no signal)" : r.error; return; }
     if (!P.id) P.id = r.id; if (sv2) sv2.textContent = ""; notesStale();
-    if (P.again) { P.again = false; P.dirty = true; pageSave(); }
+    if (P.again) { P.again = false; P.dirty = true; pageSave(P); }
   }
   const pageDirty = () => { const P = state.page; if (!P) return; P.dirty = true; clearTimeout(pageSave.t); pageSave.t = setTimeout(pageSave, 700);
     const w = pageWords(P), wc = document.querySelector(".pewc"); if (wc) wc.textContent = `${num(w)} word${w === 1 ? "" : "s"} \u00b7 ${Math.max(1, Math.ceil(w / 230))} min${(P.tribes || []).length ? " \u00b7 Shared" : ""}${P.folder ? " \u00b7 " + P.folder : ""}`; };
   const grow = (el) => { el.style.height = "auto"; el.style.height = el.scrollHeight + "px"; };
   const pageFocus = (id, pos) => setTimeout(() => { const el = document.getElementById(id); if (!el) return; el.focus(); try { const n = pos === "end" ? el.value.length : pos || 0; el.setSelectionRange(n, n); } catch {} }, 0);
   function pageMarkdown(P) {
-    const out = [P.title ? "# " + P.title : ""];
-    (P.doc || []).forEach((b) => { out.push(b.t === "h" ? "## " + (b.x || "") : b.t === "c" ? `- [${b.d ? "x" : " "}] ${b.x || ""}` : b.t === "g" ? `**${b.x || ""}**\n\n${b.b || ""}` : b.t === "i" ? "[photo]" : (b.x || "")); });
+    const out = [P.title ? "# " + P.title : ""], mk = (t, hl) => { t = String(t || ""); let o = "", at = 0; hlNorm(hl, t.length).forEach(([a, b]) => { o += t.slice(at, a) + "==" + t.slice(a, b) + "=="; at = b; }); return o + t.slice(at); };
+    (P.doc || []).forEach((b) => { const x = mk(b.x, b.hl); out.push(b.t === "h" ? "## " + x : b.t === "c" ? `- [${b.d ? "x" : " "}] ${x}` : b.t === "g" ? `**${x}**\n\n${mk(b.b, b.hb)}` : b.t === "i" ? (/^https:/.test(b.m || "") ? `![](${b.m})` : "[photo]") : x); });
     return out.filter((l, i) => l !== "" || i > 0).join("\n\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
   }
   function pageRepaint(focusId, pos) {
@@ -11738,27 +11963,41 @@ button.fdcen { border:none; background:none; padding:0; color:inherit; font:inhe
     if (el) { el.focus({ preventScroll: false }); try { const n = pos === "end" ? el.value.length : pos || 0; el.setSelectionRange(n, n); } catch {} }
   }
   function wirePageBlocks() {
-    const P = state.page; if (!P) return;
-    document.querySelectorAll(".pedit .peblocks textarea").forEach(grow);
-    document.querySelectorAll(".pedit [data-bi]").forEach((el) => { const i = Number(el.dataset.bi);
+    const P = state.page; if (!P) return; const host = document.querySelector(".pedit .peblocks"); if (!host) return;
+    host.classList.toggle("pen", !!P.pen); if (!host.__pen) { host.__pen = true; wirePen(host);
+      host.addEventListener("click", (e) => { const m = e.target.closest("mark.hl"), s = getSelection(); if (m && (!s || s.isCollapsed) && Date.now() - (host.__drag || 0) > 300) hlMenu(m); });
+      // a tap on a highlight opens its menu and leaves the keyboard down
+      let tp = null; host.addEventListener("touchstart", (e) => { const m = e.touches.length === 1 && e.target.closest && e.target.closest("mark.hl"), s = getSelection(), t = e.touches[0]; tp = m && (!s || s.isCollapsed) ? { m, x: t.clientX, y: t.clientY, at: Date.now() } : null; }, { passive: true });
+      host.addEventListener("touchend", (e) => { const z = tp; tp = null; if (!z || Date.now() - z.at > 350) return; const t = e.changedTouches[0]; if (Math.hypot(t.clientX - z.x, t.clientY - z.y) > 8) return; e.preventDefault(); hlMenu(z.m); }, { passive: false }); }
+    const boxes = [...host.querySelectorAll(".eb")]; boxes.forEach((el) => { ebWire(el); el.__blk = P.doc[ebKey(el)[0]]; });
+    // typing: the box is the truth, words and marks both; it isn't redrawn under your fingers
+    // (words typed at the very edge of a highlight stay out of it)
+    const take = (el, b, k, live) => { const R = ebRead(el), was = b[k === "b" ? "hb" : "hl"] || [], d = R.t.length - String(b[k] || "").length; let edge = false;
+      if (live && d > 0 && was.length) { const c = el.selectionStart, a = c - d; if (was.some(([p, q]) => p === a || q === a) && !was.some(([p, q]) => p < a && q > a)) { const cut = hlSub(R.hl, a, c); edge = JSON.stringify(cut) !== JSON.stringify(R.hl); R.hl = cut; if (edge) { b[k] = R.t; setHl(b, k, R.hl); ebPaint(Number(ebKey(el)[0]), k); el.setSelectionRange(c, c); } } }
+      b[k] = R.t; setHl(b, k, R.hl); if (!R.t && el.innerHTML) el.innerHTML = ""; };
+    boxes.forEach((el) => { el.addEventListener("paste", (e) => pagePaste(e, el)); el.addEventListener("dragover", (e) => e.preventDefault()); el.addEventListener("drop", (e) => e.preventDefault()); });
+    host.querySelectorAll("[data-bi]").forEach((el) => { const i = Number(el.dataset.bi);
       el.addEventListener("focus", () => { state.pFocus = i; });
-      el.addEventListener("input", () => { const b = P.doc[i]; if (!b) return; b.x = el.value; grow(el);
-        if (b.t === "p") { const m0 = el.value.match(/^(#|\[ ?\]|>) /);   // typed shortcuts
-          if (m0) { b.t = m0[1] === "#" ? "h" : m0[1] === ">" ? "g" : "c"; b.x = el.value.slice(m0[0].length); if (b.t === "c") b.d = false; if (b.t === "g") { b.o = true; b.b = b.b || ""; } pageDirty(); pageRepaint("pb_" + i, 0); return; } }
+      el.addEventListener("input", (e) => { const b = P.doc[i]; if (!b) return; take(el, b, "x", !e.isComposing);
+        if (b.t === "p" && !e.isComposing) { const m0 = b.x.match(/^(#|\[ ?\]|>) /);   // typed shortcuts
+          if (m0) { const n = m0[0].length; b.t = m0[1] === "#" ? "h" : m0[1] === ">" ? "g" : "c"; const hl = hlCut(b.hl, n, b.x.length); b.x = b.x.slice(n); setHl(b, "x", hl); if (b.t === "c") b.d = false; if (b.t === "g") { b.o = true; b.b = b.b || ""; } pageDirty(); pageRepaint("pb_" + i, 0); return; } }
         pageDirty(); });
-      el.addEventListener("keydown", (e) => { const b = P.doc[i]; if (!b || e.isComposing) return;
-        if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); const a0 = el.selectionStart, before = el.value.slice(0, a0), after = el.value.slice(el.selectionEnd);
-          if ((b.t === "c" || b.t === "h" || b.t === "g") && !el.value.trim()) { b.t = "p"; b.x = ""; delete b.d; pageDirty(); pageRepaint("pb_" + i, 0); return; }   // an empty list line ends the list
-          b.x = before; const nb = b.t === "c" ? { t: "c", x: after, d: false } : { t: "p", x: after };
+      el.addEventListener("keydown", (e) => { const b = P.doc[i]; if (!b || e.isComposing || e.keyCode === 229) return;
+        if (e.key === "Enter") { e.preventDefault(); take(el, b, "x"); const a0 = el.selectionStart, z0 = el.selectionEnd, v = b.x, hl = b.hl || [];
+          if (e.shiftKey) { b.x = v.slice(0, a0) + "\n" + v.slice(z0); setHl(b, "x", hlCut(hl, 0, a0).concat(hlCut(hl, z0, v.length).map(([p, q]) => [p + a0 + 1, q + a0 + 1]))); ebPaint(i, "x"); el.setSelectionRange(a0 + 1, a0 + 1); pageDirty(); return; }
+          if ((b.t === "c" || b.t === "h" || b.t === "g") && !v.trim()) { b.t = "p"; b.x = ""; delete b.d; delete b.hl; pageDirty(); pageRepaint("pb_" + i, 0); return; }   // an empty list line ends the list
+          const nb = b.t === "c" ? { t: "c", x: v.slice(z0), d: false } : { t: "p", x: v.slice(z0) }; setHl(nb, "x", hlCut(hl, z0, v.length)); b.x = v.slice(0, a0); setHl(b, "x", hlCut(hl, 0, a0));
           P.doc.splice(i + 1, 0, nb); pageDirty(); pageRepaint("pb_" + (i + 1), 0); return; }
-        if (e.key === "Backspace" && el.selectionStart === 0 && el.selectionEnd === 0) {
+        if (e.key === "Backspace" && el.selectionStart === 0 && el.selectionEnd === 0) { take(el, b, "x");
           if (b.t !== "p") { e.preventDefault(); b.t = "p"; delete b.d; pageDirty(); pageRepaint("pb_" + i, 0); return; }
-          const pv = P.doc[i - 1]; if (i > 0 && pv && pv.t !== "i") { e.preventDefault(); const n0 = (pv.x || "").length; pv.x = (pv.x || "") + (b.x || ""); P.doc.splice(i, 1); pageDirty(); pageRepaint("pb_" + (i - 1), n0); return; }
+          const pv = P.doc[i - 1]; if (i > 0 && pv && pv.t !== "i") { e.preventDefault(); const n0 = (pv.x || "").length, hl = (pv.hl || []).concat((b.hl || []).map(([p, q]) => [p + n0, q + n0])); pv.x = (pv.x || "") + (b.x || ""); setHl(pv, "x", hl); P.doc.splice(i, 1); pageDirty(); pageRepaint("pb_" + (i - 1), n0); return; }
           if (i > 0 && pv && pv.t === "i" && !(b.x || "")) { e.preventDefault(); P.doc.splice(i, 1); pageDirty(); pageRepaint(null); return; } } }); });
-    document.querySelectorAll(".pedit [data-bb]").forEach((el) => el.addEventListener("input", () => { const b = P.doc[Number(el.dataset.bb)]; if (b) { b.b = el.value; grow(el); pageDirty(); } }));
-    document.querySelectorAll(".pedit [data-btg]").forEach((el) => el.addEventListener("click", () => { const b = P.doc[Number(el.dataset.btg)]; if (b) { b.o = !b.o; pageDirty(); pageRepaint(b.o ? "pbb_" + el.dataset.btg : null, "end"); } }));
-    document.querySelectorAll(".pedit [data-bck]").forEach((el) => el.addEventListener("click", () => { if (P.edit === false) return; const b = P.doc[Number(el.dataset.bck)]; if (b) { b.d = !b.d; pageDirty(); pageRepaint(null); } }));
-    document.querySelectorAll(".pedit [data-bix]").forEach((el) => el.addEventListener("click", () => { P.doc.splice(Number(el.dataset.bix), 1); if (!P.doc.length) P.doc.push({ t: "p", x: "" }); pageDirty(); pageRepaint(null); }));
+    host.querySelectorAll("[data-bb]").forEach((el) => { el.addEventListener("input", (e) => { const b = P.doc[Number(el.dataset.bb)]; if (b) { take(el, b, "b", !e.isComposing); pageDirty(); } });
+      el.addEventListener("keydown", (e) => { const b = P.doc[Number(el.dataset.bb)]; if (e.key !== "Enter" || !b || e.isComposing || e.keyCode === 229) return; e.preventDefault(); take(el, b, "b"); const a = el.selectionStart, z = el.selectionEnd, v = b.b, hl = b.hb || [];
+        b.b = v.slice(0, a) + "\n" + v.slice(z); setHl(b, "b", hlCut(hl, 0, a).concat(hlCut(hl, z, v.length).map(([p, q]) => [p + a + 1, q + a + 1]))); ebPaint(Number(el.dataset.bb), "b"); el.setSelectionRange(a + 1, a + 1); pageDirty(); }); });
+    host.querySelectorAll("[data-btg]").forEach((el) => el.addEventListener("click", () => { const b = P.doc[Number(el.dataset.btg)]; if (b) { b.o = !b.o; pageDirty(); pageRepaint(b.o ? "pbb_" + el.dataset.btg : null, "end"); } }));
+    host.querySelectorAll("[data-bck]").forEach((el) => el.addEventListener("click", () => { if (P.edit === false) return; const b = P.doc[Number(el.dataset.bck)]; if (b) { b.d = !b.d; pageDirty(); pageRepaint(null); } }));
+    host.querySelectorAll("[data-bix]").forEach((el) => el.addEventListener("click", () => { P.doc.splice(Number(el.dataset.bix), 1); if (!P.doc.length) P.doc.push({ t: "p", x: "" }); pageDirty(); pageRepaint(null); }));
   }
   function wirePage() {
     const P = state.page; if (!P) return;
@@ -11775,13 +12014,14 @@ button.fdcen { border:none; background:none; padding:0; color:inherit; font:inhe
     if (T) { T.addEventListener("input", () => { P.title = T.value.replace(/\n/g, " "); grow(T); pageDirty(); });
       T.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); const el = document.getElementById("pb_0"); if (el) { el.focus(); try { el.setSelectionRange(0, 0); } catch {} } } }); }
     document.querySelectorAll(".pedit [data-pb]").forEach((el) => { el.addEventListener("pointerdown", (e) => e.preventDefault());   // keep the keyboard up
-      el.addEventListener("click", () => { const k = el.dataset.pb, i = Number.isInteger(state.pFocus) && P.doc[state.pFocus] && P.doc[state.pFocus].t !== "i" ? state.pFocus : -1;
+      el.addEventListener("click", () => { P.pen = false; penBtn(); const k = el.dataset.pb, i = Number.isInteger(state.pFocus) && P.doc[state.pFocus] && P.doc[state.pFocus].t !== "i" ? state.pFocus : -1;
         if (i < 0) { P.doc.push(k === "c" ? { t: "c", x: "", d: false } : k === "g" ? { t: "g", x: "", b: "", o: true } : { t: k, x: "" }); pageDirty(); pageRepaint("pb_" + (P.doc.length - 1), 0); return; }
         const b = P.doc[i]; if (b.t === k) { b.t = "p"; delete b.d; } else { b.t = k; if (k === "c") b.d = false; if (k === "g") { b.o = true; b.b = b.b || ""; } }
         pageDirty(); pageRepaint("pb_" + i, "end"); }); });
+    { const h = document.getElementById("pHl"); if (h) { h.addEventListener("pointerdown", (e) => e.preventDefault()); h.addEventListener("click", penTap); } }
     on("pPhoto", "click", () => document.getElementById("pFile")?.click());
     on("pFile", "change", async (e) => { const f = e.target.files && e.target.files[0]; if (!f) return;
-      if ((P.doc || []).filter((b) => b.t === "i").length >= 8) { toast("8 photos a page at most.", "bad"); return; }
+      if ((P.doc || []).filter((b) => b.t === "i" && !/^https:/.test(b.m || "")).length >= 8) { toast("8 photos a page at most.", "bad"); return; }
       try { const img = await shrinkPhoto(f), med = await medOf(img); if (!med) { toast("That photo is too large. Try another.", "bad"); return; }
         const i = Number.isInteger(state.pFocus) ? state.pFocus + 1 : P.doc.length; P.doc.splice(i, 0, { t: "i", m: med }, { t: "p", x: "" }); pageDirty(); pageRepaint("pb_" + (i + 1), 0); }
       catch (err) { toast((err && err.message) || "Couldn't read that photo.", "bad"); } });
@@ -11952,7 +12192,7 @@ button.fdcen { border:none; background:none; padding:0; color:inherit; font:inhe
     if (sent && "IntersectionObserver" in window) { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); loadPosts(true); } }, { rootMargin: "600px" }); io.observe(sent); }
   }
   function sparksView() {
-    return `<section class="htab hcamp hquotes" aria-label="Insights"><div class="htabh"><button type="button" class="htabt" id="qLibOpen" aria-label="Library: writers and archived"><h2>Insights</h2></button></div>
+    return `<section class="htab hcamp hquotes ins5" aria-label="Insights">${state.qSr ? "" : `<div class="htabh"><button type="button" class="htabt" id="qLibOpen" aria-label="Saved, studies, archived"><h2>Insights</h2></button><button type="button" class="qsic5" id="qSrOpen" aria-label="Search people, topics and sources"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></button></div>`}
       ${familyView()}</section>`;
   }
   // V11.1. Inner life, then people, then body and mind, then money and the future, then play.
@@ -11994,49 +12234,64 @@ button.fdcen { border:none; background:none; padding:0; color:inherit; font:inhe
   // when, and Edit / Delete (yours) or Remove for me (anyone else's).
   const qTagSel = () => state.qTags instanceof Set ? state.qTags : (state.qTags = new Set());
   // V13.3. One insight card, the same in the Insights feed and Evidence's \u2605 pile.
-  // V15.2. A card is the Doer, the words and where they're from. Tap it to read; swipe it to review.
-  const qInit = (who) => String(who || "?").trim().split(/\s+/).slice(0, 2).map((w) => (w[0] || "").toUpperCase()).join("") || "?";
   const qWho = (q) => q.w || firstName({ name: q.a || "" });
-  const qCat = (q) => { const T = topicOf(q.tp); return (T && T.name) || tagList(q.p)[0] || ""; };
-  const qSrcLine = (q) => [q.s, q.f].filter(Boolean).join(" \u00b7 ");
+  // V15.5. A card is a name, the words, a quiet source, and a bookmark. The source opens everything from it.
+  const Q_BM = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4.2L6 20V5a1 1 0 0 1 1-1z"/></svg>`;
+  const qBare = (t) => { let s = String(t || "").trim(); const m = /^["\u201c\u201d]([\s\S]*)["\u201c\u201d]$/.exec(s); if (m && !/["\u201c\u201d]/.test(m[1])) s = m[1].trim(); return s; };
+  const qSaved = (k) => (((state.quotes || {}).saved) || []).includes(k);
+  const qBookmark = (k, cls) => { const sv = qSaved(k); return `<button type="button" class="${cls}${sv ? " on" : ""}" data-qsave="${k}" aria-pressed="${sv}" aria-label="${sv ? "Saved: tap to unsave" : "Save"}">${Q_BM}</button>`; };
   function insightCard(q) {
-    const Q = state.quotes || {}, saved = new Set(Q.saved || []), key = q.k, sv = saved.has(q.k);
-    if (state.qEdit && state.qEdit.id === q.id) return `<article class="qcard sp qfam qedit"><div class="qnote">${noteFields("qe", state.qEdit)}</div></article>`;
-    const who = qWho(q), cat = qCat(q), src = qSrcLine(q);
-    return `<article class="qcard qnb" data-qk="${key}" data-qid="${q.id}"><button type="button" class="qbody" data-qopen="${key}" aria-label="Read ${esc(who || "this")}">
-        <span class="qwhoz"><i class="qav" aria-hidden="true">${esc(qInit(who))}</i><b class="qsrc">${esc(who || "Unknown")}</b>${cat ? `<em>${esc(cat)}</em>` : ""}</span>
-        <span class="qt qserif qclamp">${esc(String(q.t || "").trim())}</span>
-        ${src ? `<span class="qsrcl">${esc(src)}</span>` : ""}</button>
-      <button type="button" class="qstar${sv ? " on" : ""}" data-qsave="${q.k}" aria-pressed="${sv}" aria-label="${sv ? "Saved: tap to unsave" : "Save"}">${sv ? "\u2605" : "\u2606"}</button></article>`;
+    const who = qWho(q);
+    return `<article class="qcard qnb qc5" data-qk="${q.k}" data-qid="${q.id}"><button type="button" class="qbody" data-qopen="${q.k}" aria-label="Read ${esc(who || "this")}">
+        <b class="qname">${esc(who || "Unknown")}</b><span class="qt qserif qclamp">\u201c${esc(qBare(q.t))}\u201d</span></button>
+      ${q.s ? `<button type="button" class="qsrc5" data-qsg="book|${esc(q.s)}|${esc(q.s)}" aria-label="Everything from ${esc(q.s)}">${esc(q.s)}</button>` : ""}${qBookmark(q.k, "qbm")}</article>`;
   }
-  // The reader: one card at a time, Previous / Next, swipe for Easy / Hard.
+  // The day, in Anki's order: new ones, then about a fifth hard ones, then the easy ones that are due. One pile at a time.
+  const Q_GAPS = [["1 week", 7], ["1 month", 30], ["3 months", 90], ["6 months", 180], ["1 year", 365]];
+  const qNow = () => (Date.now() + (((state.quotes || {}).skew) || 0)) / 1000;
+  const qDay0 = () => { const d = new Date(Date.now() + (((state.quotes || {}).skew) || 0)); d.setHours(0, 0, 0, 0); return d.getTime() / 1000; };
+  // No two in a row from the same person, when there's a choice.
+  function qSpread(xs) { const L = xs.slice(), out = []; while (L.length) { const p = out.length ? qWho(out[out.length - 1]) : "", i = Math.max(0, L.slice(0, 40).findIndex((q) => qWho(q) !== p)); out.push(L.splice(i, 1)[0]); if (out.length > 200) return out.concat(L); } return out; }
+  function qPiles(all) {
+    const Q = state.quotes || {}, RD = Q.reads || {}, N = Number(Q.daily) || 10, d0 = qDay0(), now = qNow(), cut = Date.now() - 14 * 864e5;
+    const unread = all.filter((q) => !RD[q.k]), fresh = unread.filter((q) => Date.parse(q.at || 0) > cut).sort((a, b) => Date.parse(b.at || 0) - Date.parse(a.at || 0)), fs = new Set(fresh);
+    const news = fresh.concat(qSpread(seedShuffle(unread.filter((q) => !fs.has(q)), qSeed())));
+    const old = all.filter((q) => RD[q.k] && RD[q.k][0] < d0);
+    const hard = old.filter((q) => RD[q.k][3]).sort((a, b) => RD[a.k][0] - RD[b.k][0]), easy = old.filter((q) => !RD[q.k][3] && RD[q.k][1] <= now).sort((a, b) => RD[a.k][1] - RD[b.k][1]);
+    const done = [0, 0, 0]; Object.entries(RD).forEach(([k, r]) => { if (k[0] === "q" && r[0] >= d0 && r[4] >= 0) done[r[4]]++; });
+    const nA = done[0] + news.length, hA = done[1] + hard.length; let h = Math.min(Math.round(N * 0.2), hA); const n = Math.min(N - h, nA); h = Math.min(N - n, hA);
+    return { n: news.slice(0, Math.max(0, n - done[0])), h: hard.slice(0, Math.max(0, h - done[1])), e: easy, unread: news, did: done[0] + done[1] + done[2] };
+  }
+  // When a card comes back, said before you let go: Hard is tomorrow; Easy waits a week, then longer each time.
+  function qBack(k, act) { if (act === "hard") return "tomorrow"; const r = (((state.quotes || {}).reads) || {})[k];
+    return "in " + Q_GAPS[!r || r[3] ? 0 : r[1] <= qNow() ? Math.min(4, r[2] + 1) : r[2]][0]; }
+  // One card, opened: the words large, where they're from, your own thought.
   function qReader() {
+    if (state.qEdit) return `<div class="sheetbg"></div><div class="stdsheet qedit" role="dialog" aria-label="Edit insight">${noteFields("qe", state.qEdit)}</div>`;   // over whatever you were reading
     const R = state.qRd; if (!R) return "";
-    const all = familyInsights(), q = all.find((x) => x.k === R.keys[R.i]);
-    if (!q) return "";
-    const Q = state.quotes || {}, sv = new Set(Q.saved || []).has(q.k), who = qWho(q), cat = qCat(q), url = safeUrl(q.u), src = qSrcLine(q);
-    return `<div class="sheetbg" id="qrdBg"></div><div class="qrd" role="dialog" aria-label="Insight">
-      <header class="qrdh"><span>${num(R.i + 1)} of ${num(R.keys.length)}</span><span class="qrdi">
+    const q = familyInsights().find((x) => x.k === R.keys[R.i]); if (!q) return "";
+    const who = qWho(q), url = safeUrl(q.u), T = topicOf(q.tp), tag = tagList(q.p)[0], rate = R.day;
+    return `<div class="sheetbg" id="qrdBg"></div><div class="qrd qrd5" role="dialog" aria-label="Insight">
+      <header class="qrdh"><button type="button" class="camb" id="qrdX" aria-label="Close">\u2715</button>${rate ? `<span class="qrdn">${num(R.keys.length - R.i)} left</span>` : ""}<span class="qrdi">
+        <button type="button" class="camb" id="qrdSend" aria-label="Send to someone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 20 4l-6.5 16-2.6-6.6z"/><path d="M10.9 13.4 20 4"/></svg></button>
         <button type="button" class="camb" id="qrdCopy" aria-label="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
-        <button type="button" class="camb${sv ? " on" : ""}" data-qsave="${q.k}" aria-pressed="${sv}" aria-label="${sv ? "Saved" : "Save"}">${sv ? "\u2605" : "\u2606"}</button>
-        <button type="button" class="camb" id="qrdX" aria-label="Close">\u2715</button></span></header>
+        ${qBookmark(q.k, "camb")}</span></header>
       <div class="qrdb" id="qrdCard" data-qk="${q.k}">
-        <p class="qwhoz big"><i class="qav" aria-hidden="true">${esc(qInit(who))}</i><b>${esc(who || "Unknown")}</b>${cat ? `<em>${esc(cat)}</em>` : ""}</p>
-        <p class="qt qserif qrdt">${esc(String(q.t || "").trim())}</p>
+        ${q.w ? `<button type="button" class="qname big" data-qsg="doer|${esc(q.w)}|${esc(q.w)}">${esc(q.w)}</button>` : `<button type="button" class="qname big" data-qsg="by|${q.pid}|${esc(who)}">${esc(who || "Unknown")}</button>`}
+        <p class="qt qserif qrdt">\u201c${esc(qBare(q.t))}\u201d</p>
+        ${q.s ? `<p class="qrds"><button type="button" class="qsrc5" data-qsg="book|${esc(q.s)}|${esc(q.s)}">${esc(q.s)}</button>${q.f ? `<small>${esc(q.f)}</small>` : ""}</p>` : ""}
         ${q.m ? `<p class="qrdm">${esc(q.m)}</p>` : ""}
-        ${src || url ? `<p class="qsrcl">${esc(src)}${url ? `${src ? " \u00b7 " : ""}<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Open source \u2197</a>` : ""}</p>` : ""}
-        <p class="qrdby">${[q.w ? (q.own ? "Added by you" : "Added by " + esc(firstName({ name: q.a || "" }))) : "", q.own ? `<button type="button" class="linkbtn" data-qedit="${q.id}">Edit</button>` : "", `<button type="button" class="linkbtn qarch" data-qhide="${q.id}">Archive</button>`].filter(Boolean).join(" \u00b7 ")}</p>
-        <p class="nday">Notes</p>${qThread(q)}
+        ${qThread(q)}
+        <p class="qrdby">${[T ? `<button type="button" class="linkbtn" data-qsg="topic|${T.id}|${esc(T.name)}">${esc(T.name)}</button>` : tag ? `<button type="button" class="linkbtn" data-qsg="tag|${esc(tag)}|${esc(tag)}">${esc(tag)}</button>` : "", url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Open source \u2197</a>` : "", q.w && !q.own ? "Added by " + esc(firstName({ name: q.a || "" })) : "", q.own ? `<button type="button" class="linkbtn" data-qedit="${q.id}">Edit</button>` : "", `<button type="button" class="linkbtn qarch" data-qhide="${q.id}">Archive</button>`].filter(Boolean).join(" \u00b7 ")}</p>
       </div>
-      <footer class="qrdf"><button type="button" class="btn-quiet" id="qrdPrev" ${R.i ? "" : "disabled"}>\u2190 Previous</button>
-        <span class="qrdr"><button type="button" class="linkbtn qhard" data-qread="${q.k}|hard">Hard</button><button type="button" class="linkbtn qeasy" data-qread="${q.k}|easy">Easy</button></span>
-        <button type="button" class="btn-quiet" id="qrdNext" ${R.i < R.keys.length - 1 ? "" : "disabled"}>Next \u2192</button></footer></div>`;
+      <footer class="qrdf">${rate ? `<button type="button" class="qrate hard" data-qread="${q.k}|hard"><small>${qBack(q.k, "hard")}</small>Hard</button><button type="button" class="qrate easy" data-qread="${q.k}|easy"><small>${qBack(q.k, "easy")}</small>Easy</button>`
+        : R.keys.length < 2 ? "" : `<button type="button" class="btn-quiet" id="qrdPrev" ${R.i ? "" : "disabled"}>\u2190 Previous</button><span class="qrdn">${num(R.i + 1)} of ${num(R.keys.length)}</span><button type="button" class="btn-quiet" id="qrdNext" ${R.i < R.keys.length - 1 ? "" : "disabled"}>Next \u2192</button>`}</footer></div>`;
   }
-  // V13.7. Add on: under an open note, everyone's short replies, oldest first, and a box to add yours.
+  // Your thought under a card: yours alone, until you share it.
   function qThread(q) {
     const R0 = q.r || [];
-    return `<div class="qthread">${R0.map((r) => `<p class="qrep"><b>${r.mine ? "You" : esc(firstName({ name: r.by || "" }))}</b> ${esc(r.t)} <small>${chatAgo(r.at)}</small>${r.mine ? ` <button type="button" class="qrx" data-qrdel="${r.id}" aria-label="Delete your add-on">\u00d7</button>` : ""}</p>`).join("")}
-      <div class="qradd"><input class="field" id="qr_${q.id}" maxlength="1000" autocomplete="off" enterkeyhint="send" placeholder="${R0.length ? "Add on\u2026" : "Add on to this\u2026"}" aria-label="Add on to this note"><button type="button" class="qrsend" data-qrsend="${q.id}" aria-label="Send">\u2191</button></div></div>`;
+    return `<div class="qthread">${R0.map((r) => `<p class="qrep"><b>${r.mine ? "You" : esc(firstName({ name: r.by || "" }))}</b> ${esc(r.t)}<small>${chatAgo(r.at)}${r.mine ? ` \u00b7 ${r.priv ? "Only you" : "Shared"} \u00b7 <button type="button" class="linkbtn" data-qrpriv="${r.id}|${r.priv ? 0 : 1}">${r.priv ? "Share with the tribe" : "Make private"}</button> \u00b7 <button type="button" class="linkbtn" data-qrdel="${r.id}">Delete</button>` : ""}</small></p>`).join("")}
+      <div class="qradd"><input class="field" id="qr_${q.id}" maxlength="1000" autocomplete="off" enterkeyhint="send" placeholder="Your thought, only for you" aria-label="Your thought, only for you"><button type="button" class="qrsend" data-qrsend="${q.id}" aria-label="Save">\u2191</button></div></div>`;
   }
   // V13.4. \u{1F5D1} in the tag row: what was deleted (yours) or removed for you, in the feed.
   function trashCard(x) {
@@ -12044,121 +12299,66 @@ button.fdcen { border:none; background:none; padding:0; color:inherit; font:inhe
       <span class="qmeta">${x.hidden ? "Archived" : `Deleted \u00b7 ${(() => { const d = Math.max(0, 30 - Math.floor((Date.now() - Date.parse(x.at || 0)) / 864e5)); return d <= 1 ? "goes for good tomorrow" : `goes for good in ${d} days`; })()}`}</span></div>
       <div class="qfbar">${x.hidden ? `<button type="button" class="linkbtn" data-ntr="${x.id}|show">Restore</button><button type="button" class="linkbtn gdel" data-ntr="${x.id}|forget">Clear</button>` : `<button type="button" class="linkbtn" data-ntr="${x.id}|restore">Restore</button><button type="button" class="linkbtn gdel" data-ntr="${x.id}|purge">Delete forever</button>`}</div></article>`;
   }
-  // V13.3. Insights is a daily reading feed: what the family (and your Doers
-  // favorites) teach, newest first. Filter by who wrote it, or by tag, then
-  // topic. \u2606 saves one to Evidence, where review lives. + adds one.
+  // V15.5. Insights, calm: today's cards and one line that counts them down. Search holds the people, topics and
+  // sources; the title holds Saved, Studies and Archived. Nothing else sits above the first card.
+  const qMatch = (q, X) => X.kind === "doer" ? (q.w || "") === X.v : X.kind === "by" ? q.pid === X.v : X.kind === "topic" ? String(q.tp) === String(X.v) : X.kind === "tag" ? tagHas(q.p, X.v) : (q.s || "") === X.v;
+  const qBy = (all, f) => [...all.reduce((m0, q) => { const k = f(q); return k ? m0.set(k, (m0.get(k) || 0) + 1) : m0; }, new Map())].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])));
+  function qSearchView(all) {
+    const raw = String(state.qQ || ""), qq = raw.trim(), seg = state.qSeg2 || "doer", topics = ((state.quotes || {}).topics) || [];
+    const row = (kind, v, label, n, sub) => `<button type="button" class="qsrow5" data-qsg="${kind}|${esc(String(v))}|${esc(label)}"><b>${esc(label)}</b>${sub ? `<small>${sub}</small>` : ""}<em>${num(n)}</em></button>`;
+    const doers = qBy(all, (q) => q.w).map(([w, n]) => ["doer", w, w, n]), fam = qBy(all.filter((q) => !q.w), (q) => q.pid).map(([p, n]) => ["by", p, p === state.meId ? "You" : firstName((state.people || []).find((x) => x.id === p) || { name: (all.find((q) => q.pid === p && q.a) || {}).a || "" }), n]);
+    const tps = qBy(all, (q) => q.tp ? String(q.tp) : "").map(([id, n]) => ["topic", id, (topics.find((t) => String(t.id) === id) || {}).name || "", n]).filter((x) => x[2]), tags = FAM_TAGS.map((t) => ["tag", t, t, all.filter((q) => tagHas(q.p, t)).length]).filter((x) => x[3]);
+    const src = qBy(all, (q) => q.s).map(([s, n]) => ["book", s, s, n]);
+    let body;
+    if (qq) { const toks = searchToks(qq), rs = searchNorm(raw).split(" ").filter(Boolean), lastW = rs[rs.length - 1];
+      if (lastW && !/\s$/.test(raw) && toks.length && toks[toks.length - 1] === searchStem(lastW)) toks[toks.length - 1] = { t: lastW, st: toks[toks.length - 1], pre: true };
+      const nq = searchNorm(qq), hit = (x) => { const n0 = searchNorm(x[2]); return n0 && (n0.startsWith(nq) || n0.includes(" " + nq)); };
+      const sugg = doers.concat(fam).filter(hit).slice(0, 3).concat(tps.concat(tags).filter(hit).slice(0, 2), src.filter(hit).slice(0, 2)), nm = { doer: "Person", by: "Your tribe", topic: "Topic", tag: "Topic", book: "Source" };
+      const xs = toks.length ? all.map((q) => [q, searchScore(q, toks)]).filter((x) => x[1] > 0).sort((a, b) => b[1] - a[1] || Date.parse(b[0].at || 0) - Date.parse(a[0].at || 0)).map((x) => x[0]) : [];
+      qOrder = xs.map((q) => q.k); const lim = state.qLim || 15;
+      body = `${sugg.length ? `<div class="qsl5">${sugg.map((x) => row(x[0], x[1], x[2], x[3], nm[x[0]])).join("")}</div>` : ""}<div class="qlist">${xs.slice(0, lim).map(insightCard).join("")}</div>${xs.length > lim ? `<div class="qmoresent" id="qSent" aria-hidden="true"></div>` : !xs.length && !sugg.length ? `<div class="cfempty"><p>Nothing matches \u201c${esc(qq)}\u201d.</p></div>` : ""}`; }
+    else { const L = seg === "doer" ? doers : seg === "topic" ? tags.concat(tps) : src;
+      body = `<div class="qseg5" role="tablist" aria-label="Browse by">${[["doer", "People"], ["topic", "Topics"], ["book", "Sources"]].map(([k, t]) => `<button type="button" role="tab" data-qseg5="${k}" aria-selected="${seg === k}">${t}</button>`).join("")}</div>
+        <div class="qsl5">${L.map((x) => row(x[0], x[1], x[2], x[3])).join("") || `<p class="nnone">None yet.</p>`}</div>${seg === "doer" && fam.length ? `<p class="nday">Your tribe</p><div class="qsl5">${fam.map((x) => row(x[0], x[1], x[2], x[3])).join("")}</div>` : ""}`; }
+    return `<div class="qsh5"><div class="qsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input class="field" id="qSearch" type="search" maxlength="80" autocomplete="off" enterkeyhint="search" placeholder="Search insights" value="${esc(raw)}" aria-label="Search insights"></div><button type="button" class="linkbtn" id="qSrX">Cancel</button></div>${body}${qReader()}`;
+  }
   function familyView() {
     const Q = state.quotes; if (!Q || (!Q.list && !Q.err)) { if (!(Q && Q.busy)) setTimeout(() => loadQuotes(), 0); }
-    const who = state.qWho || "", all = familyInsights(), topics = (Q && Q.topics) || [], sel = qTagSel();
-    let xs = all;
-    { const tps = [...sel].filter((t) => t.startsWith("t:")), tgs = [...sel].filter((t) => !t.startsWith("t:"));
-      if (tps.length) xs = xs.filter((q) => tps.includes("t:" + q.tp)); else if (tgs.length) xs = xs.filter((q) => tgs.some((t) => tagHas(q.p, t))); }
-    if (who) xs = xs.filter((q) => q.pid === who);
-    // V13.6. Search: every word you type must appear somewhere in the note (its words,
-    // the Doer, source, more notes, topic or tag).
-    // V13.7. Forgiving of case, accents, curly quotes and plurals; every word must match;
-    // best match first (the Doer, the source, then how often the words appear).
-    // V14.2. A suggestion tapped under the search bar filters exactly: a Doer, a topic or a book.
-    const QX = state.qExact; if (QX) xs = xs.filter((q) => QX.kind === "doer" ? (q.w || "") === QX.v : QX.kind === "topic" ? String(q.tp) === String(QX.v) : (q.s || "") === QX.v);
-    const qq = String(state.qQ || "").trim(), toks = searchToks(qq);
-    // As you type, the word you're still typing matches as a beginning (nav \u2192 Naval).
-    { const raw = searchNorm(state.qQ || "").split(" ").filter(Boolean), lastW = raw[raw.length - 1];
-      if (lastW && !/\s$/.test(state.qQ || "") && toks.length && toks[toks.length - 1] === searchStem(lastW)) toks[toks.length - 1] = { t: lastW, st: toks[toks.length - 1], pre: true }; }
-    let qMiss = false;
-    if (toks.length) { const scored = xs.map((q) => [q, searchScore(q, toks)]).filter(([, sc]) => sc > 0);
-      qMiss = !scored.length; xs = scored.sort((a, b) => b[1] - a[1] || Date.parse(b[0].at || 0) - Date.parse(a[0].at || 0)).map(([q]) => q); }
-    const QF = ["saved", "trash", "studies", "review"].includes(state.qFilter) ? state.qFilter : "";
-    if (QF === "studies") xs = [];   // V14.4: Studies is its own folder
-    if (QF === "saved") { const sv = new Set((Q && Q.saved) || []); xs = xs.filter((q) => sv.has(q.k)); }
-    // V13.5. People on top, You always first: tap You to see only your notes, and how many.
-    const writers = [{ pid: state.meId, a: (me() || {}).name || "You" }].concat([...new Map(all.filter((q) => q.pid && q.pid !== state.meId).map((q) => [q.pid, q])).values()]);
-    const mineAll = all.filter((q) => q.pid === state.meId), wk = Date.now() - 7 * 864e5, mineWk = mineAll.filter((q) => Date.parse(q.at || 0) > wk).length;
-    // V14.3. A pass through what you're looking at (all, a tag, a topic, a Doer, a person):
-    // unread first (the last 14 days' newest on top, then a mix). Swipe right = read.
-    // Once every note here is read, the ones due come back for review, oldest-read first
-    // (1 week, then 1, 3, 6 months). Search and ★ always show everything.
-    const RD = (Q && Q.reads) || {}, nowS = (Date.now() + ((Q && Q.skew) || 0)) / 1000, cut = Date.now() - 14 * 864e5;
-    // V14.5. Swipe right = Easy, left = Hard. Review holds what's due: Hard first, then oldest-read,
-    // grouped by topic (a note without one goes under its tag), one group at a time if you like.
     const C0 = state.camp; if (!C0 || !C0.library) { if (!(C0 && C0.busy)) setTimeout(() => loadCampfire(), 0); }
-    const studL = ((C0 && C0.library) || []).filter((x) => (x.kind || "study") === "study");
-    const studUnread = studL.filter((x) => !RD["l" + x.id]).sort((a, b) => Number(b.id) - Number(a.id));
-    const studDue = studL.filter((x) => RD["l" + x.id] && RD["l" + x.id][1] <= nowS).sort((a, b) => (RD["l" + b.id][3] || 0) - (RD["l" + a.id][3] || 0) || RD["l" + a.id][0] - RD["l" + b.id][0]);
-    const dueAll = all.filter((q) => RD[q.k] && RD[q.k][1] <= nowS).sort((a, b) => (RD[b.k][3] || 0) - (RD[a.k][3] || 0) || RD[a.k][0] - RD[b.k][0]);
-    const revKey = (q) => { const T0 = topicOf(q.tp); return T0 ? "t:" + T0.id : "f:" + (tagList(q.p)[0] || "Other"); };
-    const revName = (g) => g.startsWith("t:") ? ((topicOf(g.slice(2)) || {}).name || "Topic") : g.slice(2);
-    const revGroups = [...dueAll.reduce((m0, q) => m0.set(revKey(q), (m0.get(revKey(q)) || 0) + 1), new Map())].sort((a, b) => b[1] - a[1] || revName(a[0]).localeCompare(revName(b[0])));
-    if (QF === "review") { const g0 = state.qRevG && revGroups.some(([g]) => g === state.qRevG) ? state.qRevG : ""; xs = state.qRevG === "s:" ? [] : g0 ? dueAll.filter((q) => revKey(q) === g0) : dueAll; }
-    const browse = !toks.length && !QF, unread = xs.filter((q) => !RD[q.k]), readN = xs.length - unread.length;
-    const fresh = unread.filter((q) => Date.parse(q.at || 0) > cut).sort((a, b) => Date.parse(b.at || 0) - Date.parse(a.at || 0));
-    let seq = !browse ? xs : fresh.concat(seedShuffle(unread.filter((q) => !fresh.includes(q)), qSeed()));
-    if (state.qShufN && !toks.length && QF !== "trash") seq = seedShuffle(seq, qSeed() + state.qShufN * 7919);   // V15.2: Shuffle
-    qOrder = seq.map((q) => q.k);
-    const progress = true ? "" : `<p class="qprog" aria-live="polite"><b>${num(readN)}</b> of ${num(xs.length)} read</p>`;
-    const revHead = QF !== "review" ? "" : `<div class="qrevg" role="group" aria-label="Review by topic"><button type="button" class="qc" data-qrevg="" aria-pressed="${!state.qRevG || (state.qRevG !== "s:" && !revGroups.some(([g]) => g === state.qRevG))}">All <small>${num(dueAll.length + studDue.length)}</small></button>${studDue.length ? `<button type="button" class="qc" data-qrevg="s:" aria-pressed="${state.qRevG === "s:"}">Studies <small>${num(studDue.length)}</small></button>` : ""}${revGroups.map(([g, n0]) => `<button type="button" class="qc" data-qrevg="${esc(g)}" aria-pressed="${state.qRevG === g}">${esc(revName(g))} <small>${num(n0)}</small></button>`).join("")}</div>`;
-    const TR = (Q && Q.trash) || [];
-    const lim = state.qLim || 15, all2 = QF === "trash" ? TR.map(trashCard) : seq.map(insightCard);
-    const out = all2.slice(0, lim), more = all2.length > lim;
-    const owner = !!(Q && Q.owner) || !!(me() && me().owner), TS = state.tpEdit, selTp = [...sel].filter((t) => t.startsWith("t:"));
-    const tagChip = (v, label) => `<button type="button" class="qc${v.startsWith("t:") ? " qtp" : ""}" ${v.startsWith("t:") ? `data-qtp="${v.slice(2)}"` : `data-qf="${esc(v)}"`} aria-pressed="${sel.has(v)}">${esc(label)}</button>`;
-    const endBlock = more ? `<div class="qmoresent" id="qSent" aria-hidden="true"></div>`
-      : QF === "trash" ? (TR.length ? `<div class="qend"><p>Archived notes stay here. Deleted ones go after 30 days.</p></div>` : `<div class="cfempty"><p>Nothing archived or deleted.</p></div>`)
-      : QF === "studies" ? (studUnread.length ? "" : `<div class="qend qdone"><p>\u2713 You've read all ${num(studL.length)} studies. They come back in Review.</p></div>`)
-      : QF === "review" ? `${!xs.length && !studDue.length ? `<div class="cfempty"><p>Nothing to review. Swipe notes in Insights and they come back here.</p></div>` : ""}${TR.length ? `<p class="qarchl"><button type="button" class="linkbtn" data-qf="trash">Archived (${num(TR.length)})</button></p>` : ""}`
-      : QF === "saved" && !xs.length ? `<div class="cfempty"><p>\u2606 an insight to save it.</p></div>`
-      : !xs.length && (qq || state.qExact) ? ""
-      : !xs.length ? `<div class="cfempty"><p>Nothing yet. Tap + to add the first thing you learned.</p></div>`
-      : browse && !seq.length ? `<div class="qend qdone"><p>\u2713 You've read all ${num(xs.length)}.</p>${dueAll.length ? `<button type="button" class="linkbtn" data-qf="review">Review ${num(dueAll.length)} \u203a</button>` : ""}</div>`
-      : `<div class="qend"><p>\u2713 That's all of them.</p></div>`;
-    // V14.1. Learning lives behind \u2605: Recall (when cards are due) and today's study, then your saved notes.
-    // V14.2. \u2605 is just what you saved: quotes and studies. (Recall is gone.)
-    const studyCard = (T, lead) => { const [tn, ti, th] = cfTopic(T.topic);   // V14.4: tinted by its category
-      return `<article class="qcard sp qfam qclean qstudy qtint${lead ? " lead" : ""}" style="--tc:${th}" data-qk="l${T.id}"><button type="button" class="qbody" data-lesson="${T.id}"><span class="qslab">${lead ? "Today's study \u00b7 " : ""}${esc(catName(tn))}</span><b class="qsrc"><span aria-hidden="true">${ti}</span> ${esc(T.hook || T.title)}</b>${T.who ? `<span class="qt">${esc(T.who)}</span>` : ""}</button>
-        <button type="button" class="qstar${T.saved ? " on" : ""}" data-lskeep="${T.id}" aria-pressed="${!!T.saved}" aria-label="${T.saved ? "Saved: tap to unsave" : "Save this study"}">${T.saved ? "\u2605" : "\u2606"}</button></article>`; };
-    // V14.7. Studies: swiped like any card. Unread first (newest on top); a read study comes back in Review.
-    // V15.1. Studies by category: a tinted header each, its unread studies under it.
-    const studAll = QF !== "studies" ? "" : [...studUnread.reduce((m0, x) => { const c0 = cfTopic(x.topic)[0]; return m0.set(c0, (m0.get(c0) || []).concat([x])); }, new Map())]
-      .map(([c0, xs0]) => `<p class="qlibcat qstcat" style="--tc:${cfTopic(c0)[2]}">${esc(catName(c0))} <small>${xs0.length}</small></p>${xs0.map((x) => studyCard(x, false)).join("")}`).join("");
-    const revG0 = QF === "review" && state.qRevG && (state.qRevG === "s:" || revGroups.some(([g]) => g === state.qRevG)) ? state.qRevG : "";
-    const studRev = QF === "review" && studDue.length && (!revG0 || revG0 === "s:") ? `${revG0 ? "" : `<p class="qlibcat qrevst">Studies <small>${studDue.length}</small></p>`}${studDue.map((x) => studyCard(x, false)).join("")}` : "";
-    const starTop = QF === "saved" ? ((C0 && C0.library) || []).filter((x) => x.saved && (x.kind || "study") === "study").map((x) => studyCard(x, false)).join("") : "";
-    const studyLead = false ? studyCard(Object.assign({}, ((C0.library || []).find((x) => String(x.id) === String(C0.today.id)) || {}), C0.today), true) : "";
-    // Suggestions while you type: Doers, topics and books whose names match.
-    const sugg = qq && !QX ? (() => { const nq = searchNorm(qq), hit = (name) => { const n0 = searchNorm(name); return n0 && (n0.startsWith(nq) || n0.includes(" " + nq)); }, out = [];
-      const cnt = (f) => all.filter(f).length;
-      [...new Set(all.map((q) => q.w).filter(Boolean))].filter(hit).slice(0, 3).forEach((w) => out.push(["doer", w, w, cnt((q) => q.w === w)]));
-      (topics || []).filter((t) => hit(t.name)).slice(0, 2).forEach((t) => out.push(["topic", t.id, t.name, cnt((q) => String(q.tp) === String(t.id))]));
-      [...new Set(all.map((q) => q.s).filter(Boolean))].filter(hit).slice(0, 2).forEach((b) => out.push(["book", b, b, cnt((q) => q.s === b)]));
-      return out.filter((x) => x[3] > 0).slice(0, 5); })() : [];
-    const search = `<div class="qsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>${QX ? `<button type="button" class="qxchip" id="qExactX" aria-label="Clear ${esc(QX.label)}">${esc(QX.label)} <i aria-hidden="true">\u2715</i></button>` : `<input class="field" id="qSearch" type="search" maxlength="80" autocomplete="off" enterkeyhint="search" placeholder="Search insights" value="${esc(state.qQ || "")}" aria-label="Search notes">${qq ? `<button type="button" class="qsx" id="qSearchX" aria-label="Clear search">\u2715</button>` : `<button type="button" class="qsx qfiltb${sel.size ? " on" : ""}" id="qFiltOpen" aria-label="Filter by tag${sel.size ? ", on" : ""}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg></button>`}`}</div>
-      ${sugg.length ? `<div class="qsugg" role="listbox" aria-label="Suggestions">${sugg.map(([kind, v, label, n]) => `<button type="button" class="qsg" data-qsg="${kind}|${esc(String(v))}|${esc(label)}"><small>${kind === "doer" ? "Doer" : kind === "topic" ? "Topic" : "Book"}</small><b>${esc(label)}</b><em>${n}</em></button>`).join("")}</div>` : ""}${QX ? `<p class="qmine">${xs.length} note${xs.length === 1 ? "" : "s"}</p>` : qq ? `<p class="qmine">${qMiss ? "No note has all those words. Try fewer." : `${xs.length} note${xs.length === 1 ? "" : "s"}, best match first`}</p>` : ""}`;
-    // V14.6. Insights \u203a opens the Library: every study, who wrote what, and what you archived.
-    const whoChip = who ? (() => { const w0 = writers.find((q) => q.pid === who); return w0 ? `<button type="button" class="qxchip qwhochip" data-qwho="${who}" aria-label="Clear ${esc(w0.a)}">${who === state.meId ? "You" : esc(firstName({ name: w0.a }))} <i aria-hidden="true">\u2715</i></button>` : ""; })() : "";
-    const lib = !state.qLib ? "" : (() => {   // V14.7: writers and what you archived; studies have their own icon
-      return `<div class="qlib" role="dialog" aria-label="Library"><header class="nshead qlibh"><span></span><b>Library</b><button type="button" class="linkbtn" id="qLibX">Done</button></header>
-        <div class="qlibb"><p class="nday">Writers</p><div class="qwho" role="group" aria-label="Whose insights">${writers.map((q) => { const x = (state.people || []).find((y) => y.id === q.pid) || {};
-          return `<button type="button" class="qwp${who === q.pid ? " on" : ""}" data-qwho="${q.pid}" aria-pressed="${who === q.pid}">${avHTML(q.pid, q.a, x.hue, "fsm")}${q.pid === state.meId ? "You" : esc(firstName({ name: q.a }))}</button>`; }).join("")}</div>
-          <p class="qmine">${mineAll.length} note${mineAll.length === 1 ? "" : "s"} by you \u00b7 ${mineWk} this week</p>
-          <p class="nday">Archived</p><button type="button" class="prjrow" data-qf="trash"><span><b>Archived</b><small>${num(TR.length)} note${TR.length === 1 ? "" : "s"}</small></span><em aria-hidden="true">\u203a</em></button>
-</div></div>`; })();
-    // V14.7. Three line icons beside the search: Studies, Review (with what's due), Saved. The one you're in is filled and underlined.
-    const dueN = dueAll.length + studDue.length;
-    const icons = `<div class="qicons2" role="group" aria-label="Shuffle, studies, review and saved">
-      <button type="button" class="qsym2" id="qShuf" aria-label="Shuffle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3.5c2 0 3 1 4.2 3l1.6 3c1.2 2 2.2 3 4.2 3H20M4 17h3.5c1.4 0 2.3-.5 3.1-1.4M14.4 8.4c.8-.9 1.7-1.4 3.1-1.4H20M17.5 4.5 20 7l-2.5 2.5M17.5 14.5 20 17l-2.5 2.5"/></svg></button>
-      <button type="button" class="qsym2" data-qf="studies" aria-pressed="${QF === "studies"}" aria-label="Studies${studUnread.length ? `, ${studUnread.length} new` : ""}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="qfill" d="M12 6.5C10.2 5 7.6 4.4 4 4.6v13c3.6-.2 6.2.4 8 1.9 1.8-1.5 4.4-2.1 8-1.9v-13c-3.6-.2-6.2.4-8 1.9z"/><path d="M12 6.5v13"/></svg></button>
-      <button type="button" class="qsym2" data-qf="review" aria-pressed="${QF === "review"}" aria-label="Review${dueN ? `, ${dueN} due` : ""}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="qfill" x="5" y="3.5" width="14" height="17" rx="2.4"/><path d="M9 10.2a3.2 3.2 0 1 1 1.1 2.4M9 13.6v-3h3"/></svg>${dueN ? `<i class="qbadge">${dueN > 99 ? "99+" : dueN}</i>` : ""}</button>
-      <button type="button" class="qsym2" data-qf="saved" aria-pressed="${QF === "saved"}" aria-label="Saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="qfill" d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.6L12 16.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></svg></button></div>`;
-    return `<div class="qsrow">${search}${icons}</div>${whoChip ? `<div class="qwhorow">${whoChip}</div>` : ""}
-      ${sel.size ? `<div class="qwhorow">${[...sel].map((v) => `<button type="button" class="qxchip" ${v.startsWith("t:") ? `data-qtp="${v.slice(2)}"` : `data-qf="${esc(v)}"`}>${esc(v.startsWith("t:") ? ((topicOf(v.slice(2)) || {}).name || "Topic") : v)} <i aria-hidden="true">\u2715</i></button>`).join("")}</div>` : ""}
-      ${state.qFilt ? `<div class="sheetbg" id="qFiltBg"></div><div class="stdsheet qfilt" role="dialog" aria-label="Filter"><header class="fdsh"><b>Filter</b><button type="button" class="stx" id="qFiltX" aria-label="Close">\u2715</button></header>
-        <div class="qchips qtop qtagrow" role="group" aria-label="Tags">${FAM_TAGS.map((f) => tagChip(f, f)).join("")}</div>
-        ${(() => { const T = topics.filter((t) => sel.has(t.f)); return T.length ? `<p class="nday">Topics</p><div class="qchips qtprow" role="group" aria-label="Topics">${T.map((t) => tagChip("t:" + t.id, t.name)).join("")}</div>` : ""; })()}
-        <div class="stdbtns"><button type="button" class="btn" id="qFiltDone">Done</button></div></div>` : ""}
-      ${false ? (TS && "t:" + TS.id === selTp[0] ? `<div class="qtpedit"><input class="field" id="tpName" maxlength="30" value="${esc(TS.name)}" aria-label="Topic name"><button type="button" class="linkbtn" id="tpSave">Save</button><button type="button" class="linkbtn gdel" id="tpDel">Delete</button><button type="button" class="linkbtn" id="tpX">Cancel</button></div>`
-        : `<p class="qtpown"><button type="button" class="linkbtn" id="tpEd">Rename or delete this topic</button></p>`) : ""}
-      ${QF === "trash" ? `<p class="qarchh"><button type="button" class="linkbtn" data-qf="trash">\u2039 Archived</button></p>` : ""}${revHead}${progress}<div class="qlist">${studAll}${starTop}${studyLead}${out.join("")}${studRev}</div>
-      ${endBlock}
-      <button type="button" class="qfab" id="qFab" aria-label="Add an insight">+</button>${lib}${qReader()}`;
+    if (!Q || !Q.list) return Q && Q.err ? `<div class="cfempty"><p>Couldn't load Insights. Pull down to try again.</p></div>` : `<p class="hint">Loading\u2026</p>`;
+    if (state.qWho) { const p = (state.people || []).find((x) => x.id === state.qWho); state.qExact = { kind: "by", v: state.qWho, label: state.qWho === state.meId ? "You" : firstName(p || { name: "" }) }; state.qWho = ""; }
+    state.qDayKeys = null; const all = familyInsights(), RD = Q.reads || {}, TR = Q.trash || [], X = state.qExact, QF = ["saved", "trash", "studies"].includes(state.qFilter) ? state.qFilter : "", lim = state.qLim || 15;
+    if (state.qSr) return qSearchView(all);
+    const stud = ((C0 && C0.library) || []).filter((x) => (x.kind || "study") === "study"), sRead = (x) => x.read || RD["l" + x.id], studNew = stud.filter((x) => !sRead(x)).sort((a, b) => Number(b.id) - Number(a.id)), studOld = stud.filter(sRead).sort((a, b) => (RD["l" + b.id] || [0])[0] - (RD["l" + a.id] || [0])[0] || Number(b.id) - Number(a.id));
+    const studyCard = (T) => { const [tn, ti, th] = cfTopic(T.topic);
+      return `<article class="qcard sp qfam qclean qstudy qtint" style="--tc:${th}" data-qk="l${T.id}"><button type="button" class="qbody" data-lesson="${T.id}"><span class="qslab">${esc(catName(tn))}</span><b class="qsrc"><span aria-hidden="true">${ti}</span> ${esc(T.hook || T.title)}</b>${T.who ? `<span class="qt">${esc(T.who)}</span>` : ""}</button>
+        <button type="button" class="qbm${T.saved ? " on" : ""}" data-lskeep="${T.id}" aria-pressed="${!!T.saved}" aria-label="${T.saved ? "Saved: tap to unsave" : "Save this study"}">${Q_BM}</button></article>`; };
+    const bar = (label, n, id) => `<div class="qbar5"><b>${esc(label)}</b><small>${n}</small><button type="button" class="stx" ${id} aria-label="Back to today">\u2715</button></div>`;
+    const cards = (xs, day) => { qOrder = xs.map((q) => q.k); return `<div class="qlist${day ? " day" : ""}">${xs.slice(0, lim).map(insightCard).join("")}</div>${xs.length > lim ? `<div class="qmoresent" id="qSent" aria-hidden="true"></div>` : ""}`; };
+    let main = "";
+    if (QF === "studies") main = bar("Studies", `${num(studNew.length)} new`, `data-qf="studies"`)
+      + `<div class="qlist">${[...studNew.reduce((m0, x) => { const c0 = cfTopic(x.topic)[0]; return m0.set(c0, (m0.get(c0) || []).concat([x])); }, new Map())].map(([c0, xs]) => `<p class="qlibcat qstcat" style="--tc:${cfTopic(c0)[2]}">${esc(catName(c0))} <small>${xs.length}</small></p>${xs.map(studyCard).join("")}`).join("")}
+        ${studOld.length ? `<p class="qlibcat qstread">Read <small>${studOld.length}</small></p>${studOld.slice(0, lim).map(studyCard).join("")}` : ""}</div>${studOld.length > lim ? `<div class="qmoresent" id="qSent" aria-hidden="true"></div>` : ""}`;
+    else if (QF === "trash") main = bar("Archived", num(TR.length), `data-qf="trash"`) + (TR.length ? `<div class="qlist">${TR.slice(0, lim).map(trashCard).join("")}</div><div class="qend"><p>Archived notes stay here. Deleted ones go after 30 days.</p></div>` : `<div class="cfempty"><p>Nothing archived or deleted.</p></div>`);
+    else if (QF === "saved") { const by = new Map(all.map((q) => [q.k, q])), sv = (Q.saved || []).map((k) => by.get(k)).filter(Boolean), st = stud.filter((x) => x.saved);
+      main = bar("Saved", num(sv.length + st.length), `data-qf="saved"`) + (sv.length || st.length ? cards(sv) + (st.length ? `<p class="nday">Studies</p><div class="qlist">${st.map(studyCard).join("")}</div>` : "") : `<div class="cfempty"><p>Tap the bookmark on a card to keep it here.</p></div>`); }
+    else if (X) { const xs = all.filter((q) => qMatch(q, X)); main = bar(X.label, `${num(xs.length)} insight${xs.length === 1 ? "" : "s"}`, `id="qExactX"`) + cards(xs); }
+    else {
+      const P = qPiles(all), cur = P.n.length ? "n" : P.h.length ? "h" : P.e.length ? "e" : "", keep = state.qKeepDay === todayISO() && !cur;
+      const c = (k, n, t) => `<span class="q${k}${cur === k ? " on" : ""}"><b>${num(n)}</b> ${t}</span>`;
+      const count = `<p class="qcount5" aria-live="polite">${!cur ? "" : c("n", P.n.length, "new")}${!cur ? "" : `<i>+</i>${c("h", P.h.length, "hard")}<i>+</i>${c("e", P.e.length, "easy")}`}<em>${num(P.unread.length)} unread</em></p>`;
+      const xs = cur ? P[cur] : keep ? P.unread : []; state.qDayKeys = cur ? P.n.concat(P.h, P.e).map((q) => q.k) : xs.map((q) => q.k);
+      main = !all.length ? `<div class="cfempty"><p>Nothing yet. Tap + to add the first thing you learned.</p></div>`
+        : count + (xs.length ? cards(xs, true) : `<div class="qdone5"><p><b>\u2713 ${P.did ? "Done for today" : "Nothing due today"}</b></p>${P.unread.length ? `<button type="button" class="btn-quiet" id="qKeepGo">Keep reading</button>` : `<small>You've read everything here.</small>`}</div>`);
+    }
+    const lib = !state.qLib ? "" : `<div class="sheetbg" id="qLibBg"></div><div class="stdsheet qlib5" role="dialog" aria-label="Insights">
+        <button type="button" class="prjrow" data-qf="saved"><span><b>Saved</b></span><small>${num((Q.saved || []).length + stud.filter((x) => x.saved).length)}</small><em aria-hidden="true">\u203a</em></button>
+        <button type="button" class="prjrow" data-qf="studies"><span><b>Studies</b></span><small>${studNew.length ? `${num(studNew.length)} new` : num(stud.length)}</small><em aria-hidden="true">\u203a</em></button>
+        <button type="button" class="prjrow" data-qf="trash"><span><b>Archived</b></span><small>${num(TR.length)}</small><em aria-hidden="true">\u203a</em></button>
+        <div class="qday5"><span><b>Cards a day</b><small>${num((Number(Q.daily) || 10) - Math.round((Number(Q.daily) || 10) * 0.2))} new, then ${num(Math.round((Number(Q.daily) || 10) * 0.2))} hard. Easy ones that are due come after.</small></span>
+          <button type="button" class="jnav" data-qdaily="-5" ${Number(Q.daily) <= 5 ? "disabled" : ""} aria-label="Fewer">\u2212</button><b class="qdn">${num(Number(Q.daily) || 10)}</b><button type="button" class="jnav" data-qdaily="5" ${Number(Q.daily) >= 50 ? "disabled" : ""} aria-label="More">+</button></div>
+        <p class="hint">Swipe left for hard: it's back tomorrow. Swipe right for easy: a week, then longer each time.</p></div>`;
+    return `${main}<button type="button" class="qfab" id="qFab" aria-label="Add an insight">+</button>${lib}${qReader()}`;
   }
   // "Quote. — Author, Source" blocks, a blank line apart.
   function wireQuotes() {
@@ -12171,66 +12371,53 @@ button.fdcen { border:none; background:none; padding:0; color:inherit; font:inhe
     { const qs = document.getElementById("qSearch"); if (qs) { let t0 = null;
       qs.addEventListener("input", () => { clearTimeout(t0); t0 = setTimeout(() => { state.qQ = qs.value; state.qLim = 15; state.qOpen = null; render(); }, 40); });   // V14.2: as you type
       qs.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(t0); state.qQ = qs.value; state.qLim = 15; render(); qs.blur(); } }); } }
-    on("qSearchX", "click", () => { state.qQ = ""; state.qLim = 15; render(); });
+    // V15.5. One icon opens search: people, topics, sources.
+    on("qSrOpen", "click", () => { state.qSr = true; state.qQ = ""; state.qLim = 15; state.qExact = null; state.qFilter = ""; render(); window.scrollTo(0, 0); document.getElementById("qSearch")?.focus({ preventScroll: true }); });
+    on("qSrX", "click", () => { state.qSr = false; state.qQ = ""; state.qLim = 15; render(); window.scrollTo(0, 0); });
+    document.querySelectorAll("[data-qseg5]").forEach((el) => el.addEventListener("click", () => { state.qSeg2 = el.dataset.qseg5; render(); }));
+    on("qKeepGo", "click", () => { state.qKeepDay = todayISO(); state.qLim = 15; render(); });
+    document.querySelectorAll("[data-qdaily]").forEach((el) => el.addEventListener("click", async () => { const Q = state.quotes, was = Number(Q.daily) || 10, n = Math.max(5, Math.min(50, was + Number(el.dataset.qdaily))); if (n === was) return; Q.daily = n; render();
+      const r = await call("app_insights_daily", { p_code: state.code, p_person: state.meId, p_n: n }); if (r.error) { Q.daily = was; toast(r.offline ? "No signal. Not saved yet." : r.error, "bad"); render(); } }));
     document.querySelectorAll("[data-qsg]").forEach((el) => el.addEventListener("click", () => { const [kind, v, ...rest] = el.dataset.qsg.split("|");
-      state.qExact = { kind, v, label: rest.join("|") }; state.qQ = ""; state.qLim = 15; state.qOpen = null; render(); window.scrollTo(0, 0); }));
-    on("qExactX", "click", () => { state.qExact = null; state.qLim = 15; render(); });
+      state.qExact = { kind, v, label: rest.join("|"), sr: !!state.qSr || !!(state.qExact && state.qExact.sr) }; state.qSr = false; state.qRd = null; state.qFilter = ""; state.qLim = 15; state.qOpen = null; render(); window.scrollTo(0, 0); }));
+    on("qExactX", "click", () => { state.qSr = !!(state.qExact && state.qExact.sr); state.qExact = null; state.qLim = 15; render(); window.scrollTo(0, 0); });
     // V14.2. \u2606 a study, like any quote.
     document.querySelectorAll("[data-lskeep]").forEach((el) => el.addEventListener("click", async (e) => { e.stopPropagation(); const id = el.dataset.lskeep;
       const L = ((state.camp || {}).library) || [], x = L.find((y) => String(y.id) === String(id)), on1 = !(x && x.saved); if (x) x.saved = on1; render();
       const r = await call("app_lesson_keep", { p_code: state.code, p_person: state.meId, p_id: Number(id), p_on: on1 });
       if (r.error) { if (x) x.saved = !on1; toast(r.offline ? "No signal. Not saved yet." : r.error, "bad"); render(); } else if (on1) toast("Saved to \u2605.", "ok"); }));
-    document.querySelectorAll("[data-qwho]").forEach((el) => el.addEventListener("click", () => { state.qWho = state.qWho === el.dataset.qwho ? "" : el.dataset.qwho; state.qOpen = null; state.qLib = false; render(); }));
-
-    on("qRound", "click", () => { state.qRounds = (state.qRounds || 1) + 1; state.qN = (state.qN || 15) + 15; render(); });
-    on("qShuf", "click", () => { state.qShuffle = !state.qShuffle; state.qN = 15; render(); });
     // V12.7. Tags and topics: pick one or more; \u2605 Favorites is its own switch.
     on("qLibOpen", "click", () => { state.qLib = true; render(); });   // V14.6
-    on("qLibX", "click", () => { state.qLib = false; render(); });
-    document.querySelectorAll("[data-qf]").forEach((el) => el.addEventListener("click", () => { const v = el.dataset.qf; if (el.closest(".qlib")) state.qLib = false;
-      if (v === "saved" || v === "trash" || v === "studies" || v === "review") state.qFilter = state.qFilter === v ? "" : v; else { const S0 = qTagSel();
-        const was = S0.has(v); S0.clear(); if (!was) S0.add(v); }   // V13.6: a tag shows all its topics; one tag at a time
-      state.qOpen = null; state.qLim = 15; state.qOld = false; state.tpEdit = null; render(); }));
+    on("qLibBg", "click", () => { state.qLib = false; render(); });
+    document.querySelectorAll("[data-qf]").forEach((el) => el.addEventListener("click", () => { const v = el.dataset.qf; state.qLib = false; state.qExact = null;
+      state.qFilter = state.qFilter === v ? "" : v; state.qOpen = null; state.qLim = 15; render(); window.scrollTo(0, 0); }));
     // V15.2. A card opens the reader, holding the list as it was so Previous / Next stay put.
-    document.querySelectorAll(".qnb [data-qopen]").forEach((el) => el.addEventListener("click", () => { const k = el.dataset.qopen, keys = qOrder.includes(k) ? qOrder.slice() : [k];
-      state.qRd = { keys, i: Math.max(0, keys.indexOf(k)) }; render(); }));
-    const rdGo = (d) => { const R = state.qRd; if (!R) return; const ni = R.i + d; if (ni < 0) return; if (ni >= R.keys.length) { state.qRd = null; render(); toast("\u2713 That's the last one here.", "ok"); return; } R.i = ni; render(); };
+    document.querySelectorAll(".qnb [data-qopen]").forEach((el) => el.addEventListener("click", () => { const k = el.dataset.qopen, day = !!(state.qDayKeys && state.qDayKeys.includes(k) && el.closest(".qlist.day")), L = day ? state.qDayKeys : qOrder, keys = L.includes(k) ? L.slice() : [k];
+      state.qRd = { keys, i: Math.max(0, keys.indexOf(k)), day }; render(); }));
+    const rdGo = (d) => { const R = state.qRd; if (!R) return; const ni = R.i + d; if (ni < 0) return; if (ni >= R.keys.length) { state.qRd = null; render(); return; } R.i = ni; render(); };
+    on("qrdSend", "click", () => { const R = state.qRd, q = R && familyInsights().find((x) => x.k === R.keys[R.i]); if (!q) return; state.sendIns = { q: q.id, text: q.t, who: qWho(q), src: q.s || "" }; render(); });
     on("qrdX", "click", () => { state.qRd = null; render(); }); on("qrdBg", "click", () => { state.qRd = null; render(); });
     on("qrdPrev", "click", () => rdGo(-1)); on("qrdNext", "click", () => rdGo(1));
     on("qrdCopy", "click", async () => { const R = state.qRd, q = R && familyInsights().find((x) => x.k === R.keys[R.i]); if (!q) return;
-      const t = `\u201c${String(q.t || "").trim()}\u201d${qWho(q) ? ` \u2014 ${qWho(q)}` : ""}${q.s ? `, ${q.s}` : ""}`;
+      const t = `\u201c${qBare(q.t)}\u201d${qWho(q) ? ` \u2014 ${qWho(q)}` : ""}${q.s ? `, ${q.s}` : ""}`;
       try { await navigator.clipboard.writeText(t); toast("Copied.", "ok"); } catch { toast("Couldn't copy here.", "bad"); } });
     { const c = document.getElementById("qrdCard"); if (c) { let x0 = null, y0 = 0, dx = 0, mode = "";
       c.addEventListener("touchstart", (e) => { if (e.target.closest("input, textarea, a, button")) { x0 = null; return; } const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; dx = 0; mode = ""; }, { passive: true });
       c.addEventListener("touchmove", (e) => { if (x0 === null) return; const t = e.touches[0], ddx = t.clientX - x0, ddy = t.clientY - y0;
         if (!mode) { if (Math.abs(ddx) > 12 && Math.abs(ddx) > Math.abs(ddy) * 1.4) mode = "x"; else if (Math.abs(ddy) > 12) { mode = "y"; return; } else return; }
-        if (mode !== "x") return; e.preventDefault(); dx = ddx; c.style.transition = "none"; c.style.transform = `translateX(${dx}px) rotate(${dx / 40}deg)`; c.dataset.sw = dx > 0 ? "easy" : "hard"; }, { passive: false });
+        if (mode !== "x") return; e.preventDefault(); dx = ddx; c.style.transition = "none"; c.style.transform = `translateX(${dx}px)`; if (state.qRd && state.qRd.day) { const a = dx > 0 ? "easy" : "hard"; if (c.dataset.sw !== a) { c.dataset.sw = a; document.querySelectorAll(".qrate").forEach((b) => b.classList.toggle("go", b.classList.contains(a))); } } }, { passive: false });
       const end = () => { if (x0 === null) return; x0 = null; if (mode !== "x") return; c.style.transition = "transform .2s ease, opacity .2s ease";
-        if (Math.abs(dx) < 96) { c.style.transform = ""; delete c.dataset.sw; return; }
+        const R1 = state.qRd || {}; if (Math.abs(dx) < 96 || (!R1.day && (dx > 0 ? R1.i === 0 : R1.i >= (R1.keys || []).length - 1))) { c.style.transform = ""; delete c.dataset.sw; document.querySelectorAll(".qrate").forEach((b) => b.classList.remove("go")); return; }
         const dir = dx > 0 ? 1 : -1; c.style.transform = `translateX(${dir * innerWidth}px)`; c.style.opacity = "0";
-        setTimeout(() => { qReadAct(c.dataset.qk, dir > 0 ? "easy" : "hard"); rdGo(1); }, 180); };
+        setTimeout(() => { if (!R1.day) return rdGo(-dir); qReadAct(c.dataset.qk, dir > 0 ? "easy" : "hard"); rdGo(1); }, 180); };
       c.addEventListener("touchend", end, { passive: true }); c.addEventListener("touchcancel", end, { passive: true }); } }
-    on("qFiltOpen", "click", () => { state.qFilt = true; render(); });
-    const fx = () => { state.qFilt = false; render(); }; on("qFiltX", "click", fx); on("qFiltBg", "click", fx); on("qFiltDone", "click", fx);
-    on("qShuf", "click", () => { state.qShufN = (state.qShufN || 0) + 1; state.qLim = 15; render(); window.scrollTo(0, 0); });
     document.querySelectorAll(":not(.qnb) > [data-qopen]").forEach((el) => el.addEventListener("click", () => { const k = el.dataset.qopen, was = state.qOpen === k, card = el.closest(".qcard, .evline"), t0 = card ? card.getBoundingClientRect().top : 0;
       state.qOpen = was ? null : k; state.qMenu = null; render();
       // V13.5. Closing a long note puts its top back where it was, so you never lose your place.
       if (was) { const c2 = document.querySelector(`[data-qopen="${k}"]`), c = c2 && c2.closest(".qcard, .evline"); if (c) { const d = c.getBoundingClientRect().top - t0; if (Math.abs(d) > 1) window.scrollBy(0, d); } } }));
-    on("qKeep", "click", () => { state.qOld = true; render(); });
     const sent = document.getElementById("qSent");
     if (sent && "IntersectionObserver" in window) { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); state.qLim = (state.qLim || 15) + 15; render(); } }, { rootMargin: "600px" }); io.observe(sent); }
-    document.querySelectorAll("[data-qtp]").forEach((el) => el.addEventListener("click", () => { const S0 = qTagSel(), v = "t:" + el.dataset.qtp, was = S0.has(v); [...S0].filter((x) => x.startsWith("t:")).forEach((x) => S0.delete(x)); if (!was) S0.add(v); state.qLim = 15; state.qOld = false; state.tpEdit = null; render(); }));
-    on("tpEd", "click", () => { const one = [...qTagSel()].filter((t) => t.startsWith("t:")); const T = one.length === 1 ? topicOf(one[0].slice(2)) : null; if (T) { state.tpEdit = { id: T.id, name: T.name }; render(); document.getElementById("tpName")?.focus(); } });
-    on("tpX", "click", () => { state.tpEdit = null; render(); });
-    on("tpSave", "click", async () => { const T = state.tpEdit; if (!T) return; const nm = (document.getElementById("tpName") || {}).value || "";
-      const r = await call("app_topic_edit", { p_code: state.code, p_person: state.meId, p_id: T.id, p_name: nm, p_delete: false });
-      if (r.error) { toast(r.offline ? "No signal." : r.error, "bad"); return; } state.tpEdit = null; await loadQuotes(); render(); });
-    on("tpDel", "click", () => { const T = state.tpEdit; if (!T) return;
-      openModal({ title: `Delete the topic ${T.name}?`, body: "Its insights stay, under their F.", buttons: [{ label: "Delete", kind: "bad", run: async () => {
-        const r = await call("app_topic_edit", { p_code: state.code, p_person: state.meId, p_id: T.id, p_name: "", p_delete: true });
-        if (r.error) { toast(r.offline ? "No signal." : r.error, "bad"); return; } state.tpEdit = null; qTagSel().delete("t:" + T.id); await loadQuotes(); render(); } }, { label: "Keep", kind: "quiet" }] }); });
-    // \u2606 saves to \u2605; \u2605 unsaves, with Undo.
+    // The bookmark saves; tapping it again unsaves, with Undo.
     const qFav = async (k, on) => {
       const Q = state.quotes || (state.quotes = { saved: [] });
       Q.saved = on ? [k].concat((Q.saved || []).filter((x) => x !== k)) : (Q.saved || []).filter((x) => x !== k);
@@ -12255,38 +12442,42 @@ button.fdcen { border:none; background:none; padding:0; color:inherit; font:inhe
     // V14.3. Swipe a card: right = read (it comes back for review later), left = archive. Undo after each.
     const qReadAct = async (k, act) => { act = act === "hard" ? "hard" : "easy";   // V14.5: Easy (right) or Hard (left)
       const Q = state.quotes || {}, RD = Q.reads || (Q.reads = {}), had = RD[k], nowS = Math.floor((Date.now() + (Q.skew || 0)) / 1000);
-      RD[k] = act === "hard" ? [nowS, nowS + 86400, 0, 1] : [nowS, nowS + 7 * 86400, had ? had[2] : 0, 0]; render();
+      const when = qBack(k, act), pile = !had ? 0 : had[0] >= qDay0() && had[4] >= 0 ? had[4] : had[3] ? 1 : 2, st = !had || had[3] ? 0 : had[1] <= nowS ? Math.min(4, had[2] + 1) : had[2];
+      RD[k] = act === "hard" ? [nowS, nowS + 86400, 0, 1, pile] : [nowS, nowS + Q_GAPS[st][1] * 86400, st, 0, pile]; render();
       const r = await call("app_note_read", { p_code: state.code, p_person: state.meId, p_key: k, p_act: act });
       if (r.error) { if (had) RD[k] = had; else delete RD[k]; toast(r.offline ? "No signal. Not saved yet." : r.error, "bad"); render(); return; }
-      RD[k] = r.r; toastUndo(act === "hard" ? "Hard: back tomorrow." : "Easy.", async () => { const u = await call("app_note_read", { p_code: state.code, p_person: state.meId, p_key: k, p_act: "undo", p_prev: r.prev || null });
+      RD[k] = r.r; toastUndo(`${act === "hard" ? "Hard" : "Easy"}: back ${when}.`, async () => { const u = await call("app_note_read", { p_code: state.code, p_person: state.meId, p_key: k, p_act: "undo", p_prev: r.prev || null });
         if (u.error) { toast(u.offline ? "No signal." : u.error, "bad"); return; } if (r.prev) RD[k] = r.prev; else delete RD[k]; render(); }); };
     const qArchive = async (id) => { const Q = state.quotes || {}, was = Q.list; Q.list = (Q.list || []).filter((x) => String(x.id) !== String(id)); render();
       const r = await call("app_note_trash", { p_code: state.code, p_person: state.meId, p_id: Number(id), p_act: "hide" });
       if (r.error) { Q.list = was; toast(r.offline ? "No signal." : r.error, "bad"); render(); return; }
       loadQuotes().then(() => render()); toastUndo("Archived.", () => qTrashAct(id, "show", null, "")); };
-    document.querySelectorAll(".qlist .qcard[data-qk]").forEach((c) => { let x0 = null, y0 = 0, dx = 0, mode = "";
+    document.querySelectorAll(".qlist.day .qcard[data-qk]").forEach((c) => { let x0 = null, y0 = 0, dx = 0, mode = "";
       c.addEventListener("touchstart", (e) => { if (state.qEdit || e.target.closest("input, textarea, select")) { x0 = null; return; } /* V14.7: an open card swipes too */ const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; dx = 0; mode = ""; }, { passive: true });
       c.addEventListener("touchmove", (e) => { if (x0 === null) return; const t = e.touches[0], ddx = t.clientX - x0, ddy = t.clientY - y0;
         if (!mode) { if (Math.abs(ddx) > 12 && Math.abs(ddx) > Math.abs(ddy) * 1.4) mode = "x"; else if (Math.abs(ddy) > 12) { mode = "y"; return; } else return; }
         if (mode !== "x") return; e.preventDefault(); e.stopPropagation(); dx = ddx;
-        c.style.transition = "none"; c.style.transform = `translateX(${dx}px)`; c.dataset.sw = dx > 0 ? "easy" : "hard"; c.style.setProperty("--swo", String(Math.min(1, Math.abs(dx) / 96))); }, { passive: false });
+        c.style.transition = "none"; c.style.transform = `translateX(${dx}px)`; { const a = dx > 0 ? "easy" : "hard"; if (c.dataset.sw !== a) { c.dataset.sw = a; const w0 = qBack(c.dataset.qk, a).replace(/^in /, ""); let g = c.previousElementSibling; if (!g || !g.classList.contains("qsay5")) { g = document.createElement("div"); g.className = "qsay5"; c.before(g); } g.className = "qsay5 " + a; g.style.top = c.offsetTop + "px"; g.style.height = c.offsetHeight + "px"; g.innerHTML = `<span><b>${a === "hard" ? "Hard" : "Easy"}</b> ${w0}</span>`; }
+        const g = c.previousElementSibling; if (g && g.classList.contains("qsay5")) g.style.opacity = String(Math.min(1, Math.abs(dx) / 80)); } }, { passive: false });
       const end = () => { if (x0 === null) return; x0 = null; if (mode !== "x") return;
         const go = Math.abs(dx) >= 96, dir = dx > 0 ? 1 : -1; c.style.transition = "transform .22s ease, opacity .22s ease";
-        if (!go) { c.style.transform = ""; delete c.dataset.sw; return; }
+        if (!go) { c.style.transform = ""; delete c.dataset.sw; const g = c.previousElementSibling; if (g && g.classList.contains("qsay5")) setTimeout(() => g.remove(), 220); return; }
         c.style.transform = `translateX(${dir * innerWidth}px)`; c.style.opacity = "0";
         setTimeout(() => qReadAct(c.dataset.qk, dir > 0 ? "easy" : "hard"), 200); };   // V14.5: right = Easy, left = Hard
       c.addEventListener("touchend", end, { passive: true }); c.addEventListener("touchcancel", end, { passive: true }); });
     document.querySelectorAll("[data-qhide]").forEach((el) => el.addEventListener("click", () => { state.qOpen = null; state.qRd = null; qArchive(el.dataset.qhide); }));
     document.querySelectorAll("[data-qread]").forEach((el) => el.addEventListener("click", () => { const [k, a0] = el.dataset.qread.split("|"); state.qOpen = null; qReadAct(k, a0); if (state.qRd) rdGo(1); }));
-    document.querySelectorAll("[data-qrevg]").forEach((el) => el.addEventListener("click", () => { state.qRevG = el.dataset.qrevg; state.qLim = 15; render(); }));
     // V13.7. Add on: send with \u2191 or Return; your own can be deleted.
     const qrSend = async (id) => { const f = document.getElementById("qr_" + id); const t = ((f && f.value) || "").trim(); if (!t) return;
       if (f) f.disabled = true;
-      const r = await call("app_note_reply", { p_code: state.code, p_person: state.meId, p_quote: Number(id), p_text: t });
+      const r = await call("app_note_reply", { p_code: state.code, p_person: state.meId, p_quote: Number(id), p_text: t, p_private: true });   // V15.5: yours until you share it
       if (r.error) { if (f) f.disabled = false; toast(r.offline ? "No signal. Not sent yet." : r.error, "bad"); return; }
       if (f) f.value = ""; await loadQuotes(); render(); };
     document.querySelectorAll("[data-qrsend]").forEach((el) => el.addEventListener("click", () => qrSend(el.dataset.qrsend)));
     document.querySelectorAll('.qradd input[id^="qr_"]').forEach((f) => f.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); qrSend(f.id.slice(3)); } }));
+    document.querySelectorAll("[data-qrpriv]").forEach((el) => el.addEventListener("click", async () => { const [id, pv] = el.dataset.qrpriv.split("|");
+      const r = await call("app_note_reply_share", { p_code: state.code, p_person: state.meId, p_id: Number(id), p_private: pv === "1" });
+      if (r.error) { toast(r.offline ? "No signal." : r.error, "bad"); return; } await loadQuotes(); render(); toast(pv === "1" ? "Only you see it now." : "Your tribe can see it.", "ok"); }));
     document.querySelectorAll("[data-qrdel]").forEach((el) => el.addEventListener("click", async () => {
       const r = await call("app_note_reply_delete", { p_code: state.code, p_person: state.meId, p_id: Number(el.dataset.qrdel) });
       if (r.error) { toast(r.offline ? "No signal." : r.error, "bad"); return; } await loadQuotes(); render(); }));
@@ -21848,9 +22039,9 @@ Margarita|cocktail|122,0.1,16.1,0.1,0,16.1,204|1 drink=225;1 fl oz=30`;
     // saved the old number. Whatever input had focus keeps its text, its
     // cursor and its focus across the repaint.
     const ae = document.activeElement;
-    const keep = ae && ae.id && app.contains(ae) && /^(INPUT|TEXTAREA)$/.test(ae.tagName)
+    const keep = ae && ae.id && app.contains(ae) && (/^(INPUT|TEXTAREA)$/.test(ae.tagName) || (ae.isContentEditable && ae.__eb))
       && ae.type !== "time"
-      ? { id: ae.id, v: ae.value, dirty: ae.value !== ae.defaultValue,
+      ? { id: ae.id, v: ae.value, dirty: !ae.__eb && ae.value !== ae.defaultValue,
           s: ae.selectionStart, e: ae.selectionEnd } : null;
 
     const bar = "";
@@ -21883,8 +22074,8 @@ Margarita|cocktail|122,0.1,16.1,0.1,0,16.1,204|1 drink=225;1 fl oz=30`;
     if (state.workFull && state.work && state.work.run) { app.insertAdjacentHTML("beforeend", workFullView()); }
     wireWorkFull();
     if (v !== "session" && v !== "detail") {
-      app.insertAdjacentHTML("beforeend", stdSheet() + dialSheet() + homeSheet() + tribeSheet() + gameSheet() + pastSheet() + shopSheet() + inboxSheet() + streakSheet() + personSheet() + infoSheet() + campSheet() + leagueSheet() + hiitView());
-      wireGame(); wirePast(); wireShop(); wireInbox(); wireToday(); wireSocial(); wireCamp(); wireInfo(); wireLeague(); wireCam(); wireSnaps(); wireHiit();
+      app.insertAdjacentHTML("beforeend", stdSheet() + dialSheet() + homeSheet() + tribeSheet() + gameSheet() + pastSheet() + shopSheet() + inboxSheet() + streakSheet() + personSheet() + sendSheet() + infoSheet() + campSheet() + leagueSheet() + hiitView());
+      wireGame(); wirePast(); wireShop(); wireInbox(); wireToday(); wireSocial(); wireSend(); wireCamp(); wireInfo(); wireLeague(); wireCam(); wireSnaps(); wireHiit();
       wireTribeSheet();
       wireStd();
       wireHomeSheet();
@@ -21894,7 +22085,7 @@ Margarita|cocktail|122,0.1,16.1,0.1,0,16.1,204|1 drink=225;1 fl oz=30`;
 
     if (keep) {
       const el = document.getElementById(keep.id);
-      if (el && el !== document.activeElement && /^(INPUT|TEXTAREA)$/.test(el.tagName)) {
+      if (el && el !== document.activeElement && (/^(INPUT|TEXTAREA)$/.test(el.tagName) || el.__eb)) {
         restoring = true;
         try {
           el.focus({ preventScroll: true });
@@ -22586,7 +22777,6 @@ Margarita|cocktail|122,0.1,16.1,0.1,0,16.1,204|1 drink=225;1 fl oz=30`;
     // V7.2. The home tabs. A tap switches; the page goes back to the top.
     document.querySelectorAll("[data-htab], [data-gotab]").forEach((el) => el.addEventListener("click", () => {
       const k = el.dataset.htab || el.dataset.gotab; if (k === homeTab()) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
-      if (k === "tribe" && state.homeTab !== "tribe") { try { localStorage.setItem("fhd.winturn", String((Number(localStorage.getItem("fhd.winturn")) || 0) + 1)); } catch {} }   // V15.3: the next person's win
       state.homeTab = k; state.adding = false; state.person = null; state.catProg = null; state.streakOpen = false; state.tribeSheet = null; render(); window.scrollTo(0, 0);
       if (k === "notes") loadPosts();
       if (k === "sparks" && !(state.quotes && state.quotes.list)) loadQuotes();   // V14.1: no refresh on its own; pull down to refresh
