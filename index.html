@@ -5235,7 +5235,25 @@ mark.hl { background:color-mix(in oklab, #6fbf8b 34%, transparent); color:inheri
 .nsfull .nshead .linkbtn:first-child { justify-self:start; } .nsfull .nshead .linkbtn:last-child { justify-self:end; } .ntbox .qtpadd { height:34px; padding:0 14px; border:1px dashed var(--line-strong); border-radius:99px; background:none; color:var(--muted); font:inherit; font-size:13.5px; cursor:pointer; }
 .ebi .stx { width:34px; height:34px; font-size:14px; background:rgba(0,0,0,.5); }
 .ntbox .qtp:not(.qtpadd) { height:34px; padding:0 14px; border:1px solid var(--line-strong); border-radius:99px; background:none; color:var(--ink-2); font:inherit; font-size:13.5px; cursor:pointer; } .ntbox .qtp[aria-pressed="true"] { background:var(--ink); border-color:var(--ink); color:var(--ground); }
-/*V155CSS*/
+/* V15.6 Tribe: the goal bar split by who carries it; today's tribesman; the shared picture */
+.spot2 .sgbar.split { display:flex; gap:2px; height:12px; overflow:visible; } .spot2 .sgbar.split i { position:static; border-radius:2px; min-width:3px; } .spot2 .sgbar.split i:first-child { border-radius:99px 2px 2px 99px; } .spot2 .sgbar.split i:last-of-type { border-top-right-radius:99px; border-bottom-right-radius:99px; } .spot2 .sgbar.split em { top:-4px; height:20px; }
+.sgwho { display:flex; flex-wrap:wrap; gap:6px 16px; margin:12px 0 10px; padding:0; list-style:none; font-size:13.5px; } .spot2 .sgwho li { display:flex; align-items:center; gap:6px; margin:0; padding:0; border:none; background:none; color:var(--ink); font-weight:600; } .sgwho li i { width:9px; height:9px; border-radius:50%; } .sgwho li span { font-weight:400; color:var(--muted); font-variant-numeric:tabular-nums; } .spot2 .sgwho li.zero { color:var(--muted); font-weight:400; }
+.pday .spmh { display:flex; align-items:center; justify-content:space-between; } .pdsh { margin:-10px -8px -10px 0; } .pdv { display:block; } .pdp { display:grid; gap:6px; } .pdp.n2 { grid-template-columns:1fr 1fr; } .pdp.n3 { grid-template-columns:2fr 1fr; grid-template-rows:1fr 1fr; } .pdp.n3 img:first-child { grid-row:1 / 3; } .pdmy { position:relative; min-height:0; display:block; } .pdmy .stx { position:absolute; top:8px; right:8px; width:30px; height:30px; font-size:12px; background:rgba(0,0,0,.5); } .pdp.n3 .pdmy:first-child { grid-row:1 / 3; } .pdv .pdp img { width:100%; height:100%; min-height:0; object-fit:cover; border-radius:14px; } .pdp.n1 { height:220px; } .pdp.n2 { height:170px; } .pdp.n3 { height:220px; } .pdc { display:block; margin-top:10px; font-family:var(--display); font-size:17px; line-height:1.45; color:var(--ink); }
+.dshare .dspic { display:grid; place-items:center; min-height:200px; } .dspic img { display:block; max-width:100%; max-height:min(56vh, 560px); border-radius:14px; } .dsph { display:flex; align-items:center; gap:10px; margin:14px 0 0; } .dsph button { position:relative; width:56px; height:56px; padding:0; border:none; border-radius:12px; background:none; cursor:pointer; flex:none; } .dsph img { width:56px; height:56px; object-fit:cover; border-radius:12px; } .dsph i { position:absolute; top:-5px; right:-5px; width:20px; height:20px; display:grid; place-items:center; border-radius:50%; background:#3a423d; color:#fff; font-style:normal; font-size:11px; } .dsph [aria-pressed="false"] img { opacity:.3; } .dsph small { color:var(--muted); font-size:12.5px; } .dsgo { width:100%; margin-top:16px; }
+/* V15.6 Insights: the form; medium and full title on every card; studies by category */
+.inlb { display:flex; align-items:baseline; justify-content:space-between; margin:18px 0 7px; font-size:14.5px; font-weight:600; color:var(--ink); } .insf > .inlb:first-child { margin-top:0; } .inlb small { font-size:12.5px; font-weight:400; color:var(--muted); } .inlb.bad { color:#e0846f; }
+.insf .field { width:100%; box-sizing:border-box; margin:0; font-size:16px; } .insf .nttext { min-height:120px; resize:none; margin:0; } .inm { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; } .inm button { height:44px; border:1px solid var(--line-strong); border-radius:12px; background:none; color:var(--ink-2); font:inherit; font-size:15px; font-weight:500; cursor:pointer; } .inm button[aria-checked="true"] { border-color:#57b381; background:color-mix(in oklab, #57b381 20%, transparent); color:var(--ink); font-weight:600; }
+.inhs { display:flex; flex-wrap:wrap; gap:6px; } .inhs:not(:empty) { margin:8px 0 0; } .inh { max-width:100%; min-height:34px; padding:6px 12px; border:none; border-radius:99px; background:var(--surface-2); color:var(--ink-2); font:inherit; font-size:13.5px; text-align:left; cursor:pointer; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .insf .ntbar { margin-top:22px; } .insf .ntgo { min-width:112px; } .insf .hint.bad { margin:14px 0 0; } .stdsheet.qedit { max-height:calc(100dvh - 90px); overflow-y:auto; }
+.qc5 .qsrc5 { white-space:normal; overflow:visible; overflow-wrap:anywhere; } .qsrc5 i { font-style:normal; font-weight:600; color:var(--ink-2); } .incat .qslab { display:none; }
+/* V15.7 A meal's summary; the BMI note */
+.fdsum5 { flex:1; min-width:0; display:flex; align-items:center; gap:10px; min-height:40px; padding:0; border:none; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; } .fdsum5 b::after { content:"\203a"; margin-left:7px; color:var(--muted); font-weight:400; }
+.msum { max-height:calc(100dvh - 90px); overflow-y:auto; } .msring { position:relative; width:160px; height:160px; margin:6px auto 18px; } .msring svg { width:160px; height:160px; } .mstrk { stroke:color-mix(in oklab, var(--ink) 9%, transparent); } .msring > span { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; } .msring b { font-size:32px; line-height:1.1; color:var(--ink); font-variant-numeric:tabular-nums; } .msring small { color:var(--muted); font-size:13px; }
+.msrows, .msfood { margin:0; padding:0; list-style:none; } .msrows li { display:flex; align-items:center; gap:10px; padding:9px 0; font-size:16px; color:var(--ink); } .msrows i { width:11px; height:11px; border-radius:50%; flex:none; } .msrows span { flex:1; } .msrows b { font-weight:600; font-variant-numeric:tabular-nums; } .msrows em { width:46px; text-align:right; font-style:normal; color:var(--muted); font-size:14px; font-variant-numeric:tabular-nums; } .msrows .sub { padding:4px 0 4px 34px; font-size:14.5px; color:var(--muted); } .msrows .sub b { font-weight:400; } .msh { margin:4px 0 0; }
+.msgoal { display:flex; justify-content:space-between; gap:6px; } .msgoal > span { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; } .msgoal .fdrgc, .msgoal .fdring { width:72px; height:72px; } .msgoal .fdrgv b { font-size:15px; } .msgoal small { color:var(--muted); font-size:12.5px; }
+.msfood li { display:flex; gap:12px; padding:10px 0; border-bottom:1px solid var(--line); font-size:15px; color:var(--ink-2); } .msfood li:last-child { border:none; } .msfood span { flex:1; } .msfood b { font-weight:600; color:var(--ink); font-variant-numeric:tabular-nums; } .msno { padding:18px 0; text-align:center; } .msadd { width:100%; }
+.bmin { margin-top:12px; } .gbmi .bmin p { display:block; margin:0 0 8px; font-size:13.5px; line-height:1.5; color:var(--ink-2); } .bmin summary { padding:6px 0; font-size:13.5px; font-weight:600; color:#7fce99; cursor:pointer; } .bmin a { color:var(--ink-2); }
+.gbmi .bmin p b { font-size:inherit; color:var(--ink); } .msum .stx { width:40px; height:40px; font-size:16px; background:none; color:var(--ink-2); }
+/*V156CSS*/
 </style>
 </head>
 <body>
@@ -5251,7 +5269,7 @@ mark.hl { background:color-mix(in oklab, #6fbf8b 34%, transparent); color:inheri
 
   // Bump this when the file changes, so you can tell at a glance which
   // version a phone is actually running after a deploy.
-  const APP_VERSION = "15.5";
+  const APP_VERSION = "15.7";
 
   /* ---------- tiny helpers ---------------------------------------- */
   const app = document.getElementById("app");
@@ -5325,7 +5343,7 @@ mark.hl { background:color-mix(in oklab, #6fbf8b 34%, transparent); color:inheri
     "app_cycle", "app_med", "app_year", "app_work_day", "app_family", "app_ex_progress", "app_custom", "app_board", "app_lift_detail",
     "app_template", "app_lift_open", "app_lift_home",
     // V10.1. Reads, so opening them never marks the page as changed.
-    "app_feed", "app_my_tribes", "app_quotes", "app_comment_alerts", "app_quests", "app_win_img", "app_wins", "app_person_week", "app_spotlight", "app_challenge", "app_clans", "app_week_steps", "app_social", "app_journey", "app_recap", "app_chats",
+    "app_feed", "app_my_tribes", "app_quotes", "app_comment_alerts", "app_quests", "app_win_img", "app_wins", "app_person_week", "app_person_day", "app_person_day_photos", "app_challenge", "app_clans", "app_week_steps", "app_social", "app_journey", "app_recap", "app_chats",
     "app_events_add", "app_checkin", "app_tribe_health", "app_photos", "app_photo"]);   // V13.1, V13.4
   async function call(fn, args) {
     if (!READS.has(fn)) state.dirty = true;
@@ -6077,7 +6095,7 @@ mark.hl { background:color-mix(in oklab, #6fbf8b 34%, transparent); color:inheri
     if (D.done) return `<div class="sheetbg" id="sdBg"></div>
       <div class="stdsheet sdsheet" role="dialog" aria-label="Shared">
         <div class="sdokrow">${D.text ? `<span class="sdthumb wtext mini" style="--wb:${winBg(D.bg)}"></span>` : `<img class="sdthumb" src="${esc(D.thumb || D.img)}" alt="">`}<div><h3 class="sdok">Shared ✓</h3>
-          <p class="hint">Your family sees it for 24 hours.</p></div></div>
+          <p class="hint">On your story for 24 hours. When you’re today’s tribesman, your tribe sees your last 7 days.</p></div></div>
         <button type="button" class="btn sdring" id="sdRing">Tell the family on WhatsApp</button>
         <div class="stdbtns"><button type="button" class="btn-quiet" id="sdX">Done</button></div>
       </div>`;
@@ -6091,7 +6109,7 @@ mark.hl { background:color-mix(in oklab, #6fbf8b 34%, transparent); color:inheri
       <div class="stdsheet sdsheet" role="dialog" aria-label="Write a win">
         <div class="wtext big" id="sdPrev" style="--wb:${winBg(D.bg)}"><textarea id="sdCap0" maxlength="160" rows="3" placeholder="What's your win today?" aria-label="Your win">${esc(D.caption || "")}</textarea></div>
         <div class="sdbgs" role="radiogroup" aria-label="Colour">${WIN_BG.map((c, i) => `<button type="button" class="sdbg${D.bg === i ? " on" : ""}" data-sdbg="${i}" style="--wb:${c}" role="radio" aria-checked="${D.bg === i}" aria-label="Colour ${i + 1}"></button>`).join("")}</div>
-        ${D.err ? `<p class="hint bad">${esc(D.err)}</p>` : `<p class="hint">Your family sees it for 24 hours.</p>`}
+        ${D.err ? `<p class="hint bad">${esc(D.err)}</p>` : `<p class="hint">On your story for 24 hours. When you’re today’s tribesman, your tribe sees your last 7 days.</p>`}
         <div class="stdbtns"><button type="button" class="btn-quiet" id="sdX">Cancel</button><button type="button" class="btn" id="sdGo" ${D.busy ? "disabled" : ""}>${D.busy ? "Sharing…" : "Share"}</button></div>
       </div>`;
     return `<div class="snprev" role="dialog" aria-label="Share a win">
@@ -6308,64 +6326,41 @@ mark.hl { background:color-mix(in oklab, #6fbf8b 34%, transparent); color:inheri
   function wireNotes() {
     // V12.4. The pencil opens your Tasks (notes are added from the Notes tab).
     on("noteOpen", "click", () => { state.chat = null; state.person = null; state.prof = null; state.taskQuickFocus = true; openExercise("tasks"); });
-    const box = (px) => px === "ns" ? state.noteSheet : px === "qe" ? state.qEdit : state.qMine;
-    const keep = (px) => { const D = box(px); if (!D) return; const t = document.getElementById(px + "Text"), s = document.getElementById(px + "Src"), mo = document.getElementById(px + "More"), w = document.getElementById(px + "Who"), u = document.getElementById(px + "Url"); if (u) D.url = u.value; if (t) D.t = t.value; if (s) D.src = s.value; if (mo) D.more = mo.value; if (w) D.who = w.value; };
-    ["ns", "qn", "qe"].forEach((px) => {
-      const t = document.getElementById(px + "Text"); if (!t) return;
-      t.addEventListener("input", () => { const D = box(px); if (D) D.t = t.value; if (px === "qn") document.getElementById("qnBox")?.classList.toggle("open", !!t.value.trim() || !!D.open); });
-      // V12.5. The box is always there; tapping it shows the extras.
-      if (px === "qn") t.addEventListener("focus", () => { const D = box(px); if (D) D.open = true; document.getElementById("qnBox")?.classList.add("open"); });
-    });
-    document.querySelectorAll("[data-ntag]").forEach((el) => {
-      el.addEventListener("pointerdown", (e) => e.preventDefault());   // keep the keyboard and the box where they are
-      el.addEventListener("click", (e) => { e.preventDefault(); const [px, tag] = el.dataset.ntag.split("|"), D = box(px); if (!D) return; keep(px); D.tag = D.tag === tag ? "" : tag;   // V13.4: one tag
-        document.querySelectorAll(`[data-ntag^="${px}|"]`).forEach((b) => { b.setAttribute("aria-pressed", String(tagHas(D.tag, b.dataset.ntag.split("|")[1]))); });
-        const T = topicOf(D.tp); if (T && !tagHas(D.tag, T.f)) D.tp = null;
-        const tr = document.getElementById(px + "Tp"); if (tr) tr.innerHTML = topicRowInner(px, D); }); });
-    if (!wireNotes.tpOnce) { wireNotes.tpOnce = true;
-      document.addEventListener("pointerdown", (e) => { if (e.target.closest("[data-ntp], [data-ntpnew]")) e.preventDefault(); });
-      document.addEventListener("click", async (e) => {
-        const b = e.target.closest("[data-ntp], [data-ntpnew], [data-ntpadd]"); if (!b) return;
-        const px = (b.dataset.ntp || b.dataset.ntpnew || b.dataset.ntpadd).split("|")[0], D = box(px); if (!D) return; keep(px);
-        const redraw = () => { const tr = document.getElementById(px + "Tp"); if (tr) tr.innerHTML = topicRowInner(px, D); };
-        if (b.dataset.ntp) { const id = b.dataset.ntp.split("|")[1]; D.tp = String(D.tp) === id ? null : id; redraw(); return; }
-        if (b.dataset.ntpnew) { if (!tagList(D.tag).length) { D.err = "Pick an F first; the topic goes under it."; render(); return; } D.tpNew = true; redraw(); document.getElementById(px + "TpIn")?.focus(); return; }
-        const nm = ((document.getElementById(px + "TpIn") || {}).value || "").trim(); if (!nm) return;
-        const r = await call("app_topic_add", { p_code: state.code, p_person: state.meId, p_f: tagList(D.tag)[0], p_name: nm });
-        if (r.error) { toast(r.offline ? "No signal." : r.error, "bad"); return; }
-        D.tpNew = false; D.tp = String(r.id); await loadQuotes(); redraw(); }); }
-    document.querySelectorAll("[data-ntsrc]").forEach((el) => el.addEventListener("click", () => { const px = el.dataset.ntsrc, D = box(px); if (!D) return; keep(px); D.src = ""; render(); document.getElementById(px + "Src")?.focus(); }));
-    document.querySelectorAll("[data-ntx]").forEach((el) => el.addEventListener("click", () => { if (el.dataset.ntx === "qe") state.qEdit = null; else state.qMine = { t: "", tag: "" }; render(); }));
-    on("qnOpen", "click", () => { const D = state.qMine || (state.qMine = { t: "", tag: "" }); D.open = !D.open; render(); if (D.open) document.getElementById("qnText")?.focus(); });
-    // V12.7. The note remembers: your last tags, topic and source come pre-filled
-    // (so a book's notes go in one after another), and an unsent draft is kept.
-    const stKey = () => "fhd.nsticky." + profileId(), drKey = () => "fhd.nsdraft." + profileId();
-    const sticky = () => { try { return JSON.parse(localStorage.getItem(stKey()) || "{}") || {}; } catch { return {}; } };
-    const keepDraft = () => { const D = state.noteSheet; if (!D) return; keep("ns"); try { (D.t || D.more) ? localStorage.setItem(drKey(), JSON.stringify({ t: D.t || "", more: D.more || "" })) : localStorage.removeItem(drKey()); } catch {} };
-    ["nsText", "nsMore"].forEach((id) => document.getElementById(id)?.addEventListener("input", keepDraft));
+    const box = (px) => px === "ns" ? state.noteSheet : state.qEdit;
+    const keep = (px) => { const D = box(px); if (!D) return; [["Text", "t"], ["Src", "src"], ["Who", "who"], ["Url", "url"], ["More", "more"]].forEach(([id, k]) => { const el = document.getElementById(px + id); if (el) D[k] = el.value; }); };
+    // An unsent insight is kept, all of it, until you send or clear it.
+    const drKey = () => "fhd.nsdraft." + profileId();
+    const keepDraft = () => { const D = state.noteSheet; if (!D) return; keep("ns"); try { String(D.t || "").trim() ? localStorage.setItem(drKey(), JSON.stringify({ t: D.t, f: D.f || "", who: D.who || "", src: D.src || "", url: D.url || "" })) : localStorage.removeItem(drKey()); } catch {} };
+    const fill = (px, o) => { const D = box(px); if (!D) return; keep(px); Object.assign(D, o); D.miss = null; D.err = null; [["Who", "who"], ["Src", "src"], ["Url", "url"]].forEach(([id, k]) => { const el = document.getElementById(px + id); if (el) el.value = D[k] || ""; }); medium(px); hints(px, ""); if (px === "ns") keepDraft(); };
+    const medium = (px) => { const D = box(px), [lab, ph] = srcWords(D.f); document.querySelectorAll(`[data-inm^="${px}|"]`).forEach((b) => b.setAttribute("aria-checked", String(b.dataset.inm.split("|")[1] === D.f)));
+      const l = document.getElementById(px + "LSrc"), i = document.getElementById(px + "Src"); if (l) l.textContent = lab; if (i) i.placeholder = ph; if (D.f) document.getElementById(px + "LF")?.classList.remove("bad"); };
+    const hints = (px, at) => { const D = box(px); if (!D) return; [["HL", "last"], ["HW", "who"], ["HS", "src"]].forEach(([id, k]) => { const el = document.getElementById(px + id); if (el) el.innerHTML = k === "last" || k === at ? insHints(px, D, k) : ""; }); };
+    ["ns", "qe"].forEach((px) => { [["Text", "t"], ["Who", "who"], ["Src", "src"], ["Url", "url"], ["More", ""]].forEach(([id, k]) => { const el = document.getElementById(px + id); if (!el) return;
+      el.addEventListener("input", () => { if (px === "ns") keepDraft(); else keep(px); const l = document.getElementById(px + "L" + id) || (id === "Text" && document.querySelector(`#${px}Box > .inlb`)); if (l) l.classList.remove("bad"); hints(px, k); });
+      el.addEventListener("focus", () => hints(px, k)); }); });
+    document.querySelectorAll("[data-inm]").forEach((el) => { el.addEventListener("pointerdown", (e) => e.preventDefault());   // keep the keyboard where it is
+      el.addEventListener("click", () => { const [px, m] = el.dataset.inm.split("|"), D = box(px); if (!D) return; keep(px); D.f = m; medium(px); if (px === "ns") keepDraft(); }); });
+    document.querySelectorAll(".insf .inhs").forEach((h) => { h.addEventListener("pointerdown", (e) => e.preventDefault());
+      h.addEventListener("click", (e) => { const b = e.target.closest(".inh"); if (!b) return; if (b.dataset.inlast) { const L = insLast(); fill("ns", { who: L.who || "", src: L.src || "", f: L.f || "", url: L.url || "" }); return; }
+        const raw = b.dataset.inw || b.dataset.ins, px = raw.slice(0, 2), v = raw.slice(3); if (b.dataset.inw) { fill(px, { who: v }); document.getElementById(px + "Src")?.focus(); return; }
+        const q = familyInsights().find((x) => x.k === v); if (q) { const D = box(px); fill(px, { src: q.s, who: q.w || D.who || "", f: q.f || D.f || "", url: D.url || q.u || "" }); } }); });
+    document.querySelectorAll("[data-ntx]").forEach((el) => el.addEventListener("click", () => { state.qEdit = null; render(); }));
     const nsClose = () => { keepDraft(); state.noteSheet = null; render(); };
-    on("nsX", "click", nsClose); on("nsBg", "click", nsClose);
-    on("nsClear", "click", () => { const D = state.noteSheet; if (!D) return; keep("ns"); D.tag = ""; D.tp = null; D.src = ""; D.who = ""; try { localStorage.removeItem(stKey()); } catch {} render(); document.getElementById("nsText")?.focus(); });
-    on("qFab", "click", () => { const st = sticky(); let dr = {}; try { dr = JSON.parse(localStorage.getItem(drKey()) || "{}") || {}; } catch {}
-      state.noteSheet = { t: dr.t || "", more: dr.more || "", tag: tagList(st.tag).filter((t) => FAM_TAGS.includes(t)).join(","), tp: st.tp || null, src: st.src || "", who: st.who || "", open: true, draft: !!(dr.t || dr.more) }; render(); document.getElementById("nsText")?.focus(); });
+    on("nsX", "click", nsClose);
+    on("nsClear", "click", () => { const D = state.noteSheet; if (!D) return; keep("ns"); Object.assign(D, { f: "", src: "", who: "", url: "", miss: null, err: null }); keepDraft(); render(); document.getElementById("nsText")?.focus(); });
+    on("qFab", "click", () => { let dr = null; try { dr = JSON.parse(localStorage.getItem(drKey()) || "null"); } catch {}
+      state.noteSheet = insBlank(dr && dr.t ? Object.assign(dr, { draft: true }) : {}); render(); document.getElementById("nsText")?.focus(); });
     document.querySelectorAll("[data-ntgo]").forEach((el) => el.addEventListener("click", async () => { const px = el.dataset.ntgo, D = box(px); if (!D || D.busy) return; keep(px);
-      if (!String(D.t || "").trim()) { D.err = "Write what you learned."; render(); return; }
-      if (!tagList(D.tag).length) { D.err = "Pick a tag."; render(); return; }
-      if (String(D.url || "").trim() && !safeUrl(String(D.url).trim())) { D.err = "A link starts with https://"; render(); return; }   // V13.5   // V12.1: a tag is a must; the source isn't
-      { const T = (((state.quotes || {}).topics) || []).find((t) => String(t.id) === String(D.tp));   // V13.1: and a topic under it
-        if (!(px === "qe" && !D.tp && !D.tp0) && (!T || !tagList(D.tag).includes(T.f))) { D.tp = null; D.err = "Pick a topic (or + Topic to make one)."; render(); return; } }   // V14.3: an edit keeps "no topic"
-      D.busy = true; D.err = null; render();
-      const r = px === "qe" ? await call("app_insight_edit", { p_code: state.code, p_person: state.meId, p_id: D.id, p_text: D.t, p_topic: D.tag || null, p_source: D.src || null, p_more: D.more || null, p_topic_id: D.tp ? Number(D.tp) : null, p_doer: String(D.who || "").trim() || null, p_link: String(D.url || "").trim() || null })
-        : await call("app_insight_add", { p_code: state.code, p_person: state.meId, p_text: D.t, p_topic: D.tag || null, p_source: D.src || null, p_more: D.more || null, p_topic_id: D.tp ? Number(D.tp) : null, p_doer: String(D.who || "").trim() || null, p_link: String(D.url || "").trim() || null });
+      const V = (k) => String(D[k] || "").trim(), miss = !V("t") ? ["t", "Type or paste the insight.", "Text"] : !D.f ? ["f", "Pick a medium.", ""] : !V("who") ? ["who", "Add the author.", "Who"] : !V("src") ? ["src", srcWords(D.f)[2], "Src"] : V("url") && !safeUrl(V("url")) ? ["url", "A link starts with https://", "Url"] : null;
+      if (miss) { D.miss = miss[0]; D.err = miss[1]; render(); if (miss[2]) document.getElementById(px + miss[2])?.focus(); return; }
+      D.busy = true; D.miss = null; D.err = null; render();
+      const a = { p_code: state.code, p_person: state.meId, p_text: D.t, p_doer: V("who"), p_source: V("src"), p_fmt: D.f, p_link: V("url") || null };
+      const r = px === "qe" ? await call("app_insight_edit", Object.assign(a, { p_id: D.id, p_more: D.more0 ? D.more || "" : null })) : await call("app_insight_add", a);
       if (r.error) { D.busy = false; D.err = r.offline ? "No signal. Not saved yet." : r.error; render(); return; }
-      if (px !== "qe") try { localStorage.setItem("fhd.ftag", D.tag || ""); } catch {}
       if (px === "qe") { state.qEdit = null; toast("Saved.", "ok"); await loadQuotes(); render(); return; }
-      if (px === "ns") { // stay open for the next one, same tags, topic and source
-        try { localStorage.setItem(stKey(), JSON.stringify({ tag: D.tag || "", tp: D.tp || null, src: D.src || "", who: D.who || "" })); localStorage.removeItem(drKey()); } catch {}
-        state.noteSheet = { t: "", more: "", tag: D.tag, tp: D.tp, src: D.src, who: D.who, open: true, added: (D.added || 0) + 1 };
-        toast("Added \u2713 Next one?", "ok"); await loadQuotes(); render(); document.getElementById("nsText")?.focus(); return; }
-      state.qMine = { t: "", tag: "", open: false };
-      toast("Shared in Insights.", "ok"); await loadQuotes(); render(); }));
+      try { localStorage.setItem("fhd.nslast." + profileId(), JSON.stringify({ f: D.f, who: V("who"), src: V("src"), url: V("url") })); localStorage.removeItem(drKey()); } catch {}
+      state.noteSheet = insBlank({ f: D.f, who: V("who"), src: V("src"), url: V("url"), added: (D.added || 0) + 1 });   // stay open: a book's ideas go in one after another
+      toast("Added \u2713 Next one?", "ok"); await loadQuotes(); render(); document.getElementById("nsText")?.focus(); }));
   }
   function wireChat() {
     wireNotes(); wireTribes();
@@ -7183,34 +7178,6 @@ mark.hl { background:color-mix(in oklab, #6fbf8b 34%, transparent); color:inheri
       <p class="chalt">${won ? `\u{1F389} <b>Beaten by ${f(now - last)}</b> steps. Keep going.` : `<b>${f(now)}</b> of ${f(last)} \u00b7 ${f(last - now)} to go`}</p>
       <div class="chalbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div></section>`;
   }
-  async function loadSpotlight(force) {
-    const S = state.spot; if (!state.meId || (!force && S && (S.busy || Date.now() - (S.at || 0) < 60000))) return;
-    state.spot = Object.assign({}, S || {}, { busy: true });
-    const r = await call("app_spotlight", { p_code: state.code, p_person: state.meId });
-    state.spot = { items: r && !r.error ? r.items || [] : (S && S.items) || [], at: Date.now() };
-    if (state.view === "board" && homeTab() === "tribe") render();
-  }
-  function spotLine(it) {
-    const mine = it.id === state.meId, who = mine ? "You" : esc(firstName(it)), whoL = mine ? "you" : who;
-    switch (it.kind) {
-      case "back": return ["\u{1F44B}", `${who} ${mine ? "are" : "is"} back after ${it.n} days`];
-      case "streak": return ["\u{1F525}", `${who} hit a ${it.n}-day streak`];
-      case "goal": return ["⭐", `First goal day for ${whoL}`];
-      case "10k": return ["\u{1F45F}", `First 10,000-step day for ${whoL}`];
-      case "week": { const ns = (it.names || []).map((n) => String(n).split(/\s+/)[0]);
-        return ["\u2705", ns.length > 3 ? `${ns.length} of you logged all 7 days` : `${esc(andList(ns))} logged all 7 days`]; }
-      case "full": return ["\u{1F389}", `Everyone logged ${it.day === "today" ? "today" : "yesterday"}`];
-      case "cheered": return ["❤", `${who} got ${it.n} cheers this week`];
-      case "wins": return ["\u{1F4F7}", `${who} shared ${it.n} wins this week`];
-      case "up": return ["\u{1F4C8}", `${who} logged ${it.n} days this week, up from ${it.was}`];
-      case "pbday": return ["\u{1F3C6}", `${who} walked ${num(Math.round(it.n))} steps${it.day === "yesterday" ? " yesterday" : ""}, ${mine ? "your" : "their"} best day ever`];   // V13.1
-      case "goalrun": return ["\u{1F3AF}", `${who} hit ${mine ? "your" : "their"} step goal ${it.n} days in a row`];   // V14.4
-      case "pbweek": return ["\u{1F3C5}", `${who} had ${mine ? "your" : "a"} best week ever: ${num(Math.round(it.n))} steps`];
-      case "jump": return ["\u{1F680}", `${who} walked ${it.n}% more a day last week (${num(Math.round(it.was))} \u2192 ${num(Math.round(it.now))})`];
-      default: return null;
-    }
-  }
-  const SPOT_W = { pbday: 10, pbweek: 9, jump: 8, full: 8, streak: 7, week: 7, back: 6, "10k": 5, goal: 5, up: 4, wins: 3, cheered: 2 };
   // V15.5. A person a day: everyone in the tribe has a day before anyone has a second one.
   async function loadPersonDay(force) {
     const S = state.pday; if (!state.meId || (S && S.busy) || (!force && S && Date.now() - (S.at || 0) < 60000)) return;
@@ -7219,35 +7186,121 @@ mark.hl { background:color-mix(in oklab, #6fbf8b 34%, transparent); color:inheri
     state.pday = r && !r.error ? Object.assign(r, { at: Date.now() }) : Object.assign({}, S || {}, { busy: false, at: Date.now() });
     if (state.view === "board" && homeTab() === "tribe") render();
   }
+  // V15.6. Their best true thing this week, over every habit the tribe already sees: a record first, then a run at goal,
+  // then goal days, then showing up. One line leads; the shared picture can carry three.
+  const habName = (k) => k === "steps" ? "step" : (STD[k] ? STD[k].label : k).toLowerCase(), habVal = (k, v) => k === "steps" ? `${num(Math.round(v))} steps` : stdWords(k, Math.round(v));
+  function dayWins(D) {
+    const REC = { steps: "Most steps in a day ever", train: "Longest training day ever", cardio: "Longest cardio day ever", work: "Most focus in a day ever", silence: "Longest silence ever" };
+    const out = []; (D.habits || []).forEach((h) => { const k = h.k, up = k === "steps" ? 2 : 0, n = Number(h.n) || 0, run = Number(h.run) || 0, lg = Number(h.logged) || 0;
+      if (h.rec && REC[k]) out.push([100 + up, `${REC[k]}: ${k === "steps" ? num(Math.round(h.rec.v)) : habVal(k, h.rec.v)}`]);
+      else if (run >= 7) out.push([80 + Math.min(run, 15) + up, `${run} days in a row at ${k === "steps" ? "the step" : "the " + habName(k)} goal`]);
+      else if (n >= 3 || (n && n === lg)) out.push([40 + n * 3 + up, `${n} of 7 days at the ${habName(k)} goal`]);
+      else if (n) out.push([30 + n + up, `${n} ${habName(k)} goal day${n === 1 ? "" : "s"} this week`]);
+      else if (lg) out.push([10 + lg + up, `Logged ${k === "steps" ? "steps" : habName(k)} ${lg} of 7 days`]); });
+    return out.sort((a, b) => b[0] - a[0]).map((x) => x[1]);
+  }
   function personDay() {
     const D = state.pday; if (!D || (!D.busy && Date.now() - (D.at || 0) > 60000)) setTimeout(() => loadPersonDay(), 0);
     const x = D && D.person; if (!x) return "";
-    const mine = x.id === state.meId, nm = mine ? "You" : esc(firstName(x)), W = D.week || [], goal = Number(D.goal) || 0, hits = W.filter((d) => goal > 0 && Number(d.v) >= goal).length, avg = W.length ? W.reduce((a, d) => a + Number(d.v), 0) / W.length : 0, top = Math.max(goal, ...W.map((d) => Number(d.v)), 1);
-    // the best true thing to say about their week, most special first
-    const it = ((state.spot || {}).items || []).filter((q) => q.id === x.id && ["pbday", "pbweek", "streak", "goalrun", "10k", "goal"].includes(q.kind))[0], L = it && spotLine(it), B = D.best;
-    const line = L ? L[1] : D.streak >= 3 ? `${D.streak} days in a row logged` : hits ? `${hits} goal day${hits === 1 ? "" : "s"} in the last week` : B ? `Best day ever: ${num(Math.round(B.v))} steps` : mine ? "Log your first steps today" : `Hasn't logged steps yet. A hello could start it.`;
-    const S = soc(x.id), V = D.win;
-    return `<li class="pday"><span class="spmh">${mine ? "Today is your day" : "Today's person"}</span>
-      <button type="button" class="pdh" data-prof="${x.id}">${avHTML(x.id, x.name, x.hue, "")}<span><b>${mine ? "You" : esc(x.name)}</b><small>${line}</small></span></button>
+    const mine = x.id === state.meId, nm = mine ? "You" : esc(firstName(x)), W = D.week || [], goal = Number(D.goal) || 0, avg = W.length ? W.reduce((a, d) => a + Number(d.v), 0) / W.length : 0, top = Math.max(goal, ...W.map((d) => Number(d.v)), 1);
+    const line = dayWins(D)[0] || (mine ? "Log something today; the tribe is watching." : "Nothing logged this week. A hello could start it."), S = soc(x.id), V = (D.wins || []), ph = V.filter((w) => w.thumb).slice(0, 3), cap = (V.find((w) => String(w.caption || "").trim()) || {}).caption;
+    return `<li class="pday"><span class="spmh">${mine ? "You're today's tribesman" : "Today's tribesman"}<button type="button" class="hshare pdsh" data-dayshare="1" aria-label="Share on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M6 11v9h12v-9"/></svg></button></span>
+      <button type="button" class="pdh" data-prof="${x.id}">${avHTML(x.id, x.name, x.hue, "")}<span><b>${mine ? "You" : esc(x.name)}</b><small>${esc(line)}</small></span></button>
+      ${ph.length || cap ? `<div class="pdv">${ph.length ? `<span class="pdp n${ph.length}">${ph.map((w) => mine ? `<span class="pdmy"><img src="${esc(w.thumb)}" alt="Your photo"><button type="button" class="stx" data-unkeep="${w.id}" aria-label="Remove this photo">\u2715</button></span>` : `<img src="${esc(w.thumb)}" alt="${esc(firstName(x))}'s photo">`).join("")}</span>` : ""}${cap ? `<span class="pdc">\u201c${esc(cap)}\u201d</span>` : ""}</div>` : ""}
       <div class="pdw" role="img" aria-label="${nm}: last seven days of steps, ${num(Math.round(avg))} a day on average">${W.map((d) => { const v = Number(d.v); return `<span class="${goal > 0 && v >= goal ? "ok" : ""}"><i style="height:${Math.max(3, Math.round(v / top * 44))}px"></i><small>${new Date(d.d + "T00:00:00Z").toLocaleDateString(undefined, { weekday: "narrow", timeZone: "UTC" })}</small></span>`; }).join("")}${goal > 0 ? `<u style="bottom:${Math.round(goal / top * 44) + 18}px" aria-hidden="true"></u>` : ""}</div>
-      <p class="pds"><span><b>${num(Math.round(Number(D.today) || 0))}</b> today</span><span><b>${num(Math.round(avg))}</b> a day</span>${goal > 0 ? `<span><b>${num(goal)}</b> goal</span>` : ""}</p>
-      ${V ? `<button type="button" class="pdv" data-person="${x.id}">${V.thumb ? `<img src="${esc(V.thumb)}" alt="">` : ""}<span>${esc(V.caption || (mine ? "Your photo today" : `${firstName(x)}'s photo today`))}</span></button>` : ""}
+      <p class="pds"><span><b>${num(Math.round(Number(D.today) || 0))}</b> steps today</span><span><b>${num(Math.round(avg))}</b> a day</span>${goal > 0 ? `<span><b>${num(goal)}</b> goal</span>` : ""}</p>
       ${mine ? "" : `<div class="pda">${S.mine ? `<span class="btn-quiet sent">\u2764 Cheered</span>` : `<button type="button" class="btn-quiet" data-cheer="${x.id}">\u{1F389} Cheer</button>`}<button type="button" class="btn-quiet" data-pdmsg="${x.id}">Write to ${nm}</button></div>`}</li>`;
   }
+  // V15.6. Who carries the tribe goal: the bar itself, one shade a person, most steps first, names beneath in the same order.
+  const kSteps = (n) => n >= 99950 ? Math.round(n / 1000) + "k" : n >= 1000 ? String(Math.round(n / 100) / 10) + "k" : String(Math.round(n));
+  const SHADES = ["#7fd3a0", "#57b381", "#3f9268", "#2f7252", "#255a42", "#1e4635"], shadeOf = (i) => SHADES[Math.min(i, SHADES.length - 1)];
+  function goalSplit(by, tgt) {
+    const P = (by || []).map((p) => ({ id: p.id, name: firstName(p), n: Number(p.n) || 0 })), sum = P.reduce((a, p) => a + p.n, 0), full = Math.max(tgt || 0, sum, 1);
+    return { P, bar: P.filter((p) => p.n > 0).map((p, i) => ({ w: p.n / full * 100, c: shadeOf(i), p })) };
+  }
+  // ---------- V15.6: the day, as one picture for WhatsApp ----------
+  // Today's tribesman (photos, wins, their week) and who carries the tribe goal. You see it first, and can drop any photo.
+  const DS_F = { s: `"Source Serif 4", Georgia, serif`, b: `Inter, system-ui, -apple-system, sans-serif` };
+  function dsText(g, t, x, y, W, font, size, color, lines, lh) {   // wrapped text; returns where the next line would go
+    g.font = font.replace("%", size); g.fillStyle = color; const out = []; let cur = "";
+    String(t || "").replace(/\s+/g, " ").trim().split(" ").forEach((w) => { const z = cur ? cur + " " + w : w; if (cur && g.measureText(z).width > W) { out.push(cur); cur = w; } else cur = z; }); if (cur) out.push(cur);
+    const show = out.slice(0, lines); if (out.length > lines) { let l = show[lines - 1]; while (l && g.measureText(l + "\u2026").width > W) l = l.replace(/\s*\S*$/, ""); show[lines - 1] = l + "\u2026"; }
+    show.forEach((l, i) => { while (g.measureText(l).width > W && l.length > 1) l = l.slice(0, -1); g.fillText(l, x, y + i * lh); }); return y + show.length * lh;
+  }
+  const dsImg = (src) => new Promise((ok) => { if (!src) return ok(null); const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
+  function dsPut(g, im, x, y, w, h, r) { g.save(); g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); g.clip(); const k = Math.max(w / im.width, h / im.height), iw = im.width * k, ih = im.height * k; g.drawImage(im, x + (w - iw) / 2, y + (h - ih) * 0.4, iw, ih); g.restore(); }
+  async function dayPicture(S) {
+    const D = state.pday, x = D.person, H = state.chal || {}, W = 1080, P = 72, IW = W - P * 2, ink = "#eef0eb", mute = "#959c96", INK2 = "#cfd4cd";
+    try { await Promise.all([document.fonts.load(`500 60px "Source Serif 4"`), document.fonts.load("600 30px Inter"), document.fonts.load("400 30px Inter")]); } catch {}
+    const ph = (await Promise.all((S.photos || []).filter((p) => !S.off.has(p.id)).slice(0, 3).map((p) => dsImg(p.img)))).filter(Boolean), av = await dsImg(photoOf(x.id));
+    const c = document.createElement("canvas"); c.width = W; c.height = 2400; const g = c.getContext("2d"), label = (t, y) => { g.font = `600 24px ${DS_F.b}`; g.fillStyle = mute; try { g.letterSpacing = "3px"; } catch {} g.fillText(t.toUpperCase(), P, y); try { g.letterSpacing = "0px"; } catch {} };
+    g.fillStyle = "#141615"; g.fillRect(0, 0, W, 2400); g.textBaseline = "alphabetic";
+    let y = 104; g.font = `500 40px ${DS_F.s}`; g.fillStyle = INK2; g.fillText((state.group || {}).name || "Our tribe", P, y); g.font = `400 28px ${DS_F.b}`; g.fillStyle = mute; g.textAlign = "right"; g.fillText(new Date(familyISO() + "T00:00:00Z").toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" }), W - P, y); g.textAlign = "left";
+    y += 86; label("Today's tribesman", y); y += 34;
+    if (ph.length) { const h1 = ph.length > 1 ? 560 : 720; dsPut(g, ph[0], P, y, IW, h1, 28); y += h1 + 16; if (ph.length > 1) { const n = ph.length - 1, w2 = (IW - 16 * (n - 1)) / n; ph.slice(1).forEach((im, i) => dsPut(g, im, P + i * (w2 + 16), y, w2, 300, 28)); y += 316; } y += 24; }
+    // the face, the name, the headline
+    const R = 62; g.save(); g.beginPath(); g.arc(P + R, y + R, R, 0, 7); g.closePath(); g.clip(); if (av) dsPut(g, av, P, y, R * 2, R * 2, 0); else { g.fillStyle = `hsl(${Number(x.hue) || 200} 40% 38%)`; g.fillRect(P, y, R * 2, R * 2); g.fillStyle = "#fff"; g.font = `600 48px ${DS_F.b}`; g.textAlign = "center"; g.fillText(initials(x.name || "?"), P + R, y + R + 17); g.textAlign = "left"; } g.restore();
+    const wins = dayWins(D), cap = ((D.wins || []).find((w) => String(w.caption || "").trim()) || {}).caption, tx = P + R * 2 + 32;
+    dsText(g, x.name, tx, y + 56, W - P - tx, `500 %px ${DS_F.s}`, 60, ink, 1, 60); dsText(g, wins[0] || "Say hello today.", tx, y + 104, W - P - tx, `400 %px ${DS_F.b}`, 32, INK2, 2, 42); y += R * 2 + 62;
+    if (cap) y = dsText(g, `\u201c${String(cap).trim()}\u201d`, P, y + 16, IW, `400 %px ${DS_F.s}`, 38, ink, 3, 52) + 14;
+    wins.slice(1, 3).forEach((w) => { g.fillStyle = "#57b381"; g.beginPath(); g.arc(P + 8, y + 5, 7, 0, 7); g.fill(); y = dsText(g, w, P + 34, y + 16, IW - 34, `400 %px ${DS_F.b}`, 32, INK2, 1, 50) + 4; });
+    // seven days of steps
+    const V = D.week || [], goal = Number(D.goal) || 0, top = Math.max(goal, ...V.map((d) => Number(d.v)), 1), bw = (IW - 6 * 18) / 7, bh = 130; y += 26;
+    V.forEach((d, i) => { const v = Number(d.v), h = Math.max(6, v / top * bh), bx = P + i * (bw + 18); g.fillStyle = goal > 0 && v >= goal ? "#4f9d6c" : "#353b37"; g.beginPath(); g.roundRect ? g.roundRect(bx, y + bh - h, bw, h, 10) : g.rect(bx, y + bh - h, bw, h); g.fill();
+      g.textAlign = "center"; g.fillStyle = v ? INK2 : mute; g.font = `600 24px ${DS_F.b}`; g.fillText(v ? kSteps(v) : "\u2013", bx + bw / 2, y + bh + 36); g.fillStyle = mute; g.font = `400 22px ${DS_F.b}`; g.fillText(new Date(d.d + "T00:00:00Z").toLocaleDateString(undefined, { weekday: "short", timeZone: "UTC" }), bx + bw / 2, y + bh + 66); g.textAlign = "left"; });
+    y += bh + 110;
+    // who carries the goal
+    if (H.by && H.by.length) { const now0 = Number(H.this) || 0, tgt = tribeTarget(H), G = goalSplit(H.by, tgt); g.fillStyle = "#2c312e"; g.fillRect(P, y, IW, 2); y += 62; label("Tribe goal \u00b7 this week", y); y += 58;
+      g.font = `600 48px ${DS_F.b}`; g.fillStyle = ink; g.fillText(num(Math.round(now0)), P, y); const nw = g.measureText(num(Math.round(now0))).width; g.font = `400 30px ${DS_F.b}`; g.fillStyle = mute; g.fillText(tgt ? `of ${num(tgt)} steps` : "steps so far", P + nw + 16, y); y += 32;
+      g.save(); g.beginPath(); g.roundRect ? g.roundRect(P, y, IW, 26, 13) : g.rect(P, y, IW, 26); g.clip(); g.fillStyle = "#2c312e"; g.fillRect(P, y, IW, 26); let bx = P; G.bar.forEach((b) => { const w = IW * b.w / 100; g.fillStyle = b.c; g.fillRect(bx, y, Math.max(1, w - 3), 26); bx += w; }); g.restore(); y += 72;
+      const N = G.P.slice(0, 8); N.forEach((p, i) => { const col = i % 2, cx = P + col * (IW / 2 + 10), cy = y + Math.floor(i / 2) * 50; g.fillStyle = p.n > 0 ? shadeOf(i) : "#353b37"; g.beginPath(); g.arc(cx + 9, cy - 10, 9, 0, 7); g.fill(); g.font = `600 30px ${DS_F.b}`; g.fillStyle = ink; const nmw = g.measureText(p.name).width; g.fillText(p.name, cx + 32, cy); g.font = `400 30px ${DS_F.b}`; g.fillStyle = mute; g.fillText(p.n ? kSteps(p.n) : "0", cx + 32 + nmw + 14, cy); }); y += Math.ceil(N.length / 2) * 50; }
+    const Hh = Math.round(y + 30), o = document.createElement("canvas"); o.width = W; o.height = Hh; o.getContext("2d").drawImage(c, 0, 0); const blob = await new Promise((ok) => o.toBlob(ok, "image/jpeg", 0.9));
+    return blob ? new File([blob], "tribes-today.jpg", { type: "image/jpeg" }) : null;
+  }
+  async function dsPaint() { const S = state.dayShare; if (!S) return; const n = S.n = (S.n || 0) + 1; let f = null; try { f = await dayPicture(S); } catch {}
+    if (state.dayShare !== S || S.n !== n) return; if (S.url) URL.revokeObjectURL(S.url); S.file = f; S.url = f ? URL.createObjectURL(f) : ""; S.err = !f; window.__lastShareFile = f; render(); }
+  async function openDayShare() {
+    const S = state.dayShare = { off: new Set(), photos: [], text: dailyMessage() }; render();
+    if (!state.chal || !state.chal.by) await loadChallenge(true); await loadPersonDay(true); if (state.dayShare !== S) return;
+    if (!(state.pday && state.pday.person)) { state.dayShare = null; render(); shareText(S.text); return; }   // nobody to show: the written report still goes
+    const x = state.pday.person, w = dayWins(state.pday)[0]; S.text = S.text.replace(/\n\n(https?:\S+)$/, (m, u) => `\n\n\u2B50 *Today's tribesman:* ${x.name}${w ? ` \u00b7 ${w}` : ""}\n\n${u}`);
+    const r = await call("app_person_day_photos", { p_code: state.code, p_person: state.meId }); if (state.dayShare !== S) return; S.photos = (r && r.list) || []; dsPaint();
+  }
+  function shareText(text) { if (navigator.share) { navigator.share({ text }).catch(() => {}); return; } window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank"); }
+  function daySheet() {
+    const S = state.dayShare; if (!S) return "";
+    return `<div class="sheetbg sendbg" id="dsBg"></div><div class="stdsheet sendsh dshare" role="dialog" aria-label="Share today"><header class="fdsh"><b>Share today</b><button type="button" class="stx" id="dsX" aria-label="Close">\u2715</button></header>
+      <div class="dspic">${S.url ? `<img src="${S.url}" alt="The picture that will be sent">` : `<p class="hint">${S.err ? "Couldn't draw the picture here. The words will still go." : "Making the picture\u2026"}</p>`}</div>
+      ${S.photos.length ? `<div class="dsph" role="group" aria-label="Photos in the picture">${S.photos.map((p) => `<button type="button" data-dsoff="${p.id}" aria-pressed="${!S.off.has(p.id)}" aria-label="${S.off.has(p.id) ? "Add this photo" : "Remove this photo"}"><img src="${esc(p.img)}" alt=""><i aria-hidden="true">${S.off.has(p.id) ? "+" : "\u2715"}</i></button>`).join("")}<small>Tap a photo to leave it out.</small></div>` : ""}
+      <button type="button" class="btn dsgo" id="dsGo" ${S.url || S.err ? "" : "disabled"}>Share</button></div>`;
+  }
+  function wireDayShare() {
+    document.querySelectorAll("[data-dayshare]").forEach((el) => el.addEventListener("click", openDayShare));
+    document.querySelectorAll("[data-unkeep]").forEach((el) => el.addEventListener("click", () => openModal({ title: "Remove this photo?", body: "It goes from your story too, if it's still there.", buttons: [{ label: "Remove", kind: "bad", run: async () => {
+      const r = await call("app_win_unkeep", { p_code: state.code, p_person: state.meId, p_id: Number(el.dataset.unkeep) }); if (r.error) { toast(r.offline ? "No signal." : r.error, "bad"); return; } await Promise.all([loadPersonDay(true), loadSocial()]); render(); } }, { label: "Keep", kind: "quiet" }] })));
+    const S = state.dayShare; if (!S) return; const x = () => { if (S.url) URL.revokeObjectURL(S.url); state.dayShare = null; render(); }; on("dsX", "click", x); on("dsBg", "click", x);
+    document.querySelectorAll("[data-dsoff]").forEach((el) => el.addEventListener("click", () => { const id = S.photos.find((p) => String(p.id) === el.dataset.dsoff).id; S.off.has(id) ? S.off.delete(id) : S.off.add(id); render(); dsPaint(); }));
+    on("dsGo", "click", async () => { const f = S.file;
+      try { if (f && navigator.canShare && navigator.canShare({ files: [f], text: S.text })) { await navigator.share({ files: [f], text: S.text }); x(); return; }
+        if (f && navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); x(); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+      if (!f) { x(); shareText(S.text); return; }
+      const a = document.createElement("a"); a.href = S.url; a.download = "tribes-today.jpg"; document.body.appendChild(a); a.click(); a.remove(); try { await navigator.clipboard.writeText(S.text); toast("Picture saved, words copied. Paste both in WhatsApp.", "ok"); } catch { toast("Picture saved. Add it in WhatsApp.", "ok"); } });
+  }
+  const tribeTarget = (H) => { const l = Number(H.last) || 0; return l > 0 ? Math.max(1000, Math.round(l * 1.05 / 1000) * 1000) : null; };
   // V14.2. Spotlight is two things: one member of the tribe each day, and the
   // tribe's step goal (last week, now, this week's target).
   function spotlight() {
     const G = state.garden; if (!G) return "";
     const H = state.chal; if (!H || H.this === undefined) { if (!(H && H.busy)) setTimeout(() => loadChallenge(), 0); }
-    const SP = state.spot; if (!SP || (!SP.busy && Date.now() - (SP.at || 0) > 60000)) setTimeout(() => loadSpotlight(), 0);
     const member = personDay();   // V15.5
     let goal = "";
     if (H && H.this !== undefined) { const now0 = Number(H.this) || 0, last0 = Number(H.last) || 0, left = Number(H.days_left);
-      const tgt = last0 > 0 ? Math.max(1000, Math.round(last0 * 1.05 / 1000) * 1000) : null;
-      const f = tgt ? Math.min(1, now0 / tgt) : 0, lt = tgt ? Math.min(1, last0 / tgt) : 0;
+      const tgt = tribeTarget(H), f = tgt ? Math.min(1, now0 / tgt) : 0, G2 = goalSplit(H.by, tgt), lt = tgt ? Math.min(1, last0 / Math.max(tgt, now0)) : 0;
+      const who = `<ol class="sgwho" aria-label="Who carries it, most steps first">${G2.P.map((p, i) => `<li class="${p.n > 0 ? "" : "zero"}"><i style="background:${p.n > 0 ? shadeOf(i) : "var(--line-strong)"}" aria-hidden="true"></i>${p.id === state.meId ? "You" : esc(p.name)} <span>${p.n > 0 ? kSteps(p.n) : "0"}</span></li>`).join("")}</ol>`;
       goal = `<li class="spgoal2"><span class="spmh">Tribe goal · this week</span>
         <p class="sgn"><b>${num(Math.round(now0))}</b>${tgt ? ` of ${num(tgt)} steps` : " steps so far"}</p>
-        ${tgt ? `<div class="sgbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(f * 100)}"><i style="width:${(f * 100).toFixed(1)}%"></i><em style="left:${(lt * 100).toFixed(1)}%" aria-hidden="true"></em></div>
+        <div class="sgbar split" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round((tgt ? f : 1) * 100)}">${G2.bar.map((b) => `<i style="width:${b.w.toFixed(2)}%;background:${b.c}"></i>`).join("")}${tgt ? `<em style="left:${(lt * 100).toFixed(1)}%" aria-hidden="true"></em>` : ""}</div>${who}
+        ${tgt ? `
         <p class="sgs"><span>Last week ${num(Math.round(last0))}</span><span>${now0 >= tgt ? "✓ Goal reached" : `${num(Math.round(tgt - now0))} to go${Number.isFinite(left) ? ` · ${left === 0 ? "last day" : left + " day" + (left === 1 ? "" : "s") + " left"}` : ""}`}</span></p>` : `<p class="sgs"><span>Next week's goal: beat this.</span></p>`}</li>`; }
     const wr = wrappedCard();   // V14.7 (V15.1: the flame is gone)
     if (!member && !goal && !wr) return "";
@@ -11468,7 +11521,7 @@ mark.hl { background:color-mix(in oklab, #6fbf8b 34%, transparent); color:inheri
   const searchStem = (w) => w.length > 4 && w.endsWith("ies") ? w.slice(0, -3) + "y" : w.length > 4 && /(ches|shes|sses|xes)$/.test(w) ? w.slice(0, -2) : w.length > 5 && w.endsWith("ing") ? w.slice(0, -3) : w.length > 4 && w.endsWith("ed") ? w.slice(0, -2) : w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w;
   const searchToks = (q) => [...new Set(searchNorm(q).split(" ").filter((w) => w.length > 1 && !["the", "and", "of", "to", "in", "on", "for", "an", "is", "it", "my", "how", "do", "what", "with"].includes(w)).map(searchStem))];
   function searchScore(q, toks) {
-    const T0 = topicOf(q.tp), who = " " + searchNorm([q.w, q.a].join(" ")) + " ", src = " " + searchNorm([q.s, T0 && T0.name, q.p].join(" ")) + " ";
+    const who = " " + searchNorm([q.w, q.a].join(" ")) + " ", src = " " + searchNorm([q.s, q.f].join(" ")) + " ";
     const body = " " + searchNorm([q.t, q.m, (q.r || []).map((r) => r.t).join(" ")].join(" ")) + " ";
     let sc = 0;
     for (const t0 of toks) { const pre = typeof t0 === "object" && t0.pre, t = pre ? t0.st : t0;
@@ -11779,8 +11832,7 @@ mark.hl { background:color-mix(in oklab, #6fbf8b 34%, transparent); color:inheri
   document.addEventListener("pointerdown", (e) => { if (!e.target.closest || !e.target.closest("#hlMenu")) hlMenuClose(); }, true);
   addEventListener("scroll", hlMenuClose, true);
   // Words on their way to Insights: the add sheet opens with them in it, yours to finish.
-  function toInsight(text, src) { let st = {}; try { st = JSON.parse(localStorage.getItem("fhd.nsticky." + profileId()) || "{}") || {}; } catch {}
-    state.pMenu = null; state.noteSheet = { t: String(text).slice(0, 12000), more: "", tag: tagList(st.tag).filter((t) => FAM_TAGS.includes(t)).join(","), tp: st.tp || null, src: String(src || "").slice(0, 160), who: "", open: true }; render(); }
+  function toInsight(text, src) { state.pMenu = null; state.noteSheet = insBlank({ t: String(text).slice(0, 12000), src: String(src || "").slice(0, 160) }); render(); }
 
   // ---------- V15.5: paste a web page, pictures too ----------
   // Copied from a page: its headings, paragraphs and pictures become lines of the note, in order.
@@ -12035,9 +12087,8 @@ mark.hl { background:color-mix(in oklab, #6fbf8b 34%, transparent); color:inheri
       render(); }));
     const needId = async () => { P.dirty = true; await pageSave(); if (!P.id) toast("Write something first.", "bad"); return P.id; };
     document.querySelectorAll(".pedit [data-pact]").forEach((el) => el.addEventListener("click", async () => { const a = el.dataset.pact;
-      if (a === "ins") { const tx = [P.title].concat((P.doc || []).filter((b) => b.t !== "i").map((b) => b.x || "")).filter((l) => String(l).trim()).join("\n");
-        let st = {}; try { st = JSON.parse(localStorage.getItem("fhd.nsticky." + profileId()) || "{}") || {}; } catch {}
-        state.pMenu = null; state.noteSheet = { t: tx.slice(0, 12000), more: "", tag: tagList(st.tag).filter((t) => FAM_TAGS.includes(t)).join(","), tp: st.tp || null, src: st.src || "", who: st.who || "", open: true }; render(); return; }
+      if (a === "ins") { const tx = (P.doc || []).filter((b) => b.t !== "i").map((b) => b.x || "").filter((l) => String(l).trim()).join("\n") || P.title;
+        toInsight(tx, P.title); return; }
       // V14.7. Share to story: the title and first lines as today's text story, yours to edit before it goes.
       if (a === "story") { const lines = [P.title].concat((P.doc || []).filter((b) => b.t === "p" || b.t === "c").map((b) => b.x || "")).map((l) => String(l).trim()).filter(Boolean);
         if (!lines.length) { toast("Write something first.", "bad"); return; }
@@ -12144,8 +12195,7 @@ mark.hl { background:color-mix(in oklab, #6fbf8b 34%, transparent); color:inheri
     document.querySelectorAll("[data-ppick]").forEach((el) => el.addEventListener("click", () => { const id = Number(el.dataset.ppick); state.pReact = state.pReact === id ? null : id; render(); }));
     document.querySelectorAll("[data-preact]").forEach((el) => el.addEventListener("click", () => { const [id, e] = el.dataset.preact.split("|"), x = findPost(id);
       state.pReact = null; go("app_post_react", { p_id: Number(id), p_emoji: x && x.mine_react === e ? null : e }); }));
-    document.querySelectorAll("[data-p2i]").forEach((el) => el.addEventListener("click", () => { const x = findPost(el.dataset.p2i); if (!x) return; let st = {}; try { st = JSON.parse(localStorage.getItem("fhd.nsticky." + profileId()) || "{}") || {}; } catch {}
-      state.noteSheet = { t: x.body || "", more: "", tag: tagList(st.tag).filter((t) => FAM_TAGS.includes(t)).join(","), tp: st.tp || null, src: st.src || "", who: st.who || "", open: true }; render(); document.getElementById("nsText")?.focus(); }));
+    document.querySelectorAll("[data-p2i]").forEach((el) => el.addEventListener("click", () => { const x = findPost(el.dataset.p2i); if (!x) return; state.noteSheet = insBlank({ t: x.body || "", src: x.title || "" }); render(); document.getElementById("nsText")?.focus(); }));
     // V14.3. Projects.
     document.querySelectorAll("[data-prj]").forEach((el) => el.addEventListener("click", async () => { const id = el.dataset.prj, P = projOf(id);
       state.proj = { id, sec: null }; state.secNew = false; state.pOpen = null; if (P) P.new = 0; render(); window.scrollTo(0, 0);
@@ -12192,47 +12242,45 @@ mark.hl { background:color-mix(in oklab, #6fbf8b 34%, transparent); color:inheri
     if (sent && "IntersectionObserver" in window) { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); loadPosts(true); } }, { rootMargin: "600px" }); io.observe(sent); }
   }
   function sparksView() {
-    return `<section class="htab hcamp hquotes ins5" aria-label="Insights">${state.qSr ? "" : `<div class="htabh"><button type="button" class="htabt" id="qLibOpen" aria-label="Saved, studies, archived"><h2>Insights</h2></button><button type="button" class="qsic5" id="qSrOpen" aria-label="Search people, topics and sources"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></button></div>`}
+    return `<section class="htab hcamp hquotes ins5" aria-label="Insights">${state.qSr ? "" : `<div class="htabh"><button type="button" class="htabt" id="qLibOpen" aria-label="Saved, studies, archived"><h2>Insights</h2></button><button type="button" class="qsic5" id="qSrOpen" aria-label="Search people, titles and medium"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></button></div>`}
       ${familyView()}</section>`;
   }
-  // V11.1. Inner life, then people, then body and mind, then money and the future, then play.
-  const FAM_TAGS = ["Fitness", "Faith", "Focus", "Folk", "Finance"];   // V14.5: five Fs (Family + Friends = Folk)
-  // V12.1. A note has one or more tags, kept as "Faith,Fitness" in the Fs' order.
-  const tagList = (s0) => String(s0 || "").split(",").map((x) => x.trim()).filter(Boolean);
-  const tagHas = (s0, t) => tagList(s0).includes(t);
-  const tagToggle = (s0, t) => { const L = tagList(s0), on = L.includes(t); return FAM_TAGS.filter((x) => x === t ? !on : L.includes(x)).join(","); };
-  const lastTag = () => { try { return localStorage.getItem("fhd.ftag") || ""; } catch { return ""; } };
-  // The note box: type, optionally tag (it remembers your last) and add a source, send.
-  // V12.5. A topic under one of the note's Fs (e.g. Marketing under Focus).
-  function topicRowInner(px, D) {
-    const fs = tagList(D.tag), T = (((state.quotes || {}).topics) || []).filter((t) => fs.includes(t.f));
-    return `${T.map((t) => `<button type="button" class="qc qtp" data-ntp="${px}|${t.id}" aria-pressed="${String(D.tp) === String(t.id)}">${esc(t.name)}</button>`).join("")}${D.tpNew
-      ? `<span class="nttpnew"><input class="field" id="${px}TpIn" maxlength="30" autocomplete="off" placeholder="New topic in ${esc(fs[0] || "an F")}" aria-label="New topic"><button type="button" class="linkbtn" data-ntpadd="${px}">Add</button></span>`
-      : `<button type="button" class="qc qtpadd" data-ntpnew="${px}">+ Topic</button>`}`;
+  // V15.6. Adding an insight: the words, its medium, who said it, its title. Those four make the card and the search,
+  // so they're musts. A link is the one extra. Tags, topics and "more notes" are gone.
+  const MEDIA = ["Book", "Article", "Video", "Podcast", "Post", "Other"];
+  const srcWords = (f) => f === "Post" ? ["Where it was posted", "X, LinkedIn\u2026", "Add where it was posted."] : ["Title", f === "Podcast" ? "Show and episode" : f && f !== "Other" ? `Title of the ${f.toLowerCase()}` : "Title", "Add the title."];
+  const insLast = () => { try { return JSON.parse(localStorage.getItem("fhd.nslast." + profileId()) || "null"); } catch { return null; } };
+  const insBlank = (o) => Object.assign({ t: "", f: "", who: "", src: "", url: "" }, o || {});
+  // What you've typed so far, finished for you: people and titles already in Insights. A title brings its author, medium and link.
+  function insHints(px, D, on1) {
+    const all = familyInsights(), n = (x) => searchNorm(x), L = insLast();
+    if (on1 === "who") { const v = n(D.who), xs = v ? [...new Set(all.map((q) => q.w).filter(Boolean))].filter((w) => n(w) !== v && (n(w).startsWith(v) || n(w).includes(" " + v))).slice(0, 3) : []; return xs.map((w) => `<button type="button" class="inh" data-inw="${px}|${esc(w)}">${esc(w)}</button>`).join(""); }
+    if (on1 === "src") { const v = n(D.src), w = n(D.who); if (!v && !w) return ""; const seen = new Set(), xs = all.filter((q) => { if (!q.s || seen.has(q.s) || q.s === D.src || (v ? !n(q.s).includes(v) : n(q.w) !== w)) return false; seen.add(q.s); return true; }).slice(0, 3);
+      return xs.map((q) => `<button type="button" class="inh" data-ins="${px}|${q.k}">${esc(q.s)}</button>`).join(""); }
+    return px === "ns" && L && L.src && !D.who && !D.src ? `<button type="button" class="inh" data-inlast="1">Same as last: ${esc(L.src)}</button>` : "";
   }
   function noteFields(px, D) {
-    return `<div class="ntbox${px === "ns" || D.open || String(D.t || "").trim() ? " open" : ""}" id="${px}Box"><textarea class="field nttext" id="${px}Text" rows="${px === "ns" ? 3 : 2}" maxlength="12000" placeholder="${px === "qn" || px === "ns" ? "What did you learn today?" : "Jot what you learned…"}" aria-label="What you learned">${esc(D.t || "")}</textarea>
-      <div class="ntrest"><textarea class="field ntmore" id="${px}More" rows="2" maxlength="4000" placeholder="More notes (optional)" aria-label="More notes, optional">${esc(D.more || "")}</textarea>
-        <div class="nttags" role="radiogroup" aria-label="Tag: pick one">${FAM_TAGS.map((t) => `<button type="button" class="qc" data-ntag="${px}|${t}" aria-pressed="${tagHas(D.tag, t)}">${t}</button>`).join("")}</div>
-        <div class="nttp" id="${px}Tp">${topicRowInner(px, D)}</div>
-        <input class="field ntwho" id="${px}Who" maxlength="80" autocomplete="off" placeholder="Author (optional)" value="${esc(D.who || "")}" aria-label="Author, optional">
-        <input class="field ntsrc" id="${px}Src" maxlength="160" autocomplete="off" ${px === "ns" ? `list="nsSrcList"` : ""} placeholder="Source (optional)" value="${esc(D.src || "")}" aria-label="Source, optional">
-        <input class="field ntsrc ntlink" id="${px}Url" maxlength="400" autocomplete="off" inputmode="url" placeholder="Link to the source (optional)" value="${esc(D.url || "")}" aria-label="Link to the source, optional">
-        <div class="ntbar"><span>${px === "qe" ? `<button type="button" class="linkbtn gdel" data-qdel="${D.id}">Delete</button>` : ""}</span><span>${px === "qn" || px === "qe" ? `<button type="button" class="linkbtn" data-ntx="${px}">Cancel</button>` : ""}<button type="button" class="btn ntgo" data-ntgo="${px}" ${D.busy ? "disabled" : ""}>${D.busy ? "Saving\u2026" : px === "qe" ? "Save" : "Share"}</button></span></div>
-        ${D.err ? `<p class="hint bad">${esc(D.err)}</p>` : ""}</div></div>`;
+    const [lab, ph] = srcWords(D.f), bad = (k) => D.miss === k ? " bad" : "";
+    const fld = (k, id, label, ph0, val, max, extra) => `<label class="inlb${bad(k)}" id="${px}L${id}" for="${px}${id}">${label}</label><input class="field" id="${px}${id}" maxlength="${max}" autocomplete="off" autocapitalize="words" placeholder="${esc(ph0)}" value="${esc(val || "")}" ${extra || ""}>`;
+    return `<div class="insf" id="${px}Box"><label class="inlb${bad("t")}" for="${px}Text">Insight</label><textarea class="field nttext" id="${px}Text" rows="4" maxlength="12000" placeholder="Type or paste the passage\u2026">${esc(D.t || "")}</textarea>
+      <div class="inhs" id="${px}HL">${insHints(px, D, "last")}</div>
+      <p class="inlb${bad("f")}" id="${px}LF">Medium</p><div class="inm" role="radiogroup" aria-labelledby="${px}LF">${MEDIA.map((m) => `<button type="button" role="radio" data-inm="${px}|${m}" aria-checked="${D.f === m}">${m}</button>`).join("")}</div>
+      ${fld("who", "Who", "Author", "Who said or wrote it", D.who, 80)}<div class="inhs" id="${px}HW"></div>
+      ${fld("src", "Src", lab, ph, D.src, 160)}<div class="inhs" id="${px}HS"></div>
+      ${fld("url", "Url", `Link <small>Optional</small>`, "https://", D.url, 400, `inputmode="url" autocapitalize="off"`)}
+      ${px === "qe" && D.more0 ? `<label class="inlb" for="qeMore">Extra note <small>Optional</small></label><textarea class="field ntmore" id="qeMore" rows="2" maxlength="4000">${esc(D.more || "")}</textarea>` : ""}
+      ${D.err ? `<p class="hint bad" role="alert">${esc(D.err)}</p>` : ""}
+      <div class="ntbar"><span>${px === "qe" ? `<button type="button" class="linkbtn gdel" data-qdel="${D.id}">Delete</button>` : ""}</span><span>${px === "qe" ? `<button type="button" class="linkbtn" data-ntx="qe">Cancel</button>` : ""}<button type="button" class="btn ntgo" data-ntgo="${px}" ${D.busy ? "disabled" : ""}>${D.busy ? "Saving\u2026" : px === "qe" ? "Save" : "Share"}</button></span></div></div>`;
   }
-  // V12.6. The + on Notes: a full-screen note, keyboard up.
+  // V12.6. The + on Insights: a full-screen form, keyboard up.
   function noteSheet() {
     const D = state.noteSheet;
-    const srcs = [...new Set(familyInsights().map((q) => q.s).filter(Boolean))].slice(0, 60);
-    return `<div class="nsfull" role="dialog" aria-label="New insight"><header class="nshead"><button type="button" class="linkbtn" id="nsX">${D.added ? "Done" : "Cancel"}</button><b>${D.added ? `${D.added} added` : "New insight"}</b>${D.tag || D.tp || D.src || D.who ? `<button type="button" class="linkbtn" id="nsClear">Clear</button>` : "<span></span>"}</header>
-      <div class="nsbody">${D.draft ? `<p class="hint">Your unsent draft is back.</p>` : ""}${noteFields("ns", D)}<datalist id="nsSrcList">${srcs.map((x) => `<option value="${esc(x)}"></option>`).join("")}</datalist></div></div>`;
+    return `<div class="nsfull" role="dialog" aria-label="New insight"><header class="nshead"><button type="button" class="linkbtn" id="nsX">${D.added ? "Done" : "Cancel"}</button><b>${D.added ? `${D.added} added` : "New insight"}</b>${D.f || D.src || D.who ? `<button type="button" class="linkbtn" id="nsClear">Clear</button>` : "<span></span>"}</header>
+      <div class="nsbody">${D.draft ? `<p class="hint">Your unsent draft is back.</p>` : ""}${noteFields("ns", D)}</div></div>`;
   }
-  const topicOf = (id) => id ? (((state.quotes || {}).topics) || []).find((t) => String(t.id) === String(id)) || null : null;
   // V12.7. Notes, clean: a card is its idea (up to 240 words) and a star.
   // Tap it for the rest: the line, More notes, Source, Topic, Tags, who and
   // when, and Edit / Delete (yours) or Remove for me (anyone else's).
-  const qTagSel = () => state.qTags instanceof Set ? state.qTags : (state.qTags = new Set());
   // V13.3. One insight card, the same in the Insights feed and Evidence's \u2605 pile.
   const qWho = (q) => q.w || firstName({ name: q.a || "" });
   // V15.5. A card is a name, the words, a quiet source, and a bookmark. The source opens everything from it.
@@ -12240,13 +12288,15 @@ mark.hl { background:color-mix(in oklab, #6fbf8b 34%, transparent); color:inheri
   const qBare = (t) => { let s = String(t || "").trim(); const m = /^["\u201c\u201d]([\s\S]*)["\u201c\u201d]$/.exec(s); if (m && !/["\u201c\u201d]/.test(m[1])) s = m[1].trim(); return s; };
   const qSaved = (k) => (((state.quotes || {}).saved) || []).includes(k);
   const qBookmark = (k, cls) => { const sv = qSaved(k); return `<button type="button" class="${cls}${sv ? " on" : ""}" data-qsave="${k}" aria-pressed="${sv}" aria-label="${sv ? "Saved: tap to unsave" : "Save"}">${Q_BM}</button>`; };
+  // V15.6. The foot of a card: its medium and full title. Tap for everything from it.
+  const qSrc = (q) => q.s ? `<button type="button" class="qsrc5" data-qsg="book|${esc(q.s)}|${esc(q.s)}" aria-label="Everything from ${esc(q.s)}">${q.f ? `<i>${esc(q.f)}</i> \u00b7 ` : ""}${esc(q.s)}</button>` : q.f ? `<p class="qsrc5"><i>${esc(q.f)}</i></p>` : "";
   function insightCard(q) {
     const who = qWho(q);
     return `<article class="qcard qnb qc5" data-qk="${q.k}" data-qid="${q.id}"><button type="button" class="qbody" data-qopen="${q.k}" aria-label="Read ${esc(who || "this")}">
         <b class="qname">${esc(who || "Unknown")}</b><span class="qt qserif qclamp">\u201c${esc(qBare(q.t))}\u201d</span></button>
-      ${q.s ? `<button type="button" class="qsrc5" data-qsg="book|${esc(q.s)}|${esc(q.s)}" aria-label="Everything from ${esc(q.s)}">${esc(q.s)}</button>` : ""}${qBookmark(q.k, "qbm")}</article>`;
+      ${qSrc(q)}${qBookmark(q.k, "qbm")}</article>`;
   }
-  // The day, in Anki's order: new ones, then about a fifth hard ones, then the easy ones that are due. One pile at a time.
+  // The day, in Anki's order: your number of new ones, then every hard one, then the easy ones that are due. One pile at a time.
   const Q_GAPS = [["1 week", 7], ["1 month", 30], ["3 months", 90], ["6 months", 180], ["1 year", 365]];
   const qNow = () => (Date.now() + (((state.quotes || {}).skew) || 0)) / 1000;
   const qDay0 = () => { const d = new Date(Date.now() + (((state.quotes || {}).skew) || 0)); d.setHours(0, 0, 0, 0); return d.getTime() / 1000; };
@@ -12259,8 +12309,7 @@ mark.hl { background:color-mix(in oklab, #6fbf8b 34%, transparent); color:inheri
     const old = all.filter((q) => RD[q.k] && RD[q.k][0] < d0);
     const hard = old.filter((q) => RD[q.k][3]).sort((a, b) => RD[a.k][0] - RD[b.k][0]), easy = old.filter((q) => !RD[q.k][3] && RD[q.k][1] <= now).sort((a, b) => RD[a.k][1] - RD[b.k][1]);
     const done = [0, 0, 0]; Object.entries(RD).forEach(([k, r]) => { if (k[0] === "q" && r[0] >= d0 && r[4] >= 0) done[r[4]]++; });
-    const nA = done[0] + news.length, hA = done[1] + hard.length; let h = Math.min(Math.round(N * 0.2), hA); const n = Math.min(N - h, nA); h = Math.min(N - n, hA);
-    return { n: news.slice(0, Math.max(0, n - done[0])), h: hard.slice(0, Math.max(0, h - done[1])), e: easy, unread: news, did: done[0] + done[1] + done[2] };
+    return { n: news.slice(0, Math.max(0, N - done[0])), h: hard, e: easy, unread: news, did: done[0] + done[1] + done[2] };
   }
   // When a card comes back, said before you let go: Hard is tomorrow; Easy waits a week, then longer each time.
   function qBack(k, act) { if (act === "hard") return "tomorrow"; const r = (((state.quotes || {}).reads) || {})[k];
@@ -12270,7 +12319,7 @@ mark.hl { background:color-mix(in oklab, #6fbf8b 34%, transparent); color:inheri
     if (state.qEdit) return `<div class="sheetbg"></div><div class="stdsheet qedit" role="dialog" aria-label="Edit insight">${noteFields("qe", state.qEdit)}</div>`;   // over whatever you were reading
     const R = state.qRd; if (!R) return "";
     const q = familyInsights().find((x) => x.k === R.keys[R.i]); if (!q) return "";
-    const who = qWho(q), url = safeUrl(q.u), T = topicOf(q.tp), tag = tagList(q.p)[0], rate = R.day;
+    const who = qWho(q), url = safeUrl(q.u), rate = R.day;
     return `<div class="sheetbg" id="qrdBg"></div><div class="qrd qrd5" role="dialog" aria-label="Insight">
       <header class="qrdh"><button type="button" class="camb" id="qrdX" aria-label="Close">\u2715</button>${rate ? `<span class="qrdn">${num(R.keys.length - R.i)} left</span>` : ""}<span class="qrdi">
         <button type="button" class="camb" id="qrdSend" aria-label="Send to someone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 20 4l-6.5 16-2.6-6.6z"/><path d="M10.9 13.4 20 4"/></svg></button>
@@ -12279,10 +12328,10 @@ mark.hl { background:color-mix(in oklab, #6fbf8b 34%, transparent); color:inheri
       <div class="qrdb" id="qrdCard" data-qk="${q.k}">
         ${q.w ? `<button type="button" class="qname big" data-qsg="doer|${esc(q.w)}|${esc(q.w)}">${esc(q.w)}</button>` : `<button type="button" class="qname big" data-qsg="by|${q.pid}|${esc(who)}">${esc(who || "Unknown")}</button>`}
         <p class="qt qserif qrdt">\u201c${esc(qBare(q.t))}\u201d</p>
-        ${q.s ? `<p class="qrds"><button type="button" class="qsrc5" data-qsg="book|${esc(q.s)}|${esc(q.s)}">${esc(q.s)}</button>${q.f ? `<small>${esc(q.f)}</small>` : ""}</p>` : ""}
+        <div class="qrds">${qSrc(q)}</div>
         ${q.m ? `<p class="qrdm">${esc(q.m)}</p>` : ""}
         ${qThread(q)}
-        <p class="qrdby">${[T ? `<button type="button" class="linkbtn" data-qsg="topic|${T.id}|${esc(T.name)}">${esc(T.name)}</button>` : tag ? `<button type="button" class="linkbtn" data-qsg="tag|${esc(tag)}|${esc(tag)}">${esc(tag)}</button>` : "", url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Open source \u2197</a>` : "", q.w && !q.own ? "Added by " + esc(firstName({ name: q.a || "" })) : "", q.own ? `<button type="button" class="linkbtn" data-qedit="${q.id}">Edit</button>` : "", `<button type="button" class="linkbtn qarch" data-qhide="${q.id}">Archive</button>`].filter(Boolean).join(" \u00b7 ")}</p>
+        <p class="qrdby">${[url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Open source \u2197</a>` : "", q.w && !q.own ? "Added by " + esc(firstName({ name: q.a || "" })) : "", q.own ? `<button type="button" class="linkbtn" data-qedit="${q.id}">Edit</button>` : "", `<button type="button" class="linkbtn qarch" data-qhide="${q.id}">Archive</button>`].filter(Boolean).join(" \u00b7 ")}</p>
       </div>
       <footer class="qrdf">${rate ? `<button type="button" class="qrate hard" data-qread="${q.k}|hard"><small>${qBack(q.k, "hard")}</small>Hard</button><button type="button" class="qrate easy" data-qread="${q.k}|easy"><small>${qBack(q.k, "easy")}</small>Easy</button>`
         : R.keys.length < 2 ? "" : `<button type="button" class="btn-quiet" id="qrdPrev" ${R.i ? "" : "disabled"}>\u2190 Previous</button><span class="qrdn">${num(R.i + 1)} of ${num(R.keys.length)}</span><button type="button" class="btn-quiet" id="qrdNext" ${R.i < R.keys.length - 1 ? "" : "disabled"}>Next \u2192</button>`}</footer></div>`;
@@ -12301,24 +12350,24 @@ mark.hl { background:color-mix(in oklab, #6fbf8b 34%, transparent); color:inheri
   }
   // V15.5. Insights, calm: today's cards and one line that counts them down. Search holds the people, topics and
   // sources; the title holds Saved, Studies and Archived. Nothing else sits above the first card.
-  const qMatch = (q, X) => X.kind === "doer" ? (q.w || "") === X.v : X.kind === "by" ? q.pid === X.v : X.kind === "topic" ? String(q.tp) === String(X.v) : X.kind === "tag" ? tagHas(q.p, X.v) : (q.s || "") === X.v;
+  const qMatch = (q, X) => X.kind === "doer" ? (q.w || "") === X.v : X.kind === "by" ? q.pid === X.v : X.kind === "medium" ? q.f === X.v : (q.s || "") === X.v;
   const qBy = (all, f) => [...all.reduce((m0, q) => { const k = f(q); return k ? m0.set(k, (m0.get(k) || 0) + 1) : m0; }, new Map())].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])));
   function qSearchView(all) {
-    const raw = String(state.qQ || ""), qq = raw.trim(), seg = state.qSeg2 || "doer", topics = ((state.quotes || {}).topics) || [];
+    const raw = String(state.qQ || ""), qq = raw.trim(), seg = state.qSeg2 || "doer";
     const row = (kind, v, label, n, sub) => `<button type="button" class="qsrow5" data-qsg="${kind}|${esc(String(v))}|${esc(label)}"><b>${esc(label)}</b>${sub ? `<small>${sub}</small>` : ""}<em>${num(n)}</em></button>`;
     const doers = qBy(all, (q) => q.w).map(([w, n]) => ["doer", w, w, n]), fam = qBy(all.filter((q) => !q.w), (q) => q.pid).map(([p, n]) => ["by", p, p === state.meId ? "You" : firstName((state.people || []).find((x) => x.id === p) || { name: (all.find((q) => q.pid === p && q.a) || {}).a || "" }), n]);
-    const tps = qBy(all, (q) => q.tp ? String(q.tp) : "").map(([id, n]) => ["topic", id, (topics.find((t) => String(t.id) === id) || {}).name || "", n]).filter((x) => x[2]), tags = FAM_TAGS.map((t) => ["tag", t, t, all.filter((q) => tagHas(q.p, t)).length]).filter((x) => x[3]);
+    const med = MEDIA.map((m) => ["medium", m, m, all.filter((q) => q.f === m).length]).filter((x) => x[3]);
     const src = qBy(all, (q) => q.s).map(([s, n]) => ["book", s, s, n]);
     let body;
     if (qq) { const toks = searchToks(qq), rs = searchNorm(raw).split(" ").filter(Boolean), lastW = rs[rs.length - 1];
       if (lastW && !/\s$/.test(raw) && toks.length && toks[toks.length - 1] === searchStem(lastW)) toks[toks.length - 1] = { t: lastW, st: toks[toks.length - 1], pre: true };
       const nq = searchNorm(qq), hit = (x) => { const n0 = searchNorm(x[2]); return n0 && (n0.startsWith(nq) || n0.includes(" " + nq)); };
-      const sugg = doers.concat(fam).filter(hit).slice(0, 3).concat(tps.concat(tags).filter(hit).slice(0, 2), src.filter(hit).slice(0, 2)), nm = { doer: "Person", by: "Your tribe", topic: "Topic", tag: "Topic", book: "Source" };
+      const sugg = doers.concat(fam).filter(hit).slice(0, 3).concat(src.filter(hit).slice(0, 3), med.filter(hit)), nm = { doer: "Person", by: "Your tribe", medium: "Medium", book: "Title" };
       const xs = toks.length ? all.map((q) => [q, searchScore(q, toks)]).filter((x) => x[1] > 0).sort((a, b) => b[1] - a[1] || Date.parse(b[0].at || 0) - Date.parse(a[0].at || 0)).map((x) => x[0]) : [];
       qOrder = xs.map((q) => q.k); const lim = state.qLim || 15;
       body = `${sugg.length ? `<div class="qsl5">${sugg.map((x) => row(x[0], x[1], x[2], x[3], nm[x[0]])).join("")}</div>` : ""}<div class="qlist">${xs.slice(0, lim).map(insightCard).join("")}</div>${xs.length > lim ? `<div class="qmoresent" id="qSent" aria-hidden="true"></div>` : !xs.length && !sugg.length ? `<div class="cfempty"><p>Nothing matches \u201c${esc(qq)}\u201d.</p></div>` : ""}`; }
-    else { const L = seg === "doer" ? doers : seg === "topic" ? tags.concat(tps) : src;
-      body = `<div class="qseg5" role="tablist" aria-label="Browse by">${[["doer", "People"], ["topic", "Topics"], ["book", "Sources"]].map(([k, t]) => `<button type="button" role="tab" data-qseg5="${k}" aria-selected="${seg === k}">${t}</button>`).join("")}</div>
+    else { const L = seg === "doer" ? doers : seg === "medium" ? med : src;
+      body = `<div class="qseg5" role="tablist" aria-label="Browse by">${[["doer", "People"], ["book", "Titles"], ["medium", "Medium"]].map(([k, t]) => `<button type="button" role="tab" data-qseg5="${k}" aria-selected="${seg === k}">${t}</button>`).join("")}</div>
         <div class="qsl5">${L.map((x) => row(x[0], x[1], x[2], x[3])).join("") || `<p class="nnone">None yet.</p>`}</div>${seg === "doer" && fam.length ? `<p class="nday">Your tribe</p><div class="qsl5">${fam.map((x) => row(x[0], x[1], x[2], x[3])).join("")}</div>` : ""}`; }
     return `<div class="qsh5"><div class="qsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input class="field" id="qSearch" type="search" maxlength="80" autocomplete="off" enterkeyhint="search" placeholder="Search insights" value="${esc(raw)}" aria-label="Search insights"></div><button type="button" class="linkbtn" id="qSrX">Cancel</button></div>${body}${qReader()}`;
   }
@@ -12336,9 +12385,9 @@ mark.hl { background:color-mix(in oklab, #6fbf8b 34%, transparent); color:inheri
     const bar = (label, n, id) => `<div class="qbar5"><b>${esc(label)}</b><small>${n}</small><button type="button" class="stx" ${id} aria-label="Back to today">\u2715</button></div>`;
     const cards = (xs, day) => { qOrder = xs.map((q) => q.k); return `<div class="qlist${day ? " day" : ""}">${xs.slice(0, lim).map(insightCard).join("")}</div>${xs.length > lim ? `<div class="qmoresent" id="qSent" aria-hidden="true"></div>` : ""}`; };
     let main = "";
-    if (QF === "studies") main = bar("Studies", `${num(studNew.length)} new`, `data-qf="studies"`)
-      + `<div class="qlist">${[...studNew.reduce((m0, x) => { const c0 = cfTopic(x.topic)[0]; return m0.set(c0, (m0.get(c0) || []).concat([x])); }, new Map())].map(([c0, xs]) => `<p class="qlibcat qstcat" style="--tc:${cfTopic(c0)[2]}">${esc(catName(c0))} <small>${xs.length}</small></p>${xs.map(studyCard).join("")}`).join("")}
-        ${studOld.length ? `<p class="qlibcat qstread">Read <small>${studOld.length}</small></p>${studOld.slice(0, lim).map(studyCard).join("")}` : ""}</div>${studOld.length > lim ? `<div class="qmoresent" id="qSent" aria-hidden="true"></div>` : ""}`;
+    if (QF === "studies") { const by = new Map(); studNew.concat(studOld).forEach((x) => { const c0 = cfTopic(x.topic)[0]; by.set(c0, (by.get(c0) || []).concat([x])); }); const cs = by.has(state.qStud) ? state.qStud : "", nNew = (c0) => by.get(c0).filter((x) => !sRead(x)).length;
+      if (!cs) main = bar("Studies", studNew.length ? `${num(studNew.length)} new` : "All read", `data-qf="studies"`) + `<div class="qsl5">${CF_TOPICS.map((t) => t[0]).concat([...by.keys()]).filter((c0, i, L) => by.has(c0) && L.indexOf(c0) === i).map((c0) => `<button type="button" class="qsrow5" data-qstud="${esc(c0)}"><b>${esc(catName(c0))}</b><em>${nNew(c0) ? `${num(nNew(c0))} new` : `${num(by.get(c0).length)} read`} \u203a</em></button>`).join("")}</div>`;
+      else { const L = by.get(cs), a = L.filter((x) => !sRead(x)), b = L.filter(sRead); main = bar(catName(cs), a.length ? `${num(a.length)} new` : "All read", `id="qStudX"`) + `<div class="qlist incat">${a.concat(b).slice(0, lim).map((x, i) => `${i === a.length && a.length ? `<p class="nday">Read</p>` : ""}${studyCard(x)}`).join("")}</div>${L.length > lim ? `<div class="qmoresent" id="qSent" aria-hidden="true"></div>` : ""}`; } }
     else if (QF === "trash") main = bar("Archived", num(TR.length), `data-qf="trash"`) + (TR.length ? `<div class="qlist">${TR.slice(0, lim).map(trashCard).join("")}</div><div class="qend"><p>Archived notes stay here. Deleted ones go after 30 days.</p></div>` : `<div class="cfempty"><p>Nothing archived or deleted.</p></div>`);
     else if (QF === "saved") { const by = new Map(all.map((q) => [q.k, q])), sv = (Q.saved || []).map((k) => by.get(k)).filter(Boolean), st = stud.filter((x) => x.saved);
       main = bar("Saved", num(sv.length + st.length), `data-qf="saved"`) + (sv.length || st.length ? cards(sv) + (st.length ? `<p class="nday">Studies</p><div class="qlist">${st.map(studyCard).join("")}</div>` : "") : `<div class="cfempty"><p>Tap the bookmark on a card to keep it here.</p></div>`); }
@@ -12355,26 +12404,25 @@ mark.hl { background:color-mix(in oklab, #6fbf8b 34%, transparent); color:inheri
         <button type="button" class="prjrow" data-qf="saved"><span><b>Saved</b></span><small>${num((Q.saved || []).length + stud.filter((x) => x.saved).length)}</small><em aria-hidden="true">\u203a</em></button>
         <button type="button" class="prjrow" data-qf="studies"><span><b>Studies</b></span><small>${studNew.length ? `${num(studNew.length)} new` : num(stud.length)}</small><em aria-hidden="true">\u203a</em></button>
         <button type="button" class="prjrow" data-qf="trash"><span><b>Archived</b></span><small>${num(TR.length)}</small><em aria-hidden="true">\u203a</em></button>
-        <div class="qday5"><span><b>Cards a day</b><small>${num((Number(Q.daily) || 10) - Math.round((Number(Q.daily) || 10) * 0.2))} new, then ${num(Math.round((Number(Q.daily) || 10) * 0.2))} hard. Easy ones that are due come after.</small></span>
+        <div class="qday5"><span><b>New cards a day</b><small>New ones. Your hard cards follow, then easy ones that are due.</small></span>
           <button type="button" class="jnav" data-qdaily="-5" ${Number(Q.daily) <= 5 ? "disabled" : ""} aria-label="Fewer">\u2212</button><b class="qdn">${num(Number(Q.daily) || 10)}</b><button type="button" class="jnav" data-qdaily="5" ${Number(Q.daily) >= 50 ? "disabled" : ""} aria-label="More">+</button></div>
         <p class="hint">Swipe left for hard: it's back tomorrow. Swipe right for easy: a week, then longer each time.</p></div>`;
     return `${main}<button type="button" class="qfab" id="qFab" aria-label="Add an insight">+</button>${lib}${qReader()}`;
   }
   // "Quote. — Author, Source" blocks, a blank line apart.
   function wireQuotes() {
-    document.querySelectorAll("[data-qfmt]").forEach((el) => el.addEventListener("click", () => { state.qFmt = state.qFmt === el.dataset.qfmt ? "" : el.dataset.qfmt; state.qOpen = null; state.qN = 15; state.qRounds = 1; render(); }));
-    document.querySelectorAll("[data-qseg]").forEach((el) => el.addEventListener("click", () => { state.qSeg = el.dataset.qseg; try { localStorage.setItem("fhd.qseg", state.qSeg); } catch {}
-      state.qOpen = null; state.qN = 15; state.qRounds = 1; state.qFilter = ""; state.qWho = ""; render(); }));
     document.querySelectorAll("[data-qedit]").forEach((el) => el.addEventListener("click", () => { state.qRd = null;
       const q = familyInsights().find((x) => String(x.id) === el.dataset.qedit); if (!q) return;
-      state.qEdit = { id: q.id, t: q.t, tag: tagList(q.p).join(","), src: q.s || "", who: q.w || "", url: q.u || "", more: q.m || "", tp: q.tp ? String(q.tp) : null, tp0: q.tp || null }; render(); document.getElementById("qeText")?.focus(); }));
+      state.qEdit = { id: q.id, t: q.t, f: q.f || "", src: q.s || "", who: q.w || "", url: q.u || "", more: q.m || "", more0: !!q.m }; render(); document.getElementById("qeText")?.focus(); }));
     { const qs = document.getElementById("qSearch"); if (qs) { let t0 = null;
       qs.addEventListener("input", () => { clearTimeout(t0); t0 = setTimeout(() => { state.qQ = qs.value; state.qLim = 15; state.qOpen = null; render(); }, 40); });   // V14.2: as you type
       qs.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(t0); state.qQ = qs.value; state.qLim = 15; render(); qs.blur(); } }); } }
-    // V15.5. One icon opens search: people, topics, sources.
+    // V15.5. One icon opens search: people, titles, medium.
     on("qSrOpen", "click", () => { state.qSr = true; state.qQ = ""; state.qLim = 15; state.qExact = null; state.qFilter = ""; render(); window.scrollTo(0, 0); document.getElementById("qSearch")?.focus({ preventScroll: true }); });
     on("qSrX", "click", () => { state.qSr = false; state.qQ = ""; state.qLim = 15; render(); window.scrollTo(0, 0); });
     document.querySelectorAll("[data-qseg5]").forEach((el) => el.addEventListener("click", () => { state.qSeg2 = el.dataset.qseg5; render(); }));
+    document.querySelectorAll("[data-qstud]").forEach((el) => el.addEventListener("click", () => { state.qStud = el.dataset.qstud; state.qLim = 15; render(); window.scrollTo(0, 0); }));
+    on("qStudX", "click", () => { state.qStud = ""; state.qLim = 15; render(); window.scrollTo(0, 0); });
     on("qKeepGo", "click", () => { state.qKeepDay = todayISO(); state.qLim = 15; render(); });
     document.querySelectorAll("[data-qdaily]").forEach((el) => el.addEventListener("click", async () => { const Q = state.quotes, was = Number(Q.daily) || 10, n = Math.max(5, Math.min(50, was + Number(el.dataset.qdaily))); if (n === was) return; Q.daily = n; render();
       const r = await call("app_insights_daily", { p_code: state.code, p_person: state.meId, p_n: n }); if (r.error) { Q.daily = was; toast(r.offline ? "No signal. Not saved yet." : r.error, "bad"); render(); } }));
@@ -12389,7 +12437,7 @@ mark.hl { background:color-mix(in oklab, #6fbf8b 34%, transparent); color:inheri
     // V12.7. Tags and topics: pick one or more; \u2605 Favorites is its own switch.
     on("qLibOpen", "click", () => { state.qLib = true; render(); });   // V14.6
     on("qLibBg", "click", () => { state.qLib = false; render(); });
-    document.querySelectorAll("[data-qf]").forEach((el) => el.addEventListener("click", () => { const v = el.dataset.qf; state.qLib = false; state.qExact = null;
+    document.querySelectorAll("[data-qf]").forEach((el) => el.addEventListener("click", () => { const v = el.dataset.qf; state.qLib = false; state.qExact = null; state.qStud = "";
       state.qFilter = state.qFilter === v ? "" : v; state.qOpen = null; state.qLim = 15; render(); window.scrollTo(0, 0); }));
     // V15.2. A card opens the reader, holding the list as it was so Previous / Next stay put.
     document.querySelectorAll(".qnb [data-qopen]").forEach((el) => el.addEventListener("click", () => { const k = el.dataset.qopen, day = !!(state.qDayKeys && state.qDayKeys.includes(k) && el.closest(".qlist.day")), L = day ? state.qDayKeys : qOrder, keys = L.includes(k) ? L.slice() : [k];
@@ -12486,35 +12534,6 @@ mark.hl { background:color-mix(in oklab, #6fbf8b 34%, transparent); color:inheri
         if (r.error) { toast(r.offline ? "No signal." : r.error, "bad"); return; } await loadQuotes(); render(); toast(act === "purge" ? "Deleted for good." : act === "forget" ? "Cleared." : "Back in Insights.", "ok"); };
       if (act === "purge") openModal({ title: "Delete forever?", body: "It goes for everyone in your tribe. This can't be undone.", buttons: [{ label: "Delete forever", kind: "bad", run: go }, { label: "Keep", kind: "quiet" }] });
       else if (act === "forget") openModal({ title: "Clear it from \u{1F5D1}?", body: "It stays archived: never back in your feed, and gone from this list.", buttons: [{ label: "Clear", kind: "bad", run: go }, { label: "Keep", kind: "quiet" }] }); else go(); }));
-    on("qAdd", "click", () => { state.qAdd = { text: "", p: "", err: null }; render(); document.getElementById("qaText")?.focus(); });
-    on("qaX", "click", () => { state.qAdd = null; render(); });
-    on("qaText", "input", (e) => { if (state.qAdd) state.qAdd.text = e.target.value; });
-    const keepQ = () => { const A = state.qAdd; if (!A) return; const g = (id) => (document.getElementById(id) || {}).value;
-      A.text = g("qaText") ?? A.text; A.a = g("qaA") ?? A.a; A.s = g("qaS") ?? A.s; A.u = g("qaU") ?? A.u; };
-    document.querySelectorAll("[data-qtopic]").forEach((el) => el.addEventListener("click", () => {
-      const A = state.qAdd; if (!A) return; keepQ(); A.p = el.dataset.qtopic; A.err = null; render(); }));
-    document.querySelectorAll("[data-qfm]").forEach((el) => el.addEventListener("click", () => {
-      const A = state.qAdd; if (!A) return; keepQ(); A.f = el.dataset.qfm; A.err = null; render(); }));
-    on("qAdd2", "click", () => { state.qAdd = { text: "", p: "", err: null }; render(); window.scrollTo(0, 0); document.getElementById("qaText")?.focus(); });
-    // V10.5. Paste the words you copied.
-    on("qaPaste", "click", async () => { const A = state.qAdd; if (!A) return; keepQ();
-      try { const t = await navigator.clipboard.readText(); if (t && t.trim()) { A.text = t.trim().slice(0, 600); render(); } else toast("Nothing to paste. Copy the words first.", "bad"); }
-      catch { toast("Long-press the box and choose Paste.", "bad"); } });
-    on("qaGo", "click", async () => {
-      const A = state.qAdd; if (!A || A.busy) return;
-      keepQ();
-      if (!A.p) { A.err = "Pick a topic first."; render(); return; }
-      if (!A.f) { A.err = "Pick where it's from: book, tweet, article or video."; render(); return; }
-      const t = String(A.text || "").trim().replace(/^["\u201c]+|["\u201d]+$/g, "").trim();
-      if (!t) { A.err = "Write the words first."; render(); return; }
-      if (!String(A.a || "").trim() || !String(A.s || "").trim()) { A.err = "Add who said it and where (the title of the book, tweet, article or video)."; render(); return; }
-      if (String(A.u || "").trim() && !safeUrl(String(A.u).trim())) { A.err = "A link starts with https://"; render(); return; }
-      const list = [{ t, a: A.a.trim(), s: A.s.trim(), u: String(A.u || "").trim(), p: A.p, f: A.f }];
-      A.busy = true; A.err = null; render();
-      const r = await call("app_quote_add", { p_code: state.code, p_person: state.meId, p_list: list });
-      if (r.error) { A.busy = false; A.err = r.offline ? "No signal. Not added yet." : r.error; render(); return; }
-      state.qAdd = null; toast(`Added ${r.added} insight${r.added === 1 ? "" : "s"}.`, "ok"); await loadQuotes(); render();
-    });
     const s = document.getElementById("qMore");
     if (s && "IntersectionObserver" in window) {
       const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); state.qN = (state.qN || 15) + 15; render(); } }, { rootMargin: "600px" });
@@ -16309,6 +16328,23 @@ Margarita|cocktail|122,0.1,16.1,0.1,0,16.1,204|1 drink=225;1 fl oz=30`;
     const day = (state.food || {}).day || todayISO(), when = R.day === shiftISO(day, -1) ? (day === todayISO() ? "yesterday" : "the day before") : new Date(R.day + "T00:00:00Z").toLocaleDateString(undefined, { weekday: "long", timeZone: "UTC" });
     const names = R.items.map((x) => x.name.split(",")[0]), k = R.items.reduce((a, x) => a + (+x.k || 0) * (Number(x.qty) || 1), 0);
     return `<button type="button" class="fdrep" data-fdrep="${mm.id}"><i aria-hidden="true">\u21bb</i><span><b>Repeat ${esc(when)}</b><small>${esc(names.slice(0, 3).join(", "))}${names.length > 3 ? ` +${names.length - 3}` : ""}</small></span><em>${fdN(k)}</em></button>`; };
+  // V15.7. Tap a meal: what it adds up to. Calories split by where they came from, every number the app keeps,
+  // how much of the day's goals it used, and the foods in it. A label that doesn't say shows as – or +, never 0.
+  function mealSum(D) {
+    const F = state.food, M = fdMeals(), mm = M.find((x) => x.id === D.fdsumm); if (!mm || !F || !F.items) return "";
+    const xs = F.items.filter((x) => fdMealOf(x, M) === mm.id), s = fdSum(xs), G = fdGoals(me() || {}), kc = [s[1] * 4, s[2] * 4, s[3] * 9], tot = kc[0] + kc[1] + kc[2];
+    const val = (i) => { const miss = xs.filter((x) => (x.u || [])[i] == null).length; return i > 3 && miss === xs.length ? "\u2013" : (FDK[FDI[i]][1] === "mg" ? fdN(s[i]) : fdG(s[i])) + (i > 3 && miss ? "+" : "") + " " + FDK[FDI[i]][1]; };
+    const row = (i, sub, pc) => `<li class="${sub ? "sub" : ""}">${sub ? "" : `<i style="background:${i === 6 ? "transparent" : FDK[FDI[i]][2]}" aria-hidden="true"></i>`}<span>${FDK[FDI[i]][0]}</span><b>${val(i)}</b><em>${pc === undefined ? "" : tot > 0 ? Math.round(pc / tot * 100) + "%" : ""}</em></li>`;
+    const R = 62, C = 2 * Math.PI * R; let at = 0; const arcs = tot > 0 ? [["c", kc[1]], ["f", kc[2]], ["p", kc[0]]].filter((a) => a[1] > 0).map(([k, v]) => { const L = v / tot * C, g = tot === v ? 0 : 3, o = `<circle cx="80" cy="80" r="${R}" fill="none" stroke="${FDK[k][2]}" stroke-width="17" stroke-dasharray="${Math.max(1, L - g)} ${C}" stroke-dashoffset="${-at}" transform="rotate(-90 80 80)"/>`; at += L; return o; }).join("") : "";
+    return `<div class="sheetbg" id="msBg"></div><div class="stdsheet fdsheet msum" role="dialog" aria-label="${esc(mm.n)} summary"><header class="fdsh"><b>${esc(mm.n)}</b><button type="button" class="stx" id="msX" aria-label="Close">\u2715</button></header>
+      ${!xs.length ? `<p class="nnone msno">No food logged.</p><button type="button" class="btn msadd" data-msadd="${mm.id}">+ Add food</button>` : `
+      <div class="msring" role="img" aria-label="${fdN(s[0])} calories">${`<svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="${R}" fill="none" class="mstrk" stroke-width="17"/>${arcs}</svg>`}<span><b>${fdN(s[0])}</b><small>kcal</small></span></div>
+      <ul class="msrows">${row(1, false, kc[0])}${row(2, false, kc[1])}${row(4, true)}${row(5, true)}${row(3, false, kc[2])}${row(6, false)}</ul>
+      <p class="hint msh">% is the share of this meal's calories.</p>
+      <p class="nday">Share of today's goals</p>
+      <div class="msgoal">${["k", "p", "c", "f"].map((k) => { const i = FDI.indexOf(k), f = G[k] > 0 ? s[i] / G[k] : 0; return `<span><span class="fdrgc">${fdRing(f, FDK[k][2], 84)}<span class="fdrgv"><b>${Math.round(f * 100)}%</b></span></span><small>${FDK[k][0]}</small></span>`; }).join("")}</div>
+      <p class="nday">Foods</p><ul class="msfood">${xs.map((x) => `<li><span>${esc(x.name)}</span><b>${fdN((Number(x.qty) || 0) * (+(x.u || [])[0] || 0))}</b></li>`).join("")}</ul>`}</div>`;
+  }
   function foodTop(D) {
     const F = state.food, day = D.day || todayISO(), m = me() || {};
     if (!F || F.day !== day || (!F.busy && Date.now() - (F.at || 0) > 30000)) setTimeout(() => loadFood(day), 0);
@@ -16317,7 +16353,7 @@ Margarita|cocktail|122,0.1,16.1,0.1,0,16.1,204|1 drink=225;1 fl oz=30`;
     const budget = G.goal + burned, left = budget - ek, over = left < 0, big = D.fdq === "k";
     const M = fdMeals(), by = new Map(M.map((x) => [x.id, []])); F.items.forEach((x) => by.get(fdMealOf(x, M)).push(x));
     const sec = (mm) => { const xs = by.get(mm.id) || [], s = fdSum(xs), menu = D.fdmenu === mm.id;
-      return `<section class="card fdsec${xs.length ? "" : " none"}" data-meal="${mm.id}"><header class="fdsech"><b>${esc(mm.n)}</b>${xs.length ? `<span>${fdN(s[0])} kcal \u00b7 ${fdG(s[1])} g protein</span>` : ""}
+      return `<section class="card fdsec${xs.length ? "" : " none"}" data-meal="${mm.id}"><header class="fdsech"><button type="button" class="fdsum5" data-fdsum="${mm.id}" aria-label="${esc(mm.n)}: see its nutrients"><b>${esc(mm.n)}</b>${xs.length ? `<span>${fdN(s[0])} kcal \u00b7 ${fdG(s[1])} g protein</span>` : ""}</button>
           ${xs.length ? `<button type="button" class="fddots" data-fdmenu="${mm.id}" aria-label="${esc(mm.n)} options" aria-expanded="${menu}">\u22ef</button>` : `<button type="button" class="fdsadd" data-fdadd="${mm.id}" aria-label="Add food to ${esc(mm.n)}">+ Add food</button>`}</header>
         ${menu ? `<div class="fdmenu"><label class="tlab" for="fdMealName">Save ${esc(mm.n.toLowerCase())} as a meal</label><div class="fdmrow"><input class="field" id="fdMealName" maxlength="60" value="${esc(D.fdmname || "My " + mm.n.toLowerCase())}"><button type="button" class="btn" data-fdmsave="${mm.id}">Save</button></div></div>` : ""}
         ${xs.map((x) => fdCard(x, true, D.fdo === x.id)).join("")}
@@ -16336,7 +16372,7 @@ Margarita|cocktail|122,0.1,16.1,0.1,0,16.1,204|1 drink=225;1 fl oz=30`;
         <div class="fddot2" aria-hidden="true"><i class="${pg ? "" : "on"}"></i><i class="${pg ? "on" : ""}"></i></div>
       </section>
       ${M.map(sec).join("")}
-      ${foodSheet(D)}${foodSettings(D)}`;
+      ${foodSheet(D)}${foodSettings(D)}${mealSum(D)}`;
   }
   // The usual portion: the database's own (1 banana, 1 serving), else 100 g.
   const fdDefault = (base) => { const U = fdUnits(base) || [["100 g", 100]]; return U.find((u) => u[0] !== "g" && u[0] !== "oz" && u[0] !== "100 g") || U.find((u) => u[0] === "100 g") || U[0]; };
@@ -16415,7 +16451,10 @@ Margarita|cocktail|122,0.1,16.1,0.1,0,16.1,204|1 drink=225;1 fl oz=30`;
     const adult = !(Number(b.age) < 20), v = M.bmi;
     const bmi = v ? `<div class="gbmi"><p><span>BMI</span><b>${v.toFixed(1)}</b>${adult ? `<em class="${v >= 18.5 && v < 25 ? "ok" : ""}">${bmiWord(v)}</em>` : ""}</p>
         ${adult ? `<div class="gbmib" aria-hidden="true"><i></i><i></i><i></i><i></i><u style="left:${Math.max(1, Math.min(99, v < 18.5 ? (v - 13.5) / 5 * 25 : v < 25 ? 25 + (v - 18.5) / 6.5 * 25 : v < 30 ? 50 + (v - 25) / 5 * 25 : 75 + (v - 30) / 10 * 25)).toFixed(1)}%"></u></div><p class="gbl" aria-hidden="true"><span>18.5</span><span>25</span><span>30</span></p>` : ""}
-        <small>Height and weight only: it can't tell muscle from fat.${adult ? "" : " Under 20 it needs age charts, so no range here."} Your tribe can see it.</small></div>` : "";
+        <div class="bmin"><p><b>BMI is a screening number, not a diagnosis.</b> It knows only height and weight. It can read too high if you carry a lot of muscle and too low if you've lost muscle, as many older adults have. Pregnancy throws it off, and anyone under 20 needs age charts${adult ? "" : ", so there's no range here"}.</p>
+          <details><summary>Then why does it matter?</summary><p>In general, a higher BMI goes with a higher risk of type 2 diabetes, high blood pressure, unhealthy cholesterol, heart disease, stroke, fatty liver disease, osteoarthritis, sleep apnea and some cancers. Your doctor can tell you what yours means for you.</p>
+          <p>Sources: <a href="https://www.nhlbi.nih.gov/sites/default/files/publications/06-5831.pdf" target="_blank" rel="noopener noreferrer">NHLBI</a> \u00b7 <a href="https://www.niddk.nih.gov/health-information/weight-management/adult-overweight-obesity/health-risks" target="_blank" rel="noopener noreferrer">NIDDK</a> \u00b7 <a href="https://www.cdc.gov/healthy-weight-growth/food-activity/overweight-obesity-impacts-health.html" target="_blank" rel="noopener noreferrer">CDC</a></p></details></div>
+        <small>Your tribe can see your BMI.</small></div>` : "";
     if (!M.kcal) return bmi + `<p class="hint">Fill in all of the above to see your numbers.</p>`;
     const when = !M.pace ? "keeps your weight steady" : !W ? `${M.plan === "lose" ? "loses" : "gains"} about ${b.units === "metric" ? KGW[M.pace] + " kg" : M.pace + " lb"} a week`
       : W.there ? "you are at your goal weight" : W.wrong ? `your goal weight is ${M.plan === "lose" ? "above" : "below"} where you are now` : `${GKG(b, goalLb)} ${unit} around ${new Date(W.iso + "T00:00:00Z").toLocaleDateString(undefined, { month: "short", day: "numeric", year: W.iso.slice(0, 4) === todayISO().slice(0, 4) ? undefined : "numeric", timeZone: "UTC" })}`;
@@ -16683,6 +16722,9 @@ Margarita|cocktail|122,0.1,16.1,0.1,0,16.1,204|1 drink=225;1 fl oz=30`;
     each("[data-fdsave]", (el) => el.addEventListener("click", async () => { const r = await call("app_food_saved", { p_code: state.code, p_person: state.meId, p_log: Number(el.dataset.fdsave) });
       if (await after(r)) toast(r.already ? "Already in My foods." : "Saved to My foods.", "ok"); }));
     // a meal's \u22ef: save it as one of your meals
+    each("[data-fdsum]", (el) => el.addEventListener("click", () => { D.fdsumm = el.dataset.fdsum; D.fdmenu = null; render(); }));
+    { const x = () => { D.fdsumm = null; render(); }; on("msX", "click", x); on("msBg", "click", x); }
+    each("[data-msadd]", (el) => el.addEventListener("click", () => { const id = el.dataset.msadd; D.fdsumm = null; render(); document.querySelector(`[data-fdadd="${id}"]`)?.click(); }));
     each("[data-fdmenu]", (el) => el.addEventListener("click", () => { D.fdmenu = D.fdmenu === el.dataset.fdmenu ? null : el.dataset.fdmenu; D.fdmname = null; render(); $("fdMealName")?.select(); }));
     on("fdMealName", "input", (e) => { D.fdmname = e.target.value; });
     each("[data-fdmsave]", (el) => el.addEventListener("click", async () => { const mm = el.dataset.fdmsave, M = fdMeals(), F = state.food || {};
@@ -22074,8 +22116,8 @@ Margarita|cocktail|122,0.1,16.1,0.1,0,16.1,204|1 drink=225;1 fl oz=30`;
     if (state.workFull && state.work && state.work.run) { app.insertAdjacentHTML("beforeend", workFullView()); }
     wireWorkFull();
     if (v !== "session" && v !== "detail") {
-      app.insertAdjacentHTML("beforeend", stdSheet() + dialSheet() + homeSheet() + tribeSheet() + gameSheet() + pastSheet() + shopSheet() + inboxSheet() + streakSheet() + personSheet() + sendSheet() + infoSheet() + campSheet() + leagueSheet() + hiitView());
-      wireGame(); wirePast(); wireShop(); wireInbox(); wireToday(); wireSocial(); wireSend(); wireCamp(); wireInfo(); wireLeague(); wireCam(); wireSnaps(); wireHiit();
+      app.insertAdjacentHTML("beforeend", stdSheet() + dialSheet() + homeSheet() + tribeSheet() + gameSheet() + pastSheet() + shopSheet() + inboxSheet() + streakSheet() + personSheet() + sendSheet() + daySheet() + infoSheet() + campSheet() + leagueSheet() + hiitView());
+      wireGame(); wirePast(); wireShop(); wireInbox(); wireToday(); wireSocial(); wireSend(); wireDayShare(); wireCamp(); wireInfo(); wireLeague(); wireCam(); wireSnaps(); wireHiit();
       wireTribeSheet();
       wireStd();
       wireHomeSheet();
@@ -22767,13 +22809,7 @@ Margarita|cocktail|122,0.1,16.1,0.1,0,16.1,204|1 drink=225;1 fl oz=30`;
     on("bNext", "click", () => stepBoard(1));
     on("bToday", "click", () => state.homeToday());
     on("hToday", "click", () => state.homeToday());
-    on("waShare", "click", () => {
-      // WhatsApp's click-to-chat link: it opens WhatsApp with the report
-      // written, and you pick the family group.
-      const text = dailyMessage();
-      if (navigator.share) { navigator.share({ text }).catch(() => {}); return; }
-      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
-    });
+    on("waShare", "click", openDayShare);   // V15.6: the day as one picture, seen before it goes
     // V7.2. The home tabs. A tap switches; the page goes back to the top.
     document.querySelectorAll("[data-htab], [data-gotab]").forEach((el) => el.addEventListener("click", () => {
       const k = el.dataset.htab || el.dataset.gotab; if (k === homeTab()) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
@@ -22781,7 +22817,7 @@ Margarita|cocktail|122,0.1,16.1,0.1,0,16.1,204|1 drink=225;1 fl oz=30`;
       if (k === "notes") loadPosts();
       if (k === "sparks" && !(state.quotes && state.quotes.list)) loadQuotes();   // V14.1: no refresh on its own; pull down to refresh
       if (k === "me" || k === "tribe") loadJourney();
-      if (k === "tribe") { loadSpotlight(true); loadTribeDay(true); }
+      if (k === "tribe") { loadPersonDay(); loadTribeDay(true); }
     }));
     on("foldBoard", "click", () => {
       try { localStorage.setItem("fhd.board", boardOpen() ? "shut" : "open"); } catch {}
